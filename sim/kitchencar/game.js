@@ -27,7 +27,7 @@
   const NET = {
     off: !CFG.url, state: "local", timer: null,
     async rpc(fn, body, keepalive) {
-      const r = await fetch(`${CFG.url}/rest/v1/rpc/${fn}`, { method: "POST", keepalive: !!keepalive, headers: { "Content-Type": "application/json", apikey: CFG.key, Authorization: `Bearer ${CFG.key}` }, body: JSON.stringify(body) });
+      const r = await fetch(`${CFG.url}/rest/v1/rpc/${fn}`, { method: "POST", keepalive: !!keepalive, headers: { "Content-Type": "application/json", apikey: CFG.key }, body: JSON.stringify(body) });
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
     }

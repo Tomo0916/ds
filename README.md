@@ -40,7 +40,7 @@ GitHub Pages（Settings → Pages → Branch: `main` / `/ (root)`）で公開す
 
 SQL練習サイトと同じ Supabase プロジェクトを使います（接続先は `sim/kitchencar/config.js`）。
 
-1. Supabase の SQL Editor に `supabase/kitchencar.sql` を貼って **Run**（何度実行しても安全）
+1. Supabase の SQL Editor に `supabase/kitchencar.sql` を貼って **Run**（何度実行しても安全）。**2026-12-02 に sql-practice プロジェクトへ適用済み**（マイグレーション名 kitchencar_players）
 2. それだけです。実行するまでは、ゲームは「この端末だけに保存」で動きます（名前とパスコードは入れられますが、別の端末では続きができず、ランキングも出ません）
 
 パスコードは暗号化（bcrypt）して保存するので、先生にも見えません。忘れた生徒は、`supabase/kitchencar.sql` の先頭にある SQL でその名前を消すと、同じ名前で新しく始められます。
