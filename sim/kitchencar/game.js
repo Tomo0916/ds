@@ -103,7 +103,9 @@
     b.onclick = () => { SND.on = !SND.on; b.textContent = SND.on ? "♪ ON" : "♪ OFF"; b.setAttribute("aria-pressed", SND.on); SND.click(); };
   }
   /* data analysis lab + hint cards (lab.js) */
-  const labCtx = () => ({ T, rb, esc, fill, yen, click: () => SND.click() });
+  const myFile = () => `kitchencar_${S.code}_${String(S.name || "").replace(/[^\w-]/g, "") || "me"}.csv`;
+  const myRows = () => (S && world ? [].concat(...S.log.map(({ dec, res }, i) => K.rowsOf(i + 1, world[i], dec, res))) : []);
+  const labCtx = () => ({ T, rb, esc, fill, yen, click: () => SND.click(), myRows, myFile: S ? myFile() : "" });
   const labBtn = () => `<button class="pbtn labBtn" type="button">${rb(T.labBtn)}</button>`;
   const bindLab = () => app.querySelectorAll(".labBtn").forEach(b => b.onclick = () => { SND.click(); try { localStorage.setItem("ds-kc-labused", "1"); } catch (e) {} window.LAB.show(labCtx()); });
   const rbb = s => rb(s).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>");
@@ -477,7 +479,7 @@
     const s = document.getElementById("dlPast");
     if (s) s.onclick = () => download("kitchencar_past_365days.csv", K.toCSV(K.pastRows()));
     const m = document.getElementById("dlMine");
-    if (m) m.onclick = () => download(`kitchencar_${S.code}_${String(S.name || "").replace(/[^\w-]/g, "") || "me"}.csv`, K.toCSV([].concat(...S.log.map(({ dec, res }, i) => K.rowsOf(i + 1, world[i], dec, res)))));
+    if (m) m.onclick = () => download(myFile(), K.toCSV(myRows()));
   }
   function bindHist() {
     bindDl(); bindLab();

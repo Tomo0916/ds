@@ -261,7 +261,7 @@
       {
         "t": "Temperature & items",
         "q": "What sells well on hot days and on cold days?",
-        "w": "Split lemonade \"Units sold\" by temperature (actual). What happens if you switch to curry?"
+        "w": "Use \"Scatter\" with temperature (actual) across and lemonade \"Units sold\" up. Does it go up to the right? What is r? What happens with curry?"
       },
       {
         "t": "Price",
@@ -276,7 +276,7 @@
       {
         "t": "Random variation",
         "q": "Is a weekday with one great result really a strong day?",
-        "w": "Look at profit by location × weekday and at the number of days on the right. Groups with few days may just be luck. The finer you split, the fewer days each group has."
+        "w": "Use \"Distribution\", filter to the office district only, and look at profit by weekday. Each dot is one day. Is the spread bigger than the differences between weekday averages?"
       },
       {
         "t": "The sold-out trap",
@@ -420,6 +420,56 @@
       "fes": "🎪 Festival season! Lots of events ahead.",
       "cold": "❄ Midwinter! Cold days ahead."
     },
-    "themeNote": "Change the number after a theme code (like HEAT-1) to get a different 20 days."
+    "themeNote": "Change the number after a theme code (like HEAT-1) to get a different 20 days.",
+    "v_bar": "📊 Compare averages",
+    "v_scatter": "🎯 Scatter",
+    "v_line": "📈 Over time",
+    "v_dist": "📦 Distribution",
+    "v_table": "📋 Statistics",
+    "yAxis": "Vertical axis",
+    "xAxis": "Horizontal axis",
+    "colorBy": "Colour by",
+    "maLabel": "Moving average",
+    "ma1": "None",
+    "ma3": "3 days",
+    "ma7": "7 days",
+    "ma14": "14 days",
+    "x_temp": "Temperature (actual)",
+    "x_ftemp": "Temperature (forecast)",
+    "x_price": "Price",
+    "x_prep": "Amount prepared",
+    "x_day": "Day number",
+    "m_revenue": "Sales per day (average)",
+    "srcLabel": "Data",
+    "src_past": "Past data (365 days)",
+    "src_mine": "My own log",
+    "srcCount": "{n} days",
+    "srcMineNone": "Play a day to use your own log too",
+    "filtCount": "using {n} of {all} days",
+    "filtReset": "Clear filters",
+    "noData": "No data matches. Try loosening the filters.",
+    "corrLabel": "Correlation",
+    "r_strong": "strong",
+    "r_mid": "moderate",
+    "r_weak": "weak",
+    "r_none": "almost none",
+    "scatterTip": "Each dot is one day. The dashed line is the trend line. The closer r is to 1 or −1, the stronger the relationship. Colour by a group to see r for each group. Correlation does not prove cause.",
+    "lineTip": "Light dots are daily values; the thick line is the moving average. A longer average smooths out day-to-day noise and shows the bigger trend.",
+    "distTip": "Each dot is one day. Two groups can have the same average but a different spread. When the spread is large, a difference in averages may just be luck.",
+    "distBox": "middle half of the days",
+    "distMed": "median",
+    "distMean": "mean",
+    "st_n": "Days",
+    "st_mean": "Mean",
+    "st_median": "Median",
+    "st_min": "Min",
+    "st_max": "Max",
+    "st_sd": "Std. dev.",
+    "saveTable": "Save this table as CSV",
+    "tableTip": "The standard deviation measures the spread. If a difference in means is much smaller than it, the difference may be luck.",
+    "pyFilter": "filters",
+    "pyCorr": "correlation",
+    "pyLine": "daily values and moving average",
+    "pyDist": "box plot and summary statistics"
   }
 }
