@@ -46,6 +46,7 @@
     const b = document.getElementById("snd"); if (!b) return;
     b.onclick = () => { SND.on = !SND.on; b.textContent = SND.on ? "♪ ON" : "♪ OFF"; b.setAttribute("aria-pressed", SND.on); SND.click(); };
   }
+  const rbb = s => rb(s).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>");
   const lines = arr => arr.map((s, i) => `<p class="line" style="animation-delay:${i * 0.55}s">${s}</p>`).join("");
 
   /* ---------- title ---------- */
@@ -55,6 +56,7 @@
     app.innerHTML = `
       <div id="scr"></div>
       <div class="logo"><div class="t">${rb(T.gameTitle)}</div><div class="s">${rb(T.subtitle)}</div></div>
+      <div class="win aim"><h2>${rb(T.aimTitle)}</h2><p>${rb(T.aimLead)}</p><ol>${T.aims.map(x => `<li>${rbb(x)}</li>`).join("")}</ol><p class="note">${rb(T.aimNote)}</p></div>
       <p class="press blink">${rb(T.pressStart)}</p>
       <div class="win">
         <h2>${rb(T.worldCode)}</h2>

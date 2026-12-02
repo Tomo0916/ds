@@ -143,6 +143,14 @@
       "Popular shop",
       "Long-queue shop",
       "Legendary manager"
-    ]
+    ],
+    "aimTitle": "What this game is for",
+    "aimLead": "This is not just a money game. It is practice in using data to think → try → check.",
+    "aims": [
+      "<b>① Analyse</b>: look at your senior's one-year log (CSV) and find what sells, where, and on which kinds of days.",
+      "<b>② Make a hypothesis</b>: write your idea in \"Today's hypothesis\" before you open — for example, \"On a sunny Saturday, lemonade should sell well in the park.\"",
+      "<b>③ Test it</b>: check the numbers in the results. Was your hypothesis right? If not, why? Use what you learn in the next day's plan."
+    ],
+    "aimNote": "With the same world code, the weather, events and random luck are exactly the same. Play again changing only your plan, and you can compare fairly which plan was really better. Try another world to check that it was not just luck (reproducibility)."
   }
 }
