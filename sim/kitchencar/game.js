@@ -97,6 +97,10 @@
     const b = document.getElementById("snd"); if (!b) return;
     b.onclick = () => { SND.on = !SND.on; b.textContent = SND.on ? "♪ ON" : "♪ OFF"; b.setAttribute("aria-pressed", SND.on); SND.click(); };
   }
+  /* data analysis lab + hint cards (lab.js) */
+  const labCtx = () => ({ T, rb, esc, fill, yen, click: () => SND.click() });
+  const labBtn = () => `<button class="pbtn labBtn" type="button">${rb(T.labBtn)}</button>`;
+  const bindLab = () => app.querySelectorAll(".labBtn").forEach(b => b.onclick = () => { SND.click(); window.LAB.show(labCtx()); });
   const rbb = s => rb(s).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>");
   const lines = arr => arr.map((s, i) => `<p class="line" style="animation-delay:${i * 0.55}s">${s}</p>`).join("");
 
@@ -129,7 +133,7 @@
       </form></div><div class="main">
       <div class="win aim" style="order:3"><h2>${rb(T.aimTitle)}</h2><p>${rb(T.aimLead)}</p><ol>${T.aims.map(x => `<li>${rbb(x)}</li>`).join("")}</ol><p class="note">${rb(T.aimNote)}</p></div>
       <div class="win" style="order:6"><h2>${rb(T.rulesTitle)}</h2><ul class="rules">${T.rules.map(x => `<li>${rb(x)}</li>`).join("")}</ul></div>
-      <div class="win" style="order:7"><h2>${rb(T.dataTitle)}</h2><div class="row"><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div><p class="note">${rb(T.dlNote)}</p></div></div></div>`;
+      <div class="win" style="order:7"><h2>${rb(T.dataTitle)}</h2><div class="row">${labBtn()}<button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div><p class="note">${rb(T.dlNote)}</p></div></div></div>`;
     const s = screen({ loc: "park", weather: "sun", mode: "title", truckX: -60 }); put("#scr", s.el);
     const err = m => { document.getElementById("terr").innerHTML = m ? rb(m) : ""; };
     document.getElementById("enter").onsubmit = async e => {
@@ -150,6 +154,7 @@
       SND.open(); render(); window.scrollTo(0, 0);
     };
     const lo = document.getElementById("logout");
+    bindLab();
     if (lo) lo.onclick = () => { if (!lo.dataset.sure) { lo.dataset.sure = 1; lo.innerHTML = rb(T.logoutSure); return; } ME = null; store.del(MEK); S = null; render(); };
     bindDl();
   }
@@ -199,6 +204,7 @@
       </div>
       <div class="win">
         <h2>${rb(T.memo)}</h2>
+        <div class="row" style="margin-bottom:10px">${labBtn()}</div>
         <textarea id="memo" rows="2" maxlength="200" placeholder="${esc(AI.plain(T.memoPh))}">${esc(dr.memo || "")}</textarea>
         <div class="sum" id="sum"></div>
         <div class="row"><button class="pbtn go" id="open">${rb(T.open)}</button><span class="err" id="err" role="alert"></span></div>
@@ -352,7 +358,7 @@
         ${S.log.length ? `<div class="scroll"><table class="hist"><thead><tr><th>${rb(T.h_day)}</th><th>${rb(T.h_wd)}</th><th>${rb(T.loc_)}</th><th>${rb(T.actual)}</th><th>${rb(T.event)}</th><th>${rb(T.profit)}</th><th>${rb(T.memo)}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="note">${rb(T.noHistory)}</p>`}
       </details>
       ${open ? "" : `<details id="rankD"><summary>🏆 ${rb(T.rankTitle)}</summary><div id="rankBox"></div></details>`}
-      <div class="row" style="margin-top:10px"><button class="pbtn" id="dlMine" ${S.log.length ? "" : "disabled"}>⬇ ${rb(T.dlMine)}</button><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div>
+      <div class="row" style="margin-top:10px">${labBtn()}<button class="pbtn" id="dlMine" ${S.log.length ? "" : "disabled"}>⬇ ${rb(T.dlMine)}</button><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div>
       <p class="note">${rb(T.dlNote)}</p>
       <div class="row"><button class="pbtn" id="reset">${rb(T.restart)}</button><button class="pbtn" id="toStart">${rb(T.changeWorld)}</button></div>
     </div>`;
@@ -370,7 +376,7 @@
     if (m) m.onclick = () => download(`kitchencar_${S.code}_${String(S.name || "").replace(/[^\w-]/g, "") || "me"}.csv`, K.toCSV([].concat(...S.log.map(({ dec, res }, i) => K.rowsOf(i + 1, world[i], dec, res)))));
   }
   function bindHist() {
-    bindDl();
+    bindDl(); bindLab();
     const rd = document.getElementById("rankD");
     if (rd) rd.addEventListener("toggle", () => { if (rd.open) loadRanking(document.getElementById("rankBox")); });
     const r = document.getElementById("reset");
@@ -390,12 +396,13 @@
     T = U.ui; apply(lang); fillText(T); document.title = AI.plain(T.gameTitle);
     themeBtn();
     document.getElementById("home").href = `../../index.html?lang=${lang}`;
+    if (window.LAB && window.LAB.isOpen()) window.LAB.refresh(labCtx());
     if (!S) return renderTitle();
     ({ plan: renderPlan, result: renderResult, end: renderEnd })[S.phase]();
   }
   /* PC keyboard: Enter = main action, 1/2/3 = location, Enter/Space while selling = skip. */
   document.addEventListener("keydown", e => {
-    if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey || (window.LAB && window.LAB.isOpen())) return;
     const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
     const skip = document.getElementById("skip");
     if (skip && (e.key === "Enter" || e.key === " ") && !typing) { e.preventDefault(); skip.click(); return; }

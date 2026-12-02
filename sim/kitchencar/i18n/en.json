@@ -185,6 +185,107 @@
     "rankLoading": "Loading...",
     "rankOff": "Cannot reach the server, so the ranking is not available.",
     "themeLight": "☀ Light",
-    "themeDark": "🌙 Dark"
+    "themeDark": "🌙 Dark",
+    "labBtn": "📊 Analysis lab & hints",
+    "labTitle": "Data analysis lab",
+    "labLead": "Summarise the past data (365 days) and draw it as a chart. Choose the number and how to split the data.",
+    "tabHints": "Hints",
+    "tabLab": "Analyse",
+    "close": "Close",
+    "metric": "Number to summarise",
+    "m_profit": "Profit per day (average)",
+    "m_sold": "Units sold (average)",
+    "m_soldout": "Sold-out rate",
+    "m_days": "Number of days",
+    "itemSel": "Item",
+    "axis1": "Split by",
+    "axis2": "Then split by",
+    "filter": "Filter",
+    "f_all": "All days",
+    "f_wk": "Weekdays only",
+    "f_we": "Weekends only",
+    "ax_all": "All",
+    "ax_none": "None",
+    "ax_location": "Location",
+    "ax_weekday": "Weekday",
+    "ax_weekend": "Weekday / weekend",
+    "ax_fweather": "Weather (forecast)",
+    "ax_weather": "Weather (actual)",
+    "ax_ftemp": "Temperature (forecast)",
+    "ax_temp": "Temperature (actual)",
+    "ax_month": "Month",
+    "ax_event": "Event (at that location)",
+    "ax_price": "Price",
+    "weekdayV": "Weekdays",
+    "weekendV": "Weekends",
+    "evYes": "Event",
+    "evNo": "No event",
+    "monthN": "Month {m}",
+    "unitPcs": "{v}",
+    "nDays": "{n} d",
+    "fewWarn": "\"!\" marks groups with fewer than 10 days. Their average may just be luck — be careful.",
+    "labTip": "\"n d\" on the right is how many days the average is based on.",
+    "pyTitle": "Do the same in Python",
+    "pyNote": "Run it in the same folder as the past-data CSV. It gives the same numbers as the lab (the order may differ).",
+    "copy": "Copy",
+    "copied": "Copied",
+    "pyDay": "one row per day (each day has 3 rows)",
+    "pyItem": "keep one item only",
+    "pySoldout": "sold_out is 1 or 0, so mean x 100 = sold-out rate (%)",
+    "pyWk": "weekdays only",
+    "pyWe": "weekends only",
+    "hintsLead": "The hints do not give answers — only where to look. Write what you find in \"Today's hypothesis\" and test it in your shop.",
+    "hintQ": "Question",
+    "hintWhere": "Where to look",
+    "hintShow": "Show hint",
+    "hintMore": "Next hint",
+    "hintOpenLab": "📊 Open this in the lab",
+    "hints": [
+      {
+        "t": "Baseline",
+        "q": "How much do you make on an ordinary day?",
+        "w": "Look at \"Profit per day\" for \"All\". This average is the line your plan should beat."
+      },
+      {
+        "t": "Location × weekday",
+        "q": "Does the number of customers change by day of the week? Is it different by location?",
+        "w": "Split \"Profit per day\" by location, then by weekday / weekend."
+      },
+      {
+        "t": "Weather",
+        "q": "On rainy days, does profit drop by the same amount everywhere?",
+        "w": "Compare \"Profit per day\" by location × weather (actual). Weekends make it hard to compare, so filter to weekdays only."
+      },
+      {
+        "t": "Temperature & items",
+        "q": "What sells well on hot days and on cold days?",
+        "w": "Split lemonade \"Units sold\" by temperature (actual). What happens if you switch to curry?"
+      },
+      {
+        "t": "Price",
+        "q": "If you raise the price, do customers drop? Does it depend on the location?",
+        "w": "Look at curry \"Units sold\" by location × price (weekdays only). Which customers care most about price?"
+      },
+      {
+        "t": "Events",
+        "q": "How big a chance is an event day?",
+        "w": "Compare \"Profit per day\" with and without an event at that location."
+      },
+      {
+        "t": "Random variation",
+        "q": "Is a weekday with one great result really a strong day?",
+        "w": "Look at profit by location × weekday and at the number of days on the right. Groups with few days may just be luck. The finer you split, the fewer days each group has."
+      },
+      {
+        "t": "The sold-out trap",
+        "q": "On sold-out days, does \"units sold\" show real popularity?",
+        "w": "Look at the crepe sold-out rate by location × weekday/weekend. On sold-out days more would have sold. Preparing too little makes an item look unpopular."
+      },
+      {
+        "t": "Forecast vs actual",
+        "q": "Can you use the actual weather in your analysis?",
+        "w": "Look at \"Profit per day\" by weather (forecast), then switch to weather (actual). Which one can you use in the morning when you decide your plan?"
+      }
+    ]
   }
 }
