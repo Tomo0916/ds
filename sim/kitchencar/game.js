@@ -1,17 +1,19 @@
 /* game.js — 8-bit style screens. Texts come from i18n/<lang>.json.
- * The save data (one per world code) holds no text, so switching language never touches progress. */
+ * Players sign in with a name + 4-digit passcode (per world code). The save holds no text,
+ * so switching language never touches progress. Saves go to this browser and, when reachable, to the server. */
 (function () {
   const { rb, esc, fill, detect, loadAll, langSelect, apply, fillText, locale } = window.AI;
   const K = window.KC, A = window.ART, SND = A.SND;
   const app = document.getElementById("app");
-  const SAVE = "ds-kc:", LAST = "ds-kc-last";
+  const SAVE = "ds-kc:", MEK = "ds-kc-me";
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
   const ICON = ["curry", "lemonade", "crepe"];
   const RANKS = [150000, 400000, 650000, 850000]; // final money thresholds → rank 0..4
-  let lang = detect(), T = null, S = null, world = null;
+  let lang = detect(), T = null, S = null, world = null, ME = store.get(MEK);
 
   const yen = v => fill(T.yen, { v: new Intl.NumberFormat(locale(lang)).format(Math.abs(Math.round(v))), s: v < 0 ? "−" : "" });
   const cls = v => (v > 0 ? "pos" : v < 0 ? "neg" : "");
@@ -20,11 +22,58 @@
   const put = (sel, el) => { const h = app.querySelector(sel); if (h) { h.innerHTML = ""; h.appendChild(el); } };
   const icons = scale => app.querySelectorAll("[data-ic]").forEach(h => { if (!h.firstChild) h.appendChild(A.icon(h.dataset.ic, scale)); });
 
-  function fresh(code) {
-    return { code, day: 0, cash: K.START_CASH, rep: 1, phase: "plan", log: [], draft: { loc: "office", prices: K.ITEMS.map(i => i.ref), prep: [40, 30, 30], memo: "" } };
+  /* ---------- server (same Supabase project as the SQL site; see supabase/kitchencar.sql) ---------- */
+  const CFG = window.KC_CONFIG || {};
+  const NET = {
+    off: !CFG.url, state: "local", timer: null,
+    async rpc(fn, body, keepalive) {
+      const r = await fetch(`${CFG.url}/rest/v1/rpc/${fn}`, { method: "POST", keepalive: !!keepalive, headers: { "Content-Type": "application/json", apikey: CFG.key, Authorization: `Bearer ${CFG.key}` }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }
+  };
+  function cloudBadge() {
+    const el = document.getElementById("cloud"); if (!el || !T) return;
+    const k = { ok: "cloudOk", saving: "cloudSaving", local: "cloudLocal", err: "cloudErr" }[NET.state] || "cloudLocal";
+    el.innerHTML = rb(T[k]); el.className = "cloud " + NET.state;
   }
-  function save() { if (S) { store.set(SAVE + S.code, S); store.set(LAST, S.code); } }
-  function load(code) { world = K.makeWorld(code, "game"); S = store.get(SAVE + code) || fresh(code); if (S.draft.memo === undefined) S.draft.memo = ""; save(); }
+  async function pushNow(keepalive) {
+    clearTimeout(NET.timer); NET.timer = null;
+    if (!S || !ME || NET.off || NET.state === "local") return;
+    NET.state = "saving"; cloudBadge();
+    try {
+      const r = await NET.rpc("kc_save", { p_world: S.code, p_name: ME.name, p_pin: ME.pin, p_save: S }, keepalive);
+      NET.state = r && r.ok ? "ok" : "err";
+    } catch (e) { NET.state = "err"; }
+    cloudBadge();
+  }
+  const push = () => { if (!NET.timer) NET.timer = setTimeout(() => pushNow(), 1500); };
+  window.addEventListener("pagehide", () => { if (NET.timer) pushNow(true); });
+
+  const meKey = (w, n) => SAVE + w + "|" + String(n).toLowerCase();
+  const valid = s => s && Array.isArray(s.log) && s.draft && typeof s.cash === "number";
+  function fresh(code, name) {
+    return { code, name, day: 0, cash: K.START_CASH, rep: 1, phase: "plan", log: [], draft: { loc: "office", prices: K.ITEMS.map(i => i.ref), prep: [40, 30, 30], memo: "" } };
+  }
+  function save(now) { if (!S) return; store.set(meKey(S.code, S.name), S); if (now) pushNow(); else push(); }
+  /* Sign in (or create) with world + name + passcode. Falls back to this browser only when the server cannot be reached. */
+  async function enter(w, name, pin) {
+    let res = null;
+    if (!NET.off) { try { res = await NET.rpc("kc_enter", { p_world: w, p_name: name, p_pin: pin }); } catch (e) { res = null; } }
+    if (res && res.ok === false) return res;
+    if (res && res.name) name = res.name;
+    let local = store.get(meKey(w, name));
+    const old = store.get(SAVE + w);                       // saves from before names existed
+    if (!valid(local) && valid(old)) { local = old; store.del(SAVE + w); }
+    const srv = res && valid(res.save) ? res.save : null;
+    const s = srv && valid(local) ? (local.log.length > srv.log.length ? local : srv) : srv || (valid(local) ? local : null);
+    ME = { world: w, name, pin }; store.set(MEK, ME);
+    world = K.makeWorld(w, "game");
+    S = s || fresh(w, name); S.code = w; S.name = name; if (S.draft.memo === undefined) S.draft.memo = "";
+    NET.state = res ? "ok" : "local";
+    save(!!res && s !== srv);
+    return { ok: true, local: !res };
+  }
 
   /* ---------- shared parts ---------- */
   function screen(opts) {
@@ -39,10 +88,12 @@
       <span><span class="k">${rb(T.dayLabel)}</span><b>${Math.min(S.day + 1, K.DAYS)}</b>/${K.DAYS}</span>
       <span><span class="k">${rb(T.cash)}</span><b>${yen(S.cash)}</b></span>
       <span><span class="k">${rb(T.rep)}</span><b class="stars">${stars(S.rep)}</b></span>
+      <span class="me">👤 ${esc(S.name || "")} <span id="cloud" class="cloud"></span></span>
       ${sndBtn()}
     </div>`;
   }
   function bindHud() {
+    cloudBadge();
     const b = document.getElementById("snd"); if (!b) return;
     b.onclick = () => { SND.on = !SND.on; b.textContent = SND.on ? "♪ ON" : "♪ OFF"; b.setAttribute("aria-pressed", SND.on); SND.click(); };
   }
@@ -51,32 +102,71 @@
 
   /* ---------- title ---------- */
   function renderTitle() {
-    const last = store.get(LAST), lastSave = last && store.get(SAVE + last);
-    const canCont = lastSave && lastSave.log && lastSave.log.length > 0;
+    const w0 = (ME && ME.world) || "DS2026";
+    const mine = ME && store.get(meKey(w0, ME.name));
+    const canCont = valid(mine) && mine.log.length > 0;
+    const form = ME ? `
+        <p class="me">👤 <b>${esc(ME.name)}</b> ${rb(T.meSuffix)}</p>
+        <label class="fld"><span>${rb(T.worldCode)}</span><input type="text" id="code" value="${esc(w0)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        <p class="note">${rb(T.worldHelp)}</p>
+        <div class="row"><button class="pbtn go" id="start" type="submit">${rb(canCont ? fill(T.contDay, { d: Math.min(mine.day + 1, K.DAYS) }) : T.start)}</button><button class="pbtn" id="logout" type="button">${rb(T.logout)}</button></div>` : `
+        <label class="fld"><span>${rb(T.nameLabel)}</span><input type="text" id="name" maxlength="12" autocomplete="nickname" spellcheck="false" required></label>
+        <p class="note">${rb(T.nameHelp)}</p>
+        <label class="fld"><span>${rb(T.passLabel)}</span><input type="password" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required></label>
+        <p class="note">${rb(T.passHelp)}</p>
+        <label class="fld"><span>${rb(T.worldCode)}</span><input type="text" id="code" value="${esc(w0)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        <p class="note">${rb(T.worldHelp)}</p>
+        <div class="row"><button class="pbtn go" id="start" type="submit">${rb(T.start)}</button></div>`;
     app.innerHTML = `<div class="layout title"><div class="side">
       <div id="scr" style="order:1"></div>
       <div class="logo" style="order:2"><div class="t">${rb(T.gameTitle)}</div><div class="s">${rb(T.subtitle)}</div></div>
       <p class="press blink" style="order:4">${rb(T.pressStart)}</p>
-      <div class="win" style="order:5">
-        <h2>${rb(T.worldCode)}</h2>
-        <input type="text" id="code" value="${esc(last || "DS2026")}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${esc(AI.plain(T.worldCode))}">
-        <p class="note">${rb(T.worldHelp)}</p>
-        <div class="row">
-          ${canCont ? `<button class="pbtn go" id="cont">${rb(fill(T.cont, { d: Math.min(lastSave.day + 1, K.DAYS), c: esc(last) }))}</button>` : ""}
-          <button class="pbtn ${canCont ? "" : "go"}" id="start">${rb(canCont ? T.startOther : T.start)}</button>
-        </div>
+      <form class="win" id="enter" style="order:5" novalidate>
+        <h2>${rb(ME ? T.playerTitle : T.enterTitle)}</h2>
+        ${form}
+        <p class="err" id="terr" role="alert"></p>
         <p class="kbd">${rb(T.kbdStart)}</p>
-      </div></div><div class="main">
+      </form></div><div class="main">
       <div class="win aim" style="order:3"><h2>${rb(T.aimTitle)}</h2><p>${rb(T.aimLead)}</p><ol>${T.aims.map(x => `<li>${rbb(x)}</li>`).join("")}</ol><p class="note">${rb(T.aimNote)}</p></div>
       <div class="win" style="order:6"><h2>${rb(T.rulesTitle)}</h2><ul class="rules">${T.rules.map(x => `<li>${rb(x)}</li>`).join("")}</ul></div>
       <div class="win" style="order:7"><h2>${rb(T.dataTitle)}</h2><div class="row"><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div><p class="note">${rb(T.dlNote)}</p></div></div></div>`;
     const s = screen({ loc: "park", weather: "sun", mode: "title", truckX: -60 }); put("#scr", s.el);
-    const go = () => { SND.open(); const c = cleanCode(document.getElementById("code").value) || "DS2026"; load(c); render(); window.scrollTo(0, 0); };
-    document.getElementById("start").onclick = go;
-    document.getElementById("code").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
-    const ct = document.getElementById("cont");
-    if (ct) ct.onclick = () => { SND.open(); load(last); render(); window.scrollTo(0, 0); };
+    const err = m => { document.getElementById("terr").innerHTML = m ? rb(m) : ""; };
+    document.getElementById("enter").onsubmit = async e => {
+      e.preventDefault(); err("");
+      const w = cleanCode(document.getElementById("code").value) || "DS2026";
+      const name = ME ? ME.name : document.getElementById("name").value.trim().replace(/\s+/g, " ");
+      const pin = ME ? ME.pin : document.getElementById("pin").value.trim();
+      if (!name || name.length > 12) return err(T.badName);
+      if (!/^[0-9]{4}$/.test(pin)) return err(T.badPass);
+      const btn = document.getElementById("start"), label = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = rb(T.connecting);
+      const r = await enter(w, name, pin);
+      btn.disabled = false; btn.innerHTML = label;
+      if (!r.ok) {
+        return err(r.error === "pin_wrong" ? fill(T.passWrong, { n: r.left }) : r.error === "pin_locked" ? fill(T.passLocked, { n: r.minutes }) :
+          r.error === "bad_name" ? T.badName : r.error === "bad_pin" ? T.badPass : r.error === "bad_world" ? T.badWorld : T.netErr);
+      }
+      SND.open(); render(); window.scrollTo(0, 0);
+    };
+    const lo = document.getElementById("logout");
+    if (lo) lo.onclick = () => { if (!lo.dataset.sure) { lo.dataset.sure = 1; lo.innerHTML = rb(T.logoutSure); return; } ME = null; store.del(MEK); S = null; render(); };
     bindDl();
+  }
+
+  /* ---------- ranking (players of the same world code) ---------- */
+  async function loadRanking(el) {
+    if (!el) return;
+    if (NET.off) { el.innerHTML = `<p class="note">${rb(T.rankOff)}</p>`; return; }
+    el.innerHTML = `<p class="note">${rb(T.rankLoading)}</p>`;
+    try {
+      const rows = await NET.rpc("kc_ranking", { p_world: S.code });
+      if (!rows.length) { el.innerHTML = `<p class="note">${rb(T.rankNone)}</p>`; return; }
+      const me = String(S.name).toLowerCase();
+      const myIdx = rows.findIndex(r => String(r.name).toLowerCase() === me);
+      const show = rows.map((r, i) => ({ r, i })).filter(x => x.i < 10 || x.i === myIdx);
+      el.innerHTML = `<table class="hist rank-t"><thead><tr><th>#</th><th>${rb(T.rankName)}</th><th>${rb(T.rankDay)}</th><th>${rb(T.cash)}</th></tr></thead><tbody>${show.map(({ r, i }) => `<tr class="${i === myIdx ? "mine" : ""}"><td class="num">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</td><td>${esc(r.name)}${i === myIdx ? " ◀" : ""}</td><td class="num">${Math.min(r.day, K.DAYS)}/${K.DAYS}</td><td class="num">${yen(r.cash)}</td></tr>`).join("")}</tbody></table><p class="note">${rb(fill(T.rankNote, { c: esc(S.code), n: rows.length }))}</p>`;
+    } catch (e) { el.innerHTML = `<p class="note">${rb(T.rankOff)}</p>`; }
   }
 
   /* ---------- plan (morning) ---------- */
@@ -145,7 +235,7 @@
       const res = K.runDay(d, dec, S.rep);
       S.log.push({ dec, res }); S.draft.memo = "";
       S.cash += res.profit; S.rep = res.repAfter; S.phase = "result";
-      save(); SND.open(); renderBusiness(); window.scrollTo(0, 0);
+      save(true); SND.open(); renderBusiness(); window.scrollTo(0, 0);
     };
     bindHud(); bindHist(); sync();
   }
@@ -221,7 +311,7 @@
     const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc), mode: "idle" }); put("#scr", s.el);
     document.getElementById("next").onclick = () => {
       S.day += 1; S.phase = S.day >= K.DAYS ? "end" : "plan";
-      save(); if (S.phase === "end") SND.fanfare(); else SND.click(); render(); window.scrollTo(0, 0);
+      save(true); if (S.phase === "end") SND.fanfare(); else SND.click(); render(); window.scrollTo(0, 0);
     };
     bindHud(); bindHist();
   }
@@ -244,10 +334,12 @@
         <div class="axis">${profits.map((p, i) => `<span>${(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</span>`).join("")}</div>
         <p>${rb(T.endAsk)}</p>
         <div class="row"><button class="pbtn go" id="again">${rb(T.again)}</button><button class="pbtn" id="other">${rb(T.other)}</button></div>
-      </div>` + histBlock(true) + `</div></div>`;
+      </div>
+      <div class="win"><h2>🏆 ${rb(T.rankTitle)}</h2><div id="rankEnd"></div></div>` + histBlock(true) + `</div></div>`;
     const s = screen({ loc: S.log.length ? S.log[S.log.length - 1].dec.loc : "park", weather: "sun", event: true, mode: "end" }); put("#scr", s.el);
+    loadRanking(document.getElementById("rankEnd"));
     const ag = document.getElementById("again");
-    ag.onclick = () => { if (!ag.dataset.sure) { ag.dataset.sure = 1; ag.innerHTML = rb(T.sure); return; } S = fresh(S.code); save(); render(); window.scrollTo(0, 0); };
+    ag.onclick = () => { if (!ag.dataset.sure) { ag.dataset.sure = 1; ag.innerHTML = rb(T.sure); return; } S = fresh(S.code, S.name); save(true); render(); window.scrollTo(0, 0); };
     document.getElementById("other").onclick = () => { S = null; render(); window.scrollTo(0, 0); };
     bindHud(); bindHist();
   }
@@ -259,6 +351,7 @@
       <details ${open ? "open" : ""}><summary>▶ ${rb(T.history)}</summary>
         ${S.log.length ? `<div class="scroll"><table class="hist"><thead><tr><th>${rb(T.h_day)}</th><th>${rb(T.h_wd)}</th><th>${rb(T.loc_)}</th><th>${rb(T.actual)}</th><th>${rb(T.event)}</th><th>${rb(T.profit)}</th><th>${rb(T.memo)}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="note">${rb(T.noHistory)}</p>`}
       </details>
+      ${open ? "" : `<details id="rankD"><summary>🏆 ${rb(T.rankTitle)}</summary><div id="rankBox"></div></details>`}
       <div class="row" style="margin-top:10px"><button class="pbtn" id="dlMine" ${S.log.length ? "" : "disabled"}>⬇ ${rb(T.dlMine)}</button><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div>
       <p class="note">${rb(T.dlNote)}</p>
       <div class="row"><button class="pbtn" id="reset">${rb(T.restart)}</button><button class="pbtn" id="toStart">${rb(T.changeWorld)}</button></div>
@@ -274,18 +367,28 @@
     const s = document.getElementById("dlPast");
     if (s) s.onclick = () => download("kitchencar_past_365days.csv", K.toCSV(K.pastRows()));
     const m = document.getElementById("dlMine");
-    if (m) m.onclick = () => download(`kitchencar_${S.code}.csv`, K.toCSV([].concat(...S.log.map(({ dec, res }, i) => K.rowsOf(i + 1, world[i], dec, res)))));
+    if (m) m.onclick = () => download(`kitchencar_${S.code}_${String(S.name || "").replace(/[^\w-]/g, "") || "me"}.csv`, K.toCSV([].concat(...S.log.map(({ dec, res }, i) => K.rowsOf(i + 1, world[i], dec, res)))));
   }
   function bindHist() {
     bindDl();
+    const rd = document.getElementById("rankD");
+    if (rd) rd.addEventListener("toggle", () => { if (rd.open) loadRanking(document.getElementById("rankBox")); });
     const r = document.getElementById("reset");
-    r.onclick = () => { if (r.dataset.sure) { S = fresh(S.code); save(); render(); window.scrollTo(0, 0); return; } r.dataset.sure = 1; r.innerHTML = rb(T.sure); };
+    r.onclick = () => { if (r.dataset.sure) { S = fresh(S.code, S.name); save(true); render(); window.scrollTo(0, 0); return; } r.dataset.sure = 1; r.innerHTML = rb(T.sure); };
     document.getElementById("toStart").onclick = () => { S = null; render(); window.scrollTo(0, 0); };
   }
 
+  /* light / dark background (remembered in this browser; first time follows the device setting) */
+  function themeBtn() {
+    const b = document.getElementById("theme"), root = document.documentElement;
+    const label = () => { const k = root.dataset.theme === "light" ? T.themeDark : T.themeLight; b.innerHTML = rb(k); b.setAttribute("aria-label", AI.plain(k)); };
+    label();
+    b.onclick = () => { const n = root.dataset.theme === "light" ? "dark" : "light"; root.dataset.theme = n; try { localStorage.setItem("ds-kc-theme", n); } catch (e) {} label(); };
+  }
   async function render() {
     const [U] = await loadAll(["i18n"], lang);
     T = U.ui; apply(lang); fillText(T); document.title = AI.plain(T.gameTitle);
+    themeBtn();
     document.getElementById("home").href = `../../index.html?lang=${lang}`;
     if (!S) return renderTitle();
     ({ plan: renderPlan, result: renderResult, end: renderEnd })[S.phase]();
