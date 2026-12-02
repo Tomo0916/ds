@@ -390,6 +390,10 @@
       "cash1m": {
         "n": "¥1,000,000",
         "d": "Have more than ¥1,000,000"
+      },
+      "sql": {
+        "n": "SQL analyst",
+        "d": "Analyse with SQL"
       }
     },
     "voicesTitle": "💬 Customer voices",
@@ -470,6 +474,72 @@
     "pyFilter": "filters",
     "pyCorr": "correlation",
     "pyLine": "daily values and moving average",
-    "pyDist": "box plot and summary statistics"
+    "pyDist": "box plot and summary statistics",
+    "v_sql": "🗃 SQL",
+    "sqlLead": "Ask the data anything with SQL. Each example runs the same summary as a hint card — change it and try.",
+    "sqlExamples": "Examples:",
+    "sqlEx": [
+      "① Average profit",
+      "② Location × weekday/weekend",
+      "③ Weather (weekdays)",
+      "④ Temperature & lemonade",
+      "⑤ Curry price",
+      "⑥ Events",
+      "⑦ Office by weekday",
+      "⑧ Crepe sold-outs",
+      "⑨ Forecast vs actual",
+      "⑩ My best 5 days"
+    ],
+    "sqlRun": "▶ Run",
+    "sqlKbd": "⌨ Ctrl + Enter also runs",
+    "sqlStart": "Press an example, or write SQL and press Run.",
+    "sqlLoading": "Preparing SQL...",
+    "sqlRows": "{n} rows",
+    "sqlFirst": "showing the first {n}",
+    "sqlChartCol": "Column to chart:",
+    "sqlNoChart": "Too many rows for a chart (max 60). Try GROUP BY to summarise.",
+    "sqlNoCols": "No result.",
+    "sqlSave": "Save result as CSV",
+    "sqlErr": "Error",
+    "sqlOnlySelect": "Only SELECT (reading data) is allowed here. You cannot change the data.",
+    "sqlOne": "Run one SELECT statement at a time.",
+    "sqlEmpty": "Write some SQL.",
+    "sqlHintCol": "There is no column \"{c}\". Check the names under \"Tables and columns\".",
+    "sqlHintTable": "Check the table name (days · sales · my_days · my_sales).",
+    "sqlHintAgg": "AVG, COUNT and other aggregates cannot be used in WHERE. To filter on a summary, use HAVING after GROUP BY.",
+    "sqlHintSyntax": "There is a syntax mistake. Check spelling, commas, brackets and quotes ('text').",
+    "sqlHintOther": "Check how the SQL is written.",
+    "sqlTables": "Tables and columns",
+    "sqlPractice": "Practise SQL from the basics (SQL practice site)",
+    "tbl": {
+      "days": "past data, one row per day (with profit)",
+      "sales": "past data (365 days), one row per day and item",
+      "my_days": "your own log, one row per day",
+      "my_sales": "your own log, one row per day and item"
+    },
+    "col": {
+      "day": "day number",
+      "month": "month",
+      "weekday": "weekday (Mon–Sun)",
+      "weekend": "1 on Sat/Sun, 0 on weekdays",
+      "location": "location (office / campus / park)",
+      "forecast_weather": "forecast (sun / cloud / rain)",
+      "forecast_temp": "forecast temperature",
+      "weather": "actual weather (sun / cloud / rain)",
+      "temp": "actual temperature",
+      "event": "event (e.g. flea@park = flea market in the park; empty if none)",
+      "event_here": "1 if there was an event where you opened",
+      "item": "item (curry / lemonade / crepe / ice)",
+      "price": "price",
+      "prepared": "amount prepared",
+      "sold": "units sold",
+      "sold_out": "1 if sold out",
+      "waste": "left over",
+      "revenue": "sales",
+      "food_cost": "food cost",
+      "rent": "location fee",
+      "reputation": "reputation (0.7–1.15)",
+      "profit": "profit (sales − food cost − fee)"
+    }
   }
 }

@@ -182,6 +182,62 @@ window.LAB = (function () {
     return L.join("\n");
   }
 
+
+  /* ---------- SQL mode (sql.js = SQLite in the browser, same as the SQL practice site) ---------- */
+  const SQLCOLS = ["day", "month", "weekday", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "item", "price", "prepared", "sold", "sold_out", "waste", "revenue", "food_cost", "rent", "reputation"];
+  const SQLTYPES = { day: "INTEGER", month: "INTEGER", forecast_temp: "INTEGER", temp: "INTEGER", price: "INTEGER", prepared: "INTEGER", sold: "INTEGER", sold_out: "INTEGER", waste: "INTEGER", revenue: "INTEGER", food_cost: "INTEGER", rent: "INTEGER", reputation: "REAL" };
+  const DAYCOLS = ["day", "month", "weekday", "weekend", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "event_here", "revenue", "food_cost", "rent", "profit"];
+  const SQL_EXAMPLES = [
+    "SELECT ROUND(AVG(profit)) AS avg_profit, COUNT(*) AS days\nFROM days;",
+    "SELECT location, weekend, ROUND(AVG(profit)) AS avg_profit, COUNT(*) AS days\nFROM days\nGROUP BY location, weekend\nORDER BY location, weekend;",
+    "SELECT location, weather, ROUND(AVG(profit)) AS avg_profit, COUNT(*) AS days\nFROM days\nWHERE weekend = 0\nGROUP BY location, weather\nORDER BY location, weather;",
+    "SELECT temp, ROUND(AVG(sold), 1) AS avg_sold, COUNT(*) AS days\nFROM sales\nWHERE item = 'lemonade'\nGROUP BY temp\nORDER BY temp;",
+    "SELECT location, price, ROUND(AVG(sold), 1) AS avg_sold, COUNT(*) AS days\nFROM sales\nWHERE item = 'curry' AND weekday NOT IN ('Sat', 'Sun')\nGROUP BY location, price\nORDER BY location, price;",
+    "SELECT event_here, ROUND(AVG(profit)) AS avg_profit, COUNT(*) AS days\nFROM days\nGROUP BY event_here;",
+    "SELECT weekday, COUNT(*) AS days, ROUND(AVG(profit)) AS avg_profit,\n       MIN(profit) AS min_profit, MAX(profit) AS max_profit\nFROM days\nWHERE location = 'office'\nGROUP BY weekday\nORDER BY avg_profit DESC;",
+    "SELECT location, ROUND(AVG(sold_out) * 100) AS soldout_pct, COUNT(*) AS days\nFROM sales\nWHERE item = 'crepe'\nGROUP BY location;",
+    "SELECT forecast_weather, weather, COUNT(*) AS days, ROUND(AVG(profit)) AS avg_profit\nFROM days\nGROUP BY forecast_weather, weather\nORDER BY forecast_weather, weather;",
+    "SELECT day, weekday, location, weather, temp, profit\nFROM my_days\nORDER BY profit DESC\nLIMIT 5;"
+  ];
+  const SQL_KW = ["SELECT", "*", "FROM", "WHERE", "AND", "GROUP BY", "ORDER BY", "DESC", "HAVING", "AVG()", "SUM()", "COUNT(*)", "MIN()", "MAX()", "ROUND()", "AS", "LIMIT 10", "=", "'", ","];
+  let SQLjs = null, DB = null, dbMine = -1, sqlRes = null, sqlBusy = false;
+  function loadSql() {
+    const lib = window.initSqlJs ? Promise.resolve() : new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "vendor/sql-wasm.js"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); });
+    return lib.then(() => SQLjs || window.initSqlJs({ locateFile: f => "vendor/" + f }).then(x => (SQLjs = x)));
+  }
+  function buildDb(pastRows, myRows) {
+    if (DB && dbMine === myRows.length) return DB;
+    if (DB) DB.close();
+    DB = new SQLjs.Database();
+    const ddl = t => `CREATE TABLE ${t} (${SQLCOLS.map(c => c + " " + (SQLTYPES[c] || "TEXT")).join(", ")})`;
+    DB.run(ddl("sales")); DB.run(ddl("my_sales"));
+    const ins = (t, rows) => { const st = DB.prepare(`INSERT INTO ${t} VALUES (${SQLCOLS.map(() => "?").join(", ")})`); DB.run("BEGIN"); rows.forEach(r => st.run(r.slice(0, SQLCOLS.length))); DB.run("COMMIT"); st.free(); };
+    ins("sales", pastRows); ins("my_sales", myRows);
+    const view = (v, t) => `CREATE VIEW ${v} AS SELECT day, month, weekday, CASE WHEN weekday IN ('Sat', 'Sun') THEN 1 ELSE 0 END AS weekend, location, forecast_weather, forecast_temp, weather, temp, event,
+      CASE WHEN event <> '' AND substr(event, instr(event, '@') + 1) = location THEN 1 ELSE 0 END AS event_here,
+      SUM(revenue) AS revenue, SUM(food_cost) AS food_cost, MAX(rent) AS rent, SUM(revenue) - SUM(food_cost) - MAX(rent) AS profit FROM ${t} GROUP BY day`;
+    DB.run(view("days", "sales")); DB.run(view("my_days", "my_sales"));
+    dbMine = myRows.length;
+    return DB;
+  }
+  /* Only one SELECT (or WITH … SELECT). Returns { cols, rows, total } or { err, msg } */
+  function runSelect(db, text) {
+    const noCmt = String(text || "").replace(/--[^\n]*/g, " ").replace(/\/\*[\s\S]*?\*\//g, " ");
+    const noStr = noCmt.replace(/'(?:[^']|'')*'/g, "''").replace(/"(?:[^"]|"")*"/g, '""');
+    const parts = noStr.split(";").map(x => x.trim()).filter(Boolean);
+    if (!parts.length) return { err: "empty" };
+    if (parts.length > 1) return { err: "one" };
+    if (!/^(select|with)\b/i.test(parts[0]) || /\b(insert|update|delete|drop|alter|create|attach|detach|pragma|replace|vacuum|reindex|begin|commit|rollback|savepoint|release|load_extension)\b/i.test(parts[0])) return { err: "select" };
+    let st = null;
+    try {
+      st = db.prepare(noCmt.replace(/;\s*$/, ""));
+      const cols = st.getColumnNames(), rows = []; let total = 0;
+      while (st.step()) { total++; if (rows.length < 2000) rows.push(st.get()); if (total > 100000) break; }
+      return { cols, rows, total };
+    } catch (e) { return { err: "sql", msg: String(e.message || e) }; }
+    finally { if (st) st.free(); }
+  }
+
   /* ---------- UI ---------- */
   const COLORS = ["#3cbcfc", "#f8b800", "#58d854", "#f878f8", "#fc7460", "#a4a4ff", "#bcbcbc", "#00a8a8", "#e45c10", "#8888ff", "#b8f818", "#ac7c00"];
   const HKEY = "ds-kc-hints", CKEY = "ds-kc-lab2";
@@ -325,6 +381,98 @@ window.LAB = (function () {
     return `<div class="plotwrap">${fr.html(dots + lines)}</div>${leg}<p class="note">${rb(T.lineTip)}</p>`;
   }
 
+
+  function sqlResultHTML() {
+    const { T, rb, esc, fill } = ctx;
+    if (sqlBusy) return `<p class="note">${rb(T.sqlLoading)}</p>`;
+    if (!sqlRes) return `<p class="note">${rb(T.sqlStart)}</p>`;
+    if (sqlRes.err) {
+      const m = sqlRes.msg || "";
+      const hint = sqlRes.err === "select" ? T.sqlOnlySelect : sqlRes.err === "one" ? T.sqlOne : sqlRes.err === "empty" ? T.sqlEmpty
+        : /no such column/i.test(m) ? fill(T.sqlHintCol, { c: esc((m.match(/no such column: ?([\w.]+)/i) || [])[1] || "") })
+        : /no such table/i.test(m) ? T.sqlHintTable : /misuse of aggregate/i.test(m) ? T.sqlHintAgg
+        : /syntax error|incomplete input|unrecognized token/i.test(m) ? T.sqlHintSyntax : T.sqlHintOther;
+      return `<div class="sqlerr"><b>⚠ ${rb(T.sqlErr)}</b>${m ? `<code>${esc(m)}</code>` : ""}<p>💡 ${rb(hint)}</p></div>`;
+    }
+    const { cols, rows, total } = sqlRes;
+    if (!cols.length) return `<p class="note">${rb(T.sqlNoCols)}</p>`;
+    const isNum = i => rows.length > 0 && rows.every(r => r[i] === null || typeof r[i] === "number");
+    const nums = cols.map((c, i) => i).filter(i => i > 0 && isNum(i));
+    const pick = (store.get("ds-kc-sqlcol") || "");
+    let mi = nums.find(i => cols[i] === pick);
+    if (mi === undefined) mi = nums.find(i => /avg|mean/i.test(cols[i])) ?? nums.find(i => /pct|rate/i.test(cols[i])) ?? [...nums].reverse().find(i => !/^(days?|n|count|cnt)$/i.test(cols[i])) ?? nums[nums.length - 1];
+    const cell = v => (v === null ? '<span class="null">NULL</span>' : typeof v === "number" ? (Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000)) : esc(String(v)));
+    const table = `<div class="scroll sqlres"><table class="hist stat"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(0, 200).map(r => `<tr>${r.map((v, i) => `<td class="${typeof v === "number" ? "num" : ""}">${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    let chart = "";
+    if (mi !== undefined && rows.length >= 1 && rows.length <= 60) {
+      const vals = rows.map(r => +r[mi] || 0), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = hi - lo || 1, zero = (0 - lo) / span * 100;
+      const lab = r => (mi === 0 ? "" : cols.slice(0, mi).map((c, i) => cell(r[i])).join(" / "));
+      chart = `<div class="sqlchart"><label class="note">${rb(T.sqlChartCol)} ${`<select id="sqlcol">${nums.map(i => `<option value="${esc(cols[i])}" ${i === mi ? "selected" : ""}>${esc(cols[i])}</option>`).join("")}</select>`}</label>
+        <div class="chart2">${rows.map((r, k) => { const v = vals[k], left = (Math.min(v, 0) - lo) / span * 100, w = Math.abs(v) / span * 100; return `<div class="br sq"><span class="bk b1">${lab(r)}</span><span class="track"><i style="left:${left}%;width:${Math.max(w, 0.5)}%;background:${COLORS[0]}"></i><b style="left:${zero}%"></b></span><span class="bv ${v < 0 ? "neg" : ""}">${cell(r[mi])}</span><span></span></div>`; }).join("")}</div></div>`;
+    } else if (rows.length > 60) chart = `<p class="note">${rb(T.sqlNoChart)}</p>`;
+    return `<p class="note">${rb(fill(T.sqlRows, { n: total }))}${total > 200 ? " ・ " + rb(fill(T.sqlFirst, { n: 200 })) : ""}</p>${chart}${table}
+      <p class="row" style="margin-top:8px"><button class="pbtn small" id="sqlcsv">⬇ ${rb(T.sqlSave)}</button></p>`;
+  }
+  function sqlHTML(mineN) {
+    const { T, rb, esc } = ctx;
+    const text = store.get("ds-kc-sql") || SQL_EXAMPLES[1];
+    const tbl = (name, cols, desc) => `<div class="tbl"><button type="button" class="kw tname" data-ins="${name}">${name}</button> <span class="note">${rb(desc)}</span>
+      <div class="cols">${cols.map(c => `<button type="button" class="kw col" data-ins="${c}" title="${esc(AI.plain(T.col[c] || ""))}">${c}</button>`).join("")}</div></div>`;
+    return `<p class="note">${rb(T.sqlLead)}</p>
+      <div class="sqlex"><span class="note">${rb(T.sqlExamples)}</span>${T.sqlEx.map((t, i) => `<button type="button" class="pbtn small exb" data-ex="${i}" ${i === 9 && !mineN ? "disabled" : ""}>${rb(t)}</button>`).join("")}
+        <select id="sqlexsel" class="exsel" aria-label="${esc(AI.plain(T.sqlExamples))}"><option value="">—</option>${T.sqlEx.map((t, i) => `<option value="${i}" ${i === 9 && !mineN ? "disabled" : ""}>${esc(AI.plain(t).replace(/\{([^{}|]+)\|[^{}]+\}/g, "$1"))}</option>`).join("")}</select></div>
+      <div class="kws">${SQL_KW.map(k => `<button type="button" class="kw" data-ins="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+      <div class="kws">${["days", "sales", "my_days", "my_sales"].map(t => `<button type="button" class="kw tname" data-ins="${t}">${t}</button>`).join("")}${["location", "weekday", "weekend", "weather", "forecast_weather", "temp", "event_here", "item", "price", "sold", "sold_out", "revenue", "profit"].map(c => `<button type="button" class="kw col" data-ins="${c}" title="${esc(AI.plain(T.col[c] || ""))}">${c}</button>`).join("")}</div>
+      <textarea id="sqltext" class="sqlbox" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7" aria-label="SQL">${esc(text)}</textarea>
+      <div class="row"><button class="pbtn go small" id="sqlrun">${rb(T.sqlRun)}</button><span class="kbd" style="display:inline;margin:0">${rb(T.sqlKbd)}</span></div>
+      <div id="sqlout">${sqlResultHTML()}</div>
+      <details class="schema"><summary>🗃 ${rb(T.sqlTables)}</summary>
+        ${tbl("days", DAYCOLS, T.tbl.days)}${tbl("sales", SQLCOLS, T.tbl.sales)}
+        ${tbl("my_days", DAYCOLS, T.tbl.my_days)}${tbl("my_sales", SQLCOLS, T.tbl.my_sales)}
+        <dl class="coldef">${DAYCOLS.concat(SQLCOLS.filter(c => !DAYCOLS.includes(c))).map(c => `<dt>${c}</dt><dd>${rb(T.col[c] || "")}</dd>`).join("")}</dl>
+      </details>
+      <p class="note">${rb(T.sqlOnlySelect)} <a href="https://tomo0916.github.io/sql-practice/" target="_blank" rel="noopener">${rb(T.sqlPractice)} ↗</a></p>`;
+  }
+  function bindSql(el) {
+    const ta = el.querySelector("#sqltext"); if (!ta) return;
+    const out = el.querySelector("#sqlout");
+    const show = () => { out.innerHTML = sqlResultHTML(); bindOut(); };
+    const bindOut = () => {
+      const sc = out.querySelector("#sqlcol"); if (sc) sc.onchange = () => { store.set("ds-kc-sqlcol", sc.value); show(); };
+      const cv = out.querySelector("#sqlcsv"); if (cv && sqlRes && sqlRes.cols) cv.onclick = () => {
+        const q = v => (v === null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+        const csv = "﻿" + [sqlRes.cols.map(q).join(",")].concat(sqlRes.rows.map(r => r.map(q).join(","))).join("\r\n");
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "kitchencar_sql_result.csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      };
+    };
+    bindOut();
+    ta.addEventListener("input", () => store.set("ds-kc-sql", ta.value));
+    const run = () => {
+      store.set("ds-kc-sql", ta.value); sqlBusy = true; show();
+      loadSql().then(() => {
+        const db = buildDb(K.pastRows(), ctx.myRows ? ctx.myRows() : []);
+        sqlRes = runSelect(db, ta.value); sqlBusy = false;
+        if (!sqlRes.err) { try { localStorage.setItem("ds-kc-sqlused", "1"); } catch (e) {} }
+        ctx.click(); show();
+      }).catch(() => { sqlBusy = false; sqlRes = { err: "sql", msg: "SQL engine could not be loaded" }; show(); });
+    };
+    el.querySelector("#sqlrun").onclick = run;
+    ta.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); } else if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ins("  "); } });
+    const ins = txt => {
+      let left = ta.value.slice(0, ta.selectionStart); const right = ta.value.slice(ta.selectionEnd);
+      if (/^[,)]/.test(txt)) left = left.replace(/ +$/, "");                       // "a ," → "a,"
+      const pre = left && !/[\s(]$/.test(left) && !/^[,)]/.test(txt) ? " " : "";
+      const call = /\(\)$/.test(txt);                                              // AVG() → caret inside
+      const tail = call || /[(']$/.test(txt) || right.startsWith(")") ? "" : " ";
+      ta.value = left + pre + txt + tail + right;
+      const pos = call ? left.length + pre.length + txt.length - 1 : left.length + pre.length + txt.length + tail.length;
+      ta.focus(); ta.setSelectionRange(pos, pos); store.set("ds-kc-sql", ta.value);
+    };
+    el.querySelectorAll("[data-ins]").forEach(b => b.onclick = () => ins(b.dataset.ins));
+    el.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { ta.value = SQL_EXAMPLES[+b.dataset.ex]; store.set("ds-kc-sql", ta.value); run(); });
+    const exs = el.querySelector("#sqlexsel"); if (exs) exs.onchange = () => { if (exs.value === "") return; ta.value = SQL_EXAMPLES[+exs.value]; store.set("ds-kc-sql", ta.value); run(); };
+  }
+
   function labHTML() {
     const { T, rb, esc, fill } = ctx;
     const raw = store.get(CKEY) || {};
@@ -332,7 +480,9 @@ window.LAB = (function () {
     if (raw.src === "mine" && !mineN) raw.src = "past";
     const days = srcDays(raw), cfg = clean(raw, days);
     const its = itemsIn(days), im = itemMetric(cfg.metric);
-    const MODES = [["bar", T.v_bar], ["scatter", T.v_scatter], ["line", T.v_line], ["dist", T.v_dist], ["table", T.v_table]];
+    const MODES = [["bar", T.v_bar], ["scatter", T.v_scatter], ["line", T.v_line], ["dist", T.v_dist], ["table", T.v_table], ["sql", T.v_sql]];
+    const tabs = `<div class="vtabs" role="tablist">${MODES.map(([m, l]) => `<button type="button" class="vtab" data-mode="${m}" role="tab" aria-selected="${cfg.mode === m}">${rb(l)}</button>`).join("")}</div>`;
+    if (cfg.mode === "sql") return tabs + sqlHTML(mineN);
     const metOpts = METRICS.filter(m => m !== "days" || cfg.mode === "bar" || cfg.mode === "table").map(m => [m, P(T["m_" + m])]);
     const axOpts = (withNone, excl) => (withNone ? [["none", P(T.ax_none)]] : []).concat(AXES.filter(a => a !== "all" || !withNone).filter(a => a !== "price" || im).filter(a => a !== excl).map(a => [a, P(T["ax_" + a])]));
     const colorOpts = [["none", P(T.ax_none)]].concat(["location", "weekend", "weekday", "weather", "event"].concat(im ? ["price"] : []).map(a => [a, P(T["ax_" + a])]));
@@ -353,7 +503,7 @@ window.LAB = (function () {
     const file = cfg.src === "mine" ? ctx.myFile : "kitchencar_past_365days.csv";
     const narrowed = f.loc.length < 3 || !f.wk || !f.we || f.w.length < 3 || f.ev.length < 2;
     return `<div class="srcrow"><label><span>${rb(T.srcLabel)}</span>${sel("lsrc", cfg.src, [["past", P(T.src_past)]].concat(mineN ? [["mine", P(T.src_mine)]] : []))}</label><span class="note">${rb(fill(T.srcCount, { n: days.length }))}${!mineN ? " ・ " + rb(T.srcMineNone) : ""}</span></div>
-      <div class="vtabs" role="tablist">${MODES.map(([m, l]) => `<button type="button" class="vtab" data-mode="${m}" role="tab" aria-selected="${cfg.mode === m}">${rb(l)}</button>`).join("")}</div>
+      ${tabs}
       <div class="ctl">${ctl}</div>
       <details class="filt" ${narrowed ? "open" : ""}><summary>🔎 ${rb(T.filter)} <small class="${narrowed ? "on" : ""}">${rb(fill(T.filtCount, { n: nUsed, all: days.length }))}</small></summary>${chips}</details>
       ${view}
@@ -388,6 +538,7 @@ window.LAB = (function () {
     const fr = el.querySelector("#freset"); if (fr) fr.onclick = () => { const c = cur(); delete c.filt; put(c); };
     const cp = el.querySelector("#pycopy");
     if (cp) cp.onclick = () => { try { navigator.clipboard.writeText(el.querySelector("#pycode").textContent); cp.innerHTML = rb(T.copied); } catch (e) {} };
+    bindSql(el);
     const sc = el.querySelector("#statcsv");
     if (sc) sc.onclick = () => {
       const c = cur(), data = groupStats(c, srcDays(c)), q = v => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
@@ -426,5 +577,7 @@ window.LAB = (function () {
   /* for tests: run on the past data */
   const aggregate = cfg => { const days = pastDays(), c = clean(cfg, days); return groupStats(c, days); };
   const scatter = cfg => { const days = pastDays(), c = clean(cfg, days); return scatterData(c, days); };
-  return { HINTS, aggregate, scatter, clean, pastDays, pyCode, show, hide, isOpen: () => open, refresh: c => { if (open) show(c); } };
+  /* for tests: run SQL on a fresh database (needs a loaded sql.js module) */
+  const sqlTest = (SQL, text, myRows) => { SQLjs = SQL; DB = null; dbMine = -1; return runSelect(buildDb(K.pastRows(), myRows || []), text); };
+  return { HINTS, SQL_EXAMPLES, aggregate, scatter, clean, pastDays, pyCode, sqlTest, show, hide, isOpen: () => open, refresh: c => { if (open) show(c); } };
 })();

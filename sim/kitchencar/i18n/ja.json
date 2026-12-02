@@ -390,6 +390,10 @@
       "cash1m": {
         "n": "100万円",
         "d": "所持金が100万円をこえる"
+      },
+      "sql": {
+        "n": "SQLアナリスト",
+        "d": "SQLで分析する"
       }
     },
     "voicesTitle": "💬 お客さんの声",
@@ -470,6 +474,72 @@
     "pyFilter": "しぼりこみ",
     "pyCorr": "相関係数",
     "pyLine": "毎日の値と移動平均",
-    "pyDist": "箱ひげ図と要約統計"
+    "pyDist": "箱ひげ図と要約統計",
+    "v_sql": "🗃 SQL",
+    "sqlLead": "SQLで、データに自由に質問できます。お手本を押すと、ヒントカードと同じ集計が動きます。書きかえて試してみよう。",
+    "sqlExamples": "お手本：",
+    "sqlEx": [
+      "① 平均の利益",
+      "② 場所×平日/土日",
+      "③ 天気（平日）",
+      "④ 気温とレモネード",
+      "⑤ カレーの値段",
+      "⑥ イベント",
+      "⑦ オフィス街の曜日",
+      "⑧ クレープの売り切れ",
+      "⑨ 予報と実際",
+      "⑩ 自分のベスト5日"
+    ],
+    "sqlRun": "▶ 実行",
+    "sqlKbd": "⌨ Ctrl + Enter でも実行",
+    "sqlStart": "お手本を押すか、SQLを書いて「実行」を押してね。",
+    "sqlLoading": "SQLの準備中…",
+    "sqlRows": "{n}行",
+    "sqlFirst": "最初の{n}行だけ表示",
+    "sqlChartCol": "グラフにする列：",
+    "sqlNoChart": "行が多いので、グラフは表示しません（60行まで）。GROUP BY でまとめてみよう。",
+    "sqlNoCols": "結果がありません。",
+    "sqlSave": "結果をCSVで保存",
+    "sqlErr": "エラー",
+    "sqlOnlySelect": "このモードで使えるのは SELECT（データを見る命令）だけです。データを書きかえることはできません。",
+    "sqlOne": "一度に実行できるのは、SELECT 文1つだけです。",
+    "sqlEmpty": "SQLを書いてね。",
+    "sqlHintCol": "列の名前「{c}」が見つかりません。下の「使える表と列」で名前を確認しよう。",
+    "sqlHintTable": "表の名前を確認しよう（days ・ sales ・ my_days ・ my_sales）。",
+    "sqlHintAgg": "AVG や COUNT などの集計は WHERE では使えません。集計した結果でしぼるときは、GROUP BY のあとに HAVING を使おう。",
+    "sqlHintSyntax": "書き方のまちがいがあるようです。つづり、カンマ（,）、かっこ、' '（文字は ' ' でかこむ）を確認しよう。",
+    "sqlHintOther": "SQLの書き方を確認しよう。",
+    "sqlTables": "使える表と列",
+    "sqlPractice": "SQLを基礎から練習する（SQL練習サイト）",
+    "tbl": {
+      "days": "これまでのデータを1日1行にまとめたもの（利益 profit つき）",
+      "sales": "これまでのデータ（365日）。1日・1商品で1行",
+      "my_days": "自分のプレイ記録を1日1行にまとめたもの",
+      "my_sales": "自分のプレイ記録。1日・1商品で1行"
+    },
+    "col": {
+      "day": "日（通し番号）",
+      "month": "月",
+      "weekday": "曜日（Mon〜Sun）",
+      "weekend": "土日なら 1、平日なら 0",
+      "location": "場所（office / campus / park）",
+      "forecast_weather": "天気予報（sun / cloud / rain）",
+      "forecast_temp": "予報の気温",
+      "weather": "実際の天気（sun / cloud / rain）",
+      "temp": "実際の気温",
+      "event": "イベント（例：flea@park ＝ 公園でフリーマーケット。なければ空）",
+      "event_here": "出店した場所でイベントがあれば 1",
+      "item": "商品（curry / lemonade / crepe / ice）",
+      "price": "値段",
+      "prepared": "仕込み量",
+      "sold": "売れた数",
+      "sold_out": "売り切れなら 1",
+      "waste": "売れ残り",
+      "revenue": "売上",
+      "food_cost": "仕込み代",
+      "rent": "出店料",
+      "reputation": "評判（0.7〜1.15）",
+      "profit": "利益（売上 − 仕込み代 − 出店料）"
+    }
   }
 }

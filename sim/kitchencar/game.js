@@ -116,7 +116,7 @@
   /* ---------- shop, badges, customer voices ---------- */
   const nItems = () => (S.up && S.up.ice ? 4 : K.BASE);
   const theme = () => K.themeOf(S && S.code);
-  const BADGES = [["first", "🚚"], ["allLocs", "🗺"], ["rainProfit", "☔"], ["forecastMiss", "🌀"], ["event", "🎪"], ["big50k", "💰"], ["comeback", "🔥"], ["noSoldout3", "📦"], ["lowWaste", "♻"], ["hypo5", "📝"], ["hypo20", "📚"], ["lab", "📊"], ["hints3", "💡"], ["invest", "🛒"], ["ice", "🍦"], ["cash100k", "🥉"], ["cash500k", "🥈"], ["cash1m", "🥇"]];
+  const BADGES = [["first", "🚚"], ["allLocs", "🗺"], ["rainProfit", "☔"], ["forecastMiss", "🌀"], ["event", "🎪"], ["big50k", "💰"], ["comeback", "🔥"], ["noSoldout3", "📦"], ["lowWaste", "♻"], ["hypo5", "📝"], ["hypo20", "📚"], ["lab", "📊"], ["hints3", "💡"], ["sql", "🗃"], ["invest", "🛒"], ["ice", "🍦"], ["cash100k", "🥉"], ["cash500k", "🥈"], ["cash1m", "🥇"]];
   const labUsed = () => { try { return localStorage.getItem("ds-kc-labused") === "1"; } catch (e) { return false; } };
   const hintsOpened = () => Object.values(store.get("ds-kc-hints") || {}).filter(v => v > 0).length;
   function earned() {
@@ -139,6 +139,7 @@
     if (memos >= K.DAYS) ids.add("hypo20");
     if (labUsed()) ids.add("lab");
     if (hintsOpened() >= 3) ids.add("hints3");
+    try { if (localStorage.getItem("ds-kc-sqlused") === "1") ids.add("sql"); } catch (e) {}
     if (Object.keys(S.up || {}).length) ids.add("invest");
     if (S.cash >= 100000) ids.add("cash100k");
     if (S.cash >= 500000) ids.add("cash500k");
