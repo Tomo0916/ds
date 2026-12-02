@@ -5,10 +5,10 @@
     "proto": "Prototype",
     "title": "Kitchen Car Business Simulation",
     "footer": "Teaching material for the Data Science course. All money is virtual.",
-    "lead": "Run a kitchen car (food truck) and grow your money as much as you can in 20 days. Sales follow some hidden rules. Make a hypothesis from data, open your shop, and test it.",
+    "lead": "Run a kitchen car (food truck) and grow your money as much as you can in one month (30 days). Sales follow some hidden rules. Make a hypothesis from data, open your shop, and test it.",
     "rulesTitle": "Rules",
     "rules": [
-      "For 20 days, every morning you choose the location, prices and how much to prepare. You start with ¥30,000.",
+      "For one month (30 days), every morning you choose the location, prices and how much to prepare. You start with ¥30,000.",
       "There are 3 locations. Each has a different fee and attracts customers differently.",
       "Food you prepare but do not sell is wasted, and you lose its cost.",
       "If you sell out, some customers cannot buy and your reputation may drop. Higher reputation brings more customers.",
@@ -17,7 +17,7 @@
       "Analyse the past data (one year, CSV), make a hypothesis, then open your shop."
     ],
     "worldCode": "World code",
-    "worldHelp": "Enter the code from your teacher so everyone plays with the same weather and events. A different code gives a different 20 days.",
+    "worldHelp": "Enter the code from your teacher so everyone plays with the same weather and events. A different code gives a different 30 days.",
     "start": "Start",
     "cont": "Continue ({c}, day {d})",
     "world": "World",
@@ -100,9 +100,9 @@
     "soldoutTip": "When an item sells out, you cannot know how many people really wanted it. The log only records how many were sold.",
     "next": "Next day",
     "finish": "See final results",
-    "endTitle": "20 days complete — well done!",
+    "endTitle": "30 days complete — well done!",
     "finalCash": "Final money",
-    "totalProfit": "Profit over 20 days",
+    "totalProfit": "Profit over 30 days",
     "dailyProfit": "Profit per day",
     "endAsk": "Download your log and analyse which days made (or lost) money, and why.",
     "again": "Play this world again",
@@ -361,7 +361,7 @@
       },
       "hypo20": {
         "n": "Hypothesis master",
-        "d": "Write a hypothesis on all 20 days"
+        "d": "Write a hypothesis on all 30 days"
       },
       "lab": {
         "n": "Eye for data",
@@ -415,12 +415,12 @@
       "cold": "❄ Midwinter"
     },
     "thMsg": {
-      "heat": "🔥 A 20-day heatwave! Hot days ahead.",
+      "heat": "🔥 A 30-day heatwave! Hot days ahead.",
       "rain": "☔ Rainy season! Expect many rainy days.",
       "fes": "🎪 Festival season! Lots of events ahead.",
       "cold": "❄ Midwinter! Cold days ahead."
     },
-    "themeNote": "Change the number after a theme code (like HEAT-1) to get a different 20 days.",
+    "themeNote": "Change the number after a theme code (like HEAT-1) to get a different 30 days.",
     "v_bar": "📊 Compare averages",
     "v_scatter": "🎯 Scatter",
     "v_line": "📈 Over time",

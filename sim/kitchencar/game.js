@@ -12,7 +12,7 @@
     del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
   const ICON = ["curry", "lemonade", "crepe", "ice"];
-  const RANKS = [150000, 400000, 650000, 850000]; // final money thresholds → rank 0..4
+  const RANKS = [225000, 600000, 975000, 1275000]; // final money thresholds (30 days) → rank 0..4
   let lang = detect(), T = null, S = null, world = null, ME = store.get(MEK);
 
   const yen = v => fill(T.yen, { v: new Intl.NumberFormat(locale(lang)).format(Math.abs(Math.round(v))), s: v < 0 ? "−" : "" });
@@ -71,6 +71,7 @@
     world = K.makeWorld(w, "game");
     S = s || fresh(w, name); S.code = w; S.name = name; if (S.draft.memo === undefined) S.draft.memo = "";
     S.up = S.up || {}; S.badges = S.badges || [];
+    if (S.phase === "end" && S.day < K.DAYS) S.phase = "plan";   // the month became longer: keep playing
     const iceDraft = S.draft.prices.length > K.BASE ? [S.draft.prices[K.BASE], S.draft.prep[K.BASE]] : [K.ITEMS[K.BASE].ref, 20];
     S.draft.prices = S.draft.prices.slice(0, K.BASE); S.draft.prep = S.draft.prep.slice(0, K.BASE);
     if (S.up.ice) { S.draft.prices.push(iceDraft[0]); S.draft.prep.push(iceDraft[1]); }
@@ -440,8 +441,8 @@
           <div>${rb(T.totalProfit)}<b class="big ${cls(total)}">${total < 0 ? "" : "+"}${yen(total)}</b></div>
         </div>
         <h3>${rb(T.dailyProfit)}</h3>
-        <div class="chart" role="img" aria-label="${esc(AI.plain(T.dailyProfit))}">${profits.map((p, i) => `<div title="${i + 1}: ${esc(yen(p))}"><span class="${p >= 0 ? "up" : "dn"}" style="height:${Math.max(1, Math.abs(p) / max * 50)}%"></span></div>`).join("")}</div>
-        <div class="axis">${profits.map((p, i) => `<span>${(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</span>`).join("")}</div>
+        <div class="chart" style="grid-template-columns:repeat(${K.DAYS},minmax(0,1fr))" role="img" aria-label="${esc(AI.plain(T.dailyProfit))}">${profits.map((p, i) => `<div title="${i + 1}: ${esc(yen(p))}"><span class="${p >= 0 ? "up" : "dn"}" style="height:${Math.max(1, Math.abs(p) / max * 50)}%"></span></div>`).join("")}</div>
+        <div class="axis" style="grid-template-columns:repeat(${K.DAYS},minmax(0,1fr))">${profits.map((p, i) => `<span>${(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</span>`).join("")}</div>
         <p>${rb(T.endAsk)}</p>
         <div class="row"><button class="pbtn go" id="again">${rb(T.again)}</button><button class="pbtn" id="other">${rb(T.other)}</button></div>
       </div>

@@ -49,7 +49,7 @@ window.KC = (function () {
     { id: "festival", loc: "campus", mult: 2.4 },
     { id: "seminar", loc: "office", mult: 1.7 }
   ];
-  const DAYS = 20, START_CASH = 30000, MAXPREP = 200;
+  const DAYS = 30, START_CASH = 30000, MAXPREP = 200;   // one month
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   function seedOf(str) {
