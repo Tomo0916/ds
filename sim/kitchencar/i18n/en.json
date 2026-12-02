@@ -24,22 +24,56 @@
     "cash": "Money",
     "rep": "Reputation",
     "dayN": "Day {d}",
-    "wd": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "wdShort": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "wd": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "wdShort": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
     "forecast": "Forecast",
-    "weather": { "sun": "Sunny", "cloud": "Cloudy", "rain": "Rain" },
+    "weather": {
+      "sun": "Sunny",
+      "cloud": "Cloudy",
+      "rain": "Rain"
+    },
     "tempC": "{t}°C",
     "event": "Event",
-    "ev": { "flea": "Flea market in the park", "fes": "Music festival in the park", "opencampus": "Open campus at the university", "festival": "University festival", "seminar": "Big seminar in the office district" },
+    "ev": {
+      "flea": "Flea market in the park",
+      "fes": "Music festival in the park",
+      "opencampus": "Open campus at the university",
+      "festival": "University festival",
+      "seminar": "Big seminar in the office district"
+    },
     "noEvent": "None",
     "morning": "This morning",
     "decide": "Today's plan",
     "where": "Where will you open?",
-    "loc": { "office": "Office district", "campus": "University", "park": "Park" },
+    "loc": {
+      "office": "Office district",
+      "campus": "University",
+      "park": "Park"
+    },
     "rent": "Fee {y}",
     "menu": "Menu (price and amount to prepare)",
     "zeroNote": "Set the amount to 0 if you do not want to sell that item.",
-    "item": { "curry": "Curry", "lemonade": "Lemonade", "crepe": "Crepe" },
+    "item": {
+      "curry": "Curry",
+      "lemonade": "Lemonade",
+      "crepe": "Crepe"
+    },
     "unitCost": "Cost {y} each",
     "price": "Price",
     "prep": "Prepare",
@@ -82,6 +116,33 @@
     "dlMine": "My log (CSV)",
     "dlSenpai": "Senior's one-year log (CSV)",
     "dlNote": "Column names and values in the CSV are English codes, so the data has the same shape in every language.",
-    "yen": "{s}¥{v}"
+    "yen": "{s}¥{v}",
+    "gameTitle": "Kitchen Car Quest",
+    "subtitle": "~ Use data to build the best shop in town ~",
+    "pressStart": "▶ Enter a world code and START!",
+    "startOther": "Start with this code",
+    "sceneAlt": "The kitchen car and the town",
+    "msgDay": "Day {d}, {wd} morning.",
+    "msgForecast": "The forecast says \"{w}\", about {t}°C.",
+    "msgEvent": "There seems to be a {ev}!",
+    "msgNoEvent": "No special events today.",
+    "msgAsk": "So — where will you sell, and what?",
+    "selling": "Open for business at the {loc}...!",
+    "missMsg": "The forecast was wrong! It's actually \"{w}\"!",
+    "weatherNow": "Weather: \"{w}\", {t}°C.",
+    "skip": "Skip",
+    "resultMsg": "Day {d} is over!",
+    "profitMsg": "You made {y}!",
+    "lossMsg": "You lost {y}...",
+    "repUp": "Your reputation went up!",
+    "repDown": "Your reputation went down...",
+    "rankLabel": "Your manager rank",
+    "ranks": [
+      "Trainee",
+      "Regular manager",
+      "Popular shop",
+      "Long-queue shop",
+      "Legendary manager"
+    ]
   }
 }

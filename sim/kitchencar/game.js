@@ -1,199 +1,261 @@
-/* game.js — screens of the kitchen-car simulation. Texts come from i18n/<lang>.json;
- * the save data (per world code) never contains text, so switching language never touches progress. */
+/* game.js — 8-bit style screens. Texts come from i18n/<lang>.json.
+ * The save data (one per world code) holds no text, so switching language never touches progress. */
 (function () {
   const { rb, esc, fill, detect, loadAll, langSelect, apply, fillText, locale } = window.AI;
-  const K = window.KC;
+  const K = window.KC, A = window.ART, SND = A.SND;
   const app = document.getElementById("app");
   const SAVE = "ds-kc:", LAST = "ds-kc-last";
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  let lang = detect(), T = null, S = null, world = null, confirmReset = false;
+  const ICON = ["curry", "lemonade", "crepe"];
+  const RANKS = [150000, 400000, 650000, 850000]; // final money thresholds → rank 0..4
+  let lang = detect(), T = null, S = null, world = null;
 
-  const yen = v => fill(T.yen, { v: new Intl.NumberFormat(locale(lang)).format(Math.abs(v)), s: v < 0 ? "−" : "" });
+  const yen = v => fill(T.yen, { v: new Intl.NumberFormat(locale(lang)).format(Math.abs(Math.round(v))), s: v < 0 ? "−" : "" });
   const cls = v => (v > 0 ? "pos" : v < 0 ? "neg" : "");
-  const stars = r => { const n = Math.round((r - 0.7) / 0.45 * 4) + 1; return "★".repeat(n) + "☆".repeat(5 - n); };
+  const stars = r => { const n = Math.max(1, Math.min(5, Math.round((r - 0.7) / 0.45 * 4) + 1)); return "★".repeat(n) + "☆".repeat(5 - n); };
   const cleanCode = c => String(c || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16);
+  const put = (sel, el) => { const h = app.querySelector(sel); if (h) { h.innerHTML = ""; h.appendChild(el); } };
+  const icons = scale => app.querySelectorAll("[data-ic]").forEach(h => { if (!h.firstChild) h.appendChild(A.icon(h.dataset.ic, scale)); });
 
   function fresh(code) {
     return { code, day: 0, cash: K.START_CASH, rep: 1, phase: "plan", log: [], draft: { loc: "office", prices: K.ITEMS.map(i => i.ref), prep: [40, 30, 30], memo: "" } };
   }
   function save() { if (S) { store.set(SAVE + S.code, S); store.set(LAST, S.code); } }
-  function load(code) { world = K.makeWorld(code, "game"); S = store.get(SAVE + code) || fresh(code); save(); }
+  function load(code) { world = K.makeWorld(code, "game"); S = store.get(SAVE + code) || fresh(code); if (S.draft.memo === undefined) S.draft.memo = ""; save(); }
 
-  /* ---------- start ---------- */
-  function renderStart() {
+  /* ---------- shared parts ---------- */
+  function screen(opts) {
+    const wrap = document.createElement("div"); wrap.className = "screen";
+    const c = document.createElement("canvas"); c.width = 256; c.height = 144;
+    c.setAttribute("role", "img"); c.setAttribute("aria-label", AI.plain(T.sceneAlt));
+    wrap.appendChild(c); const sc = A.Scene(c); sc.set(opts); return { el: wrap, sc };
+  }
+  const sndBtn = () => `<button class="pbtn snd" id="snd" aria-pressed="${SND.on}">${SND.on ? "♪ ON" : "♪ OFF"}</button>`;
+  function hud() {
+    return `<div class="win hud">
+      <span><span class="k">${rb(T.dayLabel)}</span><b>${Math.min(S.day + 1, K.DAYS)}</b>/${K.DAYS}</span>
+      <span><span class="k">${rb(T.cash)}</span><b>${yen(S.cash)}</b></span>
+      <span><span class="k">${rb(T.rep)}</span><b class="stars">${stars(S.rep)}</b></span>
+      ${sndBtn()}
+    </div>`;
+  }
+  function bindHud() {
+    const b = document.getElementById("snd"); if (!b) return;
+    b.onclick = () => { SND.on = !SND.on; b.textContent = SND.on ? "♪ ON" : "♪ OFF"; b.setAttribute("aria-pressed", SND.on); SND.click(); };
+  }
+  const lines = arr => arr.map((s, i) => `<p class="line" style="animation-delay:${i * 0.55}s">${s}</p>`).join("");
+
+  /* ---------- title ---------- */
+  function renderTitle() {
     const last = store.get(LAST), lastSave = last && store.get(SAVE + last);
-    const code = last || "DS2026";
+    const canCont = lastSave && lastSave.log && lastSave.log.length > 0;
     app.innerHTML = `
-      <p>${rb(T.lead)}</p>
-      <div class="card">
-        <h2>${rb(T.rulesTitle)}</h2>
-        <ul class="rules">${T.rules.map(x => `<li>${rb(x)}</li>`).join("")}</ul>
-      </div>
-      <div class="card">
-        <label style="display:grid;gap:4px;max-width:320px"><b>${rb(T.worldCode)}</b><input type="text" id="code" value="${esc(code)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <div id="scr"></div>
+      <div class="logo"><div class="t">${rb(T.gameTitle)}</div><div class="s">${rb(T.subtitle)}</div></div>
+      <p class="press blink">${rb(T.pressStart)}</p>
+      <div class="win">
+        <h2>${rb(T.worldCode)}</h2>
+        <input type="text" id="code" value="${esc(last || "DS2026")}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${esc(AI.plain(T.worldCode))}">
         <p class="note">${rb(T.worldHelp)}</p>
-        <div class="go">
-          ${lastSave && lastSave.day > 0 ? `<button class="btn primary" id="cont">${rb(fill(T.cont, { d: Math.min(lastSave.day + 1, K.DAYS), c: esc(last) }))}</button>` : ""}
-          <button class="btn ${lastSave && lastSave.day > 0 ? "" : "primary"}" id="start">${rb(T.start)}</button>
+        <div class="row">
+          ${canCont ? `<button class="pbtn go" id="cont">${rb(fill(T.cont, { d: Math.min(lastSave.day + 1, K.DAYS), c: esc(last) }))}</button>` : ""}
+          <button class="pbtn ${canCont ? "" : "go"}" id="start">${rb(canCont ? T.startOther : T.start)}</button>
         </div>
       </div>
-      ${dlBlock(false)}`;
-    const go = () => { const c = cleanCode(document.getElementById("code").value) || "DS2026"; load(c); render(); };
+      <div class="win"><h2>${rb(T.rulesTitle)}</h2><ul class="rules">${T.rules.map(x => `<li>${rb(x)}</li>`).join("")}</ul></div>
+      <div class="win"><h2>${rb(T.dataTitle)}</h2><div class="row"><button class="pbtn" id="dlSenpai">⬇ ${rb(T.dlSenpai)}</button></div><p class="note">${rb(T.dlNote)}</p></div>`;
+    const s = screen({ loc: "park", weather: "sun", mode: "title", truckX: -60 }); put("#scr", s.el);
+    const go = () => { SND.open(); const c = cleanCode(document.getElementById("code").value) || "DS2026"; load(c); render(); window.scrollTo(0, 0); };
     document.getElementById("start").onclick = go;
     document.getElementById("code").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
     const ct = document.getElementById("cont");
-    if (ct) ct.onclick = () => { load(last); render(); };
+    if (ct) ct.onclick = () => { SND.open(); load(last); render(); window.scrollTo(0, 0); };
     bindDl();
   }
 
-  /* ---------- status bar ---------- */
-  function statusBar() {
-    return `<div class="status">
-      <div><span class="s">${rb(T.world)}</span><b style="font-size:16px">${esc(S.code)}</b></div>
-      <div><span class="s">${rb(T.dayLabel)}</span><b>${Math.min(S.day + 1, K.DAYS)}</b> / ${K.DAYS}</div>
-      <div><span class="s">${rb(T.cash)}</span><b>${yen(S.cash)}</b></div>
-      <div><span class="s">${rb(T.rep)}</span><b style="color:var(--acc)" title="${S.rep}">${stars(S.rep)}</b></div>
-    </div>`;
-  }
-  function morningBox(d) {
-    return `<div class="morning">
-      <div class="mbox"><div class="s">${rb(T.dayLabel)}</div><div class="v">${rb(fill(T.dayN, { d: d.i + 1 }))} · ${rb(T.wd[d.wd])}</div></div>
-      <div class="mbox"><div class="s">${rb(T.forecast)}</div><div class="v">${K.WEATHER[d.fw]} ${rb(T.weather[d.fw])} · ${rb(fill(T.tempC, { t: d.ft }))}</div></div>
-      <div class="mbox ${d.event ? "ev" : ""}"><div class="s">${rb(T.event)}</div><div class="v">${d.event ? "🎪 " + rb(T.ev[d.event.id]) : rb(T.noEvent)}</div></div>
-    </div>`;
-  }
-
-  /* ---------- plan ---------- */
+  /* ---------- plan (morning) ---------- */
   function renderPlan() {
     const d = world[S.day], dr = S.draft;
-    app.innerHTML = statusBar() + `
-      <div class="card"><h2>${rb(T.morning)}</h2>${morningBox(d)}</div>
-      <div class="card">
-        <h2>${rb(T.decide)}</h2>
-        <h3>${rb(T.where)}</h3>
-        <div class="locs">${K.LOCS.map(L => `<label class="loc"><input type="radio" name="loc" value="${L.id}" ${dr.loc === L.id ? "checked" : ""}><span><span class="e">${L.emoji}</span><span class="n">${rb(T.loc[L.id])}</span><span class="r">${rb(fill(T.rent, { y: yen(L.rent) }))}</span></span></label>`).join("")}</div>
-        <h3>${rb(T.menu)}</h3>
+    const msg = [
+      rb(fill(T.msgDay, { d: d.i + 1, wd: T.wd[d.wd] })),
+      rb(fill(T.msgForecast, { w: T.weather[d.fw], t: d.ft })),
+      d.event ? "🎪 " + rb(fill(T.msgEvent, { ev: T.ev[d.event.id] })) : rb(T.msgNoEvent),
+      rb(T.msgAsk)
+    ];
+    app.innerHTML = hud() + `<div id="scr"></div>
+      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div>
+      <div class="win">
+        <h2>${rb(T.where)}</h2>
+        <div class="tiles">${K.LOCS.map(L => `<label class="tile"><input type="radio" name="loc" value="${L.id}" ${dr.loc === L.id ? "checked" : ""}><span><span data-ic="${L.id}"></span><span>${rb(T.loc[L.id])}</span><span class="r">${rb(fill(T.rent, { y: yen(L.rent) }))}</span></span></label>`).join("")}</div>
+      </div>
+      <div class="win">
+        <h2>${rb(T.menu)}</h2>
         <p class="note">${rb(T.zeroNote)}</p>
         <div class="items">${K.ITEMS.map((it, j) => `
           <div class="item">
-            <div class="nm">${it.emoji} ${rb(T.item[it.id])}<small>${rb(fill(T.unitCost, { y: yen(it.cost) }))}</small></div>
-            <label>${rb(T.price)}<select data-price="${j}">${K.priceSteps(it).map(p => `<option value="${p}" ${p === dr.prices[j] ? "selected" : ""}>${yen(p)}</option>`).join("")}</select></label>
-            <label>${rb(T.prep)}<div class="step"><button type="button" data-dec="${j}" aria-label="−10">−</button><input type="number" inputmode="numeric" min="0" max="${K.MAXPREP}" step="5" value="${dr.prep[j]}" data-prep="${j}"><button type="button" data-inc="${j}" aria-label="+10">＋</button></div></label>
+            <span data-ic="${ICON[j]}"></span>
+            <div class="nm">${rb(T.item[it.id])}<small>${rb(fill(T.unitCost, { y: yen(it.cost) }))}</small></div>
+            <div class="ctrls">
+              <div class="ctrl">${rb(T.price)}<div class="spin"><button type="button" data-pd="${j}" aria-label="−">◀</button><output id="pr${j}">${yen(dr.prices[j])}</output><button type="button" data-pu="${j}" aria-label="+">▶</button></div></div>
+              <div class="ctrl">${rb(T.prep)}<div class="spin"><button type="button" data-qd="${j}" aria-label="−10">−</button><input type="number" inputmode="numeric" min="0" max="${K.MAXPREP}" value="${dr.prep[j]}" data-q="${j}" aria-label="${esc(AI.plain(T.prep))}"><button type="button" data-qu="${j}" aria-label="+10">＋</button></div></div>
+            </div>
           </div>`).join("")}</div>
-        <h3>${rb(T.memo)}</h3>
+      </div>
+      <div class="win">
+        <h2>${rb(T.memo)}</h2>
         <textarea id="memo" rows="2" maxlength="200" placeholder="${esc(AI.plain(T.memoPh))}">${esc(dr.memo || "")}</textarea>
-        <div class="costs" id="costs"></div>
-        <div class="go"><button class="btn primary" id="open">🚚 ${rb(T.open)}</button><span class="err" id="err" role="alert"></span></div>
+        <div class="sum" id="sum"></div>
+        <div class="row"><button class="pbtn go" id="open">${rb(T.open)}</button><span class="err" id="err" role="alert"></span></div>
       </div>` + histBlock();
+    const evAt = loc => !!(d.event && d.event.loc === loc);
+    const s = screen({ loc: dr.loc, weather: d.fw, event: evAt(dr.loc), mode: "idle" }); put("#scr", s.el);
+    icons(4);
     const sync = () => {
       const L = K.LOCS.find(l => l.id === S.draft.loc);
-      const food = S.draft.prep.reduce((s, q, j) => s + q * K.ITEMS[j].cost, 0), total = food + L.rent;
-      document.getElementById("costs").innerHTML = `<div>${rb(T.costFood)}<b>${yen(food)}</b></div><div>${rb(T.costRent)}<b>${yen(L.rent)}</b></div><div>${rb(T.costTotal)}<b>${yen(total)}</b></div><div>${rb(T.afterCash)}<b class="${cls(S.cash - total)}">${yen(S.cash - total)}</b></div>`;
+      const food = S.draft.prep.reduce((t, q, j) => t + q * K.ITEMS[j].cost, 0), total = food + L.rent;
+      document.getElementById("sum").innerHTML = `<div>${rb(T.costFood)}<b>${yen(food)}</b></div><div>${rb(T.costRent)}<b>${yen(L.rent)}</b></div><div>${rb(T.costTotal)}<b>${yen(total)}</b></div><div>${rb(T.afterCash)}<b class="${cls(S.cash - total)}">${yen(S.cash - total)}</b></div>`;
       const bad = total > S.cash;
       document.getElementById("open").disabled = bad;
       document.getElementById("err").innerHTML = bad ? rb(T.tooPoor) : "";
       save();
     };
-    app.querySelectorAll("input[name=loc]").forEach(el => el.addEventListener("change", () => { S.draft.loc = el.value; sync(); }));
-    document.getElementById("memo").addEventListener("input", e => { S.draft.memo = e.target.value; save(); });
-    app.querySelectorAll("[data-price]").forEach(el => el.addEventListener("change", () => { S.draft.prices[+el.dataset.price] = +el.value; sync(); }));
-    const setPrep = (j, v) => {
-      v = Math.max(0, Math.min(K.MAXPREP, Math.round(+v || 0)));
-      S.draft.prep[j] = v; app.querySelector(`[data-prep="${j}"]`).value = v; sync();
+    app.querySelectorAll("input[name=loc]").forEach(el => el.addEventListener("change", () => { S.draft.loc = el.value; SND.click(); s.sc.set({ loc: el.value, event: evAt(el.value) }); sync(); }));
+    const steps = K.ITEMS.map(K.priceSteps);
+    const movePrice = (j, k) => {
+      const a = steps[j]; let i = a.indexOf(S.draft.prices[j]); if (i < 0) i = a.indexOf(K.ITEMS[j].ref);
+      i = Math.max(0, Math.min(a.length - 1, i + k)); S.draft.prices[j] = a[i];
+      document.getElementById("pr" + j).textContent = yen(a[i]); SND.click(); sync();
     };
-    app.querySelectorAll("[data-prep]").forEach(el => el.addEventListener("change", () => setPrep(+el.dataset.prep, el.value)));
-    app.querySelectorAll("[data-inc]").forEach(el => el.onclick = () => setPrep(+el.dataset.inc, S.draft.prep[+el.dataset.inc] + 10));
-    app.querySelectorAll("[data-dec]").forEach(el => el.onclick = () => setPrep(+el.dataset.dec, S.draft.prep[+el.dataset.dec] - 10));
+    app.querySelectorAll("[data-pd]").forEach(b => b.onclick = () => movePrice(+b.dataset.pd, -1));
+    app.querySelectorAll("[data-pu]").forEach(b => b.onclick = () => movePrice(+b.dataset.pu, 1));
+    const setQ = (j, v) => { v = Math.max(0, Math.min(K.MAXPREP, Math.round(+v || 0))); S.draft.prep[j] = v; app.querySelector(`[data-q="${j}"]`).value = v; sync(); };
+    app.querySelectorAll("[data-q]").forEach(el => el.addEventListener("change", () => setQ(+el.dataset.q, el.value)));
+    app.querySelectorAll("[data-qd]").forEach(b => b.onclick = () => { SND.click(); setQ(+b.dataset.qd, S.draft.prep[+b.dataset.qd] - 10); });
+    app.querySelectorAll("[data-qu]").forEach(b => b.onclick = () => { SND.click(); setQ(+b.dataset.qu, S.draft.prep[+b.dataset.qu] + 10); });
+    document.getElementById("memo").addEventListener("input", e => { S.draft.memo = e.target.value; save(); });
     document.getElementById("open").onclick = () => {
       const dec = { loc: S.draft.loc, prices: S.draft.prices.slice(), prep: S.draft.prep.slice(), memo: (S.draft.memo || "").trim() };
-      S.draft.memo = "";
       const res = K.runDay(d, dec, S.rep);
-      S.log.push({ dec, res });
+      S.log.push({ dec, res }); S.draft.memo = "";
       S.cash += res.profit; S.rep = res.repAfter; S.phase = "result";
-      save(); render(); window.scrollTo(0, 0);
+      save(); SND.open(); renderBusiness(); window.scrollTo(0, 0);
     };
-    bindHist(); sync();
+    bindHud(); bindHist(); sync();
+  }
+
+  /* ---------- business animation (the day is already saved; this only replays it) ---------- */
+  function renderBusiness() {
+    const d = world[S.day], { dec, res } = S.log[S.log.length - 1];
+    const missed = d.fw !== d.weather;
+    app.innerHTML = `<div class="win hud"><span><span class="k">${rb(T.dayLabel)}</span><b>${S.day + 1}</b>/${K.DAYS}</span><span><span class="k">${rb(T.revenue)}</span><b id="liveRev">${yen(0)}</b></span>${sndBtn()}</div>
+      <div id="scr"></div>
+      <div class="win msg">${lines([rb(fill(T.selling, { loc: T.loc[dec.loc] })), missed ? "‼ " + rb(fill(T.missMsg, { w: T.weather[d.weather] })) : rb(fill(T.weatherNow, { w: T.weather[d.weather], t: d.temp }))])}</div>
+      <div class="win">
+        <div class="live">${res.items.map((x, j) => `<div class="lrow"><span data-ic="${ICON[j]}"></span><div class="meter" id="m${j}">${Array.from({ length: Math.min(x.prep, 40) }, () => "<i></i>").join("")}</div><span class="cnt"><span id="c${j}">0</span> / ${x.prep}<span id="so${j}"></span></span></div>`).join("")}</div>
+        <p class="row" style="margin:14px 0 0"><button class="pbtn" id="skip">▶▶ ${rb(T.skip)}</button></p>
+      </div>`;
+    icons(4);
+    const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc) }); put("#scr", s.el);
+    const cnt = [0, 0, 0]; let rev = 0, finished = false;
+    const show = j => {
+      const x = res.items[j], n = Math.min(x.prep, 40), on = x.prep ? Math.round(cnt[j] / x.prep * n) : 0;
+      document.getElementById("c" + j).textContent = cnt[j];
+      document.querySelectorAll(`#m${j} i`).forEach((el, k) => el.classList.toggle("on", k < on));
+      const so = document.getElementById("so" + j);
+      if (x.soldOut && cnt[j] >= x.prep && !so.innerHTML) { so.innerHTML = `<span class="stamp">${rb(T.soldout)}</span>`; document.getElementById("m" + j).classList.add("out"); SND.bad(); }
+    };
+    const done = () => {
+      if (finished) return; finished = true;
+      res.items.forEach((x, j) => { cnt[j] = x.sold; show(j); });
+      document.getElementById("liveRev").textContent = yen(res.revenue);
+      setTimeout(() => { if (document.getElementById("skip")) { SND.fanfare(); renderResult(); window.scrollTo(0, 0); } }, 700);
+    };
+    s.sc.day(res.items.map(x => x.sold), res.items.some(x => x.soldOut), {
+      onBuy(list) {
+        if (finished) return;
+        list.forEach(j => { cnt[j] = Math.min(res.items[j].sold, cnt[j] + 1); rev += res.items[j].price; show(j); });
+        document.getElementById("liveRev").textContent = yen(Math.min(rev, res.revenue)); SND.coin();
+      },
+      onDone: done
+    });
+    document.getElementById("skip").onclick = () => s.sc.skip();
+    bindHud();
   }
 
   /* ---------- result ---------- */
   function renderResult() {
     const d = world[S.day], { dec, res } = S.log[S.log.length - 1];
-    const missed = d.fw !== d.weather;
     const last = S.day + 1 >= K.DAYS;
-    app.innerHTML = statusBar() + `
-      <div class="card">
+    const msg = [rb(fill(T.resultMsg, { d: d.i + 1 }))];
+    if (d.fw !== d.weather) msg.push(rb(T.forecastMiss));
+    msg.push(res.profit >= 0 ? rb(fill(T.profitMsg, { y: yen(res.profit) })) : rb(fill(T.lossMsg, { y: yen(-res.profit) })));
+    if (res.repAfter > res.repBefore) msg.push(rb(T.repUp)); else if (res.repAfter < res.repBefore) msg.push(rb(T.repDown));
+    app.innerHTML = hud() + `<div id="scr"></div>
+      <div class="win msg">${lines(msg)}</div>
+      <div class="win">
         <h2>${rb(fill(T.resultTitle, { d: d.i + 1 }))}</h2>
-        <div class="morning">
-          <div class="mbox"><div class="s">${rb(T.loc_)}</div><div class="v">${K.LOCS.find(l => l.id === dec.loc).emoji} ${rb(T.loc[dec.loc])}</div></div>
-          <div class="mbox"><div class="s">${rb(T.actual)}</div><div class="v">${K.WEATHER[d.weather]} ${rb(T.weather[d.weather])} · ${rb(fill(T.tempC, { t: d.temp }))}</div>${missed ? `<div class="miss">${rb(T.forecastMiss)}</div>` : ""}</div>
-        </div>
-        <div class="scroll"><table class="chars res">
+        <div class="scroll"><table class="res">
           <thead><tr><th></th><th>${rb(T.price)}</th><th>${rb(T.prep)}</th><th>${rb(T.sold)}</th><th>${rb(T.waste)}</th><th>${rb(T.revenue)}</th></tr></thead>
-          <tbody>${res.items.map((x, j) => `<tr><td>${K.ITEMS[j].emoji} ${rb(T.item[x.id])}${x.soldOut ? `<span class="badge">${rb(T.soldout)}</span>` : ""}</td><td>${yen(x.price)}</td><td>${x.prep}</td><td>${x.sold}</td><td>${x.waste}</td><td>${yen(x.revenue)}</td></tr>`).join("")}</tbody>
+          <tbody>${res.items.map((x, j) => `<tr><td><span data-ic="${ICON[j]}"></span>${rb(T.item[x.id])}${x.soldOut ? `<span class="stamp">${rb(T.soldout)}</span>` : ""}</td><td>${yen(x.price)}</td><td>${x.prep}</td><td>${x.sold}</td><td>${x.waste}</td><td>${yen(x.revenue)}</td></tr>`).join("")}</tbody>
         </table></div>
-        <div class="costs">
+        <div class="sum">
           <div>${rb(T.revenue)}<b>${yen(res.revenue)}</b></div>
           <div>${rb(T.costFood)}<b>${yen(-res.food)}</b></div>
           <div>${rb(T.costRent)}<b>${yen(-res.rent)}</b></div>
-          <div>${rb(T.profit)}<b class="${cls(res.profit)}" style="font-size:26px">${res.profit < 0 ? "" : "+"}${yen(res.profit)}</b></div>
+          <div>${rb(T.profit)}<b class="big ${cls(res.profit)}">${res.profit < 0 ? "" : "+"}${yen(res.profit)}</b></div>
         </div>
-        ${dec.memo ? `<div class="mbox" style="margin:12px 0"><div class="s">${rb(T.memo)}</div><div>${esc(dec.memo)}</div><div class="miss">${rb(T.memoCheck)}</div></div>` : ""}
-        <p>${rb(T.rep)}：<b style="color:var(--acc)">${stars(res.repBefore)}</b> → <b style="color:var(--acc)">${stars(res.repAfter)}</b> ${res.repAfter > res.repBefore ? "↑" : res.repAfter < res.repBefore ? "↓" : ""}</p>
+        ${dec.memo ? `<div class="memo"><div class="k">${rb(T.memo)}</div><div>${esc(dec.memo)}</div><div class="note">${rb(T.memoCheck)}</div></div>` : ""}
         ${res.items.some(x => x.soldOut) ? `<p class="note">💡 ${rb(T.soldoutTip)}</p>` : ""}
-        <div class="go"><button class="btn primary" id="next">${rb(last ? T.finish : T.next)} →</button></div>
+        <div class="row"><button class="pbtn go" id="next">${rb(last ? T.finish : T.next)}</button></div>
       </div>` + histBlock();
+    icons(3);
+    const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc), mode: "idle" }); put("#scr", s.el);
     document.getElementById("next").onclick = () => {
       S.day += 1; S.phase = S.day >= K.DAYS ? "end" : "plan";
-      save(); render(); window.scrollTo(0, 0);
+      save(); if (S.phase === "end") SND.fanfare(); else SND.click(); render(); window.scrollTo(0, 0);
     };
-    bindHist();
+    bindHud(); bindHist();
   }
 
   /* ---------- end ---------- */
   function renderEnd() {
     const profits = S.log.map(x => x.res.profit), total = profits.reduce((a, b) => a + b, 0);
-    const max = Math.max(1, ...profits.map(Math.abs)), W = 400, H = 140, bw = W / K.DAYS, mid = H / 2;
-    const bars = profits.map((p, i) => { const h = Math.abs(p) / max * (mid - 12); return `<rect class="${p >= 0 ? "p" : "n"}" x="${i * bw + 2}" y="${p >= 0 ? mid - h : mid}" width="${bw - 4}" height="${Math.max(1, h)}" rx="2"><title>${i + 1}: ${yen(p)}</title></rect>${(i + 1) % 5 === 0 || i === 0 ? `<text x="${i * bw + bw / 2}" y="${H - 1}" text-anchor="middle">${i + 1}</text>` : ""}`; }).join("");
-    app.innerHTML = statusBar() + `
-      <div class="card">
+    const max = Math.max(1, ...profits.map(Math.abs));
+    const rank = RANKS.filter(v => S.cash >= v).length;
+    app.innerHTML = hud() + `<div id="scr"></div>
+      <div class="win">
         <h2>${rb(T.endTitle)}</h2>
-        <div class="costs">
+        <div class="rank"><div class="note">${rb(T.rankLabel)}</div><div class="t">${rb(T.ranks[rank])}</div></div>
+        <div class="sum">
           <div>${rb(T.finalCash)}<b class="big">${yen(S.cash)}</b></div>
           <div>${rb(T.totalProfit)}<b class="big ${cls(total)}">${total < 0 ? "" : "+"}${yen(total)}</b></div>
         </div>
         <h3>${rb(T.dailyProfit)}</h3>
-        <div class="bars"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(AI.plain(T.dailyProfit))}"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}"/>${bars}</svg></div>
+        <div class="chart" role="img" aria-label="${esc(AI.plain(T.dailyProfit))}">${profits.map((p, i) => `<div title="${i + 1}: ${esc(yen(p))}"><span class="${p >= 0 ? "up" : "dn"}" style="height:${Math.max(1, Math.abs(p) / max * 50)}%"></span></div>`).join("")}</div>
+        <div class="axis">${profits.map((p, i) => `<span>${(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</span>`).join("")}</div>
         <p>${rb(T.endAsk)}</p>
-        <div class="go">
-          <button class="btn primary" id="again">${rb(T.again)}</button>
-          <button class="btn" id="other">${rb(T.other)}</button>
-        </div>
+        <div class="row"><button class="pbtn go" id="again">${rb(T.again)}</button><button class="pbtn" id="other">${rb(T.other)}</button></div>
       </div>` + histBlock(true);
-    document.getElementById("again").onclick = () => { if (!confirmReset) { confirmReset = true; document.getElementById("again").innerHTML = rb(T.sure); return; } confirmReset = false; S = fresh(S.code); save(); render(); };
-    document.getElementById("other").onclick = () => { S = null; render(); };
-    bindHist();
+    const s = screen({ loc: S.log.length ? S.log[S.log.length - 1].dec.loc : "park", weather: "sun", event: true, mode: "end" }); put("#scr", s.el);
+    const ag = document.getElementById("again");
+    ag.onclick = () => { if (!ag.dataset.sure) { ag.dataset.sure = 1; ag.innerHTML = rb(T.sure); return; } S = fresh(S.code); save(); render(); window.scrollTo(0, 0); };
+    document.getElementById("other").onclick = () => { S = null; render(); window.scrollTo(0, 0); };
+    bindHud(); bindHist();
   }
 
   /* ---------- history + downloads ---------- */
   function histBlock(open) {
-    const rows = S.log.map(({ dec, res }, i) => { const d = world[i]; return `<tr><td class="num">${i + 1}</td><td>${rb(T.wdShort[d.wd])}</td><td>${K.LOCS.find(l => l.id === dec.loc).emoji} ${rb(T.loc[dec.loc])}</td><td>${K.WEATHER[d.weather]} ${d.temp}℃</td><td>${d.event ? "🎪" : ""}</td><td class="num ${cls(res.profit)}">${yen(res.profit)}</td><td class="memo">${esc(dec.memo || "")}</td></tr>`; }).reverse().join("");
-    return `<div class="card">
-      <details ${open || S.log.length ? "open" : ""}><summary>${rb(T.history)}</summary>
+    const rows = S.log.map(({ dec, res }, i) => { const d = world[i]; return `<tr><td class="num">${i + 1}</td><td>${rb(T.wdShort[d.wd])}</td><td>${rb(T.loc[dec.loc])}</td><td>${K.WEATHER[d.weather]} ${d.temp}℃</td><td>${d.event ? "🎪" : ""}</td><td class="num ${cls(res.profit)}">${yen(res.profit)}</td><td class="m">${esc(dec.memo || "")}</td></tr>`; }).reverse().join("");
+    return `<div class="win">
+      <details ${open ? "open" : ""}><summary>▶ ${rb(T.history)}</summary>
         ${S.log.length ? `<div class="scroll"><table class="hist"><thead><tr><th>${rb(T.h_day)}</th><th>${rb(T.h_wd)}</th><th>${rb(T.loc_)}</th><th>${rb(T.actual)}</th><th>${rb(T.event)}</th><th>${rb(T.profit)}</th><th>${rb(T.memo)}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="note">${rb(T.noHistory)}</p>`}
       </details>
-      ${dlBlock(true)}
-      <p style="margin-top:14px"><button class="btn" id="reset">${rb(T.restart)}</button> <button class="btn" id="toStart">${rb(T.changeWorld)}</button></p>
-    </div>`;
-  }
-  function dlBlock(mine) {
-    return `<div class="${mine ? "" : "card"}">
-      ${mine ? "" : `<h2>${rb(T.dataTitle)}</h2>`}
-      <div class="dl">${mine ? `<button class="btn" id="dlMine" ${S.log.length ? "" : "disabled"}>⬇ ${rb(T.dlMine)}</button>` : ""}<button class="btn" id="dlSenpai">⬇ ${rb(T.dlSenpai)}</button></div>
+      <div class="row" style="margin-top:10px"><button class="pbtn" id="dlMine" ${S.log.length ? "" : "disabled"}>⬇ ${rb(T.dlMine)}</button><button class="pbtn" id="dlSenpai">⬇ ${rb(T.dlSenpai)}</button></div>
       <p class="note">${rb(T.dlNote)}</p>
+      <div class="row"><button class="pbtn" id="reset">${rb(T.restart)}</button><button class="pbtn" id="toStart">${rb(T.changeWorld)}</button></div>
     </div>`;
   }
   function download(name, text) {
@@ -211,15 +273,15 @@
   function bindHist() {
     bindDl();
     const r = document.getElementById("reset");
-    r.onclick = () => { if (r.dataset.sure) { S = fresh(S.code); save(); render(); return; } r.dataset.sure = 1; r.innerHTML = rb(T.sure); };
-    document.getElementById("toStart").onclick = () => { S = null; render(); };
+    r.onclick = () => { if (r.dataset.sure) { S = fresh(S.code); save(); render(); window.scrollTo(0, 0); return; } r.dataset.sure = 1; r.innerHTML = rb(T.sure); };
+    document.getElementById("toStart").onclick = () => { S = null; render(); window.scrollTo(0, 0); };
   }
 
   async function render() {
     const [U] = await loadAll(["i18n"], lang);
-    T = U.ui; apply(lang); fillText(T); document.title = AI.plain(T.title);
+    T = U.ui; apply(lang); fillText(T); document.title = AI.plain(T.gameTitle);
     document.getElementById("home").href = `../../index.html?lang=${lang}`;
-    if (!S) return renderStart();
+    if (!S) return renderTitle();
     ({ plan: renderPlan, result: renderResult, end: renderEnd })[S.phase]();
   }
   langSelect(document.getElementById("lang"), lang, v => { lang = v; render(); });
