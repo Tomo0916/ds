@@ -126,8 +126,9 @@ window.KC = (function () {
   }
   const priceSteps = it => { const a = []; for (let p = Math.round(it.ref * 0.5 / 50) * 50; p <= it.ref * 1.8; p += 50) a.push(p); return a; };
 
-  /* A senior's 365-day log: somewhat random choices, so it contains good and bad days. */
-  function senpaiRows() {
+  /* Past data: 365 days of earlier sales with somewhat random choices, so it contains good and bad days.
+   (Seed names are kept so the data stays the same.) */
+  function pastRows() {
     const days = makeWorld("senpai-2025", "year"), r = rng("senpai-choices");
     let rep = 1, rows = [];
     days.forEach((d, i) => {
@@ -142,5 +143,5 @@ window.KC = (function () {
     return rows;
   }
 
-  return { ITEMS, LOCS, WEATHER, WD, EVENTS, DAYS, START_CASH, MAXPREP, makeWorld, runDay, demand, rowsOf, toCSV, senpaiRows, priceSteps };
+  return { ITEMS, LOCS, WEATHER, WD, EVENTS, DAYS, START_CASH, MAXPREP, makeWorld, runDay, demand, rowsOf, toCSV, pastRows, priceSteps };
 })();

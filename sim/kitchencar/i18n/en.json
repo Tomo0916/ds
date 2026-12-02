@@ -13,7 +13,7 @@
       "Food you prepare but do not sell is wasted, and you lose its cost.",
       "If you sell out, some customers cannot buy and your reputation may drop. Higher reputation brings more customers.",
       "The weather forecast is sometimes wrong.",
-      "Analyse your senior's one-year log (CSV), make a hypothesis, then open your shop."
+      "Analyse the past data (one year, CSV), make a hypothesis, then open your shop."
     ],
     "worldCode": "World code",
     "worldHelp": "Enter the code from your teacher so everyone plays with the same weather and events. A different code gives a different 20 days.",
@@ -114,7 +114,7 @@
     "changeWorld": "Change world",
     "dataTitle": "Data for analysis",
     "dlMine": "My log (CSV)",
-    "dlSenpai": "Senior's one-year log (CSV)",
+    "dlPast": "Past data: one year (CSV)",
     "dlNote": "Column names and values in the CSV are English codes, so the data has the same shape in every language.",
     "yen": "{s}¥{v}",
     "gameTitle": "Kitchen Car Quest",
@@ -147,7 +147,7 @@
     "aimTitle": "What this game is for",
     "aimLead": "This is not just a money game. It is practice in using data to think → try → check.",
     "aims": [
-      "<b>① Analyse</b>: look at your senior's one-year log (CSV) and find what sells, where, and on which kinds of days.",
+      "<b>① Analyse</b>: look at the past data (one year, CSV) and find what sells, where, and on which kinds of days.",
       "<b>② Make a hypothesis</b>: write your idea in \"Today's hypothesis\" before you open — for example, \"On a sunny Saturday, lemonade should sell well in the park.\"",
       "<b>③ Test it</b>: check the numbers in the results. Was your hypothesis right? If not, why? Use what you learn in the next day's plan."
     ],

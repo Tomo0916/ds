@@ -68,7 +68,7 @@
         </div>
       </div>
       <div class="win"><h2>${rb(T.rulesTitle)}</h2><ul class="rules">${T.rules.map(x => `<li>${rb(x)}</li>`).join("")}</ul></div>
-      <div class="win"><h2>${rb(T.dataTitle)}</h2><div class="row"><button class="pbtn" id="dlSenpai">⬇ ${rb(T.dlSenpai)}</button></div><p class="note">${rb(T.dlNote)}</p></div>`;
+      <div class="win"><h2>${rb(T.dataTitle)}</h2><div class="row"><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div><p class="note">${rb(T.dlNote)}</p></div>`;
     const s = screen({ loc: "park", weather: "sun", mode: "title", truckX: -60 }); put("#scr", s.el);
     const go = () => { SND.open(); const c = cleanCode(document.getElementById("code").value) || "DS2026"; load(c); render(); window.scrollTo(0, 0); };
     document.getElementById("start").onclick = go;
@@ -255,7 +255,7 @@
       <details ${open ? "open" : ""}><summary>▶ ${rb(T.history)}</summary>
         ${S.log.length ? `<div class="scroll"><table class="hist"><thead><tr><th>${rb(T.h_day)}</th><th>${rb(T.h_wd)}</th><th>${rb(T.loc_)}</th><th>${rb(T.actual)}</th><th>${rb(T.event)}</th><th>${rb(T.profit)}</th><th>${rb(T.memo)}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="note">${rb(T.noHistory)}</p>`}
       </details>
-      <div class="row" style="margin-top:10px"><button class="pbtn" id="dlMine" ${S.log.length ? "" : "disabled"}>⬇ ${rb(T.dlMine)}</button><button class="pbtn" id="dlSenpai">⬇ ${rb(T.dlSenpai)}</button></div>
+      <div class="row" style="margin-top:10px"><button class="pbtn" id="dlMine" ${S.log.length ? "" : "disabled"}>⬇ ${rb(T.dlMine)}</button><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div>
       <p class="note">${rb(T.dlNote)}</p>
       <div class="row"><button class="pbtn" id="reset">${rb(T.restart)}</button><button class="pbtn" id="toStart">${rb(T.changeWorld)}</button></div>
     </div>`;
@@ -267,8 +267,8 @@
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   function bindDl() {
-    const s = document.getElementById("dlSenpai");
-    if (s) s.onclick = () => download("kitchencar_senpai_365days.csv", K.toCSV(K.senpaiRows()));
+    const s = document.getElementById("dlPast");
+    if (s) s.onclick = () => download("kitchencar_past_365days.csv", K.toCSV(K.pastRows()));
     const m = document.getElementById("dlMine");
     if (m) m.onclick = () => download(`kitchencar_${S.code}.csv`, K.toCSV([].concat(...S.log.map(({ dec, res }, i) => K.rowsOf(i + 1, world[i], dec, res)))));
   }
