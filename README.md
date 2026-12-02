@@ -32,4 +32,4 @@ GitHub Pages（Settings → Pages → Branch: `main` / `/ (root)`）で公開す
 - `model.js`：売れ方の「かくれたルール」はすべてこのファイルの先頭に書いてあります（先生用。生徒には見せない）
 - ワールドコードが同じなら、全員が同じ天気・イベント・ばらつきで遊べます
 - 「これまでのデータ（1年分）」と自分のプレイ記録をCSVで書き出せます（列名は英語の記号、最後の列 `memo` は生徒が書いた仮説）
-- トップページにはまだリンクしていません。URL：`https://tomo0916.github.io/ds/sim/kitchencar/`
+- トップページの「🚚 キッチンカー大作戦」ボタンから開けます。URL：`https://tomo0916.github.io/ds/sim/kitchencar/`

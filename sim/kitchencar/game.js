@@ -53,12 +53,11 @@
   function renderTitle() {
     const last = store.get(LAST), lastSave = last && store.get(SAVE + last);
     const canCont = lastSave && lastSave.log && lastSave.log.length > 0;
-    app.innerHTML = `
-      <div id="scr"></div>
-      <div class="logo"><div class="t">${rb(T.gameTitle)}</div><div class="s">${rb(T.subtitle)}</div></div>
-      <div class="win aim"><h2>${rb(T.aimTitle)}</h2><p>${rb(T.aimLead)}</p><ol>${T.aims.map(x => `<li>${rbb(x)}</li>`).join("")}</ol><p class="note">${rb(T.aimNote)}</p></div>
-      <p class="press blink">${rb(T.pressStart)}</p>
-      <div class="win">
+    app.innerHTML = `<div class="layout title"><div class="side">
+      <div id="scr" style="order:1"></div>
+      <div class="logo" style="order:2"><div class="t">${rb(T.gameTitle)}</div><div class="s">${rb(T.subtitle)}</div></div>
+      <p class="press blink" style="order:4">${rb(T.pressStart)}</p>
+      <div class="win" style="order:5">
         <h2>${rb(T.worldCode)}</h2>
         <input type="text" id="code" value="${esc(last || "DS2026")}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${esc(AI.plain(T.worldCode))}">
         <p class="note">${rb(T.worldHelp)}</p>
@@ -66,9 +65,11 @@
           ${canCont ? `<button class="pbtn go" id="cont">${rb(fill(T.cont, { d: Math.min(lastSave.day + 1, K.DAYS), c: esc(last) }))}</button>` : ""}
           <button class="pbtn ${canCont ? "" : "go"}" id="start">${rb(canCont ? T.startOther : T.start)}</button>
         </div>
-      </div>
-      <div class="win"><h2>${rb(T.rulesTitle)}</h2><ul class="rules">${T.rules.map(x => `<li>${rb(x)}</li>`).join("")}</ul></div>
-      <div class="win"><h2>${rb(T.dataTitle)}</h2><div class="row"><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div><p class="note">${rb(T.dlNote)}</p></div>`;
+        <p class="kbd">${rb(T.kbdStart)}</p>
+      </div></div><div class="main">
+      <div class="win aim" style="order:3"><h2>${rb(T.aimTitle)}</h2><p>${rb(T.aimLead)}</p><ol>${T.aims.map(x => `<li>${rbb(x)}</li>`).join("")}</ol><p class="note">${rb(T.aimNote)}</p></div>
+      <div class="win" style="order:6"><h2>${rb(T.rulesTitle)}</h2><ul class="rules">${T.rules.map(x => `<li>${rb(x)}</li>`).join("")}</ul></div>
+      <div class="win" style="order:7"><h2>${rb(T.dataTitle)}</h2><div class="row"><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div><p class="note">${rb(T.dlNote)}</p></div></div></div>`;
     const s = screen({ loc: "park", weather: "sun", mode: "title", truckX: -60 }); put("#scr", s.el);
     const go = () => { SND.open(); const c = cleanCode(document.getElementById("code").value) || "DS2026"; load(c); render(); window.scrollTo(0, 0); };
     document.getElementById("start").onclick = go;
@@ -87,8 +88,8 @@
       d.event ? "🎪 " + rb(fill(T.msgEvent, { ev: T.ev[d.event.id] })) : rb(T.msgNoEvent),
       rb(T.msgAsk)
     ];
-    app.innerHTML = hud() + `<div id="scr"></div>
-      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div>
+    app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div>
+      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div></div><div class="main">
       <div class="win">
         <h2>${rb(T.where)}</h2>
         <div class="tiles">${K.LOCS.map(L => `<label class="tile"><input type="radio" name="loc" value="${L.id}" ${dr.loc === L.id ? "checked" : ""}><span><span data-ic="${L.id}"></span><span>${rb(T.loc[L.id])}</span><span class="r">${rb(fill(T.rent, { y: yen(L.rent) }))}</span></span></label>`).join("")}</div>
@@ -111,7 +112,8 @@
         <textarea id="memo" rows="2" maxlength="200" placeholder="${esc(AI.plain(T.memoPh))}">${esc(dr.memo || "")}</textarea>
         <div class="sum" id="sum"></div>
         <div class="row"><button class="pbtn go" id="open">${rb(T.open)}</button><span class="err" id="err" role="alert"></span></div>
-      </div>` + histBlock();
+        <p class="kbd">${rb(T.kbdPlan)}</p>
+      </div>` + histBlock() + `</div></div>`;
     const evAt = loc => !!(d.event && d.event.loc === loc);
     const s = screen({ loc: dr.loc, weather: d.fw, event: evAt(dr.loc), mode: "idle" }); put("#scr", s.el);
     icons(4);
@@ -152,13 +154,14 @@
   function renderBusiness() {
     const d = world[S.day], { dec, res } = S.log[S.log.length - 1];
     const missed = d.fw !== d.weather;
-    app.innerHTML = `<div class="win hud"><span><span class="k">${rb(T.dayLabel)}</span><b>${S.day + 1}</b>/${K.DAYS}</span><span><span class="k">${rb(T.revenue)}</span><b id="liveRev">${yen(0)}</b></span>${sndBtn()}</div>
+    app.innerHTML = `<div class="layout"><div class="side"><div class="win hud"><span><span class="k">${rb(T.dayLabel)}</span><b>${S.day + 1}</b>/${K.DAYS}</span><span><span class="k">${rb(T.revenue)}</span><b id="liveRev">${yen(0)}</b></span>${sndBtn()}</div>
       <div id="scr"></div>
-      <div class="win msg">${lines([rb(fill(T.selling, { loc: T.loc[dec.loc] })), missed ? "‼ " + rb(fill(T.missMsg, { w: T.weather[d.weather] })) : rb(fill(T.weatherNow, { w: T.weather[d.weather], t: d.temp }))])}</div>
+      <div class="win msg">${lines([rb(fill(T.selling, { loc: T.loc[dec.loc] })), missed ? "‼ " + rb(fill(T.missMsg, { w: T.weather[d.weather] })) : rb(fill(T.weatherNow, { w: T.weather[d.weather], t: d.temp }))])}</div></div><div class="main">
       <div class="win">
         <div class="live">${res.items.map((x, j) => `<div class="lrow"><span data-ic="${ICON[j]}"></span><div class="meter" id="m${j}">${Array.from({ length: Math.min(x.prep, 40) }, () => "<i></i>").join("")}</div><span class="cnt"><span id="c${j}">0</span> / ${x.prep}<span id="so${j}"></span></span></div>`).join("")}</div>
         <p class="row" style="margin:14px 0 0"><button class="pbtn" id="skip">▶▶ ${rb(T.skip)}</button></p>
-      </div>`;
+        <p class="kbd">${rb(T.kbdSkip)}</p>
+      </div></div></div>`;
     icons(4);
     const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc) }); put("#scr", s.el);
     const cnt = [0, 0, 0]; let rev = 0, finished = false;
@@ -195,8 +198,8 @@
     if (d.fw !== d.weather) msg.push(rb(T.forecastMiss));
     msg.push(res.profit >= 0 ? rb(fill(T.profitMsg, { y: yen(res.profit) })) : rb(fill(T.lossMsg, { y: yen(-res.profit) })));
     if (res.repAfter > res.repBefore) msg.push(rb(T.repUp)); else if (res.repAfter < res.repBefore) msg.push(rb(T.repDown));
-    app.innerHTML = hud() + `<div id="scr"></div>
-      <div class="win msg">${lines(msg)}</div>
+    app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div>
+      <div class="win msg">${lines(msg)}</div></div><div class="main">
       <div class="win">
         <h2>${rb(fill(T.resultTitle, { d: d.i + 1 }))}</h2>
         <div class="scroll"><table class="res">
@@ -212,7 +215,8 @@
         ${dec.memo ? `<div class="memo"><div class="k">${rb(T.memo)}</div><div>${esc(dec.memo)}</div><div class="note">${rb(T.memoCheck)}</div></div>` : ""}
         ${res.items.some(x => x.soldOut) ? `<p class="note">💡 ${rb(T.soldoutTip)}</p>` : ""}
         <div class="row"><button class="pbtn go" id="next">${rb(last ? T.finish : T.next)}</button></div>
-      </div>` + histBlock();
+        <p class="kbd">${rb(T.kbdNext)}</p>
+      </div>` + histBlock() + `</div></div>`;
     icons(3);
     const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc), mode: "idle" }); put("#scr", s.el);
     document.getElementById("next").onclick = () => {
@@ -227,7 +231,7 @@
     const profits = S.log.map(x => x.res.profit), total = profits.reduce((a, b) => a + b, 0);
     const max = Math.max(1, ...profits.map(Math.abs));
     const rank = RANKS.filter(v => S.cash >= v).length;
-    app.innerHTML = hud() + `<div id="scr"></div>
+    app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div></div><div class="main">
       <div class="win">
         <h2>${rb(T.endTitle)}</h2>
         <div class="rank"><div class="note">${rb(T.rankLabel)}</div><div class="t">${rb(T.ranks[rank])}</div></div>
@@ -240,7 +244,7 @@
         <div class="axis">${profits.map((p, i) => `<span>${(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</span>`).join("")}</div>
         <p>${rb(T.endAsk)}</p>
         <div class="row"><button class="pbtn go" id="again">${rb(T.again)}</button><button class="pbtn" id="other">${rb(T.other)}</button></div>
-      </div>` + histBlock(true);
+      </div>` + histBlock(true) + `</div></div>`;
     const s = screen({ loc: S.log.length ? S.log[S.log.length - 1].dec.loc : "park", weather: "sun", event: true, mode: "end" }); put("#scr", s.el);
     const ag = document.getElementById("again");
     ag.onclick = () => { if (!ag.dataset.sure) { ag.dataset.sure = 1; ag.innerHTML = rb(T.sure); return; } S = fresh(S.code); save(); render(); window.scrollTo(0, 0); };
@@ -286,6 +290,21 @@
     if (!S) return renderTitle();
     ({ plan: renderPlan, result: renderResult, end: renderEnd })[S.phase]();
   }
+  /* PC keyboard: Enter = main action, 1/2/3 = location, Enter/Space while selling = skip. */
+  document.addEventListener("keydown", e => {
+    if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+    const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
+    const skip = document.getElementById("skip");
+    if (skip && (e.key === "Enter" || e.key === " ") && !typing) { e.preventDefault(); skip.click(); return; }
+    if (typing || (tg && tg.tagName === "BUTTON" && e.key !== "Enter")) return;
+    if (e.key === "Enter" && !(tg && tg.tagName === "BUTTON")) {
+      const b = ["open", "next", "cont", "start"].map(id => document.getElementById(id)).find(x => x && !x.disabled);
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (/^[123]$/.test(e.key)) {
+      const r = app.querySelectorAll("input[name=loc]")[+e.key - 1];
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change")); }
+    }
+  });
   langSelect(document.getElementById("lang"), lang, v => { lang = v; render(); });
   render();
 })();

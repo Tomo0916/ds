@@ -115,6 +115,27 @@ details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;c
 .aim ol{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
 .aim li{border-left:4px solid var(--b);padding-left:10px}
 .aim li b{color:var(--y);font-weight:400}
+/* layout: one column on phones; two columns (game screen | controls) on PCs */
+.side,.main{display:contents}
+.layout.title{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.layout.title .win,.layout.title .logo,.layout.title .press{margin:0}
+.layout.title .screen{margin:0}
+.kbd{display:none;color:var(--dim);font-size:13px;margin:10px 0 0}
+@media(min-width:960px){
+ .wrap{max-width:1280px;padding:0 28px 40px}
+ .layout{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+ .side,.main{display:block}
+ .side .hud{position:static}
+ .layout.title .side>*+*,.layout.title .main>*+*{margin-top:16px}
+ .main>.win:first-child{margin-top:6px}
+ .logo .t{font-size:56px}
+ .tiles>.tile>span{min-height:120px}
+ .item{grid-template-columns:36px minmax(0,7em) minmax(0,1fr);gap:8px 10px}
+ .ctrls{grid-column:auto}
+ .item canvas.picon{width:36px;height:auto}
+}
+@media(min-width:960px) and (min-height:720px){.layout:not(.title) .side{position:sticky;top:12px}}
+@media(min-width:960px) and (hover:hover){.kbd{display:block}}
 footer{color:var(--dim);font-size:13px;padding:20px 0}
 @media(max-width:520px){.tile>span{min-height:108px;font-size:15px}.ctrls{gap:8px}.hud b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.msg .line{animation:none;clip-path:none}.blink,.pbtn.go::before{animation:none}.stamp{animation:none}}
@@ -126,9 +147,9 @@ footer{color:var(--dim);font-size:13px;padding:20px 0}
  <div id="app"></div>
  <footer data-t="footer"></footer>
 </div>
-<script src="../../assets/core.js?v=20261202d"></script>
-<script src="model.js?v=20261202d"></script>
-<script src="art.js?v=20261202d"></script>
-<script src="game.js?v=20261202d"></script>
+<script src="../../assets/core.js?v=20261202f"></script>
+<script src="model.js?v=20261202f"></script>
+<script src="art.js?v=20261202f"></script>
+<script src="game.js?v=20261202f"></script>
 </body>
 </html>

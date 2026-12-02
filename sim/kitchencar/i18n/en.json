@@ -151,6 +151,10 @@
       "<b>② Make a hypothesis</b>: write your idea in \"Today's hypothesis\" before you open — for example, \"On a sunny Saturday, lemonade should sell well in the park.\"",
       "<b>③ Test it</b>: check the numbers in the results. Was your hypothesis right? If not, why? Use what you learn in the next day's plan."
     ],
-    "aimNote": "With the same world code, the weather, events and random luck are exactly the same. Play again changing only your plan, and you can compare fairly which plan was really better. Try another world to check that it was not just luck (reproducibility)."
+    "aimNote": "With the same world code, the weather, events and random luck are exactly the same. Play again changing only your plan, and you can compare fairly which plan was really better. Try another world to check that it was not just luck (reproducibility).",
+    "kbdStart": "⌨ You can also press Enter to start",
+    "kbdPlan": "⌨ Enter: open the shop / 1·2·3: choose a location",
+    "kbdSkip": "⌨ Enter or Space: skip",
+    "kbdNext": "⌨ Enter: continue"
   }
 }
