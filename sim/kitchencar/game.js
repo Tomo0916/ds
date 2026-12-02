@@ -11,7 +11,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  const ICON = ["curry", "lemonade", "crepe"];
+  const ICON = ["curry", "lemonade", "crepe", "ice"];
   const RANKS = [150000, 400000, 650000, 850000]; // final money thresholds → rank 0..4
   let lang = detect(), T = null, S = null, world = null, ME = store.get(MEK);
 
@@ -53,7 +53,7 @@
   const meKey = (w, n) => SAVE + w + "|" + String(n).toLowerCase();
   const valid = s => s && Array.isArray(s.log) && s.draft && typeof s.cash === "number";
   function fresh(code, name) {
-    return { code, name, day: 0, cash: K.START_CASH, rep: 1, phase: "plan", log: [], draft: { loc: "office", prices: K.ITEMS.map(i => i.ref), prep: [40, 30, 30], memo: "" } };
+    return { code, name, day: 0, cash: K.START_CASH, rep: 1, phase: "plan", log: [], up: {}, badges: [], draft: { loc: "office", prices: K.ITEMS.slice(0, K.BASE).map(i => i.ref), prep: [40, 30, 30], memo: "" } };
   }
   function save(now) { if (!S) return; store.set(meKey(S.code, S.name), S); if (now) pushNow(); else push(); }
   /* Sign in (or create) with world + name + passcode. Falls back to this browser only when the server cannot be reached. */
@@ -70,6 +70,10 @@
     ME = { world: w, name, pin }; store.set(MEK, ME);
     world = K.makeWorld(w, "game");
     S = s || fresh(w, name); S.code = w; S.name = name; if (S.draft.memo === undefined) S.draft.memo = "";
+    S.up = S.up || {}; S.badges = S.badges || [];
+    const iceDraft = S.draft.prices.length > K.BASE ? [S.draft.prices[K.BASE], S.draft.prep[K.BASE]] : [K.ITEMS[K.BASE].ref, 20];
+    S.draft.prices = S.draft.prices.slice(0, K.BASE); S.draft.prep = S.draft.prep.slice(0, K.BASE);
+    if (S.up.ice) { S.draft.prices.push(iceDraft[0]); S.draft.prep.push(iceDraft[1]); }
     NET.state = res ? "ok" : "local";
     save(!!res && s !== srv);
     return { ok: true, local: !res };
@@ -88,6 +92,7 @@
       <span><span class="k">${rb(T.dayLabel)}</span><b>${Math.min(S.day + 1, K.DAYS)}</b>/${K.DAYS}</span>
       <span><span class="k">${rb(T.cash)}</span><b>${yen(S.cash)}</b></span>
       <span><span class="k">${rb(T.rep)}</span><b class="stars">${stars(S.rep)}</b></span>
+      ${theme() ? `<span class="thchip">${rb(T.th[theme()])}</span>` : ""}
       <span class="me">👤 ${esc(S.name || "")} <span id="cloud" class="cloud"></span></span>
       ${sndBtn()}
     </div>`;
@@ -100,9 +105,97 @@
   /* data analysis lab + hint cards (lab.js) */
   const labCtx = () => ({ T, rb, esc, fill, yen, click: () => SND.click() });
   const labBtn = () => `<button class="pbtn labBtn" type="button">${rb(T.labBtn)}</button>`;
-  const bindLab = () => app.querySelectorAll(".labBtn").forEach(b => b.onclick = () => { SND.click(); window.LAB.show(labCtx()); });
+  const bindLab = () => app.querySelectorAll(".labBtn").forEach(b => b.onclick = () => { SND.click(); try { localStorage.setItem("ds-kc-labused", "1"); } catch (e) {} window.LAB.show(labCtx()); });
   const rbb = s => rb(s).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>");
   const lines = arr => arr.map((s, i) => `<p class="line" style="animation-delay:${i * 0.55}s">${s}</p>`).join("");
+
+
+  /* ---------- shop, badges, customer voices ---------- */
+  const nItems = () => (S.up && S.up.ice ? 4 : K.BASE);
+  const theme = () => K.themeOf(S && S.code);
+  const BADGES = [["first", "🚚"], ["allLocs", "🗺"], ["rainProfit", "☔"], ["forecastMiss", "🌀"], ["event", "🎪"], ["big50k", "💰"], ["comeback", "🔥"], ["noSoldout3", "📦"], ["lowWaste", "♻"], ["hypo5", "📝"], ["hypo20", "📚"], ["lab", "📊"], ["hints3", "💡"], ["invest", "🛒"], ["ice", "🍦"], ["cash100k", "🥉"], ["cash500k", "🥈"], ["cash1m", "🥇"]];
+  const labUsed = () => { try { return localStorage.getItem("ds-kc-labused") === "1"; } catch (e) { return false; } };
+  const hintsOpened = () => Object.values(store.get("ds-kc-hints") || {}).filter(v => v > 0).length;
+  function earned() {
+    const L = S.log, ids = new Set();
+    if (L.length) ids.add("first");
+    if (new Set(L.map(x => x.dec.loc)).size === 3) ids.add("allLocs");
+    L.forEach((x, i) => {
+      const d = world[i], p = x.res.profit, its = x.res.items;
+      if (d.weather === "rain" && p > 0) ids.add("rainProfit");
+      if (d.fw !== d.weather && p > 0) ids.add("forecastMiss");
+      if (d.event && d.event.loc === x.dec.loc) ids.add("event");
+      if (p >= 50000) ids.add("big50k");
+      if (i > 0 && L[i - 1].res.profit < 0 && p > 0) ids.add("comeback");
+      if (p > 0 && its.some(y => y.prep > 0) && its.reduce((a, y) => a + y.waste, 0) <= 5) ids.add("lowWaste");
+      if (its.some(y => y.id === "ice" && y.sold > 0)) ids.add("ice");
+      if (i >= 2 && [0, 1, 2].every(k => L[i - k].res.items.every(y => !y.soldOut) && L[i - k].res.items.some(y => y.prep > 0))) ids.add("noSoldout3");
+    });
+    const memos = L.filter(x => x.dec.memo).length;
+    if (memos >= 5) ids.add("hypo5");
+    if (memos >= K.DAYS) ids.add("hypo20");
+    if (labUsed()) ids.add("lab");
+    if (hintsOpened() >= 3) ids.add("hints3");
+    if (Object.keys(S.up || {}).length) ids.add("invest");
+    if (S.cash >= 100000) ids.add("cash100k");
+    if (S.cash >= 500000) ids.add("cash500k");
+    if (S.cash >= 1000000) ids.add("cash1m");
+    return ids;
+  }
+  function checkBadges() {
+    const have = new Set(S.badges), got = [...earned()].filter(b => !have.has(b));
+    S.badges = S.badges.concat(got); return got;
+  }
+  const badgeName = id => { const b = BADGES.find(x => x[0] === id); return b[1] + " " + T.badges[id].n; };
+  function toast(html) {
+    const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.innerHTML = html;
+    document.body.appendChild(t); setTimeout(() => t.classList.add("out"), 2600); setTimeout(() => t.remove(), 3200);
+  }
+  function badgeGrid() {
+    const have = new Set(S.badges);
+    return `<div class="badges">${BADGES.map(([id, ic]) => `<div class="bdg ${have.has(id) ? "on" : ""}"><span class="bi">${have.has(id) ? ic : "？"}</span><b>${rb(T.badges[id].n)}</b><small>${rb(T.badges[id].d)}</small></div>`).join("")}</div>`;
+  }
+  /* what customers say today: keys + params only, so the language can change later */
+  function voicesFor(d, dec, res) {
+    const v = [], add = (k, j) => v.push(j === undefined ? [k] : [k, j]);
+    dec.prices.forEach((p, j) => { if (dec.prep[j] <= 0) return; const f = K.priceFactor(dec.loc, j, p); if (f < 0.8) add("v_high", j); else if (f > 1.25) add("v_cheap", j); });
+    res.items.forEach((x, j) => { if (x.soldOut) add("v_soldout", j); });
+    if (d.event && d.event.loc === dec.loc) add("v_event");
+    if (d.weather === "rain") add("v_rain");
+    if (d.temp >= 25) add("v_hot"); else if (d.temp <= 12) add("v_cold");
+    if (dec.loc === "office" && d.wd >= 5) add("v_weekendOffice");
+    if (dec.loc === "campus" && d.wd >= 5) add("v_weekendCampus");
+    if (dec.loc === "park" && d.wd < 5) add("v_weekdayPark");
+    if (res.repBefore >= 1.08) add("v_repHigh"); else if (res.repBefore <= 0.86) add("v_repLow");
+    if (S.up.sign && d.i % 2 === 0) add("v_sign");
+    if (!v.length) add("v_ok");
+    return v.slice(0, 4);
+  }
+  const voiceText = ([k, j]) => rb(fill(T[k], { i: j === undefined ? "" : T.item[K.ITEMS[j].id] }));
+  function shopHTML() {
+    const cap = K.capOf(S.up);
+    return `<div class="win shop"><h2>${rb(T.shopTitle)}</h2><p class="note">${rb(T.shopLead)}</p>
+      <div class="ups">${K.UPGRADES.map(u => {
+        const own = !!S.up[u.id], need = u.needs && !S.up[u.needs];
+        return `<div class="up ${own ? "own" : ""}"><div><b>${rb(T.up[u.id].n)}</b><small>${rb(T.up[u.id].d)}</small></div>
+          ${own ? `<span class="tag2">✔ ${rb(T.owned)}</span>` : need ? `<span class="note">${rb(fill(T.needFirst, { n: T.up[u.needs].n }))}</span>`
+          : `<button class="pbtn" data-buy="${u.id}" ${S.cash < u.cost ? "disabled" : ""}>${rb(fill(T.buy, { y: yen(u.cost) }))}</button>`}</div>`;
+      }).join("")}</div>
+      <p class="note">${rb(fill(T.capNote, { n: cap }))}</p></div>`;
+  }
+  function bindShop() {
+    app.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => {
+      const u = K.UPGRADES.find(x => x.id === b.dataset.buy);
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.innerHTML = rb(T.buySure); return; }
+      if (S.cash < u.cost) return;
+      S.cash -= u.cost; S.up[u.id] = true;
+      if (u.id === "ice") { S.draft.prices.push(K.ITEMS[3].ref); S.draft.prep.push(20); }
+      (S.buys = S.buys || []).push({ day: S.day + 1, id: u.id, cost: u.cost });
+      const got = checkBadges(); save(true); SND.fanfare();
+      renderPlan();
+      toast(`🛒 ${rb(T.up[u.id].n)}${got.length ? "<br>" + rb(T.badgeGet) + " " + got.map(badgeName).map(rb).join("　") : ""}`);
+    });
+  }
 
   /* ---------- title ---------- */
   function renderTitle() {
@@ -112,14 +205,16 @@
     const form = ME ? `
         <p class="me">👤 <b>${esc(ME.name)}</b> ${rb(T.meSuffix)}</p>
         <label class="fld"><span>${rb(T.worldCode)}</span><input type="text" id="code" value="${esc(w0)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-        <p class="note">${rb(T.worldHelp)}</p>
+        <div class="themes"><span>${rb(T.themeTitle)}</span>${["HEAT", "RAIN", "FES", "COLD"].map(p => `<button type="button" class="pbtn small" data-theme="${p}-1">${rb(T.th[K.themeOf(p + "-1")])}</button>`).join("")}</div>
+        <p class="note">${rb(T.worldHelp)} ${rb(T.themeNote)}</p>
         <div class="row"><button class="pbtn go" id="start" type="submit">${rb(canCont ? fill(T.contDay, { d: Math.min(mine.day + 1, K.DAYS) }) : T.start)}</button><button class="pbtn" id="logout" type="button">${rb(T.logout)}</button></div>` : `
         <label class="fld"><span>${rb(T.nameLabel)}</span><input type="text" id="name" maxlength="12" autocomplete="nickname" spellcheck="false" required></label>
         <p class="note">${rb(T.nameHelp)}</p>
         <label class="fld"><span>${rb(T.passLabel)}</span><input type="password" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required></label>
         <p class="note">${rb(T.passHelp)}</p>
         <label class="fld"><span>${rb(T.worldCode)}</span><input type="text" id="code" value="${esc(w0)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-        <p class="note">${rb(T.worldHelp)}</p>
+        <div class="themes"><span>${rb(T.themeTitle)}</span>${["HEAT", "RAIN", "FES", "COLD"].map(p => `<button type="button" class="pbtn small" data-theme="${p}-1">${rb(T.th[K.themeOf(p + "-1")])}</button>`).join("")}</div>
+        <p class="note">${rb(T.worldHelp)} ${rb(T.themeNote)}</p>
         <div class="row"><button class="pbtn go" id="start" type="submit">${rb(T.start)}</button></div>`;
     app.innerHTML = `<div class="layout title"><div class="side">
       <div id="scr" style="order:1"></div>
@@ -136,6 +231,7 @@
       <div class="win" style="order:7"><h2>${rb(T.dataTitle)}</h2><div class="row">${labBtn()}<button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div><p class="note">${rb(T.dlNote)}</p></div></div></div>`;
     const s = screen({ loc: "park", weather: "sun", mode: "title", truckX: -60 }); put("#scr", s.el);
     const err = m => { document.getElementById("terr").innerHTML = m ? rb(m) : ""; };
+    app.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => { document.getElementById("code").value = b.dataset.theme; SND.click(); });
     document.getElementById("enter").onsubmit = async e => {
       e.preventDefault(); err("");
       const w = cleanCode(document.getElementById("code").value) || "DS2026";
@@ -178,6 +274,7 @@
   function renderPlan() {
     const d = world[S.day], dr = S.draft;
     const msg = [
+      ...(theme() && d.i === 0 ? [rb(T.thMsg[theme()])] : []),
       rb(fill(T.msgDay, { d: d.i + 1, wd: T.wd[d.wd] })),
       rb(fill(T.msgForecast, { w: T.weather[d.fw], t: d.ft })),
       d.event ? "🎪 " + rb(fill(T.msgEvent, { ev: T.ev[d.event.id] })) : rb(T.msgNoEvent),
@@ -192,7 +289,7 @@
       <div class="win">
         <h2>${rb(T.menu)}</h2>
         <p class="note">${rb(T.zeroNote)}</p>
-        <div class="items">${K.ITEMS.map((it, j) => `
+        <div class="items">${K.ITEMS.slice(0, nItems()).map((it, j) => `
           <div class="item">
             <span data-ic="${ICON[j]}"></span>
             <div class="nm">${rb(T.item[it.id])}<small>${rb(fill(T.unitCost, { y: yen(it.cost) }))}</small></div>
@@ -209,21 +306,22 @@
         <div class="sum" id="sum"></div>
         <div class="row"><button class="pbtn go" id="open">${rb(T.open)}</button><span class="err" id="err" role="alert"></span></div>
         <p class="kbd">${rb(T.kbdPlan)}</p>
-      </div>` + histBlock() + `</div></div>`;
+      </div>` + shopHTML() + histBlock() + `</div></div>`;
     const evAt = loc => !!(d.event && d.event.loc === loc);
     const s = screen({ loc: dr.loc, weather: d.fw, event: evAt(dr.loc), mode: "idle" }); put("#scr", s.el);
     icons(4);
     const sync = () => {
       const L = K.LOCS.find(l => l.id === S.draft.loc);
       const food = S.draft.prep.reduce((t, q, j) => t + q * K.ITEMS[j].cost, 0), total = food + L.rent;
-      document.getElementById("sum").innerHTML = `<div>${rb(T.costFood)}<b>${yen(food)}</b></div><div>${rb(T.costRent)}<b>${yen(L.rent)}</b></div><div>${rb(T.costTotal)}<b>${yen(total)}</b></div><div>${rb(T.afterCash)}<b class="${cls(S.cash - total)}">${yen(S.cash - total)}</b></div>`;
-      const bad = total > S.cash;
-      document.getElementById("open").disabled = bad;
-      document.getElementById("err").innerHTML = bad ? rb(T.tooPoor) : "";
+      const cap = K.capOf(S.up), units = S.draft.prep.reduce((a, b) => a + b, 0);
+      document.getElementById("sum").innerHTML = `<div>${rb(T.costFood)}<b>${yen(food)}</b></div><div>${rb(T.costRent)}<b>${yen(L.rent)}</b></div><div>${rb(T.costTotal)}<b>${yen(total)}</b></div><div>${rb(T.afterCash)}<b class="${cls(S.cash - total)}">${yen(S.cash - total)}</b></div><div>${rb(T.fridge)}<b class="${units > cap ? "neg" : ""}">${units} / ${cap}</b></div>`;
+      const poor = total > S.cash, full = units > cap;
+      document.getElementById("open").disabled = poor || full;
+      document.getElementById("err").innerHTML = full ? rb(fill(T.capErr, { n: cap })) : poor ? rb(T.tooPoor) : "";
       save();
     };
     app.querySelectorAll("input[name=loc]").forEach(el => el.addEventListener("change", () => { S.draft.loc = el.value; SND.click(); s.sc.set({ loc: el.value, event: evAt(el.value) }); sync(); }));
-    const steps = K.ITEMS.map(K.priceSteps);
+    const steps = K.ITEMS.slice(0, nItems()).map(K.priceSteps);
     const movePrice = (j, k) => {
       const a = steps[j]; let i = a.indexOf(S.draft.prices[j]); if (i < 0) i = a.indexOf(K.ITEMS[j].ref);
       i = Math.max(0, Math.min(a.length - 1, i + k)); S.draft.prices[j] = a[i];
@@ -238,12 +336,13 @@
     document.getElementById("memo").addEventListener("input", e => { S.draft.memo = e.target.value; save(); });
     document.getElementById("open").onclick = () => {
       const dec = { loc: S.draft.loc, prices: S.draft.prices.slice(), prep: S.draft.prep.slice(), memo: (S.draft.memo || "").trim() };
-      const res = K.runDay(d, dec, S.rep);
-      S.log.push({ dec, res }); S.draft.memo = "";
+      const res = K.runDay(d, dec, S.rep, S.up);
+      S.log.push({ dec, res, vo: voicesFor(d, dec, res) }); S.draft.memo = "";
       S.cash += res.profit; S.rep = res.repAfter; S.phase = "result";
+      S.newBadges = checkBadges();
       save(true); SND.open(); renderBusiness(); window.scrollTo(0, 0);
     };
-    bindHud(); bindHist(); sync();
+    bindHud(); bindHist(); bindShop(); sync();
   }
 
   /* ---------- business animation (the day is already saved; this only replays it) ---------- */
@@ -255,12 +354,13 @@
       <div class="win msg">${lines([rb(fill(T.selling, { loc: T.loc[dec.loc] })), missed ? "‼ " + rb(fill(T.missMsg, { w: T.weather[d.weather] })) : rb(fill(T.weatherNow, { w: T.weather[d.weather], t: d.temp }))])}</div></div><div class="main">
       <div class="win">
         <div class="live">${res.items.map((x, j) => `<div class="lrow"><span data-ic="${ICON[j]}"></span><div class="meter" id="m${j}">${Array.from({ length: Math.min(x.prep, 40) }, () => "<i></i>").join("")}</div><span class="cnt"><span id="c${j}">0</span> / ${x.prep}<span id="so${j}"></span></span></div>`).join("")}</div>
+        <div class="voices">${(S.log[S.log.length - 1].vo || []).map((v, i) => `<p class="line" style="animation-delay:${1.5 + i * 1.2}s">💬 ${voiceText(v)}</p>`).join("")}</div>
         <p class="row" style="margin:14px 0 0"><button class="pbtn" id="skip">▶▶ ${rb(T.skip)}</button></p>
         <p class="kbd">${rb(T.kbdSkip)}</p>
       </div></div></div>`;
     icons(4);
     const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc) }); put("#scr", s.el);
-    const cnt = [0, 0, 0]; let rev = 0, finished = false;
+    const cnt = res.items.map(() => 0); let rev = 0, finished = false;
     const show = j => {
       const x = res.items[j], n = Math.min(x.prep, 40), on = x.prep ? Math.round(cnt[j] / x.prep * n) : 0;
       document.getElementById("c" + j).textContent = cnt[j];
@@ -281,7 +381,7 @@
         document.getElementById("liveRev").textContent = yen(Math.min(rev, res.revenue)); SND.coin();
       },
       onDone: done
-    });
+    }, { yen: 2 * dec.prices.filter((p, j) => dec.prep[j] > 0 && K.priceFactor(dec.loc, j, p) < 0.8).length });
     document.getElementById("skip").onclick = () => s.sc.skip();
     bindHud();
   }
@@ -308,7 +408,9 @@
           <div>${rb(T.costRent)}<b>${yen(-res.rent)}</b></div>
           <div>${rb(T.profit)}<b class="big ${cls(res.profit)}">${res.profit < 0 ? "" : "+"}${yen(res.profit)}</b></div>
         </div>
+        ${(S.newBadges || []).length ? `<div class="newb">${rb(T.badgeGet)}<br>${S.newBadges.map(id => `<span>${rb(badgeName(id))}</span>`).join("")}</div>` : ""}
         ${dec.memo ? `<div class="memo"><div class="k">${rb(T.memo)}</div><div>${esc(dec.memo)}</div><div class="note">${rb(T.memoCheck)}</div></div>` : ""}
+        <div class="vbox"><div class="k">${rb(T.voicesTitle)}</div>${(S.log[S.log.length - 1].vo || []).map(v => `<p>💬 ${voiceText(v)}</p>`).join("")}</div>
         ${res.items.some(x => x.soldOut) ? `<p class="note">💡 ${rb(T.soldoutTip)}</p>` : ""}
         <div class="row"><button class="pbtn go" id="next">${rb(last ? T.finish : T.next)}</button></div>
         <p class="kbd">${rb(T.kbdNext)}</p>
@@ -316,7 +418,7 @@
     icons(3);
     const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc), mode: "idle" }); put("#scr", s.el);
     document.getElementById("next").onclick = () => {
-      S.day += 1; S.phase = S.day >= K.DAYS ? "end" : "plan";
+      S.day += 1; S.phase = S.day >= K.DAYS ? "end" : "plan"; S.newBadges = [];
       save(true); if (S.phase === "end") SND.fanfare(); else SND.click(); render(); window.scrollTo(0, 0);
     };
     bindHud(); bindHist();
@@ -341,7 +443,8 @@
         <p>${rb(T.endAsk)}</p>
         <div class="row"><button class="pbtn go" id="again">${rb(T.again)}</button><button class="pbtn" id="other">${rb(T.other)}</button></div>
       </div>
-      <div class="win"><h2>🏆 ${rb(T.rankTitle)}</h2><div id="rankEnd"></div></div>` + histBlock(true) + `</div></div>`;
+      <div class="win"><h2>🏆 ${rb(T.rankTitle)}</h2><div id="rankEnd"></div></div>
+      <div class="win"><h2>${rb(fill(T.badgesTitle, { a: S.badges.length, b: BADGES.length }))}</h2>${badgeGrid()}</div>` + histBlock(true) + `</div></div>`;
     const s = screen({ loc: S.log.length ? S.log[S.log.length - 1].dec.loc : "park", weather: "sun", event: true, mode: "end" }); put("#scr", s.el);
     loadRanking(document.getElementById("rankEnd"));
     const ag = document.getElementById("again");
@@ -357,7 +460,8 @@
       <details ${open ? "open" : ""}><summary>▶ ${rb(T.history)}</summary>
         ${S.log.length ? `<div class="scroll"><table class="hist"><thead><tr><th>${rb(T.h_day)}</th><th>${rb(T.h_wd)}</th><th>${rb(T.loc_)}</th><th>${rb(T.actual)}</th><th>${rb(T.event)}</th><th>${rb(T.profit)}</th><th>${rb(T.memo)}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="note">${rb(T.noHistory)}</p>`}
       </details>
-      ${open ? "" : `<details id="rankD"><summary>🏆 ${rb(T.rankTitle)}</summary><div id="rankBox"></div></details>`}
+      ${open ? "" : `<details id="rankD"><summary>🏆 ${rb(T.rankTitle)}</summary><div id="rankBox"></div></details>
+      <details><summary>${rb(fill(T.badgesTitle, { a: S.badges.length, b: BADGES.length }))}</summary>${badgeGrid()}</details>`}
       <div class="row" style="margin-top:10px">${labBtn()}<button class="pbtn" id="dlMine" ${S.log.length ? "" : "disabled"}>⬇ ${rb(T.dlMine)}</button><button class="pbtn" id="dlPast">⬇ ${rb(T.dlPast)}</button></div>
       <p class="note">${rb(T.dlNote)}</p>
       <div class="row"><button class="pbtn" id="reset">${rb(T.restart)}</button><button class="pbtn" id="toStart">${rb(T.changeWorld)}</button></div>

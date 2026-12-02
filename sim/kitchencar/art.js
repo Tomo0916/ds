@@ -15,6 +15,8 @@ window.ART = (function () {
     curry: ["........", "..YYYY..", ".YYbbYY.", "WWWWWWWW", ".WWWWWW.", "..WWWW..", "...WW...", "........"],
     lemonade: [".....K..", "....K...", ".WWWWWW.", ".YYYYYY.", ".YYlYYY.", ".YYYYYY.", "..YYYY..", "..WWWW.."],
     crepe: ["..pWWp..", ".pWpWWp.", ".WWWWWW.", ".TTTTTT.", "..TbTT..", "..TTbT..", "...TT...", "...TT..."],
+    ice: ["...SS...", "..SWSSS.", ".SSSSSSS", ".SSSSSS.", ".TbTbTb.", "..bTbT..", "...TT...", "...T...."],
+    yen: [".WWWWWWW.", "WWKWWWKWW", "WWWKWKWWW", "WWKKKKKWW", "WWWWKWWWW", "WWKKKKKWW", "WWWWKWWWW", ".WWWWWWW.", "..WW.....", ".W......."],
     coin: [".YYYY.", "YYWYYY", "YWYYYY", "YYYYbY", "YYYYbY", ".bbbb."],
     sun: ["....Y..Y....", ".Y........Y.", "...YYYYYY...", "..YYYYYYYY..", "Y.YYYWYYYY.Y", "..YYWYYYYY..", "..YYYYYYYY..", "Y.YYYYYYYY.Y", "..YYYYYYYY..", "...YYYYYY...", ".Y........Y.", "....Y..Y...."],
     cloud: [".......WWWW.............", ".....WWWWWWWW...........", "...WWWWWWWWWWWW..WWW....", "..WWWWWWWWWWWWWWWWWWWW..", ".WWWWWWWWWWWWWWWWWWWWWW.", "WWWWWWWWWWWWWWWWWWWWWWWW", "GWWWWWWWWWWWWWWWWWWWWWWG", ".GGGGGGGGGGGGGGGGGGGGGG."],
@@ -145,7 +147,7 @@ window.ART = (function () {
       const P = st.plan;
       if (st.mode === "day" && P) {
         P.clock += dt;
-        while (P.next < P.queue.length && P.queue[P.next].at <= P.clock) { const q = P.queue[P.next++]; const a = newActor(q.side, q.kind); a.buy = q.buy; st.actors.push(a); }
+        while (P.next < P.queue.length && P.queue[P.next].at <= P.clock) { const q = P.queue[P.next++]; const a = newActor(q.side, q.kind); a.buy = q.buy; a.mood = q.mood; st.actors.push(a); }
         if (P.next >= P.queue.length && !st.actors.length && !P.done) { P.done = true; P.onDone && P.onDone(); }
       } else if ((st.mode === "idle" || st.mode === "end") && st.t > st.ambientAt) {
         st.ambientAt = st.t + 2.2 + Math.random() * 2.5; st.actors.push(newActor(Math.random() < 0.5 ? "L" : "R", "pass"));
@@ -159,7 +161,7 @@ window.ART = (function () {
           a.wait -= dt;
           if (a.kind === "buy" && !a.bought) {
             a.bought = true;
-            a.buy.forEach((j, k) => st.floats.push({ x: a.x + (k % 3) * 6 - 2, y: 104 - Math.floor(k / 3) * 4, t: 0, icon: ["curry", "lemonade", "crepe"][j] }));
+            a.buy.forEach((j, k) => st.floats.push({ x: a.x + (k % 3) * 6 - 2, y: 104 - Math.floor(k / 3) * 4, t: 0, icon: ["curry", "lemonade", "crepe", "ice"][j] }));
             st.floats.push({ x: a.x + 1, y: 98, t: 0, icon: "coin" });
             st.plan && st.plan.onBuy && st.plan.onBuy(a.buy);
           }
@@ -182,6 +184,7 @@ window.ART = (function () {
         const frame = a.state === "stop" ? 0 : (Math.floor(t * 8 + Math.abs(a.x)) % 2);
         person(x, a, frame);
         if (a.kind === "sad" && a.state === "stop") px(x, SPR.bubble, a.x - 1, a.y - 12);
+        if (a.mood === "yen" && a.state !== "leave") px(x, SPR.yen, a.x - 1, a.y - 13);
         if (a.kind === "buy" && a.state === "leave" && a.dir) { if (Math.floor(t * 4) % 2) px(x, SPR.heart, a.x, a.y - 9); }
       });
       st.floats.forEach(f => px(x, SPR[f.icon], f.x, f.y - f.t * 22));
@@ -198,13 +201,15 @@ window.ART = (function () {
     return {
       set(o) { Object.assign(st, o); if (o.loc || o.weather) st.actors = st.actors.filter(a => a.kind !== "pass"); },
       /* sold[j] = units sold per item; soldOut: any item ran out. Customers are spread over ~6 s. */
-      day(sold, soldOut, cb) {
+      day(sold, soldOut, cb, moods) {
         const buys = []; sold.forEach((n, j) => { for (let i = 0; i < n; i++) buys.push(j); });
         for (let i = buys.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [buys[i], buys[k]] = [buys[k], buys[i]]; }
         const n = Math.min(buys.length, 28), queue = [];
         for (let i = 0; i < n; i++) queue.push({ at: i * (4.5 / Math.max(n, 1)), side: i % 2 ? "R" : "L", kind: "buy", buy: buys.slice(Math.floor(i * buys.length / n), Math.floor((i + 1) * buys.length / n)) });
         if (!n) for (let i = 0; i < 3; i++) queue.push({ at: i * 1.2, side: i % 2 ? "R" : "L", kind: "pass" });
         if (soldOut) for (let i = 0; i < 3; i++) queue.push({ at: 4 + i * 0.5, side: i % 2 ? "L" : "R", kind: "sad" });
+        const buyers = queue.filter(q => q.kind === "buy"), yenN = Math.min((moods && moods.yen) || 0, buyers.length);
+        buyers.sort(() => Math.random() - 0.5).slice(0, yenN).forEach(q => { q.mood = "yen"; });
         queue.sort((a, b) => a.at - b.at);
         st.actors = []; st.floats = []; st.mode = "day";
         st.plan = { queue, next: 0, clock: 0, onBuy: cb.onBuy, onDone: cb.onDone, done: false, fast: reduce };

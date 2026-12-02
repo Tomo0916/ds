@@ -13,13 +13,28 @@
  *  7. Reputation: running out (demand well above stock) lowers it; a smooth day raises it. Very high prices lower it.
  *  8. Random noise ±15 % per item, ±10 % per location — so one lucky day proves nothing.
  *  9. When an item sells out, the true demand is NOT recorded (censored data).
+ * 10. Ice cream (new menu, bought in the shop): sells on hot, sunny days, more in the park. Not in the past data.
+ * 11. Shop: the fridge limits the TOTAL amount you can prepare (120 → 200 → 320). The big sign brings +8 % customers.
+ * 12. Theme worlds (code prefix): HEAT- hot, RAIN- rainy season, FES- many events, COLD- midwinter.
  */
 window.KC = (function () {
   const ITEMS = [
     { id: "curry", cost: 250, ref: 700, emoji: "🍛" },
     { id: "lemonade", cost: 80, ref: 300, emoji: "🍋" },
-    { id: "crepe", cost: 150, ref: 450, emoji: "🥞" }
+    { id: "crepe", cost: 150, ref: 450, emoji: "🥞" },
+    { id: "ice", cost: 100, ref: 350, emoji: "🍦" }      // new menu: only after buying it in the shop
   ];
+  const BASE = 3;                                         // items in the past data / before the shop
+  const BASE_CAP = 120;
+  const UPGRADES = [
+    { id: "fridge1", cost: 40000, cap: 200 },
+    { id: "fridge2", cost: 120000, cap: 320, needs: "fridge1" },
+    { id: "sign", cost: 30000 },
+    { id: "ice", cost: 50000 }
+  ];
+  const capOf = up => (up && up.fridge2 ? 320 : up && up.fridge1 ? 200 : BASE_CAP);
+  const THEMES = { HEAT: "heat", RAIN: "rain", FES: "fes", COLD: "cold" };
+  const themeOf = code => THEMES[String(code || "").split("-")[0]] || null;
   const LOCS = [
     { id: "office", emoji: "🏢", rent: 3000, wk: 120, we: 30, rain: 0.75, k: 1.2, crepe: 0 },
     { id: "campus", emoji: "🎓", rent: 1500, wk: 100, we: 20, rain: 0.9, k: 2.5, crepe: 0.05 },
@@ -57,54 +72,63 @@ window.KC = (function () {
 
   /* Build the days of a world. season: "game" (20 days in May) or "year" (365 days, Jan 1 = Wednesday). */
   function makeWorld(code, season) {
-    const r = rng("kc:" + code + ":" + season);
+    const r = rng("kc:" + code + ":" + season), ri = rng("kc:" + code + ":" + season + ":ice");
     const n = season === "year" ? 365 : DAYS;
+    const th = season === "game" ? themeOf(code) : null;
     const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
     const days = [];
     let w = "sun";
-    const T = { sun: [0.6, 0.3, 0.1], cloud: [0.35, 0.4, 0.25], rain: [0.3, 0.35, 0.35] };
+    const T = th === "rain" ? { sun: [0.25, 0.3, 0.45], cloud: [0.15, 0.35, 0.5], rain: [0.1, 0.3, 0.6] }
+      : th === "heat" ? { sun: [0.8, 0.15, 0.05], cloud: [0.6, 0.3, 0.1], rain: [0.5, 0.3, 0.2] }
+      : { sun: [0.6, 0.3, 0.1], cloud: [0.35, 0.4, 0.25], rain: [0.3, 0.35, 0.35] };
+    const lim = th === "heat" ? [22, 38] : th === "cold" ? [-3, 14] : season === "year" ? [-2, 35] : [9, 29];
     for (let i = 0; i < n; i++) {
       const p = T[w], x = r();
       w = x < p[0] ? "sun" : x < p[0] + p[1] ? "cloud" : "rain";
-      let base = season === "year" ? 16 - 10 * Math.cos((2 * Math.PI * (i - 15)) / 365) : 18 + 4 * Math.sin(i / 3.2);
+      let base = season === "year" ? 16 - 10 * Math.cos((2 * Math.PI * (i - 15)) / 365)
+        : th === "heat" ? 30 + 3 * Math.sin(i / 3.2) : th === "cold" ? 5 + 3 * Math.sin(i / 3.2) : th === "rain" ? 19 + 2 * Math.sin(i / 3.2) : 18 + 4 * Math.sin(i / 3.2);
       let temp = base + gauss(r) * 2.2 + (w === "rain" ? -3 : w === "sun" ? 1 : 0);
-      temp = Math.round(clamp(temp, season === "year" ? -2 : 9, season === "year" ? 35 : 29));
+      temp = Math.round(clamp(temp, lim[0], lim[1]));
       const fw = r() < 0.8 ? w : pick(r, Object.keys(WEATHER).filter(k => k !== w));
       const ft = Math.round(temp + gauss(r) * 1.5);
-      const event = r() < 0.22 ? pick(r, EVENTS) : null;
-      const tn = {}, noise = {};
+      const event = r() < (th === "fes" ? 0.6 : 0.22) ? pick(r, EVENTS) : null;
+      const tn = {}, noise = {}, noiseX = {};
       LOCS.forEach(L => {
         tn[L.id] = Math.exp(gauss(r) * 0.1);
-        noise[L.id] = ITEMS.map(() => Math.exp(gauss(r) * 0.15));
+        noise[L.id] = ITEMS.slice(0, BASE).map(() => Math.exp(gauss(r) * 0.15));
+        noiseX[L.id] = Math.exp(gauss(ri) * 0.15);           // ice: separate stream, so old worlds stay the same
       });
       const wd = season === "year" ? (i + 2) % 7 : i % 7;
       const month = season === "year" ? MONTH_START.filter(m => m <= i).length : 5;
-      days.push({ i, wd, month, weather: w, temp, fw, ft, event, tn, noise });
+      days.push({ i, wd, month, weather: w, temp, fw, ft, event, tn, noise, noiseX });
     }
     return days;
   }
 
-  function demand(d, locId, prices, rep) {
+  const priceFactor = (locId, j, price) => { const L = LOCS.find(l => l.id === locId); return Math.min(1.6, Math.exp(-L.k * (price / ITEMS[j].ref - 1))); };
+  function demand(d, locId, prices, rep, mult) {
     const L = LOCS.find(l => l.id === locId);
-    let traffic = d.wd >= 5 ? L.we : L.wk;
+    let traffic = (d.wd >= 5 ? L.we : L.wk) * (mult || 1);
     traffic *= d.weather === "rain" ? L.rain : d.weather === "cloud" ? 0.9 : 1;
     if (d.event && d.event.loc === L.id) traffic *= d.event.mult;
     traffic *= rep * d.tn[L.id];
-    return ITEMS.map((it, j) => {
+    return ITEMS.slice(0, prices.length).map((it, j) => {
       let share;
       if (it.id === "curry") share = clamp(0.35 + 0.02 * (18 - d.temp), 0.1, 0.6);
       else if (it.id === "lemonade") share = clamp(0.25 + 0.025 * (d.temp - 18) + (d.weather === "sun" ? 0.05 : 0), 0.05, 0.6);
-      else share = 0.25 + L.crepe;
+      else if (it.id === "crepe") share = 0.25 + L.crepe;
+      else share = clamp(0.1 + 0.02 * (d.temp - 18) + (d.weather === "sun" ? 0.05 : 0) + (L.id === "park" ? 0.08 : 0), 0.02, 0.5);
       const pf = Math.min(1.6, Math.exp(-L.k * (prices[j] / it.ref - 1)));
-      return Math.max(0, Math.round(traffic * share * pf * d.noise[L.id][j]));
+      const nz = j < BASE ? d.noise[L.id][j] : d.noiseX[L.id];
+      return Math.max(0, Math.round(traffic * share * pf * nz));
     });
   }
 
   /* Run one day. Returns the outcome (demand is kept only for the teacher view, never exported). */
-  function runDay(d, dec, rep) {
+  function runDay(d, dec, rep, up) {
     const L = LOCS.find(l => l.id === dec.loc);
-    const dem = demand(d, dec.loc, dec.prices, rep);
-    const items = ITEMS.map((it, j) => {
+    const dem = demand(d, dec.loc, dec.prices, rep, up && up.sign ? 1.08 : 1);
+    const items = ITEMS.slice(0, dec.prices.length).map((it, j) => {
       const prep = dec.prep[j], sold = Math.min(dem[j], prep);
       return { id: it.id, price: dec.prices[j], prep, sold, soldOut: prep > 0 && sold === prep, waste: prep - sold, revenue: sold * dec.prices[j], food: prep * it.cost };
     });
@@ -133,8 +157,8 @@ window.KC = (function () {
     let rep = 1, rows = [];
     days.forEach((d, i) => {
       const x = r(), loc = x < 0.4 ? "office" : x < 0.7 ? "campus" : "park";
-      const prices = ITEMS.map(it => Math.round((it.ref * pick(r, [0.8, 0.9, 1, 1, 1.1, 1.2, 1.3])) / 50) * 50);
-      const prep = ITEMS.map(() => Math.round((15 + r() * 70) / 5) * 5);
+      const prices = ITEMS.slice(0, BASE).map(it => Math.round((it.ref * pick(r, [0.8, 0.9, 1, 1, 1.1, 1.2, 1.3])) / 50) * 50);
+      const prep = ITEMS.slice(0, BASE).map(() => Math.round((15 + r() * 70) / 5) * 5);
       const dec = { loc, prices, prep };
       const res = runDay(d, dec, rep);
       rows = rows.concat(rowsOf(i + 1, d, dec, res));
@@ -143,5 +167,5 @@ window.KC = (function () {
     return rows;
   }
 
-  return { ITEMS, LOCS, WEATHER, WD, EVENTS, DAYS, START_CASH, MAXPREP, makeWorld, runDay, demand, rowsOf, toCSV, pastRows, priceSteps };
+  return { ITEMS, BASE, LOCS, WEATHER, WD, EVENTS, DAYS, START_CASH, MAXPREP, UPGRADES, capOf, themeOf, makeWorld, runDay, demand, priceFactor, rowsOf, toCSV, pastRows, priceSteps };
 })();

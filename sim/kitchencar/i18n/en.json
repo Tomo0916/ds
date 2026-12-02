@@ -13,6 +13,7 @@
       "Food you prepare but do not sell is wasted, and you lose its cost.",
       "If you sell out, some customers cannot buy and your reputation may drop. Higher reputation brings more customers.",
       "The weather forecast is sometimes wrong.",
+      "Use your profit to grow the shop (fridge, sign, new menu). The fridge limits how much you can prepare.",
       "Analyse the past data (one year, CSV), make a hypothesis, then open your shop."
     ],
     "worldCode": "World code",
@@ -72,7 +73,8 @@
     "item": {
       "curry": "Curry",
       "lemonade": "Lemonade",
-      "crepe": "Crepe"
+      "crepe": "Crepe",
+      "ice": "Ice cream"
     },
     "unitCost": "Cost {y} each",
     "price": "Price",
@@ -286,6 +288,138 @@
         "q": "Can you use the actual weather in your analysis?",
         "w": "Look at \"Profit per day\" by weather (forecast), then switch to weather (actual). Which one can you use in the morning when you decide your plan?"
       }
-    ]
+    ],
+    "shopTitle": "🛒 Grow your shop",
+    "shopLead": "Spend your profit to make the shop stronger. Use data to decide whether it will pay for itself.",
+    "buy": "Buy for {y}",
+    "buySure": "Really buy? Press again",
+    "owned": "Owned",
+    "needFirst": "Needs \"{n}\" first",
+    "capNote": "Your fridge: up to {n} items prepared in total",
+    "capErr": "It does not fit in the fridge (up to {n} items in total).",
+    "fridge": "Fridge",
+    "up": {
+      "fridge1": {
+        "n": "Fridge (medium)",
+        "d": "Total items you can prepare: 120 → 200"
+      },
+      "fridge2": {
+        "n": "Fridge (large)",
+        "d": "Total items you can prepare: 200 → 320"
+      },
+      "sign": {
+        "n": "Big sign",
+        "d": "8% more customers"
+      },
+      "ice": {
+        "n": "New menu: ice cream",
+        "d": "You can sell ice cream (cost ¥100). It is not in the past data, so test it yourself"
+      }
+    },
+    "badgeGet": "🏅 New badge!",
+    "badgesTitle": "🏅 Badges ({a} / {b})",
+    "badges": {
+      "first": {
+        "n": "First day",
+        "d": "Open the shop once"
+      },
+      "allLocs": {
+        "n": "Know the town",
+        "d": "Open at all 3 locations"
+      },
+      "rainProfit": {
+        "n": "Rain or shine",
+        "d": "Make a profit on a rainy day"
+      },
+      "forecastMiss": {
+        "n": "Forecast-proof",
+        "d": "Make a profit when the forecast was wrong"
+      },
+      "event": {
+        "n": "Event hunter",
+        "d": "Open where an event is held"
+      },
+      "big50k": {
+        "n": "Big day",
+        "d": "Make ¥50,000+ in one day"
+      },
+      "comeback": {
+        "n": "Comeback",
+        "d": "Profit the day after a loss"
+      },
+      "noSoldout3": {
+        "n": "Always in stock",
+        "d": "No sold-outs for 3 days in a row"
+      },
+      "lowWaste": {
+        "n": "No waste",
+        "d": "Profit with 5 or fewer left over"
+      },
+      "hypo5": {
+        "n": "Hypothesis maker",
+        "d": "Write 5 hypotheses"
+      },
+      "hypo20": {
+        "n": "Hypothesis master",
+        "d": "Write a hypothesis on all 20 days"
+      },
+      "lab": {
+        "n": "Eye for data",
+        "d": "Open the analysis lab"
+      },
+      "hints3": {
+        "n": "Hint hunter",
+        "d": "Open 3 hints"
+      },
+      "invest": {
+        "n": "First investment",
+        "d": "Buy something for the shop"
+      },
+      "ice": {
+        "n": "New menu",
+        "d": "Sell ice cream"
+      },
+      "cash100k": {
+        "n": "¥100,000",
+        "d": "Have more than ¥100,000"
+      },
+      "cash500k": {
+        "n": "¥500,000",
+        "d": "Have more than ¥500,000"
+      },
+      "cash1m": {
+        "n": "¥1,000,000",
+        "d": "Have more than ¥1,000,000"
+      }
+    },
+    "voicesTitle": "💬 Customer voices",
+    "v_high": "The {i} is a bit pricey...",
+    "v_cheap": "The {i} is cheap! Lucky!",
+    "v_soldout": "{i} sold out? Oh no...",
+    "v_event": "I came by on the way to the event!",
+    "v_rain": "It's raining, so not many people are out.",
+    "v_hot": "On a hot day, something cold is best!",
+    "v_cold": "It's cold — I want something warm.",
+    "v_weekendOffice": "The office district is quiet on days off.",
+    "v_weekendCampus": "No students on campus at the weekend.",
+    "v_weekdayPark": "The park is so quiet on weekdays.",
+    "v_repHigh": "I heard good things about you!",
+    "v_repLow": "You were sold out last time...",
+    "v_sign": "I saw your big sign!",
+    "v_ok": "That was good! I'll come again.",
+    "themeTitle": "🎲 Theme worlds:",
+    "th": {
+      "heat": "🔥 Heatwave",
+      "rain": "☔ Rainy season",
+      "fes": "🎪 Festivals",
+      "cold": "❄ Midwinter"
+    },
+    "thMsg": {
+      "heat": "🔥 A 20-day heatwave! Hot days ahead.",
+      "rain": "☔ Rainy season! Expect many rainy days.",
+      "fes": "🎪 Festival season! Lots of events ahead.",
+      "cold": "❄ Midwinter! Cold days ahead."
+    },
+    "themeNote": "Change the number after a theme code (like HEAT-1) to get a different 20 days."
   }
 }
