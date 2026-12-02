@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キッチンカー経営シミュレーション</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css?v=20261202">
+<style>
+.status{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule)}
+.status{gap:4px 16px}.status b{font-size:20px;font-variant-numeric:tabular-nums}
+.status .s{font-size:13px;color:var(--sub);display:block;line-height:1.2}
+.morning{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.mbox{background:var(--bg);border-radius:12px;padding:10px 14px}
+.mbox .s{font-size:13px;color:var(--sub)}
+.mbox .v{font-size:20px;font-weight:700;line-height:1.4}
+.mbox.ev{background:var(--accsoft);color:var(--acctext)}
+.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.loc{display:block;cursor:pointer}
+.loc input{position:absolute;opacity:0;pointer-events:none}
+.loc>span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:2px solid var(--rule);border-radius:12px;padding:10px 6px;background:var(--card);min-height:96px;justify-content:center}
+.loc .e{display:block;font-size:30px;line-height:1}
+.loc .n{display:block;font-weight:700}
+.loc .r{display:block;font-size:13px;color:var(--sub)}
+.loc input:checked+span{border-color:var(--acc);background:var(--accsoft)}
+.loc input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.items{display:grid;gap:10px;margin-top:6px}
+.item{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.5fr);gap:10px;align-items:end;background:var(--bg);border-radius:12px;padding:10px 12px}
+.item .nm{font-weight:700;font-size:18px;align-self:center}
+.item .nm small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.item label{display:grid;gap:2px;font-size:13px;color:var(--sub)}
+.item select{width:100%}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}
+.step button{min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.step input{min-height:44px;width:100%;text-align:center;font:inherit;font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:10px}
+.costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:14px 0}
+.costs div{font-size:13px;color:var(--sub)}
+.costs b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.go .btn.primary{font-size:18px;min-height:52px;padding:0 28px}
+.res{font-size:14px}.res td,.res th{white-space:nowrap;padding:6px 5px;text-align:right;font-variant-numeric:tabular-nums}
+.res td:first-child,.res th:first-child{text-align:left}
+.badge{display:inline-block;font-size:12px;font-weight:700;background:var(--ng);color:#fff;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.pos{color:var(--ok)}.neg{color:var(--ng)}
+.miss{font-size:14px;color:var(--acctext)}
+.bars svg{width:100%;height:auto;display:block}
+.bars rect.p{fill:var(--ok)}.bars rect.n{fill:var(--ng)}.bars line{stroke:var(--sub)}.bars text{fill:var(--sub);font-size:10px}
+.hist{width:100%;border-collapse:collapse;font-size:14px}
+.hist th,.hist td{padding:5px 6px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+.hist td.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.rules li{margin:4px 0}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 12px;resize:vertical}
+.hist td.memo{white-space:normal;min-width:12em;font-size:13px;color:var(--sub)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.item .nm{grid-column:1/-1}.locs{gap:6px}.loc .r{display:block;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="home" id="home" href="../../index.html" data-t="home"></a><label class="langsel"><span data-t="lang"></span><select id="lang"></select></label></div>
+ <p><span class="tag" data-t="proto"></span></p>
+ <h1 data-t="title"></h1>
+ <div id="app"></div>
+ <footer data-t="footer"></footer>
+</div>
+<script src="../../assets/core.js?v=20261202"></script>
+<script src="model.js?v=20261202"></script>
+<script src="game.js?v=20261202"></script>
+</body>
+</html>

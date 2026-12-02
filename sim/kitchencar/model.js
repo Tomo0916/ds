@@ -1,0 +1,146 @@
+/* model.js — Kitchen-car business simulation (language-neutral).
+ * Everything that decides demand lives here, so the teacher can read the hidden rules in one place.
+ * The same world code always produces the same weather, events and random noise,
+ * so every student in a class plays exactly the same 20 days.
+ *
+ * HIDDEN RULES (students discover these from data — do not show them on screen):
+ *  1. Location × weekday: office is busy on weekdays, the park on weekends, campus is empty on weekends.
+ *  2. Rain: park visitors drop hard (×0.35), office a little (×0.75), campus hardly (×0.9, covered area).
+ *  3. Temperature: curry sells better when it is cold, lemonade when it is hot (and sunny).
+ *  4. Crepes: steady, a bit more popular in the park (families) and on campus.
+ *  5. Price: students on campus react strongly to price; office workers do not mind much.
+ *  6. Events multiply the visitors of that location (announced in the morning).
+ *  7. Reputation: running out (demand well above stock) lowers it; a smooth day raises it. Very high prices lower it.
+ *  8. Random noise ±15 % per item, ±10 % per location — so one lucky day proves nothing.
+ *  9. When an item sells out, the true demand is NOT recorded (censored data).
+ */
+window.KC = (function () {
+  const ITEMS = [
+    { id: "curry", cost: 250, ref: 700, emoji: "🍛" },
+    { id: "lemonade", cost: 80, ref: 300, emoji: "🍋" },
+    { id: "crepe", cost: 150, ref: 450, emoji: "🥞" }
+  ];
+  const LOCS = [
+    { id: "office", emoji: "🏢", rent: 3000, wk: 120, we: 30, rain: 0.75, k: 1.2, crepe: 0 },
+    { id: "campus", emoji: "🎓", rent: 1500, wk: 100, we: 20, rain: 0.9, k: 2.5, crepe: 0.05 },
+    { id: "park", emoji: "🌳", rent: 2000, wk: 50, we: 150, rain: 0.35, k: 1.6, crepe: 0.1 }
+  ];
+  const WEATHER = { sun: "☀️", cloud: "☁️", rain: "🌧️" };
+  const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const EVENTS = [
+    { id: "flea", loc: "park", mult: 1.8 },
+    { id: "fes", loc: "park", mult: 2.2 },
+    { id: "opencampus", loc: "campus", mult: 1.9 },
+    { id: "festival", loc: "campus", mult: 2.4 },
+    { id: "seminar", loc: "office", mult: 1.7 }
+  ];
+  const DAYS = 20, START_CASH = 30000, MAXPREP = 200;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function seedOf(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function rng(str) {
+    let a = seedOf(str);
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function gauss(r) { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+  const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+
+  /* Build the days of a world. season: "game" (20 days in May) or "year" (365 days, Jan 1 = Wednesday). */
+  function makeWorld(code, season) {
+    const r = rng("kc:" + code + ":" + season);
+    const n = season === "year" ? 365 : DAYS;
+    const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    const days = [];
+    let w = "sun";
+    const T = { sun: [0.6, 0.3, 0.1], cloud: [0.35, 0.4, 0.25], rain: [0.3, 0.35, 0.35] };
+    for (let i = 0; i < n; i++) {
+      const p = T[w], x = r();
+      w = x < p[0] ? "sun" : x < p[0] + p[1] ? "cloud" : "rain";
+      let base = season === "year" ? 16 - 10 * Math.cos((2 * Math.PI * (i - 15)) / 365) : 18 + 4 * Math.sin(i / 3.2);
+      let temp = base + gauss(r) * 2.2 + (w === "rain" ? -3 : w === "sun" ? 1 : 0);
+      temp = Math.round(clamp(temp, season === "year" ? -2 : 9, season === "year" ? 35 : 29));
+      const fw = r() < 0.8 ? w : pick(r, Object.keys(WEATHER).filter(k => k !== w));
+      const ft = Math.round(temp + gauss(r) * 1.5);
+      const event = r() < 0.22 ? pick(r, EVENTS) : null;
+      const tn = {}, noise = {};
+      LOCS.forEach(L => {
+        tn[L.id] = Math.exp(gauss(r) * 0.1);
+        noise[L.id] = ITEMS.map(() => Math.exp(gauss(r) * 0.15));
+      });
+      const wd = season === "year" ? (i + 2) % 7 : i % 7;
+      const month = season === "year" ? MONTH_START.filter(m => m <= i).length : 5;
+      days.push({ i, wd, month, weather: w, temp, fw, ft, event, tn, noise });
+    }
+    return days;
+  }
+
+  function demand(d, locId, prices, rep) {
+    const L = LOCS.find(l => l.id === locId);
+    let traffic = d.wd >= 5 ? L.we : L.wk;
+    traffic *= d.weather === "rain" ? L.rain : d.weather === "cloud" ? 0.9 : 1;
+    if (d.event && d.event.loc === L.id) traffic *= d.event.mult;
+    traffic *= rep * d.tn[L.id];
+    return ITEMS.map((it, j) => {
+      let share;
+      if (it.id === "curry") share = clamp(0.35 + 0.02 * (18 - d.temp), 0.1, 0.6);
+      else if (it.id === "lemonade") share = clamp(0.25 + 0.025 * (d.temp - 18) + (d.weather === "sun" ? 0.05 : 0), 0.05, 0.6);
+      else share = 0.25 + L.crepe;
+      const pf = Math.min(1.6, Math.exp(-L.k * (prices[j] / it.ref - 1)));
+      return Math.max(0, Math.round(traffic * share * pf * d.noise[L.id][j]));
+    });
+  }
+
+  /* Run one day. Returns the outcome (demand is kept only for the teacher view, never exported). */
+  function runDay(d, dec, rep) {
+    const L = LOCS.find(l => l.id === dec.loc);
+    const dem = demand(d, dec.loc, dec.prices, rep);
+    const items = ITEMS.map((it, j) => {
+      const prep = dec.prep[j], sold = Math.min(dem[j], prep);
+      return { id: it.id, price: dec.prices[j], prep, sold, soldOut: prep > 0 && sold === prep, waste: prep - sold, revenue: sold * dec.prices[j], food: prep * it.cost };
+    });
+    let short = 0;
+    dem.forEach((q, j) => { if (q > dec.prep[j] * 1.2 && q - dec.prep[j] >= 3) short++; });
+    let nrep = rep + (short ? -0.04 * short : 0.02);
+    if (dec.prices.some((p, j) => p > ITEMS[j].ref * 1.4)) nrep -= 0.02;
+    nrep = Math.round(clamp(nrep, 0.7, 1.15) * 100) / 100;
+    const revenue = items.reduce((s, x) => s + x.revenue, 0), food = items.reduce((s, x) => s + x.food, 0);
+    return { items, revenue, food, rent: L.rent, profit: revenue - food - L.rent, repBefore: rep, repAfter: nrep };
+  }
+
+  const COLS = ["day", "month", "weekday", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "item", "price", "prepared", "sold", "sold_out", "waste", "revenue", "food_cost", "rent", "reputation", "memo"];
+  function rowsOf(dayNo, d, dec, res) {
+    return res.items.map(x => [dayNo, d.month, WD[d.wd], dec.loc, d.fw, d.ft, d.weather, d.temp, d.event ? d.event.id + "@" + d.event.loc : "", x.id, x.price, x.prep, x.sold, x.soldOut ? 1 : 0, x.waste, x.revenue, x.food, res.rent, res.repBefore, dec.memo || ""]);
+  }
+  function toCSV(rows) {
+    return "﻿" + [COLS].concat(rows).map(r => r.map(v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\r\n") + "\r\n";
+  }
+  const priceSteps = it => { const a = []; for (let p = Math.round(it.ref * 0.5 / 50) * 50; p <= it.ref * 1.8; p += 50) a.push(p); return a; };
+
+  /* A senior's 365-day log: somewhat random choices, so it contains good and bad days. */
+  function senpaiRows() {
+    const days = makeWorld("senpai-2025", "year"), r = rng("senpai-choices");
+    let rep = 1, rows = [];
+    days.forEach((d, i) => {
+      const x = r(), loc = x < 0.4 ? "office" : x < 0.7 ? "campus" : "park";
+      const prices = ITEMS.map(it => Math.round((it.ref * pick(r, [0.8, 0.9, 1, 1, 1.1, 1.2, 1.3])) / 50) * 50);
+      const prep = ITEMS.map(() => Math.round((15 + r() * 70) / 5) * 5);
+      const dec = { loc, prices, prep };
+      const res = runDay(d, dec, rep);
+      rows = rows.concat(rowsOf(i + 1, d, dec, res));
+      rep = res.repAfter;
+    });
+    return rows;
+  }
+
+  return { ITEMS, LOCS, WEATHER, WD, EVENTS, DAYS, START_CASH, MAXPREP, makeWorld, runDay, demand, rowsOf, toCSV, senpaiRows, priceSteps };
+})();
