@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>キッチンカー大作戦</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("ds-kc-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 /* VOICE: a cheerful 8-bit shop game for the classroom
@@ -271,6 +271,11 @@ textarea.sqlbox{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#
 dl.coldef{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;font-size:13px;margin:12px 0 0}
 dl.coldef dt{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--b)}
 dl.coldef dd{margin:0;color:var(--dim)}
+/* scripts the pixel font does not cover well */
+html:lang(vi) body,html:lang(vi) .kw,html:lang(vi) button,html:lang(vi) select,html:lang(vi) input,html:lang(vi) textarea{font-family:"Noto Sans","Noto Sans JP",sans-serif}
+html:lang(vi) textarea.sqlbox,html:lang(vi) .kw{font-family:ui-monospace,Menlo,Consolas,monospace}
+html:lang(ne) .logo .t,html:lang(bn) .logo .t,html:lang(si) .logo .t,html:lang(my) .logo .t,
+html:lang(ne) .rank .t,html:lang(bn) .rank .t,html:lang(si) .rank .t,html:lang(my) .rank .t{-webkit-text-stroke:0;text-shadow:2px 2px 0 var(--r);font-size:clamp(26px,6.5vw,42px);line-height:1.45;letter-spacing:0}
 footer{color:var(--dim);font-size:13px;padding:20px 0}
 @media(max-width:520px){.tile>span{min-height:108px;font-size:15px}.ctrls{gap:8px}.hud b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.msg .line{animation:none;clip-path:none}.blink,.pbtn.go::before{animation:none}.stamp{animation:none}}
@@ -302,11 +307,11 @@ footer{color:var(--dim);font-size:13px;padding:20px 0}
  <div id="app"></div>
  <footer data-t="footer"></footer>
 </div>
-<script src="../../assets/core.js?v=20261202r"></script>
-<script src="config.js?v=20261202r"></script>
-<script src="model.js?v=20261202r"></script>
-<script src="art.js?v=20261202r"></script>
-<script src="lab.js?v=20261202r"></script>
-<script src="game.js?v=20261202r"></script>
+<script src="../../assets/core.js?v=20261203a"></script>
+<script src="config.js?v=20261203a"></script>
+<script src="model.js?v=20261203a"></script>
+<script src="art.js?v=20261203a"></script>
+<script src="lab.js?v=20261203a"></script>
+<script src="game.js?v=20261203a"></script>
 </body>
 </html>

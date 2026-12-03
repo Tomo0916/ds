@@ -358,9 +358,9 @@ window.LAB = (function () {
     const line = fit && Number.isFinite(fit.r) ? `<line x1="${fr.px(xt.lo)}" y1="${fr.py(fit.icept + fit.slope * xt.lo)}" x2="${fr.px(xt.hi)}" y2="${fr.py(fit.icept + fit.slope * xt.hi)}" class="fit"/>` : "";
     const r = fit ? fit.r : NaN, ar = Math.abs(r);
     const word = !Number.isFinite(r) ? "" : ar >= 0.7 ? T.r_strong : ar >= 0.4 ? T.r_mid : ar >= 0.2 ? T.r_weak : T.r_none;
-    const per = cfg.color === "none" ? "" : `<div class="legend">${gkeys.map(k => { const g = pts.filter(p => p.g[0] === k), f = g.length > 2 ? corr(g.map(p => p.x), g.map(p => p.y)) : null; return `<span><i style="background:${colorOf(cfg.color, gkeys, k)}"></i>${label(cfg.color, k)} <small>r=${f && Number.isFinite(f.r) ? f.r.toFixed(2) : "—"} ・ ${g.length}</small></span>`; }).join("")}</div>`;
+    const per = cfg.color === "none" ? "" : `<div class="legend">${gkeys.map(k => { const g = pts.filter(p => p.g[0] === k), f = g.length > 2 ? corr(g.map(p => p.x), g.map(p => p.y)) : null; return `<span><i style="background:${colorOf(cfg.color, gkeys, k)}"></i>${label(cfg.color, k)} <small>r=${f && Number.isFinite(f.r) ? f.r.toFixed(2) : "—"} · ${g.length}</small></span>`; }).join("")}</div>`;
     return `<div class="plotwrap">${fr.html(dots + line)}</div>${per}
-      <p class="rbox">${rb(T.corrLabel)} <b>r = ${Number.isFinite(r) ? r.toFixed(2) : "—"}</b>${word ? " （" + rb(word) + "）" : ""} ・ ${rb(fill(T.nDays, { n: pts.length }))}</p>
+      <p class="rbox">${rb(T.corrLabel)} <b>r = ${Number.isFinite(r) ? r.toFixed(2) : "—"}</b>${word ? " — " + rb(word) : ""} · ${rb(fill(T.nDays, { n: pts.length }))}</p>
       <p class="note">${rb(T.scatterTip)}</p>`;
   }
   function lineView(cfg, days) {
@@ -410,7 +410,7 @@ window.LAB = (function () {
       chart = `<div class="sqlchart"><label class="note">${rb(T.sqlChartCol)} ${`<select id="sqlcol">${nums.map(i => `<option value="${esc(cols[i])}" ${i === mi ? "selected" : ""}>${esc(cols[i])}</option>`).join("")}</select>`}</label>
         <div class="chart2">${rows.map((r, k) => { const v = vals[k], left = (Math.min(v, 0) - lo) / span * 100, w = Math.abs(v) / span * 100; return `<div class="br sq"><span class="bk b1">${lab(r)}</span><span class="track"><i style="left:${left}%;width:${Math.max(w, 0.5)}%;background:${COLORS[0]}"></i><b style="left:${zero}%"></b></span><span class="bv ${v < 0 ? "neg" : ""}">${cell(r[mi])}</span><span></span></div>`; }).join("")}</div></div>`;
     } else if (rows.length > 60) chart = `<p class="note">${rb(T.sqlNoChart)}</p>`;
-    return `<p class="note">${rb(fill(T.sqlRows, { n: total }))}${total > 200 ? " ・ " + rb(fill(T.sqlFirst, { n: 200 })) : ""}</p>${chart}${table}
+    return `<p class="note">${rb(fill(T.sqlRows, { n: total }))}${total > 200 ? " · " + rb(fill(T.sqlFirst, { n: 200 })) : ""}</p>${chart}${table}
       <p class="row" style="margin-top:8px"><button class="pbtn small" id="sqlcsv">⬇ ${rb(T.sqlSave)}</button></p>`;
   }
   function sqlHTML(mineN) {
@@ -502,7 +502,7 @@ window.LAB = (function () {
     const view = !nUsed ? `<p class="note">${rb(T.noData)}</p>` : cfg.mode === "bar" ? barView(cfg, data) : cfg.mode === "dist" ? distView(cfg, data) : cfg.mode === "table" ? tableView(cfg, data) : cfg.mode === "scatter" ? scatterView(cfg, days) : lineView(cfg, days);
     const file = cfg.src === "mine" ? ctx.myFile : "kitchencar_past_365days.csv";
     const narrowed = f.loc.length < 3 || !f.wk || !f.we || f.w.length < 3 || f.ev.length < 2;
-    return `<div class="srcrow"><label><span>${rb(T.srcLabel)}</span>${sel("lsrc", cfg.src, [["past", P(T.src_past)]].concat(mineN ? [["mine", P(T.src_mine)]] : []))}</label><span class="note">${rb(fill(T.srcCount, { n: days.length }))}${!mineN ? " ・ " + rb(T.srcMineNone) : ""}</span></div>
+    return `<div class="srcrow"><label><span>${rb(T.srcLabel)}</span>${sel("lsrc", cfg.src, [["past", P(T.src_past)]].concat(mineN ? [["mine", P(T.src_mine)]] : []))}</label><span class="note">${rb(fill(T.srcCount, { n: days.length }))}${!mineN ? " · " + rb(T.srcMineNone) : ""}</span></div>
       ${tabs}
       <div class="ctl">${ctl}</div>
       <details class="filt" ${narrowed ? "open" : ""}><summary>🔎 ${rb(T.filter)} <small class="${narrowed ? "on" : ""}">${rb(fill(T.filtCount, { n: nUsed, all: days.length }))}</small></summary>${chips}</details>
