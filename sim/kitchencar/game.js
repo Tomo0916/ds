@@ -56,21 +56,23 @@
     return { code, name, day: 0, cash: K.START_CASH, rep: 1, phase: "plan", log: [], up: {}, badges: [], draft: { loc: "office", prices: K.ITEMS.slice(0, K.BASE).map(i => i.ref), prep: [40, 30, 30], memo: "" } };
   }
   function save(now) { if (!S) return; store.set(meKey(S.code, S.name), S); if (now) pushNow(); else push(); }
-  /* Sign in (or create) with world + name + passcode. Falls back to this browser only when the server cannot be reached. */
-  async function enter(w, name, pin) {
-    let res = null;
-    if (!NET.off) { try { res = await NET.rpc("kc_enter", { p_world: w, p_name: name, p_pin: pin }); } catch (e) { res = null; } }
+  /* Sign in (or create) with a class code or world code + name + passcode. The server turns a class code into the class's world.
+   * Falls back to this browser only when the server cannot be reached (a class code then uses the world remembered for it). */
+  async function enter(code, name, pin) {
+    let res = null, w = code, cls = null;
+    if (!NET.off) { try { res = await NET.rpc("kc_enter", { p_world: code, p_name: name, p_pin: pin }); } catch (e) { res = null; } }
     if (res && res.ok === false) return res;
-    if (res && res.name) name = res.name;
+    if (res) { if (res.name) name = res.name; if (res.world) w = cleanCode(res.world) || code; cls = res.class || null; }
+    else if (ME && ME.code === code && ME.world) { w = ME.world; cls = ME.cls || null; }
     let local = store.get(meKey(w, name));
     const old = store.get(SAVE + w);                       // saves from before names existed
     if (!valid(local) && valid(old)) { local = old; store.del(SAVE + w); }
     const srv = res && valid(res.save) ? res.save : null;
     const s = srv && valid(local) ? (local.log.length > srv.log.length ? local : srv) : srv || (valid(local) ? local : null);
-    ME = { world: w, name, pin }; store.set(MEK, ME);
+    ME = { world: w, code, cls, name, pin }; store.set(MEK, ME);
     world = K.makeWorld(w, "game");
     S = s || fresh(w, name); S.code = w; S.name = name; if (S.draft.memo === undefined) S.draft.memo = "";
-    S.up = S.up || {}; S.badges = S.badges || [];
+    S.up = S.up || {}; S.badges = S.badges || []; S.sets = Array.isArray(S.sets) ? S.sets : [];
     if (S.phase === "end" && S.day < K.DAYS) S.phase = "plan";   // the month became longer: keep playing
     const iceDraft = S.draft.prices.length > K.BASE ? [S.draft.prices[K.BASE], S.draft.prep[K.BASE]] : [K.ITEMS[K.BASE].ref, 20];
     S.draft.prices = S.draft.prices.slice(0, K.BASE); S.draft.prep = S.draft.prep.slice(0, K.BASE);
@@ -115,6 +117,7 @@
 
   /* ---------- shop, badges, customer voices ---------- */
   const nItems = () => (S.up && S.up.ice ? 4 : K.BASE);
+  const qtyText = q => q.slice(0, nItems()).map((v, j) => K.ITEMS[j].emoji + v).join(" ");
   const theme = () => K.themeOf(S && S.code);
   const BADGES = [["first", "🚚"], ["allLocs", "🗺"], ["rainProfit", "☔"], ["forecastMiss", "🌀"], ["event", "🎪"], ["big50k", "💰"], ["comeback", "🔥"], ["noSoldout3", "📦"], ["lowWaste", "♻"], ["hypo5", "📝"], ["hypo20", "📚"], ["lab", "📊"], ["hints3", "💡"], ["sql", "🗃"], ["invest", "🛒"], ["ice", "🍦"], ["cash100k", "🥉"], ["cash500k", "🥈"], ["cash1m", "🥇"]];
   const labUsed = () => { try { return localStorage.getItem("ds-kc-labused") === "1"; } catch (e) { return false; } };
@@ -203,11 +206,12 @@
 
   /* ---------- title ---------- */
   function renderTitle() {
-    const w0 = (ME && ME.world) || "DS2026";
-    const mine = ME && store.get(meKey(w0, ME.name));
+    const urlCls = cleanCode(new URLSearchParams(location.search).get("class"));
+    const w0 = urlCls || (ME && (ME.code || ME.world)) || "DS2026";
+    const mine = ME && store.get(meKey(ME.world, ME.name));
     const canCont = valid(mine) && mine.log.length > 0;
     const form = ME ? `
-        <p class="me">👤 <b>${esc(ME.name)}</b> ${rb(T.meSuffix)}</p>
+        <p class="me">👤 <b>${esc(ME.name)}</b> ${rb(T.meSuffix)}${ME.cls ? `<br>🏫 ${rb(fill(T.inClass, { c: esc(ME.cls.name) }))}` : ""}</p>
         <label class="fld"><span>${rb(T.worldCode)}</span><input type="text" id="code" value="${esc(w0)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
         <div class="themes"><span>${rb(T.themeTitle)}</span>${["HEAT", "RAIN", "FES", "COLD"].map(p => `<button type="button" class="pbtn small" data-theme="${p}-1">${rb(T.th[K.themeOf(p + "-1")])}</button>`).join("")}</div>
         <p class="note">${rb(T.worldHelp)} ${rb(T.themeNote)}</p>
@@ -249,7 +253,7 @@
       btn.disabled = false; btn.innerHTML = label;
       if (!r.ok) {
         return err(r.error === "pin_wrong" ? fill(T.passWrong, { n: r.left }) : r.error === "pin_locked" ? fill(T.passLocked, { n: r.minutes }) :
-          r.error === "bad_name" ? T.badName : r.error === "bad_pin" ? T.badPass : r.error === "bad_world" ? T.badWorld : T.netErr);
+          r.error === "bad_name" ? T.badName : r.error === "bad_pin" ? T.badPass : r.error === "bad_world" ? T.badWorld : r.error === "class_closed" ? T.classClosed : T.netErr);
       }
       SND.open(); render(); window.scrollTo(0, 0);
     };
@@ -299,9 +303,20 @@
             <div class="nm">${rb(T.item[it.id])}<small>${rb(fill(T.unitCost, { y: yen(it.cost) }))}</small></div>
             <div class="ctrls">
               <div class="ctrl">${rb(T.price)}<div class="spin"><button type="button" data-pd="${j}" aria-label="−">◀</button><output id="pr${j}">${yen(dr.prices[j])}</output><button type="button" data-pu="${j}" aria-label="+">▶</button></div></div>
-              <div class="ctrl">${rb(T.prep)}<div class="spin"><button type="button" data-qd="${j}" aria-label="−10">−</button><input type="number" inputmode="numeric" min="0" max="${K.MAXPREP}" value="${dr.prep[j]}" data-q="${j}" aria-label="${esc(AI.plain(T.prep))}"><button type="button" data-qu="${j}" aria-label="+10">＋</button></div></div>
+              <div class="ctrl">${rb(T.prep)}<div class="spin"><button type="button" data-qd="${j}" aria-label="−5">−</button><input type="number" inputmode="numeric" min="0" max="${K.MAXPREP}" value="${dr.prep[j]}" data-q="${j}" aria-label="${esc(AI.plain(T.prep))}"><button type="button" data-qu="${j}" aria-label="+5">＋</button></div>
+                <input type="range" class="qr" min="0" max="${K.MAXPREP}" step="5" value="${dr.prep[j]}" data-qr="${j}" aria-label="${esc(AI.plain(T.prep))}"></div>
             </div>
           </div>`).join("")}</div>
+        <p class="note">${rb(T.prepHint)}</p>
+        <div class="bulk"><span>${rb(T.prepBulk)}</span>${[0.5, 0.8, 1.2, 1.5].map(f => `<button type="button" class="pbtn small" data-scale="${f}">×${f}</button>`).join("")}<button type="button" class="pbtn small" id="fitCap">${rb(T.fitCap)}</button></div>
+        <div class="sets">
+          <h3>📋 ${rb(T.setsTitle)}</h3>
+          <p class="note">${rb(T.setsNote)}</p>
+          <div class="chips" id="setChips"></div>
+          <div class="setrow"><input type="text" id="setName" maxlength="12" placeholder="${esc(AI.plain(T.setNamePh))}" aria-label="${esc(AI.plain(T.setNamePh))}"><button type="button" class="pbtn small" id="setSave">💾 ${rb(T.setSave)}</button></div>
+          ${S.log.length ? `<label class="fld fromday"><span>${rb(T.fromDay)}</span><select id="fromDay"><option value="">${esc(AI.plain(T.fromDayPick))}</option>${S.log.map(({ dec, res }, i) => `<option value="${i}">${esc(AI.plain(fill(T.fromDayOpt, { d: i + 1, loc: T.loc[dec.loc], w: K.WEATHER[world[i].weather], y: yen(res.profit) })))} — ${qtyText(dec.prep)}</option>`).reverse().join("")}</select></label>` : ""}
+          <p class="setmsg" id="setMsg" role="status"></p>
+        </div>
       </div>
       <div class="win">
         <h2>${rb(T.memo)}</h2>
@@ -333,10 +348,53 @@
     };
     app.querySelectorAll("[data-pd]").forEach(b => b.onclick = () => movePrice(+b.dataset.pd, -1));
     app.querySelectorAll("[data-pu]").forEach(b => b.onclick = () => movePrice(+b.dataset.pu, 1));
-    const setQ = (j, v) => { v = Math.max(0, Math.min(K.MAXPREP, Math.round(+v || 0))); S.draft.prep[j] = v; app.querySelector(`[data-q="${j}"]`).value = v; sync(); };
+    const n = nItems();
+    const showQ = j => { const v = S.draft.prep[j]; app.querySelector(`[data-q="${j}"]`).value = v; app.querySelector(`[data-qr="${j}"]`).value = v; };
+    const setQ = (j, v, quiet) => { v = Math.max(0, Math.min(K.MAXPREP, Math.round(+v || 0))); S.draft.prep[j] = v; showQ(j); if (!quiet) sync(); };
+    const setAll = (q, quiet) => { for (let j = 0; j < n; j++) if (q[j] != null) setQ(j, q[j], true); if (!quiet) sync(); };
+    const r5 = v => Math.round(v / 5) * 5;
     app.querySelectorAll("[data-q]").forEach(el => el.addEventListener("change", () => setQ(+el.dataset.q, el.value)));
-    app.querySelectorAll("[data-qd]").forEach(b => b.onclick = () => { SND.click(); setQ(+b.dataset.qd, S.draft.prep[+b.dataset.qd] - 10); });
-    app.querySelectorAll("[data-qu]").forEach(b => b.onclick = () => { SND.click(); setQ(+b.dataset.qu, S.draft.prep[+b.dataset.qu] + 10); });
+    app.querySelectorAll("[data-qr]").forEach(el => el.addEventListener("input", () => setQ(+el.dataset.qr, el.value)));
+    /* − / ＋ move by 5; holding the button repeats, faster and faster */
+    const hold = (b, k) => {
+      let t = null, n0 = 0;
+      const step = () => { const j = +b.dataset[k === -1 ? "qd" : "qu"]; setQ(j, S.draft.prep[j] + 5 * k); };
+      const stop = () => { clearTimeout(t); t = null; };
+      b.addEventListener("pointerdown", e => { e.preventDefault(); SND.click(); step(); n0 = 0; const go = () => { n0++; step(); t = setTimeout(go, n0 < 5 ? 140 : n0 < 15 ? 70 : 35); }; t = setTimeout(go, 400); });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
+      b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); SND.click(); step(); } });
+    };
+    app.querySelectorAll("[data-qd]").forEach(b => hold(b, -1));
+    app.querySelectorAll("[data-qu]").forEach(b => hold(b, 1));
+    app.querySelectorAll("[data-scale]").forEach(b => b.onclick = () => { SND.click(); setAll(S.draft.prep.map(q => r5(q * +b.dataset.scale))); });
+    document.getElementById("fitCap").onclick = () => {
+      SND.click(); const cap = K.capOf(S.up), units = S.draft.prep.reduce((a, b) => a + b, 0);
+      if (units <= cap || !units) return;
+      const f = cap / units, q = S.draft.prep.map(v => Math.floor(v * f / 5) * 5);
+      setAll(q);
+    };
+    /* named sets of quantities (kept in the save, so they follow the player to another PC) */
+    const smsg = (k, v) => { const el = document.getElementById("setMsg"); el.innerHTML = k ? rb(fill(T[k], v || {})) : ""; };
+    const drawSets = () => {
+      document.getElementById("setChips").innerHTML = S.sets.length ? S.sets.map((x, i) => `<span class="chip"><button type="button" class="pbtn small" data-set="${i}"><b>${esc(x.n)}</b> <small>${qtyText(x.q)}</small></button><button type="button" class="pbtn small del" data-setdel="${i}" aria-label="${esc(AI.plain(T.setDel))}: ${esc(x.n)}" title="${esc(AI.plain(T.setDel))}">×</button></span>`).join("") : `<p class="note">${rb(T.setsEmpty)}</p>`;
+      app.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const x = S.sets[+b.dataset.set]; SND.click(); setAll(x.q); smsg("setApplied", { n: esc(x.n) }); });
+      app.querySelectorAll("[data-setdel]").forEach(b => b.onclick = () => {
+        if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "?"; b.classList.add("warn"); return; }
+        S.sets.splice(+b.dataset.setdel, 1); save(); drawSets(); smsg("");
+      });
+    };
+    document.getElementById("setSave").onclick = () => {
+      const inp = document.getElementById("setName");
+      const name = inp.value.trim().replace(/\s+/g, " ").slice(0, 12) || [K.LOCS.find(l => l.id === S.draft.loc).emoji, K.WEATHER[d.fw]].join("");
+      const q = S.draft.prep.slice(0, n), i = S.sets.findIndex(x => x.n === name);
+      if (i >= 0) S.sets[i].q = q;
+      else { if (S.sets.length >= 8) return smsg("setsFull"); S.sets.push({ n: name, q }); }
+      inp.value = ""; SND.click(); save(); drawSets(); smsg("setSaved", { n: esc(name) });
+    };
+    document.getElementById("setName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); document.getElementById("setSave").click(); } });
+    const fd = document.getElementById("fromDay");
+    if (fd) fd.onchange = () => { if (fd.value === "") return; const x = S.log[+fd.value]; SND.click(); setAll(x.dec.prep); smsg("setApplied", { n: esc(AI.plain(fill(T.fromDayShort, { d: +fd.value + 1 }))) }); fd.value = ""; };
+    drawSets();
     document.getElementById("memo").addEventListener("input", e => { S.draft.memo = e.target.value; save(); });
     document.getElementById("open").onclick = () => {
       const dec = { loc: S.draft.loc, prices: S.draft.prices.slice(), prep: S.draft.prep.slice(), memo: (S.draft.memo || "").trim() };

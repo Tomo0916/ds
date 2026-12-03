@@ -16,8 +16,8 @@
       "Gunakan keuntunganmu untuk mengembangkan warung (kulkas, papan nama, menu baru). Kulkas membatasi jumlah yang bisa kamu siapkan.",
       "Analisis data sebelumnya (satu tahun, CSV), buat hipotesis, lalu buka warungmu."
     ],
-    "worldCode": "Kode dunia",
-    "worldHelp": "Masukkan kode dari guru supaya semua orang bermain dengan cuaca dan acara yang sama. Kode yang berbeda memberi 30 hari yang berbeda.",
+    "worldCode": "Kode kelas",
+    "worldHelp": "Masukkan kode kelas dari gurumu. Semua di kelas memainkan 30 hari yang sama, dengan cuaca dan acara yang sama. Untuk bermain sendiri, kamu juga boleh memasukkan kode dunia apa saja (kode lain berarti 30 hari yang berbeda).",
     "start": "Mulai",
     "cont": "Lanjutkan ({c}, hari ke-{d})",
     "world": "Dunia",
@@ -540,6 +540,25 @@
       "rent": "biaya lokasi",
       "reputation": "reputasi (0.7–1.15)",
       "profit": "keuntungan (penjualan − biaya bahan − biaya lokasi)"
-    }
+    },
+    "classClosed": "Kelas ini sedang tidak menerima pemain baru. Tanyakan kepada gurumu.",
+    "inClass": "Kelas: {c}",
+    "prepHint": "Geser slider untuk perubahan besar, dan pakai − / ＋ untuk mengubah 5 sekaligus (tahan untuk mengulang).",
+    "prepBulk": "Semua menu:",
+    "fitCap": "Sesuaikan kulkas",
+    "setsTitle": "Set jumlah",
+    "setsNote": "Simpan jumlah yang sering kamu pakai dengan sebuah nama. Tekan namanya untuk memakai semua jumlah itu sekaligus. Set ikut tersimpan bersama data permainanmu.",
+    "setNamePh": "Nama (mis. taman saat hujan)",
+    "setSave": "Simpan jumlah sekarang",
+    "setsEmpty": "Belum ada set yang disimpan.",
+    "setDel": "Hapus",
+    "setsFull": "Maksimal 8 set. Hapus salah satu dulu.",
+    "setSaved": "“{n}” sudah disimpan.",
+    "setApplied": "Jumlah dari “{n}” sudah dipakai.",
+    "fromDay": "Jumlah sama seperti hari sebelumnya",
+    "fromDayPick": "Pilih hari…",
+    "fromDayOpt": "Hari {d} · {loc} · {w} · untung {y}",
+    "fromDayShort": "Hari {d}",
+    "teacherLink": "Halaman guru"
   }
 }

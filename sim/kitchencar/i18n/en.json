@@ -16,8 +16,8 @@
       "Use your profit to grow the shop (fridge, sign, new menu). The fridge limits how much you can prepare.",
       "Analyse the past data (one year, CSV), make a hypothesis, then open your shop."
     ],
-    "worldCode": "World code",
-    "worldHelp": "Enter the code from your teacher so everyone plays with the same weather and events. A different code gives a different 30 days.",
+    "worldCode": "Class code",
+    "worldHelp": "Enter the class code from your teacher. Everyone in the class plays the same 30 days, with the same weather and events. To play on your own, you can type any world code instead (a different code gives 30 different days).",
     "start": "Start",
     "cont": "Continue ({c}, day {d})",
     "world": "World",
@@ -540,6 +540,25 @@
       "rent": "location fee",
       "reputation": "reputation (0.7–1.15)",
       "profit": "profit (sales − food cost − fee)"
-    }
+    },
+    "classClosed": "This class is not taking new players right now. Please ask your teacher.",
+    "inClass": "Class: {c}",
+    "prepHint": "Use the slider for big changes and − / ＋ to move by 5 (hold to repeat).",
+    "prepBulk": "All items:",
+    "fitCap": "Fit the fridge",
+    "setsTitle": "Quantity sets",
+    "setsNote": "Save quantities you use often under a name. Press a name to load all its quantities at once. Sets are kept with your save.",
+    "setNamePh": "Name (e.g. rainy park)",
+    "setSave": "Save current quantities",
+    "setsEmpty": "No sets saved yet.",
+    "setDel": "Delete",
+    "setsFull": "You can save up to 8 sets. Please delete one first.",
+    "setSaved": "Saved “{n}”.",
+    "setApplied": "Loaded the quantities of “{n}”.",
+    "fromDay": "Same quantities as an earlier day",
+    "fromDayPick": "Choose a day…",
+    "fromDayOpt": "Day {d} · {loc} · {w} · profit {y}",
+    "fromDayShort": "Day {d}",
+    "teacherLink": "Teacher page"
   }
 }

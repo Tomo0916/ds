@@ -16,8 +16,8 @@
       "Utilise tes bénéfices pour développer le stand (frigo, enseigne, nouveau menu). Le frigo limite ce que tu peux préparer.",
       "Analyse les données passées (un an, CSV), fais une hypothèse, puis ouvre ton stand."
     ],
-    "worldCode": "Code du monde",
-    "worldHelp": "Entre le code donné par ton professeur pour que tout le monde joue avec la même météo et les mêmes événements. Un autre code donne 30 jours différents.",
+    "worldCode": "Code de classe",
+    "worldHelp": "Entre le code de classe donné par ton professeur. Toute la classe joue les mêmes 30 jours, avec la même météo et les mêmes événements. Pour jouer seul, tu peux aussi entrer n'importe quel code de monde (un autre code donne 30 jours différents).",
     "start": "Commencer",
     "cont": "Continuer ({c}, jour {d})",
     "world": "Monde",
@@ -540,6 +540,25 @@
       "rent": "tarif de l'emplacement",
       "reputation": "réputation (0.7–1.15)",
       "profit": "bénéfice (ventes − ingrédients − tarif)"
-    }
+    },
+    "classClosed": "Cette classe n'accepte pas de nouveaux joueurs pour le moment. Demande à ton professeur.",
+    "inClass": "Classe : {c}",
+    "prepHint": "Utilise le curseur pour les grands changements, et − / ＋ pour avancer de 5 (maintiens appuyé pour répéter).",
+    "prepBulk": "Tous les produits :",
+    "fitCap": "Ajuster au frigo",
+    "setsTitle": "Quantités enregistrées",
+    "setsNote": "Donne un nom aux quantités que tu utilises souvent. Appuie sur un nom pour retrouver toutes ses quantités d'un coup. Elles restent dans ta sauvegarde.",
+    "setNamePh": "Nom (ex. : parc sous la pluie)",
+    "setSave": "Enregistrer les quantités",
+    "setsEmpty": "Rien d'enregistré pour l'instant.",
+    "setDel": "Supprimer",
+    "setsFull": "Tu peux enregistrer 8 ensembles au maximum. Supprimes-en un d'abord.",
+    "setSaved": "« {n} » est enregistré.",
+    "setApplied": "Quantités de « {n} » appliquées.",
+    "fromDay": "Mêmes quantités qu'un jour précédent",
+    "fromDayPick": "Choisir un jour…",
+    "fromDayOpt": "Jour {d} · {loc} · {w} · bénéfice {y}",
+    "fromDayShort": "Jour {d}",
+    "teacherLink": "Page enseignant"
   }
 }

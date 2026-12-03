@@ -16,8 +16,8 @@
       "Dùng tiền lời để phát triển quán (tủ lạnh, biển hiệu, món mới). Tủ lạnh giới hạn số lượng bạn có thể chuẩn bị.",
       "Hãy phân tích dữ liệu trước đây (một năm, CSV), đặt giả thuyết, rồi mới mở quán."
     ],
-    "worldCode": "Mã thế giới",
-    "worldHelp": "Nhập mã giáo viên đưa để mọi người chơi với cùng thời tiết và sự kiện. Mã khác sẽ cho 30 ngày khác.",
+    "worldCode": "Mã lớp",
+    "worldHelp": "Nhập mã lớp do giáo viên đưa. Cả lớp chơi cùng 30 ngày, với cùng thời tiết và sự kiện. Khi chơi một mình, bạn cũng có thể nhập bất kỳ mã thế giới nào (mã khác cho 30 ngày khác).",
     "start": "Bắt đầu",
     "cont": "Tiếp tục ({c}, ngày {d})",
     "world": "Thế giới",
@@ -540,6 +540,25 @@
       "rent": "phí địa điểm",
       "reputation": "uy tín (0.7–1.15)",
       "profit": "lợi nhuận (doanh thu − tiền nguyên liệu − phí)"
-    }
+    },
+    "classClosed": "Lớp này hiện không nhận người chơi mới. Hãy hỏi giáo viên.",
+    "inClass": "Lớp: {c}",
+    "prepHint": "Kéo thanh trượt để thay đổi nhiều, bấm − / ＋ để đổi 5 phần mỗi lần (giữ để lặp lại).",
+    "prepBulk": "Tất cả món:",
+    "fitCap": "Vừa tủ lạnh",
+    "setsTitle": "Bộ số lượng",
+    "setsNote": "Đặt tên cho các số lượng hay dùng để lưu lại. Bấm vào tên để dùng lại tất cả số lượng đó cùng lúc. Các bộ được lưu cùng dữ liệu chơi.",
+    "setNamePh": "Tên (vd: công viên ngày mưa)",
+    "setSave": "Lưu số lượng hiện tại",
+    "setsEmpty": "Chưa có bộ nào.",
+    "setDel": "Xóa",
+    "setsFull": "Chỉ lưu được tối đa 8 bộ. Hãy xóa bớt một bộ.",
+    "setSaved": "Đã lưu “{n}”.",
+    "setApplied": "Đã dùng số lượng của “{n}”.",
+    "fromDay": "Số lượng giống một ngày trước",
+    "fromDayPick": "Chọn ngày…",
+    "fromDayOpt": "Ngày {d} · {loc} · {w} · lợi nhuận {y}",
+    "fromDayShort": "Ngày {d}",
+    "teacherLink": "Trang giáo viên"
   }
 }

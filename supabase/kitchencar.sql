@@ -7,6 +7,10 @@
 --  * パスコードを5回まちがえると、その名前は10分ロックされます。
 --  * テーブルには直接アクセスできず、下の関数（kc_enter / kc_save / kc_ranking）だけが使えます。
 --
+-- クラス（下のほう）: 先生は SQL練習サイトと同じアカウント（public.teachers に載っているメール）で
+--  先生用ページ sim/kitchencar/teacher.html に入り、クラスを作ります。生徒はクラスコードを入れて参加します。
+--  クラスコードを入れると、そのクラスのワールドで遊びます（ワールドコードを直接入れて遊ぶこともできます）。
+--
 -- 先生向けメモ（SQL Editor で実行）:
 --  ・あるワールドの全員を見る:  select name, day, cash, updated_at from public.kc_players where world = 'DS2026' order by cash desc;
 --  ・パスコードを忘れた生徒を消す（その生徒は同じ名前で新しく始められます）:
@@ -30,6 +34,28 @@ create table if not exists public.kc_players (
 create unique index if not exists kc_players_world_name on public.kc_players (world, lower(name));
 alter table public.kc_players enable row level security;           -- no policies: no direct access at all
 revoke all on public.kc_players from public, anon, authenticated;
+
+-- ---------- classes (the teacher makes them on teacher.html) ----------
+create table if not exists public.kc_classes (
+  id         uuid primary key default gen_random_uuid(),
+  code       text not null unique check (code ~ '^[A-Z2-9]{6}$'),
+  name       text not null check (char_length(btrim(name)) between 1 and 80),
+  teacher_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  world      text not null check (world ~ '^[A-Z0-9-]{1,16}$'),
+  open       boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index if not exists kc_classes_teacher on public.kc_classes (teacher_id);
+alter table public.kc_classes enable row level security;
+drop policy if exists kc_classes_select on public.kc_classes;
+drop policy if exists kc_classes_update on public.kc_classes;
+drop policy if exists kc_classes_delete on public.kc_classes;
+create policy kc_classes_select on public.kc_classes for select to authenticated using (teacher_id = auth.uid() and public.is_teacher());
+create policy kc_classes_update on public.kc_classes for update to authenticated using (teacher_id = auth.uid() and public.is_teacher()) with check (teacher_id = auth.uid());
+create policy kc_classes_delete on public.kc_classes for delete to authenticated using (teacher_id = auth.uid() and public.is_teacher());
+revoke all on public.kc_classes from public, anon, authenticated;
+grant select, delete on public.kc_classes to authenticated;
+grant update (name, open) on public.kc_classes to authenticated;   -- the world of a class never changes (students' days depend on it)
 
 /* Check name + passcode. Creates the player when p_create and the name is free.
  * Returns {"ok":true,"id":…,"new":bool} or {"ok":false,"error":"bad_world"|"bad_name"|"bad_pin"|"not_found"|"pin_wrong"|"pin_locked", "left":n, "minutes":n} */
@@ -63,14 +89,22 @@ begin
 end $$;
 revoke all on function public.kc_auth(text, text, text, boolean) from public, anon, authenticated;   -- only for the functions below
 
-/* Start or resume: returns the auth result plus the saved game (null for a new player). */
+/* Start or resume. p_world is a class code (made on the teacher page) or a world code.
+ * Returns the auth result plus the world actually played, the class ({code, name} or null) and the saved game (null for a new player). */
 create or replace function public.kc_enter(p_world text, p_name text, p_pin text)
 returns jsonb language plpgsql security definer set search_path = public, extensions as $$
-declare a jsonb;
+declare a jsonb; c public.kc_classes; w text := upper(btrim(coalesce(p_world, ''))); cls jsonb := null;
 begin
-  a := public.kc_auth(p_world, p_name, p_pin, true);
+  select * into c from public.kc_classes where code = w;
+  if found then
+    if not c.open and not exists (select 1 from public.kc_players p where p.world = c.world and lower(p.name) = lower(btrim(coalesce(p_name, '')))) then
+      return jsonb_build_object('ok', false, 'error', 'class_closed');
+    end if;
+    w := c.world; cls := jsonb_build_object('code', c.code, 'name', c.name);
+  end if;
+  a := public.kc_auth(w, p_name, p_pin, true);
   if not (a->>'ok')::boolean then return a; end if;
-  return a || jsonb_build_object('save', (select save from public.kc_players where id = (a->>'id')::uuid));
+  return a || jsonb_build_object('world', w, 'class', cls, 'save', (select save from public.kc_players where id = (a->>'id')::uuid));
 end $$;
 
 /* Save the whole game (the client sends its save object; cash and day are copied out for the ranking). */
@@ -104,3 +138,95 @@ revoke all on function public.kc_ranking(text) from public;
 grant execute on function public.kc_enter(text, text, text) to anon, authenticated;
 grant execute on function public.kc_save(text, text, text, jsonb) to anon, authenticated;
 grant execute on function public.kc_ranking(text) to anon, authenticated;
+
+-- =====================================================================
+-- 先生用（teacher.html）: SQL練習サイトの先生アカウントでログインして使います（public.is_teacher() は schema.sql のもの）。
+--  ・クラスを消しても、生徒のセーブは消えません（同じワールドで新しいクラスを作れば、また一覧に出ます）。
+--  ・同じワールドを2つのクラスで使うと、両方に同じ生徒が出ます（ランキングも共通）。
+-- =====================================================================
+
+create or replace function public.kc_is_teacher_of(p_class uuid) returns boolean
+  language sql stable security definer set search_path = public as
+$$ select public.is_teacher() and exists (select 1 from public.kc_classes c where c.id = p_class and c.teacher_id = auth.uid()) $$;
+
+/* New class: the server picks an easy-to-read code. The world is p_world (an existing world code, e.g. to keep students who
+ * already play there) or, when empty, the code itself, with a theme prefix (HEAT / RAIN / FES / COLD) when p_theme says so. */
+create or replace function public.kc_create_class(p_name text, p_world text default null, p_theme text default null)
+returns public.kc_classes language plpgsql security definer set search_path = public as $$
+declare
+  alphabet constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  new_code text; w text := upper(btrim(coalesce(p_world, ''))); th text := upper(btrim(coalesce(p_theme, ''))); c public.kc_classes;
+begin
+  if not public.is_teacher() then raise exception 'not_teacher' using errcode = '42501'; end if;
+  if char_length(btrim(coalesce(p_name, ''))) < 1 then raise exception 'bad_name' using errcode = '22023'; end if;
+  if w <> '' and w !~ '^[A-Z0-9-]{1,16}$' then raise exception 'bad_world' using errcode = '22023'; end if;
+  if th not in ('', 'HEAT', 'RAIN', 'FES', 'COLD') then raise exception 'bad_theme' using errcode = '22023'; end if;
+  loop
+    new_code := '';
+    for i in 1..6 loop new_code := new_code || substr(alphabet, 1 + floor(random() * length(alphabet))::int, 1); end loop;
+    exit when not exists (select 1 from public.kc_classes where code = new_code);
+  end loop;
+  if w = '' then w := case when th = '' then new_code else th || '-' || new_code end; end if;
+  insert into public.kc_classes (code, name, teacher_id, world) values (new_code, left(btrim(p_name), 80), auth.uid(), w) returning * into c;
+  return c;
+end $$;
+
+/* The teacher's classes with how many students play in each. */
+create or replace function public.kc_my_classes()
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_teacher() then raise exception 'not_teacher' using errcode = '42501'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'code', c.code, 'name', c.name, 'world', c.world, 'open', c.open, 'created', c.created_at,
+      'players', (select count(*) from public.kc_players p where p.world = c.world),
+      'active', (select count(*) from public.kc_players p where p.world = c.world and p.day > 0),
+      'last', (select max(p.updated_at) from public.kc_players p where p.world = c.world)) order by c.created_at desc)
+    from public.kc_classes c where c.teacher_id = auth.uid()), '[]'::jsonb);
+end $$;
+
+/* Every student of a class with the whole save (decisions, results, memos). The passcode hash is never returned. */
+create or replace function public.kc_class_players(p_class uuid)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare c public.kc_classes;
+begin
+  if not public.kc_is_teacher_of(p_class) then raise exception 'not_teacher' using errcode = '42501'; end if;
+  select * into c from public.kc_classes where id = p_class;
+  return jsonb_build_object('now', now(), 'players', coalesce((
+    select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'day', p.day, 'cash', p.cash, 'created', p.created_at, 'updated', p.updated_at,
+      'locked', coalesce(p.locked_until > now(), false), 'save', p.save) order by p.cash desc, p.updated_at asc)
+    from public.kc_players p where p.world = c.world), '[]'::jsonb));
+end $$;
+
+/* A new 4-digit passcode for a student who forgot it (progress is kept). */
+create or replace function public.kc_class_set_pin(p_class uuid, p_player uuid, p_pin text)
+returns boolean language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not public.kc_is_teacher_of(p_class) then raise exception 'not_teacher' using errcode = '42501'; end if;
+  if coalesce(p_pin, '') !~ '^[0-9]{4}$' then raise exception 'bad_pin' using errcode = '22023'; end if;
+  update public.kc_players p set pin_hash = crypt(p_pin, gen_salt('bf')), fails = 0, locked_until = null
+    where p.id = p_player and p.world = (select world from public.kc_classes where id = p_class);
+  if not found then raise exception 'not_found' using errcode = 'P0002'; end if;
+  return true;
+end $$;
+
+/* Remove a student (a test entry, a typo in the name). */
+create or replace function public.kc_class_remove(p_class uuid, p_player uuid)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if not public.kc_is_teacher_of(p_class) then raise exception 'not_teacher' using errcode = '42501'; end if;
+  delete from public.kc_players p where p.id = p_player and p.world = (select world from public.kc_classes where id = p_class);
+  if not found then raise exception 'not_found' using errcode = 'P0002'; end if;
+  return true;
+end $$;
+
+revoke all on function public.kc_is_teacher_of(uuid) from public, anon;
+revoke all on function public.kc_create_class(text, text, text) from public, anon;
+revoke all on function public.kc_my_classes() from public, anon;
+revoke all on function public.kc_class_players(uuid) from public, anon;
+revoke all on function public.kc_class_set_pin(uuid, uuid, text) from public, anon;
+revoke all on function public.kc_class_remove(uuid, uuid) from public, anon;
+grant execute on function public.kc_is_teacher_of(uuid) to authenticated;
+grant execute on function public.kc_create_class(text, text, text) to authenticated;
+grant execute on function public.kc_my_classes() to authenticated;
+grant execute on function public.kc_class_players(uuid) to authenticated;
+grant execute on function public.kc_class_set_pin(uuid, uuid, text) to authenticated;
+grant execute on function public.kc_class_remove(uuid, uuid) to authenticated;
