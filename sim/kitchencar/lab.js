@@ -5,9 +5,9 @@
  * Pure functions (prepare / groupStats / scatterData / pyCode) are checked against pandas in tools. */
 window.LAB = (function () {
   const K = window.KC;
-  const AXES = ["all", "location", "weekday", "weekend", "fweather", "weather", "ftemp", "temp", "month", "event", "price"];
+  const AXES = ["all", "location", "weekday", "weekend", "fweather", "fpop", "weather", "ftemp", "temp", "month", "event", "price"];
   const XS = ["temp", "ftemp", "price", "prep", "day"];
-  const METRICS = ["profit", "revenue", "sold", "soldout", "days"];
+  const METRICS = ["profit", "revenue", "sold", "soldout", "rain", "days"];
   const BANDS = [[-99, 9, "~9"], [10, 14, "10-14"], [15, 19, "15-19"], [20, 24, "20-24"], [25, 29, "25-29"], [30, 99, "30~"]];
   const band = t => BANDS.findIndex(b => t >= b[0] && t <= b[1]);
   const W3 = ["sun", "cloud", "rain"], LOC3 = ["office", "campus", "park"];
@@ -26,14 +26,14 @@ window.LAB = (function () {
   ];
 
   /* ---------- data ---------- */
-  // CSV columns: day, month, weekday, location, forecast_weather, forecast_temp, weather, temp, event, item, price, prepared, sold, sold_out, waste, revenue, food_cost, rent, reputation, memo
+  // CSV columns: day, month, weekday, location, forecast_weather, forecast_temp, weather, temp, event, item, price, prepared, sold, sold_out, waste, revenue, food_cost, rent, reputation, memo, forecast_pop
   function toDays(rows) {
     const by = new Map();
     rows.forEach(r => {
       let d = by.get(r[0]);
       if (!d) {
         const ev = String(r[8] || ""), at = ev.split("@");
-        d = { day: r[0], month: r[1], wd: K.WD.indexOf(r[2]), location: r[3], fw: r[4], ft: r[5], weather: r[6], temp: r[7], eventHere: !!ev && at[1] === r[3], revenue: 0, food: 0, rent: r[17], items: {} };
+        d = { day: r[0], month: r[1], wd: K.WD.indexOf(r[2]), location: r[3], fw: r[4], ft: r[5], pop: r[20], weather: r[6], temp: r[7], eventHere: !!ev && at[1] === r[3], revenue: 0, food: 0, rent: r[17], items: {} };
         by.set(r[0], d);
       }
       d.revenue += r[15]; d.food += r[16];
@@ -71,6 +71,7 @@ window.LAB = (function () {
       case "weekday": return [String(d.wd), d.wd];
       case "weekend": return d.wd >= 5 ? ["we", 1] : ["wk", 0];
       case "fweather": return [d.fw, W3.indexOf(d.fw)];
+      case "fpop": return [String(d.pop), d.pop];
       case "weather": return [d.weather, W3.indexOf(d.weather)];
       case "ftemp": return [String(band(d.ft)), band(d.ft)];
       case "temp": return [String(band(d.temp)), band(d.temp)];
@@ -82,6 +83,7 @@ window.LAB = (function () {
   }
   function yOf(cfg, d) {
     if (cfg.metric === "profit") return d.profit;
+    if (cfg.metric === "rain") return d.weather === "rain" ? 100 : 0;
     if (cfg.metric === "revenue") return d.revenue;
     const x = d.items[cfg.item];
     if (cfg.metric === "sold") return x.sold;
@@ -135,9 +137,9 @@ window.LAB = (function () {
   }
 
   /* ---------- pandas code ---------- */
-  const PYCOL = { location: "location", weekday: "weekday", weekend: "weekend", fweather: "forecast_weather", weather: "weather", ftemp: "forecast_temp_band", temp: "temp_band", month: "month", event: "event_here", price: "price" };
+  const PYCOL = { location: "location", weekday: "weekday", weekend: "weekend", fweather: "forecast_weather", fpop: "forecast_pop", weather: "weather", ftemp: "forecast_temp_band", temp: "temp_band", month: "month", event: "event_here", price: "price" };
   const PYX = { temp: "temp", ftemp: "forecast_temp", price: "price", prep: "prepared", day: "day" };
-  const PYY = { profit: "profit", revenue: "revenue", sold: "sold", soldout: "sold_out", days: "day" };
+  const PYY = { profit: "profit", revenue: "revenue", sold: "sold", soldout: "sold_out", rain: "rain_pct", days: "day" };
   function pyCode(cfg, T, file) {
     const c = k => "# " + ((T && T[k]) || k);
     const L = ["import pandas as pd", "", `df = pd.read_csv("${file || "kitchencar_past_365days.csv"}")`, 'df["event"] = df["event"].fillna("")'];
@@ -145,7 +147,7 @@ window.LAB = (function () {
     if (dayLevel) {
       L.push("", c("pyDay"), 'd = df.groupby("day", as_index=False).agg(',
         '    month=("month", "first"), weekday=("weekday", "first"), location=("location", "first"),',
-        '    forecast_weather=("forecast_weather", "first"), forecast_temp=("forecast_temp", "first"),',
+        '    forecast_weather=("forecast_weather", "first"), forecast_temp=("forecast_temp", "first"), forecast_pop=("forecast_pop", "first"),',
         '    weather=("weather", "first"), temp=("temp", "first"), event=("event", "first"),',
         '    revenue=("revenue", "sum"), food_cost=("food_cost", "sum"), rent=("rent", "first"))',
         'd["profit"] = d["revenue"] - d["food_cost"] - d["rent"]');
@@ -166,6 +168,7 @@ window.LAB = (function () {
     const gb = keys.length ? `d.groupby([${keys.join(", ")}], observed=True)["${y}"]` : `d["${y}"]`;
     L.push("");
     if (cfg.metric === "soldout") L.push(c("pySoldout"), 'd["sold_out"] = d["sold_out"] * 100');
+    if (cfg.metric === "rain") L.push(c("pyRain"), 'd["rain_pct"] = (d["weather"] == "rain") * 100');
     if (cfg.mode === "scatter") {
       L.push(`d.plot.scatter(x="${PYX[cfg.x]}", y="${y}")`, c("pyCorr"), `print("r =", round(d["${PYX[cfg.x]}"].corr(d["${y}"]), 2))`);
     } else if (cfg.mode === "line") {
@@ -184,9 +187,9 @@ window.LAB = (function () {
 
 
   /* ---------- SQL mode (sql.js = SQLite in the browser, same as the SQL practice site) ---------- */
-  const SQLCOLS = ["day", "month", "weekday", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "item", "price", "prepared", "sold", "sold_out", "waste", "revenue", "food_cost", "rent", "reputation"];
-  const SQLTYPES = { day: "INTEGER", month: "INTEGER", forecast_temp: "INTEGER", temp: "INTEGER", price: "INTEGER", prepared: "INTEGER", sold: "INTEGER", sold_out: "INTEGER", waste: "INTEGER", revenue: "INTEGER", food_cost: "INTEGER", rent: "INTEGER", reputation: "REAL" };
-  const DAYCOLS = ["day", "month", "weekday", "weekend", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "event_here", "revenue", "food_cost", "rent", "profit"];
+  const SQLCOLS = ["day", "month", "weekday", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "item", "price", "prepared", "sold", "sold_out", "waste", "revenue", "food_cost", "rent", "reputation", "forecast_pop"];
+  const SQLTYPES = { forecast_pop: "INTEGER", day: "INTEGER", month: "INTEGER", forecast_temp: "INTEGER", temp: "INTEGER", price: "INTEGER", prepared: "INTEGER", sold: "INTEGER", sold_out: "INTEGER", waste: "INTEGER", revenue: "INTEGER", food_cost: "INTEGER", rent: "INTEGER", reputation: "REAL" };
+  const DAYCOLS = ["day", "month", "weekday", "weekend", "location", "forecast_weather", "forecast_pop", "forecast_temp", "weather", "temp", "event", "event_here", "revenue", "food_cost", "rent", "profit"];
   const SQL_EXAMPLES = [
     "SELECT ROUND(AVG(profit)) AS avg_profit, COUNT(*) AS days\nFROM days;",
     "SELECT location, weekend, ROUND(AVG(profit)) AS avg_profit, COUNT(*) AS days\nFROM days\nGROUP BY location, weekend\nORDER BY location, weekend;",
@@ -197,7 +200,8 @@ window.LAB = (function () {
     "SELECT weekday, COUNT(*) AS days, ROUND(AVG(profit)) AS avg_profit,\n       MIN(profit) AS min_profit, MAX(profit) AS max_profit\nFROM days\nWHERE location = 'office'\nGROUP BY weekday\nORDER BY avg_profit DESC;",
     "SELECT location, ROUND(AVG(sold_out) * 100) AS soldout_pct, COUNT(*) AS days\nFROM sales\nWHERE item = 'crepe'\nGROUP BY location;",
     "SELECT forecast_weather, weather, COUNT(*) AS days, ROUND(AVG(profit)) AS avg_profit\nFROM days\nGROUP BY forecast_weather, weather\nORDER BY forecast_weather, weather;",
-    "SELECT day, weekday, location, weather, temp, profit\nFROM my_days\nORDER BY profit DESC\nLIMIT 5;"
+    "SELECT day, weekday, location, weather, temp, profit\nFROM my_days\nORDER BY profit DESC\nLIMIT 5;",
+    "SELECT forecast_pop, COUNT(*) AS days, ROUND(AVG(weather = 'rain') * 100) AS rain_pct\nFROM days\nGROUP BY forecast_pop\nORDER BY forecast_pop;"
   ];
   const SQL_KW = ["SELECT", "*", "FROM", "WHERE", "AND", "GROUP BY", "ORDER BY", "DESC", "HAVING", "AVG()", "SUM()", "COUNT(*)", "MIN()", "MAX()", "ROUND()", "AS", "LIMIT 10", "=", "'", ","];
   let SQLjs = null, DB = null, dbMine = -1, sqlRes = null, sqlBusy = false;
@@ -211,9 +215,9 @@ window.LAB = (function () {
     DB = new SQLjs.Database();
     const ddl = t => `CREATE TABLE ${t} (${SQLCOLS.map(c => c + " " + (SQLTYPES[c] || "TEXT")).join(", ")})`;
     DB.run(ddl("sales")); DB.run(ddl("my_sales"));
-    const ins = (t, rows) => { const st = DB.prepare(`INSERT INTO ${t} VALUES (${SQLCOLS.map(() => "?").join(", ")})`); DB.run("BEGIN"); rows.forEach(r => st.run(r.slice(0, SQLCOLS.length))); DB.run("COMMIT"); st.free(); };
+    const ins = (t, rows) => { const st = DB.prepare(`INSERT INTO ${t} VALUES (${SQLCOLS.map(() => "?").join(", ")})`); DB.run("BEGIN"); rows.forEach(r => st.run(r.slice(0, SQLCOLS.length - 1).concat([r[20] == null ? null : r[20]]))); DB.run("COMMIT"); st.free(); };
     ins("sales", pastRows); ins("my_sales", myRows);
-    const view = (v, t) => `CREATE VIEW ${v} AS SELECT day, month, weekday, CASE WHEN weekday IN ('Sat', 'Sun') THEN 1 ELSE 0 END AS weekend, location, forecast_weather, forecast_temp, weather, temp, event,
+    const view = (v, t) => `CREATE VIEW ${v} AS SELECT day, month, weekday, CASE WHEN weekday IN ('Sat', 'Sun') THEN 1 ELSE 0 END AS weekend, location, forecast_weather, MAX(forecast_pop) AS forecast_pop, forecast_temp, weather, temp, event,
       CASE WHEN event <> '' AND substr(event, instr(event, '@') + 1) = location THEN 1 ELSE 0 END AS event_here,
       SUM(revenue) AS revenue, SUM(food_cost) AS food_cost, MAX(rent) AS rent, SUM(revenue) - SUM(food_cost) - MAX(rent) AS profit FROM ${t} GROUP BY day`;
     DB.run(view("days", "sales")); DB.run(view("my_days", "my_sales"));
@@ -240,7 +244,7 @@ window.LAB = (function () {
 
   /* ---------- UI ---------- */
   const COLORS = ["#3cbcfc", "#f8b800", "#58d854", "#f878f8", "#fc7460", "#a4a4ff", "#bcbcbc", "#00a8a8", "#e45c10", "#8888ff", "#b8f818", "#ac7c00"];
-  const HKEY = "ds-kc-hints", CKEY = "ds-kc-lab2";
+  const HKEY = "ds-kc-hints", CKEY = "ds-kc-lab2", VKEY = "ds-kc-vizopen";
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -255,6 +259,7 @@ window.LAB = (function () {
       case "weekday": return rb(T.wdShort[+k]);
       case "weekend": return rb(k === "we" ? T.weekendV : T.weekdayV);
       case "fweather": case "weather": return K.WEATHER[k] + " " + rb(T.weather[k]);
+      case "fpop": return "☂ " + k + "%";
       case "ftemp": case "temp": return BANDS[+k][2] + "℃";
       case "month": return rb(fill(T.monthN, { m: k }));
       case "event": return rb(k === "yes" ? T.evYes : T.evNo);
@@ -268,7 +273,7 @@ window.LAB = (function () {
     if (v === undefined || !Number.isFinite(v)) return "—";
     if (cfg.metric === "profit" || cfg.metric === "revenue") return yen(Math.round(v));
     if (cfg.metric === "sold") return rb(fill(T.unitPcs, { v: (Math.round(v * 10) / 10).toFixed(1) }));
-    if (cfg.metric === "soldout") return Math.round(v) + "%";
+    if (cfg.metric === "soldout" || cfg.metric === "rain") return Math.round(v) + "%";
     return rb(fill(T.nDays, { n: v }));
   }
   function niceTicks(lo, hi, n) {
@@ -281,9 +286,26 @@ window.LAB = (function () {
   const shortNum = v => (Math.abs(v) >= 10000 ? Math.round(v / 1000) + "k" : String(Math.round(v * 10) / 10));
   const P = s => ctx.esc(AI.plain(s).replace(/\{([^{}|]+)\|[^{}]+\}/g, "$1"));
 
+  /* "what do you want to know? → which chart?" — one row per view of the lab, each opens that view */
+  const VIZ = [
+    ["v_bar", { mode: "bar", metric: "profit", a1: "location", a2: "none" }],
+    ["v_scatter", { mode: "scatter", metric: "sold", item: "lemonade", x: "temp", color: "none" }],
+    ["v_line", { mode: "line", metric: "profit", color: "none", ma: 7 }],
+    ["v_dist", { mode: "dist", metric: "profit", a1: "location", a2: "none" }],
+    ["v_table", { mode: "table", metric: "profit", a1: "location", a2: "weekend" }],
+    ["v_sql", { mode: "sql" }]
+  ];
+  function vizHTML() {
+    const { T, rb } = ctx, V = T.viz, open = store.get(VKEY) !== false;
+    return `<details class="viz" id="vizBox" ${open ? "open" : ""}><summary>📐 ${rb(V.title)}</summary>
+      <p class="note">${rb(V.lead)}</p>
+      <div class="vizrows">${VIZ.map(([k], i) => `<div class="vizrow"><div class="vq">${rb(V.rows[i].q)}</div><div class="vv">→ <b>${rb(T[k])}</b></div>
+        <div class="ve">${rb(V.rows[i].e)}</div><button type="button" class="pbtn small" data-viz="${i}">${rb(V.open)}</button></div>`).join("")}</div>
+      <h3>${rb(V.tipsTitle)}</h3><ul class="viztips">${V.tips.map(t => `<li>${rb(t)}</li>`).join("")}</ul></details>`;
+  }
   function hintsHTML() {
     const { T, rb } = ctx, st = store.get(HKEY) || {};
-    return `<p class="note">${rb(T.hintsLead)}</p>` + HINTS.map((h, i) => {
+    return vizHTML() + `<p class="note">${rb(T.hintsLead)}</p>` + HINTS.map((h, i) => {
       const H = T.hints[i], lv = st[i] || 0;
       return `<div class="hint ${lv ? "on" : ""}">
         <div class="hh"><span class="hn">${i + 1}</span><b>${rb(H.t)}</b></div>
@@ -329,7 +351,7 @@ window.LAB = (function () {
           <rect x="${sx(x.mean) - 0.9}" y="11" width="1.8" height="8" class="mean"/>
         </svg><span class="bv ${x.mean < 0 ? "neg" : ""}">${fmt(cfg, x.mean)}</span><span class="bn ${x.n < 10 ? "few" : ""}">${rb(fill(T.nDays, { n: x.n }))}</span></div>`;
     }).join("")}</div>`).join("");
-    const axis = `<div class="br dr axisrow"><span></span><div class="ticks">${tk.ticks.map(t => `<span style="left:${sx(t)}%">${cfg.metric === "soldout" ? t + "%" : shortNum(t)}</span>`).join("")}</div><span></span><span></span></div>`;
+    const axis = `<div class="br dr axisrow"><span></span><div class="ticks">${tk.ticks.map(t => `<span style="left:${sx(t)}%">${cfg.metric === "soldout" || cfg.metric === "rain" ? t + "%" : shortNum(t)}</span>`).join("")}</div><span></span><span></span></div>`;
     return `<div class="chart2">${rows}${axis}</div><p class="note"><span class="lg box"></span>${rb(T.distBox)}　<span class="lg med"></span>${rb(T.distMed)}　<span class="lg mean"></span>${rb(T.distMean)}</p><p class="note">${rb(T.distTip)}</p>`;
   }
   function tableView(cfg, data) {
@@ -354,7 +376,7 @@ window.LAB = (function () {
     const gkeys = [...new Map(pts.map(p => [p.g[0], p.g[1]])).entries()].sort((a, b) => a[1] - b[1]).map(e => e[0]);
     let seed = 3; const jit = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280 - 0.5);
     const jx = cfg.x === "price" ? 25 : cfg.x === "day" ? 0 : cfg.x === "prep" ? 2 : 0.6;
-    const dots = pts.map(p => `<rect x="${(fr.px(p.x + jit() * jx) - 3).toFixed(1)}" y="${(fr.py(p.y + (cfg.metric === "soldout" ? jit() * 8 : 0)) - 3).toFixed(1)}" width="6" height="6" fill="${colorOf(cfg.color, gkeys, p.g[0])}" opacity=".7"><title>${p.day}: ${esc(String(p.x))} → ${esc(String(Math.round(p.y)))}</title></rect>`).join("");
+    const dots = pts.map(p => `<rect x="${(fr.px(p.x + jit() * jx) - 3).toFixed(1)}" y="${(fr.py(p.y + (cfg.metric === "soldout" || cfg.metric === "rain" ? jit() * 8 : 0)) - 3).toFixed(1)}" width="6" height="6" fill="${colorOf(cfg.color, gkeys, p.g[0])}" opacity=".7"><title>${p.day}: ${esc(String(p.x))} → ${esc(String(Math.round(p.y)))}</title></rect>`).join("");
     const line = fit && Number.isFinite(fit.r) ? `<line x1="${fr.px(xt.lo)}" y1="${fr.py(fit.icept + fit.slope * xt.lo)}" x2="${fr.px(xt.hi)}" y2="${fr.py(fit.icept + fit.slope * xt.hi)}" class="fit"/>` : "";
     const r = fit ? fit.r : NaN, ar = Math.abs(r);
     const word = !Number.isFinite(r) ? "" : ar >= 0.7 ? T.r_strong : ar >= 0.4 ? T.r_mid : ar >= 0.2 ? T.r_weak : T.r_none;
@@ -422,7 +444,7 @@ window.LAB = (function () {
       <div class="sqlex"><span class="note">${rb(T.sqlExamples)}</span>${T.sqlEx.map((t, i) => `<button type="button" class="pbtn small exb" data-ex="${i}" ${i === 9 && !mineN ? "disabled" : ""}>${rb(t)}</button>`).join("")}
         <select id="sqlexsel" class="exsel" aria-label="${esc(AI.plain(T.sqlExamples))}"><option value="">—</option>${T.sqlEx.map((t, i) => `<option value="${i}" ${i === 9 && !mineN ? "disabled" : ""}>${esc(AI.plain(t).replace(/\{([^{}|]+)\|[^{}]+\}/g, "$1"))}</option>`).join("")}</select></div>
       <div class="kws">${SQL_KW.map(k => `<button type="button" class="kw" data-ins="${esc(k)}">${esc(k)}</button>`).join("")}</div>
-      <div class="kws">${["days", "sales", "my_days", "my_sales"].map(t => `<button type="button" class="kw tname" data-ins="${t}">${t}</button>`).join("")}${["location", "weekday", "weekend", "weather", "forecast_weather", "temp", "event_here", "item", "price", "sold", "sold_out", "revenue", "profit"].map(c => `<button type="button" class="kw col" data-ins="${c}" title="${esc(AI.plain(T.col[c] || ""))}">${c}</button>`).join("")}</div>
+      <div class="kws">${["days", "sales", "my_days", "my_sales"].map(t => `<button type="button" class="kw tname" data-ins="${t}">${t}</button>`).join("")}${["location", "weekday", "weekend", "weather", "forecast_weather", "forecast_pop", "temp", "event_here", "item", "price", "sold", "sold_out", "revenue", "profit"].map(c => `<button type="button" class="kw col" data-ins="${c}" title="${esc(AI.plain(T.col[c] || ""))}">${c}</button>`).join("")}</div>
       <textarea id="sqltext" class="sqlbox" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7" aria-label="SQL">${esc(text)}</textarea>
       <div class="row"><button class="pbtn go small" id="sqlrun">${rb(T.sqlRun)}</button><span class="kbd" style="display:inline;margin:0">${rb(T.sqlKbd)}</span></div>
       <div id="sqlout">${sqlResultHTML()}</div>
@@ -520,6 +542,13 @@ window.LAB = (function () {
     el.querySelectorAll(".ltab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
     el.dataset.tab = tab;
     el.querySelectorAll("[data-hint]").forEach(b => b.onclick = () => { const st = store.get(HKEY) || {}; st[b.dataset.hint] = (st[b.dataset.hint] || 0) + 1; store.set(HKEY, st); ctx.click(); draw(); });
+    const vb = el.querySelector("#vizBox"); if (vb) vb.addEventListener("toggle", () => store.set(VKEY, vb.open));
+    el.querySelectorAll("[data-viz]").forEach(b => b.onclick = () => {
+      const r = store.get(CKEY) || {};
+      store.set(CKEY, Object.assign({ item: "curry", color: "none", x: "temp" }, r, { filt: undefined }, JSON.parse(JSON.stringify(VIZ[+b.dataset.viz][1])), { src: r.src || "past" }));
+      tab = "lab"; ctx.click(); draw();
+      const lb = document.getElementById("labBox"); if (lb && lb.scrollIntoView) lb.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
     el.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
       store.set(CKEY, Object.assign({ src: "past", item: "curry", color: "none", x: "temp" }, JSON.parse(JSON.stringify(HINTS[+b.dataset.preset])))); tab = "lab"; ctx.click(); draw();
       const lb = document.getElementById("labBox"); if (lb && lb.scrollIntoView) lb.scrollIntoView({ block: "start", behavior: "smooth" });

@@ -70,9 +70,20 @@ window.KC = (function () {
   function gauss(r) { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
   const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
 
+  /* Chance of rain shown in the forecast (0-100 %, steps of 10), made to be "honest": over many days, it rains on about
+   * 30 % of the "30 %" days. It is drawn around the usual rain rate after that forecast weather (PI), leaning to the real outcome:
+   * P(shown v | rain) ∝ v·g(v), P(shown v | dry) ∝ (100 − v)·g(v), so P(rain | shown v) ≈ v / 100. */
+  const PI = { std: { sun: 0.05, cloud: 0.07, rain: 0.65 }, heat: { sun: 0.01, cloud: 0.03, rain: 0.4 }, rain: { sun: 0.25, cloud: 0.17, rain: 0.9 } };
+  function popOf(fw, w, x, th) {
+    const m = 100 * (PI[th] || PI.std)[fw], vs = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+    const wt = vs.map(v => Math.max(0, 1 - Math.abs(v - m) / 25) * (w === "rain" ? v : 100 - v));
+    let t = x * wt.reduce((a, b) => a + b, 0);
+    for (let k = 0; k < vs.length; k++) { t -= wt[k]; if (t < 0) return vs[k]; }
+    return Math.round(m / 10) * 10;
+  }
   /* Build the days of a world. season: "game" (20 days in May) or "year" (365 days, Jan 1 = Wednesday). */
   function makeWorld(code, season) {
-    const r = rng("kc:" + code + ":" + season), ri = rng("kc:" + code + ":" + season + ":ice");
+    const r = rng("kc:" + code + ":" + season), ri = rng("kc:" + code + ":" + season + ":ice"), rp = rng("kc:" + code + ":" + season + ":pop");
     const n = season === "year" ? 365 : DAYS;
     const th = season === "game" ? themeOf(code) : null;
     const MONTH_START = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
@@ -91,6 +102,7 @@ window.KC = (function () {
       temp = Math.round(clamp(temp, lim[0], lim[1]));
       const fw = r() < 0.8 ? w : pick(r, Object.keys(WEATHER).filter(k => k !== w));
       const ft = Math.round(temp + gauss(r) * 1.5);
+      const pop = popOf(fw, w, rp(), th);                       // chance of rain (%): its own stream, so old worlds stay the same
       const event = r() < (th === "fes" ? 0.6 : 0.22) ? pick(r, EVENTS) : null;
       const tn = {}, noise = {}, noiseX = {};
       LOCS.forEach(L => {
@@ -100,7 +112,7 @@ window.KC = (function () {
       });
       const wd = season === "year" ? (i + 2) % 7 : i % 7;
       const month = season === "year" ? MONTH_START.filter(m => m <= i).length : 5;
-      days.push({ i, wd, month, weather: w, temp, fw, ft, event, tn, noise, noiseX });
+      days.push({ i, wd, month, weather: w, temp, fw, ft, pop, event, tn, noise, noiseX });
     }
     return days;
   }
@@ -141,9 +153,9 @@ window.KC = (function () {
     return { items, revenue, food, rent: L.rent, profit: revenue - food - L.rent, repBefore: rep, repAfter: nrep };
   }
 
-  const COLS = ["day", "month", "weekday", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "item", "price", "prepared", "sold", "sold_out", "waste", "revenue", "food_cost", "rent", "reputation", "memo"];
+  const COLS = ["day", "month", "weekday", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "item", "price", "prepared", "sold", "sold_out", "waste", "revenue", "food_cost", "rent", "reputation", "memo", "forecast_pop"];
   function rowsOf(dayNo, d, dec, res) {
-    return res.items.map(x => [dayNo, d.month, WD[d.wd], dec.loc, d.fw, d.ft, d.weather, d.temp, d.event ? d.event.id + "@" + d.event.loc : "", x.id, x.price, x.prep, x.sold, x.soldOut ? 1 : 0, x.waste, x.revenue, x.food, res.rent, res.repBefore, dec.memo || ""]);
+    return res.items.map(x => [dayNo, d.month, WD[d.wd], dec.loc, d.fw, d.ft, d.weather, d.temp, d.event ? d.event.id + "@" + d.event.loc : "", x.id, x.price, x.prep, x.sold, x.soldOut ? 1 : 0, x.waste, x.revenue, x.food, res.rent, res.repBefore, dec.memo || "", d.pop]);
   }
   function toCSV(rows) {
     return "﻿" + [COLS].concat(rows).map(r => r.map(v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\r\n") + "\r\n";

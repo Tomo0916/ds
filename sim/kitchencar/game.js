@@ -285,7 +285,7 @@
     const msg = [
       ...(theme() && d.i === 0 ? [rb(T.thMsg[theme()])] : []),
       rb(fill(T.msgDay, { d: d.i + 1, wd: T.wd[d.wd] })),
-      rb(fill(T.msgForecast, { w: T.weather[d.fw], t: d.ft })),
+      rb(fill(T.msgForecast, { p: d.pop, t: d.ft })),
       d.event ? "🎪 " + rb(fill(T.msgEvent, { ev: T.ev[d.event.id] })) : rb(T.msgNoEvent),
       rb(T.msgAsk)
     ];
@@ -299,9 +299,10 @@
         <h2>${rb(T.menu)}</h2>
         <p class="note">${rb(T.zeroNote)}</p>
         <div class="items">${K.ITEMS.slice(0, nItems()).map((it, j) => `
-          <div class="item">
+          <div class="item ${dr.prep[j] ? "" : "off"}" data-item="${j}">
             <span data-ic="${ICON[j]}"></span>
-            <div class="nm">${rb(T.item[it.id])}<small>${rb(fill(T.unitCost, { y: yen(it.cost) }))}</small></div>
+            <div class="nm">${rb(T.item[it.id])}<small>${rb(fill(T.unitCost, { y: yen(it.cost) }))}</small><small class="offtag">🚫 ${rb(T.offLabel)}</small>
+              <button type="button" class="pbtn small offbtn" data-off="${j}">${rb(dr.prep[j] ? T.itemOff : T.itemOn)}</button></div>
             <div class="ctrls">
               <div class="ctrl">${rb(T.price)}<div class="spin"><button type="button" data-pd="${j}" aria-label="−">◀</button><output id="pr${j}">${yen(dr.prices[j])}</output><button type="button" data-pu="${j}" aria-label="+">▶</button></div></div>
               <div class="ctrl">${rb(T.prep)}<div class="spin"><button type="button" data-qd="${j}" aria-label="−5">−</button><input type="number" inputmode="numeric" min="0" max="${K.MAXPREP}" value="${dr.prep[j]}" data-q="${j}" aria-label="${esc(AI.plain(T.prep))}"><button type="button" data-qu="${j}" aria-label="+5">＋</button></div>
@@ -334,7 +335,8 @@
       const L = K.LOCS.find(l => l.id === S.draft.loc);
       const food = S.draft.prep.reduce((t, q, j) => t + q * K.ITEMS[j].cost, 0), total = food + L.rent;
       const cap = K.capOf(S.up), units = S.draft.prep.reduce((a, b) => a + b, 0);
-      document.getElementById("sum").innerHTML = `<div>${rb(T.costFood)}<b>${yen(food)}</b></div><div>${rb(T.costRent)}<b>${yen(L.rent)}</b></div><div>${rb(T.costTotal)}<b>${yen(total)}</b></div><div>${rb(T.afterCash)}<b class="${cls(S.cash - total)}">${yen(S.cash - total)}</b></div><div>${rb(T.fridge)}<b class="${units > cap ? "neg" : ""}">${units} / ${cap}</b></div>`;
+      const allRev = S.draft.prep.reduce((t, q, j) => t + q * S.draft.prices[j], 0);
+      document.getElementById("sum").innerHTML = `<div>${rb(T.maxRev)}<b>${yen(allRev)}</b></div><div>${rb(T.maxProfit)}<b class="${cls(allRev - total)}">${yen(allRev - total)}</b></div><div>${rb(T.costFood)}<b>${yen(food)}</b></div><div>${rb(T.costRent)}<b>${yen(L.rent)}</b></div><div>${rb(T.costTotal)}<b>${yen(total)}</b></div><div>${rb(T.afterCash)}<b class="${cls(S.cash - total)}">${yen(S.cash - total)}</b></div><div>${rb(T.fridge)}<b class="${units > cap ? "neg" : ""}">${units} / ${cap}</b></div>`;
       const poor = total > S.cash, full = units > cap;
       document.getElementById("open").disabled = poor || full;
       document.getElementById("err").innerHTML = full ? rb(fill(T.capErr, { n: cap })) : poor ? rb(T.tooPoor) : "";
@@ -350,7 +352,18 @@
     app.querySelectorAll("[data-pd]").forEach(b => b.onclick = () => movePrice(+b.dataset.pd, -1));
     app.querySelectorAll("[data-pu]").forEach(b => b.onclick = () => movePrice(+b.dataset.pu, 1));
     const n = nItems();
-    const showQ = j => { const v = S.draft.prep[j]; app.querySelector(`[data-q="${j}"]`).value = v; app.querySelector(`[data-qr="${j}"]`).value = v; };
+    const showQ = j => {
+      const v = S.draft.prep[j]; app.querySelector(`[data-q="${j}"]`).value = v; app.querySelector(`[data-qr="${j}"]`).value = v;
+      app.querySelector(`[data-item="${j}"]`).classList.toggle("off", !v);
+      app.querySelector(`[data-off="${j}"]`).innerHTML = rb(v ? T.itemOff : T.itemOn);
+    };
+    /* withdraw an item from today's menu (= prepare 0) and bring it back with the amount it had before */
+    S.draft.keep = S.draft.keep || [];
+    app.querySelectorAll("[data-off]").forEach(b => b.onclick = () => {
+      const j = +b.dataset.off; SND.click();
+      if (S.draft.prep[j]) { S.draft.keep[j] = S.draft.prep[j]; setQ(j, 0); }
+      else setQ(j, S.draft.keep[j] || 20);
+    });
     const setQ = (j, v, quiet) => { v = Math.max(0, Math.min(K.MAXPREP, Math.round(+v || 0))); S.draft.prep[j] = v; showQ(j); if (!quiet) sync(); };
     const setAll = (q, quiet) => { for (let j = 0; j < n; j++) if (q[j] != null) setQ(j, q[j], true); if (!quiet) sync(); };
     const r5 = v => Math.round(v / 5) * 5;

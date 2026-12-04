@@ -125,7 +125,7 @@
     "startOther": "Commencer avec ce code",
     "sceneAlt": "Le food truck et la ville",
     "msgDay": "Jour {d}, {wd} matin.",
-    "msgForecast": "La météo annonce « {w} », environ {t}°C.",
+    "msgForecast": "Météo : {p} % de risque de pluie, environ {t} ℃.",
     "msgEvent": "Il semble y avoir {ev} !",
     "msgNoEvent": "Pas d'événement particulier aujourd'hui.",
     "msgAsk": "Alors — où vends-tu, et quoi ?",
@@ -488,7 +488,8 @@
       "⑦ Quartier d'affaires par jour",
       "⑧ Ruptures de crêpes",
       "⑨ Prévision ou réalité",
-      "⑩ Mes 5 meilleurs jours"
+      "⑩ Mes 5 meilleurs jours",
+      "⑪ Risque de pluie et pluie réelle"
     ],
     "sqlRun": "▶ Exécuter",
     "sqlKbd": "⌨ Ctrl + Entrée exécute aussi",
@@ -539,7 +540,8 @@
       "food_cost": "coût des ingrédients",
       "rent": "tarif de l'emplacement",
       "reputation": "réputation (0.7–1.15)",
-      "profit": "bénéfice (ventes − ingrédients − tarif)"
+      "profit": "bénéfice (ventes − ingrédients − tarif)",
+      "forecast_pop": "risque de pluie annoncé (%)"
     },
     "classClosed": "Cette classe n'accepte pas de nouveaux joueurs pour le moment. Demande à ton professeur.",
     "inClass": "Classe : {c}",
@@ -560,6 +562,54 @@
     "fromDayOpt": "Jour {d} · {loc} · {w} · bénéfice {y}",
     "fromDayShort": "Jour {d}",
     "teacherLink": "Page enseignant",
-    "needCode": "Entre le code de classe (le code donné par ton professeur)."
+    "needCode": "Entre le code de classe (le code donné par ton professeur).",
+    "viz": {
+      "title": "Conseils de visualisation : que veux-tu savoir ? → quel graphique ?",
+      "lead": "Choisis le graphique selon la question à laquelle tu veux répondre. Décide d'abord d'une seule question, puis prends la vue qui convient.",
+      "open": "Ouvrir cette vue",
+      "tipsTitle": "Conseils pour lire un graphique",
+      "rows": [
+        {
+          "q": "Comparer des groupes",
+          "e": "ex. bénéfice par jour selon l'emplacement. Les grandes différences entre barres donnent des hypothèses."
+        },
+        {
+          "q": "Voir le lien entre deux nombres",
+          "e": "ex. température et limonades vendues. Si les points montent vers la droite : « plus il fait chaud, plus ça se vend ». Un r proche de 0 = lien faible."
+        },
+        {
+          "q": "Voir l'évolution dans le temps",
+          "e": "ex. bénéfice de chaque jour. Si la courbe est très irrégulière, lisse-la avec une moyenne mobile."
+        },
+        {
+          "q": "Voir la dispersion",
+          "e": "ex. comment les bénéfices se répartissent selon l'emplacement. À moyenne égale, plus de dispersion = plus de gains et de pertes."
+        },
+        {
+          "q": "Vérifier les chiffres exacts",
+          "e": "ex. nombre de jours, moyenne, médiane, écart-type. Ne fais pas trop confiance aux lignes avec peu de jours (!)."
+        },
+        {
+          "q": "Calculer librement soi-même",
+          "e": "ex. GROUP BY pour la moyenne par emplacement × météo. Modifier un peu un exemple, c'est plus simple."
+        }
+      ],
+      "tips": [
+        "Un graphique, une question. N'y mets pas trop de choses.",
+        "Compare avec la moyenne générale (la référence) : plus haut ou plus bas ?",
+        "Vérifie le nombre de jours (n). Une différence sur quelques jours peut être due au hasard.",
+        "Couleurs : 2 à 4 groupes au maximum. Au-delà, c'est illisible.",
+        "Les jours de rupture, tu aurais peut-être vendu plus (ce n'est pas dans les données).",
+        "Lien ≠ cause. Cherche d'autres raisons, comme « les jours chauds, il y a aussi plus de monde »."
+      ]
+    },
+    "offLabel": "Pas au menu aujourd'hui",
+    "itemOff": "Retirer du menu",
+    "itemOn": "Remettre au menu",
+    "maxRev": "Ventes si tout part",
+    "maxProfit": "Bénéfice si tout part",
+    "ax_fpop": "Risque de pluie (prévision)",
+    "m_rain": "Part de jours de pluie",
+    "pyRain": "Jour de pluie = 100, autres = 0 ; la moyenne donne la part de jours de pluie (%)"
   }
 }

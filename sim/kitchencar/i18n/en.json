@@ -125,7 +125,7 @@
     "startOther": "Start with this code",
     "sceneAlt": "The kitchen car and the town",
     "msgDay": "Day {d}, {wd} morning.",
-    "msgForecast": "The forecast says \"{w}\", about {t}°C.",
+    "msgForecast": "Weather forecast: {p}% chance of rain, about {t}℃.",
     "msgEvent": "There seems to be a {ev}!",
     "msgNoEvent": "No special events today.",
     "msgAsk": "So — where will you sell, and what?",
@@ -488,7 +488,8 @@
       "⑦ Office by weekday",
       "⑧ Crepe sold-outs",
       "⑨ Forecast vs actual",
-      "⑩ My best 5 days"
+      "⑩ My best 5 days",
+      "⑪ Chance of rain vs real rain"
     ],
     "sqlRun": "▶ Run",
     "sqlKbd": "⌨ Ctrl + Enter also runs",
@@ -539,7 +540,8 @@
       "food_cost": "food cost",
       "rent": "location fee",
       "reputation": "reputation (0.7–1.15)",
-      "profit": "profit (sales − food cost − fee)"
+      "profit": "profit (sales − food cost − fee)",
+      "forecast_pop": "chance of rain in the forecast (%)"
     },
     "classClosed": "This class is not taking new players right now. Please ask your teacher.",
     "inClass": "Class: {c}",
@@ -560,6 +562,54 @@
     "fromDayOpt": "Day {d} · {loc} · {w} · profit {y}",
     "fromDayShort": "Day {d}",
     "teacherLink": "Teacher page",
-    "needCode": "Please enter the class code (the code from your teacher)."
+    "needCode": "Please enter the class code (the code from your teacher).",
+    "viz": {
+      "title": "Visualization tips: what do you want to know? → which chart?",
+      "lead": "Choose a chart from the question you want to answer. First decide on one question, then pick the view that fits.",
+      "open": "Open this view",
+      "tipsTitle": "Tips for reading charts",
+      "rows": [
+        {
+          "q": "Compare groups",
+          "e": "e.g. daily profit by location. Big differences between bars give you hypotheses."
+        },
+        {
+          "q": "See the relation between two numbers",
+          "e": "e.g. temperature and lemonades sold. Points going up to the right mean “the hotter, the more it sells”. An r close to 0 means a weak relation."
+        },
+        {
+          "q": "See how something changes over time",
+          "e": "e.g. profit every day. If the line is very jagged, smooth it with a moving average."
+        },
+        {
+          "q": "See the spread",
+          "e": "e.g. how profits spread out at each location. With the same average, a bigger spread means bigger wins and losses."
+        },
+        {
+          "q": "Check exact numbers",
+          "e": "e.g. days, mean, median, standard deviation. Do not trust rows with few days (!) too much."
+        },
+        {
+          "q": "Summarize freely by yourself",
+          "e": "e.g. GROUP BY for the average by location × weather. Changing an example a little is the easy way."
+        }
+      ],
+      "tips": [
+        "One chart, one question. Do not put too much in it.",
+        "Put it next to the overall average (the baseline): is it higher or lower?",
+        "Check the number of days (n). A difference over only a few days may be chance.",
+        "Split colors into 2–4 groups at most. More is hard to read.",
+        "On sold-out days you might really have sold more (it is not in the data).",
+        "A relation ≠ a cause. Think about other reasons, like “hot days also bring more people”."
+      ]
+    },
+    "offLabel": "Not on today's menu",
+    "itemOff": "Remove from menu",
+    "itemOn": "Back on the menu",
+    "maxRev": "Sales if all sell",
+    "maxProfit": "Profit if all sell",
+    "ax_fpop": "Chance of rain (forecast)",
+    "m_rain": "Share of rainy days",
+    "pyRain": "Rainy day = 100, other days = 0; the average is the share of rainy days (%)"
   }
 }

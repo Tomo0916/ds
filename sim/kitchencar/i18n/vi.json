@@ -125,7 +125,7 @@
     "startOther": "Bắt đầu với mã này",
     "sceneAlt": "Xe bán đồ ăn và thành phố",
     "msgDay": "Ngày {d}, sáng {wd}.",
-    "msgForecast": "Dự báo nói \"{w}\", khoảng {t}°C.",
+    "msgForecast": "Dự báo thời tiết: khả năng mưa {p}%, khoảng {t}℃.",
     "msgEvent": "Hình như có {ev}!",
     "msgNoEvent": "Hôm nay không có sự kiện đặc biệt.",
     "msgAsk": "Vậy — bán ở đâu, bán món gì?",
@@ -488,7 +488,8 @@
       "⑦ Khu văn phòng theo thứ",
       "⑧ Bánh crepe hết hàng",
       "⑨ Dự báo và thực tế",
-      "⑩ 5 ngày tốt nhất của tôi"
+      "⑩ 5 ngày tốt nhất của tôi",
+      "⑪ Khả năng mưa và mưa thật"
     ],
     "sqlRun": "▶ Chạy",
     "sqlKbd": "⌨ Ctrl + Enter cũng chạy được",
@@ -539,7 +540,8 @@
       "food_cost": "tiền nguyên liệu",
       "rent": "phí địa điểm",
       "reputation": "uy tín (0.7–1.15)",
-      "profit": "lợi nhuận (doanh thu − tiền nguyên liệu − phí)"
+      "profit": "lợi nhuận (doanh thu − tiền nguyên liệu − phí)",
+      "forecast_pop": "khả năng mưa theo dự báo (%)"
     },
     "classClosed": "Lớp này hiện không nhận người chơi mới. Hãy hỏi giáo viên.",
     "inClass": "Lớp: {c}",
@@ -560,6 +562,54 @@
     "fromDayOpt": "Ngày {d} · {loc} · {w} · lợi nhuận {y}",
     "fromDayShort": "Ngày {d}",
     "teacherLink": "Trang giáo viên",
-    "needCode": "Hãy nhập mã lớp (mã do giáo viên đưa)."
+    "needCode": "Hãy nhập mã lớp (mã do giáo viên đưa).",
+    "viz": {
+      "title": "Gợi ý trực quan hóa: muốn biết điều gì? → dùng biểu đồ nào?",
+      "lead": "Hãy chọn biểu đồ theo câu hỏi bạn muốn trả lời. Trước hết quyết định một câu hỏi, rồi chọn cách xem phù hợp.",
+      "open": "Mở cách xem này",
+      "tipsTitle": "Mẹo khi đọc biểu đồ",
+      "rows": [
+        {
+          "q": "So sánh các nhóm",
+          "e": "vd: lợi nhuận mỗi ngày theo địa điểm. Các cột chênh lệch lớn sẽ gợi ra giả thuyết."
+        },
+        {
+          "q": "Xem quan hệ giữa hai con số",
+          "e": "vd: nhiệt độ và số ly nước chanh bán được. Nếu các điểm đi lên bên phải: “càng nóng càng bán chạy”. r gần 0 nghĩa là quan hệ yếu."
+        },
+        {
+          "q": "Xem thay đổi theo thời gian",
+          "e": "vd: lợi nhuận mỗi ngày. Nếu đường lên xuống nhiều, làm mượt bằng trung bình trượt."
+        },
+        {
+          "q": "Xem độ phân tán",
+          "e": "vd: lợi nhuận ở mỗi địa điểm phân tán ra sao. Cùng trung bình nhưng phân tán lớn thì lời lỗ cũng lớn."
+        },
+        {
+          "q": "Kiểm tra bằng con số chính xác",
+          "e": "vd: số ngày, trung bình, trung vị, độ lệch chuẩn. Đừng quá tin các dòng có ít ngày (!)."
+        },
+        {
+          "q": "Tự tổng hợp theo ý mình",
+          "e": "vd: GROUP BY để tính trung bình theo địa điểm × thời tiết. Sửa một chút từ ví dụ là cách dễ nhất."
+        }
+      ],
+      "tips": [
+        "Một biểu đồ, một câu hỏi. Đừng đưa vào quá nhiều.",
+        "Đặt cạnh trung bình chung (đường cơ sở): cao hơn hay thấp hơn?",
+        "Kiểm tra số ngày (n). Chênh lệch chỉ vài ngày có thể là ngẫu nhiên.",
+        "Chia màu tối đa 2–4 nhóm. Nhiều hơn sẽ khó đọc.",
+        "Những ngày bán hết, thật ra có thể đã bán được nhiều hơn (không có trong dữ liệu).",
+        "Có quan hệ ≠ là nguyên nhân. Hãy nghĩ lý do khác, như “ngày nóng cũng đông người hơn”."
+      ]
+    },
+    "offLabel": "Hôm nay không bán",
+    "itemOff": "Rút khỏi thực đơn",
+    "itemOn": "Đưa lại vào thực đơn",
+    "maxRev": "Doanh thu nếu bán hết",
+    "maxProfit": "Lãi nếu bán hết",
+    "ax_fpop": "Khả năng mưa (dự báo)",
+    "m_rain": "Tỉ lệ ngày mưa",
+    "pyRain": "Ngày mưa = 100, ngày khác = 0; trung bình là tỉ lệ ngày mưa (%)"
   }
 }

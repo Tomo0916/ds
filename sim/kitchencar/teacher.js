@@ -335,7 +335,7 @@ function spotlight(list, k) {
 function spotResult(h) {
   const { dec, res } = h.x, d = S.world[h.i];
   const items = res.items.map((x, j) => `${ICON[j]} ${yen(x.price)} · ${x.sold}/${x.prep}個${x.soldOut ? ' <span class="sold">売り切れ</span>' : ""}`).join("　");
-  return `<div>実際の天気：${K.WEATHER[d.weather]} ${d.temp}℃（予報 ${K.WEATHER[d.fw]} ${d.ft}℃）${d.event ? " · 🎪 " + esc(plain(T.ev[d.event.id])) : ""}</div>
+  return `<div>実際の天気：${K.WEATHER[d.weather]} ${d.temp}℃（予報 降水確率 ${d.pop}% · ${d.ft}℃）${d.event ? " · 🎪 " + esc(plain(T.ev[d.event.id])) : ""}</div>
     <div style="margin:6px 0">${locName(dec.loc)}　${items}</div><div>利益 <b class="${cls(res.profit)}" style="font-size:1.4em">${yen(res.profit)}</b></div>`;
 }
 
@@ -355,7 +355,7 @@ function tabCompare(box) {
   const byLoc = K.LOCS.map(L => { const r = rows.filter(z => z.e.dec.loc === L.id).map(z => z.e.res.profit); return { L, n: r.length, avg: r.length ? r.reduce((a, b) => a + b, 0) / r.length : null, max: r.length ? Math.max(...r) : null }; });
   box.innerHTML = `<div class="filters"><label>日 <select id="cday">${Array.from({ length: maxDay }, (_, k) => `<option value="${k}" ${k === i ? "selected" : ""}>${k + 1}日目（${dayInfo(k)}）</option>`).join("")}</select></label>
       <button class="btn sm" id="cprev" type="button" ${i ? "" : "disabled"}>← 前の日</button><button class="btn sm" id="cnext" type="button" ${i < maxDay - 1 ? "" : "disabled"}>次の日 →</button></div>
-    <div class="card"><div class="daybar"><b>${i + 1}日目（${esc(T.wd[d.wd])}）</b><span>予報 ${K.WEATHER[d.fw]} ${d.ft}℃</span><span>実際 ${K.WEATHER[d.weather]} ${d.temp}℃${d.fw !== d.weather ? ' <span class="neg">予報はずれ</span>' : ""}</span><span>${d.event ? "🎪 " + esc(plain(T.ev[d.event.id])) : "イベントなし"}</span></div>
+    <div class="card"><div class="daybar"><b>${i + 1}日目（${esc(T.wd[d.wd])}）</b><span>予報 降水確率 ${d.pop}% · ${d.ft}℃</span><span>実際 ${K.WEATHER[d.weather]} ${d.temp}℃${d.fw !== d.weather ? ' <span class="neg">予報はずれ</span>' : ""}</span><span>${d.event ? "🎪 " + esc(plain(T.ev[d.event.id])) : "イベントなし"}</span></div>
       <div class="stats" style="margin:0">${byLoc.map(b => `<div class="stat"><div class="k">${locName(b.L.id)}</div><div class="v">${b.n}<small>人</small></div><div class="small">${b.n ? `平均 <b class="${cls(b.avg)}">${yen(b.avg)}</b> · 最高 ${yen(b.max)}` : "だれも出していません"}</div></div>`).join("")}</div></div>
     <div class="scroll"><table><thead><tr><th class="num">#</th><th>名前</th><th>場所</th>${K.ITEMS.slice(0, nI).map(it => `<th class="num">${ICON[K.ITEMS.indexOf(it)]} 値段</th><th class="num">売れた/仕込み</th>`).join("")}<th class="num">廃棄</th><th class="num">利益</th><th>仮説</th></tr></thead>
     <tbody>${rows.map((r, k) => { const res = r.e.res, waste = res.items.reduce((a, b) => a + b.waste, 0); return `<tr class="click" data-pid="${r.x.p.id}"><td class="num">${k + 1}</td><td class="nw"><b>${esc(r.x.p.name)}</b></td><td class="nw">${locName(r.e.dec.loc)}</td>

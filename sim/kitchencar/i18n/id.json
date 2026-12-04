@@ -125,7 +125,7 @@
     "startOther": "Mulai dengan kode ini",
     "sceneAlt": "Food truck dan kota",
     "msgDay": "Hari ke-{d}, {wd} pagi.",
-    "msgForecast": "Ramalan cuaca: \"{w}\", sekitar {t}°C.",
+    "msgForecast": "Prakiraan cuaca: peluang hujan {p}%, suhu sekitar {t}℃.",
     "msgEvent": "Sepertinya ada {ev}!",
     "msgNoEvent": "Hari ini tidak ada acara khusus.",
     "msgAsk": "Nah — mau jualan di mana, dan jual apa?",
@@ -488,7 +488,8 @@
       "⑦ Perkantoran menurut hari",
       "⑧ Krep habis terjual",
       "⑨ Ramalan vs sebenarnya",
-      "⑩ 5 hari terbaikku"
+      "⑩ 5 hari terbaikku",
+      "⑪ Peluang hujan vs hujan nyata"
     ],
     "sqlRun": "▶ Jalankan",
     "sqlKbd": "⌨ Ctrl + Enter juga menjalankan",
@@ -539,7 +540,8 @@
       "food_cost": "biaya bahan",
       "rent": "biaya lokasi",
       "reputation": "reputasi (0.7–1.15)",
-      "profit": "keuntungan (penjualan − biaya bahan − biaya lokasi)"
+      "profit": "keuntungan (penjualan − biaya bahan − biaya lokasi)",
+      "forecast_pop": "peluang hujan menurut prakiraan (%)"
     },
     "classClosed": "Kelas ini sedang tidak menerima pemain baru. Tanyakan kepada gurumu.",
     "inClass": "Kelas: {c}",
@@ -560,6 +562,54 @@
     "fromDayOpt": "Hari {d} · {loc} · {w} · untung {y}",
     "fromDayShort": "Hari {d}",
     "teacherLink": "Halaman guru",
-    "needCode": "Masukkan kode kelas (kode dari gurumu)."
+    "needCode": "Masukkan kode kelas (kode dari gurumu).",
+    "viz": {
+      "title": "Tips visualisasi: ingin tahu apa? → grafik yang mana?",
+      "lead": "Pilih grafik dari pertanyaan yang ingin kamu jawab. Tentukan dulu satu pertanyaan, lalu pilih tampilan yang cocok.",
+      "open": "Buka tampilan ini",
+      "tipsTitle": "Tips membaca grafik",
+      "rows": [
+        {
+          "q": "Membandingkan kelompok",
+          "e": "mis. untung per hari menurut lokasi. Perbedaan besar antar-batang memunculkan hipotesis."
+        },
+        {
+          "q": "Melihat hubungan dua angka",
+          "e": "mis. suhu dan limun yang terjual. Jika titik naik ke kanan: “makin panas, makin laku”. r mendekati 0 berarti hubungannya lemah."
+        },
+        {
+          "q": "Melihat perubahan dari waktu ke waktu",
+          "e": "mis. untung setiap hari. Jika garisnya sangat naik-turun, haluskan dengan rata-rata bergerak."
+        },
+        {
+          "q": "Melihat sebaran",
+          "e": "mis. seberapa menyebar untung di tiap lokasi. Rata-rata sama pun, sebaran besar berarti untung-rugi juga besar."
+        },
+        {
+          "q": "Memeriksa angka yang tepat",
+          "e": "mis. jumlah hari, rata-rata, median, simpangan baku. Jangan terlalu percaya baris dengan sedikit hari (!)."
+        },
+        {
+          "q": "Merangkum sendiri dengan bebas",
+          "e": "mis. GROUP BY untuk rata-rata lokasi × cuaca. Mengubah sedikit contoh itu cara yang mudah."
+        }
+      ],
+      "tips": [
+        "Satu grafik, satu pertanyaan. Jangan masukkan terlalu banyak.",
+        "Bandingkan dengan rata-rata keseluruhan (garis dasar): lebih tinggi atau lebih rendah?",
+        "Periksa jumlah hari (n). Perbedaan hanya beberapa hari bisa saja kebetulan.",
+        "Pembagian warna cukup 2–4 kelompok. Lebih dari itu sulit dibaca.",
+        "Pada hari habis terjual, sebenarnya mungkin bisa laku lebih banyak (tidak tercatat di data).",
+        "Hubungan ≠ penyebab. Pikirkan alasan lain, seperti “hari panas juga lebih ramai orang”."
+      ]
+    },
+    "offLabel": "Tidak dijual hari ini",
+    "itemOff": "Tarik dari menu",
+    "itemOn": "Kembalikan ke menu",
+    "maxRev": "Penjualan jika habis semua",
+    "maxProfit": "Untung jika habis semua",
+    "ax_fpop": "Peluang hujan (prakiraan)",
+    "m_rain": "Persentase hari hujan",
+    "pyRain": "Hari hujan = 100, lainnya = 0; rata-ratanya adalah persentase hari hujan (%)"
   }
 }
