@@ -559,6 +559,7 @@
     "fromDayPick": "දිනයක් තෝරන්න…",
     "fromDayOpt": "දිනය {d} · {loc} · {w} · ලාභය {y}",
     "fromDayShort": "දිනය {d}",
-    "teacherLink": "ගුරු පිටුව"
+    "teacherLink": "ගුරු පිටුව",
+    "needCode": "කරුණාකර පන්ති කේතය ඇතුළත් කරන්න (ගුරුවරයා දුන් කේතය)."
   }
 }

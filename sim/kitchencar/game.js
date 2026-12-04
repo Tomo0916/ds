@@ -207,7 +207,7 @@
   /* ---------- title ---------- */
   function renderTitle() {
     const urlCls = cleanCode(new URLSearchParams(location.search).get("class"));
-    const w0 = urlCls || (ME && (ME.code || ME.world)) || "DS2026";
+    const w0 = urlCls || (ME && (ME.code || ME.world)) || "";
     const mine = ME && store.get(meKey(ME.world, ME.name));
     const canCont = valid(mine) && mine.log.length > 0;
     const form = ME ? `
@@ -242,11 +242,12 @@
     app.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => { document.getElementById("code").value = b.dataset.theme; SND.click(); });
     document.getElementById("enter").onsubmit = async e => {
       e.preventDefault(); err("");
-      const w = cleanCode(document.getElementById("code").value) || "DS2026";
+      const w = cleanCode(document.getElementById("code").value);
       const name = ME ? ME.name : document.getElementById("name").value.trim().replace(/\s+/g, " ");
       const pin = ME ? ME.pin : document.getElementById("pin").value.trim();
       if (!name || name.length > 12) return err(T.badName);
       if (!/^[0-9]{4}$/.test(pin)) return err(T.badPass);
+      if (!w) { document.getElementById("code").focus(); return err(T.needCode); }
       const btn = document.getElementById("start"), label = btn.innerHTML;
       btn.disabled = true; btn.innerHTML = rb(T.connecting);
       const r = await enter(w, name, pin);

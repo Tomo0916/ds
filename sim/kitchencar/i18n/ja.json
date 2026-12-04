@@ -559,6 +559,7 @@
     "fromDayPick": "日をえらぶ…",
     "fromDayOpt": "{d}日目 · {loc} · {w} · 利益 {y}",
     "fromDayShort": "{d}日目",
-    "teacherLink": "先生用ページ"
+    "teacherLink": "先生用ページ",
+    "needCode": "クラスコードを入れてください（先生に教えてもらったコード）。"
   }
 }

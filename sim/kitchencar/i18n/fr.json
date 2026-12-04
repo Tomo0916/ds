@@ -559,6 +559,7 @@
     "fromDayPick": "Choisir un jour…",
     "fromDayOpt": "Jour {d} · {loc} · {w} · bénéfice {y}",
     "fromDayShort": "Jour {d}",
-    "teacherLink": "Page enseignant"
+    "teacherLink": "Page enseignant",
+    "needCode": "Entre le code de classe (le code donné par ton professeur)."
   }
 }
