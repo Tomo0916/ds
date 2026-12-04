@@ -61,7 +61,7 @@ SQL練習サイトと同じ方式です。先生は **SQL練習サイトと同�
 SQL練習サイトと同じ Supabase プロジェクトを使います（接続先は `sim/kitchencar/config.js`）。
 
 1. Supabase の SQL Editor に `supabase/kitchencar.sql` を貼って **Run**（何度実行しても安全）。**2026-12-02 に sql-practice プロジェクトへ適用済み**（マイグレーション名 kitchencar_players）
-2. 2026-12-04 にクラス用の表と関数（`kc_classes`・`kc_enter` の更新・`kc_create_class` など）を追加。マイグレーション名 kitchencar_classes
+2. 2026-12-04 にクラス用の表と関数（`kc_classes`・`kc_enter` の更新・`kc_create_class` など）を追加。**2026-12-04 に適用済み**（マイグレーション名 kitchencar_classes）
 3. それだけです。実行するまでは、ゲームは「この端末だけに保存」で動きます（名前とパスコードは入れられますが、別の端末では続きができず、ランキングも出ません）
 
 パスコードは暗号化（bcrypt）して保存するので、先生にも見えません。忘れた生徒は、先生用ページで新しいパスコードを設定できます。
