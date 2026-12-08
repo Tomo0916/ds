@@ -1,0 +1,177 @@
+{
+ "ui": {
+  "title": "Trực quan hóa dữ liệu bằng Python",
+  "lead": "Bộ code dùng trong Jupyter để phân tích và trực quan hóa “dữ liệu trước đây” của trò chơi Xe bán đồ ăn (CSV 365 ngày). Sao chép code, dán vào ô và chạy.",
+  "howTitle": "Cách dùng",
+  "steps": [
+   "Tạo notebook mới trong Jupyter (JupyterLab hoặc Google Colab cũng được)",
+   "Chạy đoạn “Chuẩn bị” ở trên cùng trước (dữ liệu được đọc từ internet)",
+   "Sao chép code của chủ đề muốn xem, dán vào ô mới và chạy",
+   "Thử đổi tên cột hoặc con số như phần “Thử xem”"
+  ],
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "output": "Kết quả in ra",
+  "chart": "Kết quả khi chạy",
+  "tryLabel": "Thử xem",
+  "toc": "Chủ đề",
+  "csv": "Tải CSV",
+  "game": "Mở trò chơi Xe bán đồ ăn",
+  "top": "Trang đầu",
+  "setupNote": "Chạy một lần, đầu tiên. Các code khác dùng df (một dòng = một món trong một ngày) và days (một dòng = một ngày) tạo ở đây.",
+  "lang": "Ngôn ngữ"
+ },
+ "themes": {
+  "setup": "Chuẩn bị",
+  "know": "Làm quen với dữ liệu",
+  "place": "Địa điểm và thứ",
+  "weather": "Thời tiết và nhiệt độ",
+  "price": "Giá",
+  "time": "Theo thời gian",
+  "spread": "Độ phân tán",
+  "event": "Sự kiện",
+  "soldout": "Bán hết",
+  "forecast": "Dự báo thời tiết",
+  "corr": "Tương quan",
+  "mine": "Dữ liệu chơi của tôi"
+ },
+ "snip": {
+  "s0": [
+   "Đọc dữ liệu",
+   "Đọc CSV, thêm cột lợi nhuận và tạo bảng days, mỗi ngày một dòng.",
+   "Xem 5 ngày cuối bằng days.tail()."
+  ],
+  "a1": [
+   "Nắm tổng quan các con số",
+   "Xem cùng lúc trung bình, độ phân tán (std), nhỏ nhất và lớn nhất.",
+   "Thêm \"forecast_pop\" vào danh sách cột."
+  ],
+  "a2": [
+   "Số ngày theo địa điểm × thời tiết",
+   "Đếm số ngày của từng nhóm. Đừng quá tin trung bình của nhóm ít ngày.",
+   "Đổi \"weather\" thành \"weekday\"."
+  ],
+  "b1": [
+   "Lợi nhuận trung bình mỗi ngày theo địa điểm",
+   "So sánh địa điểm bằng biểu đồ cột. Số trên cột là số ngày.",
+   "Đổi \"mean\" thành \"median\" (trung vị). Thứ hạng có đổi không?"
+  ],
+  "b2": [
+   "Bản đồ nhiệt: địa điểm × thứ",
+   "Nhìn màu để biết địa điểm nào mạnh vào thứ mấy.",
+   "Đổi values thành \"revenue\"."
+  ],
+  "b3": [
+   "So sánh ngày thường và cuối tuần",
+   "Thấy được sự “đảo ngược” mà trung bình chung che mất.",
+   "Đổi index của pivot_table thành \"weather\"."
+  ],
+  "c1": [
+   "Thời tiết và số bán được",
+   "Xem mỗi món bán thế nào vào ngày nắng, nhiều mây và mưa.",
+   "Đổi \"sold\" thành \"sold_out\" để có tỉ lệ bán hết."
+  ],
+  "c2": [
+   "Nhiệt độ và số bán được (biểu đồ phân tán và đường thẳng)",
+   "Hệ số tương quan r và phương trình đường thẳng cho thấy hướng và độ mạnh của quan hệ với nhiệt độ.",
+   "Đổi \"temp\" thành \"forecast_temp\" (dự báo). Quan hệ có giống không?"
+  ],
+  "c3": [
+   "Trung bình theo khoảng nhiệt độ",
+   "Chia nhiệt độ thành từng khoảng 5℃ và vẽ đường trung bình của mỗi món.",
+   "Thử đổi cách chia bins."
+  ],
+  "d1": [
+   "Nước chanh: giá và số bán được",
+   "Tô màu theo địa điểm để biết nơi nào khách quan tâm đến giá.",
+   "Đổi \"lemonade\" thành \"crepe\"."
+  ],
+  "d2": [
+   "Giá và doanh thu (hai trục)",
+   "Giá cao hơn thì bán được ít hơn. Vậy doanh thu thì sao?",
+   "Đổi \"campus\" thành \"office\"."
+  ],
+  "e1": [
+   "Lợi nhuận trong một năm",
+   "Lợi nhuận mỗi ngày lên xuống nhiều, nên dùng trung bình trượt 7 ngày để thấy xu hướng.",
+   "Đổi rolling(7) thành rolling(30)."
+  ],
+  "e2": [
+   "Lợi nhuận và nhiệt độ theo tháng",
+   "Hai trục cho thấy quan hệ giữa mùa và lợi nhuận.",
+   "Đổi \"profit\" thành \"revenue\"."
+  ],
+  "f1": [
+   "Phân bố lợi nhuận (histogram)",
+   "Xem lợi nhuận mỗi ngày phân tán ra sao, cùng với trung bình và trung vị.",
+   "Đổi bins=30 thành 10 hoặc 60."
+  ],
+  "f2": [
+   "Độ phân tán theo địa điểm (biểu đồ hộp)",
+   "Hộp là một nửa số ngày ở giữa, đường trong hộp là trung vị. Trung bình gần nhau vẫn có thể phân tán khác nhau.",
+   "Chia theo \"weather\" thay vì \"location\"."
+  ],
+  "g1": [
+   "Ngày có và không có sự kiện",
+   "So sánh lợi nhuận vào ngày có sự kiện tại địa điểm đó.",
+   "Kiểm tra số ngày ở phần count của kết quả."
+  ],
+  "h1": [
+   "Tỉ lệ bán hết",
+   "Xem món nào hay bán hết, và ở đâu.",
+   "Đổi index thành \"weather\"."
+  ],
+  "h2": [
+   "Số chuẩn bị và số bán được",
+   "Các chấm đỏ trên đường chéo là bán hết: những ngày có thể đã bán được nhiều hơn.",
+   "Đổi \"curry\" thành \"lemonade\"."
+  ],
+  "i1": [
+   "Khả năng mưa có đúng không?",
+   "Với mỗi khả năng mưa, tính tỉ lệ ngày thật sự mưa. Càng gần đường chấm, dự báo càng trung thực.",
+   "Kích thước chấm là số ngày. Đừng quá tin các chấm nhỏ."
+  ],
+  "i2": [
+   "Dự báo và thời tiết thật",
+   "Bảng số ngày dự báo đúng và sai.",
+   "Chia tổng đường chéo (đúng) cho tổng số ngày."
+  ],
+  "j1": [
+   "Bản đồ nhiệt tương quan",
+   "Xem những con số nào thay đổi cùng nhau. Tương quan chưa chắc là nguyên nhân.",
+   "Thêm \"month\" vào cols."
+  ],
+  "k1": [
+   "So sánh với dữ liệu chơi của tôi",
+   "Đọc file CSV đã lưu trong trò chơi và so sánh lợi nhuận trung bình theo địa điểm với dữ liệu trước đây (hình là dữ liệu mẫu).",
+   "So sánh theo \"weather\" thay vì \"location\"."
+  ]
+ },
+ "c": {
+  "load": "Đọc dữ liệu (có mạng thì không cần lưu file)",
+  "profit": "Một dòng = một món trong một ngày. Tiền thuê chỗ giống nhau ở cả 3 dòng nên chia 3 → cộng 3 dòng là lợi nhuận của ngày",
+  "days": "Tạo bảng days: mỗi ngày một dòng",
+  "describe": "Xem cùng lúc trung bình, độ phân tán, nhỏ nhất, lớn nhất",
+  "crosstab": "Đếm số ngày theo địa điểm × thời tiết",
+  "groupmean": "Lợi nhuận trung bình mỗi ngày và số ngày theo địa điểm",
+  "labels": "Ghi số ngày trên mỗi cột",
+  "pivot": "Bảng lợi nhuận trung bình: địa điểm × thứ",
+  "annot": "Ghi số vào từng ô",
+  "zero": "Đường 0 (bên dưới là lỗ)",
+  "itemweather": "Số bán được trung bình: món × thời tiết",
+  "fit": "Đường thẳng (bậc 1) và hệ số tương quan r",
+  "bins": "Chia nhiệt độ thành nhóm 5℃",
+  "color": "Mỗi địa điểm một màu (dịch chấm sang ngang một chút để không chồng lên nhau)",
+  "twin": "Thêm một trục ở bên phải",
+  "rolling": "Trung bình trượt 7 ngày",
+  "meanmedian": "Trung bình (đỏ) và trung vị (xanh)",
+  "box": "Danh sách lợi nhuận cho mỗi địa điểm",
+  "rate": "Tỉ lệ bán hết (%) = trung bình sold_out × 100",
+  "diag": "Đường chéo: chấm nằm trên là bán hết",
+  "calib": "Tỉ lệ ngày thật sự mưa theo mỗi khả năng mưa",
+  "confusion": "Số ngày: dự báo (hàng) × thật (cột)",
+  "corr": "Bảng hệ số tương quan",
+  "myfile": "Đặt file CSV đã lưu trong trò chơi vào cùng thư mục với notebook (dùng tên file của bạn)",
+  "compare": "Đặt dữ liệu trước đây và dữ liệu của tôi cạnh nhau"
+ }
+}

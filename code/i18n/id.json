@@ -1,0 +1,177 @@
+{
+ "ui": {
+  "title": "Visualisasi data dengan Python",
+  "lead": "Kumpulan kode untuk Jupyter guna menganalisis dan memvisualisasikan “data sebelumnya” dari game Food Truck (CSV 365 hari). Salin kode, tempel di sel, lalu jalankan.",
+  "howTitle": "Cara memakai",
+  "steps": [
+   "Buat notebook baru di Jupyter (JupyterLab atau Google Colab juga bisa)",
+   "Jalankan dulu kode “Persiapan” paling atas (data dibaca dari internet)",
+   "Salin kode topik yang ingin dilihat, tempel di sel baru, lalu jalankan",
+   "Ubah nama kolom atau angka seperti di “Coba ini”"
+  ],
+  "copy": "Salin",
+  "copied": "Tersalin",
+  "output": "Keluaran",
+  "chart": "Hasilnya",
+  "tryLabel": "Coba ini",
+  "toc": "Topik",
+  "csv": "Unduh CSV",
+  "game": "Buka game Food Truck",
+  "top": "Beranda",
+  "setupNote": "Jalankan sekali, paling awal. Kode lain memakai df (satu baris = satu menu pada satu hari) dan days (satu baris = satu hari) yang dibuat di sini.",
+  "lang": "Bahasa"
+ },
+ "themes": {
+  "setup": "Persiapan",
+  "know": "Mengenal data",
+  "place": "Lokasi dan hari",
+  "weather": "Cuaca dan suhu",
+  "price": "Harga",
+  "time": "Dari waktu ke waktu",
+  "spread": "Sebaran",
+  "event": "Acara",
+  "soldout": "Habis terjual",
+  "forecast": "Prakiraan cuaca",
+  "corr": "Korelasi",
+  "mine": "Data permainanku"
+ },
+ "snip": {
+  "s0": [
+   "Membaca data",
+   "Baca CSV, tambahkan kolom untung, dan buat tabel days dengan satu baris per hari.",
+   "Lihat 5 hari terakhir dengan days.tail()."
+  ],
+  "a1": [
+   "Mengenal angka-angkanya",
+   "Lihat rata-rata, sebaran (std), minimum, dan maksimum sekaligus.",
+   "Tambahkan \"forecast_pop\" ke daftar kolom."
+  ],
+  "a2": [
+   "Jumlah hari per lokasi × cuaca",
+   "Hitung jumlah hari tiap kelompok. Jangan terlalu percaya rata-rata kelompok yang harinya sedikit.",
+   "Ganti \"weather\" dengan \"weekday\"."
+  ],
+  "b1": [
+   "Rata-rata untung per hari menurut lokasi",
+   "Bandingkan lokasi dengan diagram batang. Angka di atas batang adalah jumlah hari.",
+   "Ganti \"mean\" dengan \"median\". Apakah urutannya berubah?"
+  ],
+  "b2": [
+   "Peta panas: lokasi × hari",
+   "Lihat dari warnanya, lokasi mana yang kuat di hari apa.",
+   "Ganti values dengan \"revenue\"."
+  ],
+  "b3": [
+   "Hari kerja vs akhir pekan",
+   "Terlihat “kebalikan” yang tersembunyi di rata-rata keseluruhan.",
+   "Ganti index pada pivot_table dengan \"weather\"."
+  ],
+  "c1": [
+   "Cuaca dan jumlah terjual",
+   "Lihat bagaimana tiap menu terjual saat cerah, berawan, dan hujan.",
+   "Ganti \"sold\" dengan \"sold_out\" untuk persentase habis terjual."
+  ],
+  "c2": [
+   "Suhu dan jumlah terjual (sebar dan garis)",
+   "Korelasi r dan persamaan garis menunjukkan arah dan kekuatan hubungan dengan suhu.",
+   "Ganti \"temp\" dengan \"forecast_temp\" (prakiraan). Hubungannya sama?"
+  ],
+  "c3": [
+   "Rata-rata per rentang suhu",
+   "Bagi suhu per 5℃ dan gambar rata-rata tiap menu sebagai garis.",
+   "Ubah pembagian bins."
+  ],
+  "d1": [
+   "Limun: harga dan jumlah terjual",
+   "Warna per lokasi menunjukkan di mana orang peduli harga.",
+   "Ganti \"lemonade\" dengan \"crepe\"."
+  ],
+  "d2": [
+   "Harga dan penjualan (dua sumbu)",
+   "Harga lebih tinggi berarti terjual lebih sedikit. Lalu penjualannya?",
+   "Ganti \"campus\" dengan \"office\"."
+  ],
+  "e1": [
+   "Untung sepanjang tahun",
+   "Untung harian naik-turun, jadi rata-rata bergerak 7 hari menunjukkan arahnya.",
+   "Ganti rolling(7) dengan rolling(30)."
+  ],
+  "e2": [
+   "Untung dan suhu per bulan",
+   "Dua sumbu menunjukkan hubungan musim dan untung.",
+   "Ganti \"profit\" dengan \"revenue\"."
+  ],
+  "f1": [
+   "Sebaran untung (histogram)",
+   "Lihat seberapa menyebar untung harian, bersama rata-rata dan median.",
+   "Ganti bins=30 dengan 10 atau 60."
+  ],
+  "f2": [
+   "Sebaran per lokasi (box plot)",
+   "Kotak adalah separuh hari di tengah, garis di dalamnya median. Rata-rata dekat pun sebarannya bisa beda.",
+   "Bagi menurut \"weather\", bukan \"location\"."
+  ],
+  "g1": [
+   "Hari dengan dan tanpa acara",
+   "Bandingkan untung pada hari ada acara di lokasi itu.",
+   "Periksa jumlah hari di bagian count pada keluaran."
+  ],
+  "h1": [
+   "Persentase habis terjual",
+   "Lihat menu mana yang sering habis, dan di mana.",
+   "Ganti index dengan \"weather\"."
+  ],
+  "h2": [
+   "Jumlah disiapkan vs terjual",
+   "Titik merah di garis diagonal berarti habis: hari yang mungkin bisa terjual lebih banyak.",
+   "Ganti \"curry\" dengan \"lemonade\"."
+  ],
+  "i1": [
+   "Apakah peluang hujannya tepat?",
+   "Untuk tiap peluang hujan, persentase hari yang benar-benar hujan. Makin dekat garis putus-putus, makin jujur prakiraannya.",
+   "Ukuran titik = jumlah hari. Jangan terlalu percaya titik kecil."
+  ],
+  "i2": [
+   "Prakiraan vs cuaca nyata",
+   "Tabel berapa hari prakiraan benar dan salah.",
+   "Bagi jumlah diagonal (benar) dengan semua hari."
+  ],
+  "j1": [
+   "Peta panas korelasi",
+   "Lihat angka mana yang bergerak bersama. Korelasi belum tentu penyebab.",
+   "Tambahkan \"month\" ke cols."
+  ],
+  "k1": [
+   "Bandingkan dengan data permainanku",
+   "Baca CSV yang kamu simpan di game dan bandingkan rata-rata untung per lokasi dengan data sebelumnya (gambar memakai data contoh).",
+   "Bandingkan menurut \"weather\", bukan \"location\"."
+  ]
+ },
+ "c": {
+  "load": "Baca data (jika online, file tidak perlu disimpan)",
+  "profit": "Satu baris = satu menu pada satu hari. Sewa tempat sama di 3 baris, jadi dibagi 3 → jumlah 3 baris = untung hari itu",
+  "days": "Buat tabel days: satu baris per hari",
+  "describe": "Rata-rata, sebaran, minimum, maksimum sekaligus",
+  "crosstab": "Hitung hari per lokasi × cuaca",
+  "groupmean": "Rata-rata untung per hari dan jumlah hari per lokasi",
+  "labels": "Tulis jumlah hari di atas batang",
+  "pivot": "Tabel rata-rata untung: lokasi × hari",
+  "annot": "Tulis angka di tiap kotak",
+  "zero": "Garis 0 (di bawahnya rugi)",
+  "itemweather": "Rata-rata terjual: menu × cuaca",
+  "fit": "Garis lurus (derajat 1) dan korelasi r",
+  "bins": "Kelompokkan suhu per 5℃",
+  "color": "Satu warna per lokasi (titik digeser sedikit ke samping agar tidak bertumpuk)",
+  "twin": "Sumbu kedua di kanan",
+  "rolling": "Rata-rata bergerak 7 hari",
+  "meanmedian": "Rata-rata (merah) dan median (biru)",
+  "box": "Daftar untung tiap lokasi",
+  "rate": "Persentase habis (%) = rata-rata sold_out × 100",
+  "diag": "Diagonal: titik di atasnya habis terjual",
+  "calib": "Persentase hari benar-benar hujan untuk tiap peluang hujan",
+  "confusion": "Jumlah hari: prakiraan (baris) × nyata (kolom)",
+  "corr": "Tabel korelasi",
+  "myfile": "Letakkan CSV yang disimpan di game di folder yang sama dengan notebook (pakai nama filemu)",
+  "compare": "Data sebelumnya dan dataku berdampingan"
+ }
+}

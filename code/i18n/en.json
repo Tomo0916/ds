@@ -1,0 +1,177 @@
+{
+ "ui": {
+  "title": "Visualize data with Python",
+  "lead": "Code for Jupyter to analyze and visualize the “past data” of the Kitchen Car game (a CSV of 365 days). Copy a piece of code, paste it into a cell and run it.",
+  "howTitle": "How to use",
+  "steps": [
+   "Make a new notebook in Jupyter (JupyterLab or Google Colab is fine too)",
+   "Run the “Setup” code at the top first (it reads the data from the internet)",
+   "Copy the code of a topic, paste it into a new cell and run it",
+   "Change column names or numbers as “Try it” says"
+  ],
+  "copy": "Copy",
+  "copied": "Copied",
+  "output": "Output",
+  "chart": "What you get",
+  "tryLabel": "Try it",
+  "toc": "Topics",
+  "csv": "Download the CSV",
+  "game": "Open the Kitchen Car game",
+  "top": "Top",
+  "setupNote": "Run this once, first. The other code uses df (one row = one item on one day) and days (one row = one day), made here.",
+  "lang": "Language"
+ },
+ "themes": {
+  "setup": "Setup",
+  "know": "Get to know the data",
+  "place": "Location and weekday",
+  "weather": "Weather and temperature",
+  "price": "Price",
+  "time": "Over time",
+  "spread": "Spread",
+  "event": "Events",
+  "soldout": "Sold out",
+  "forecast": "Weather forecast",
+  "corr": "Correlation",
+  "mine": "My own play log"
+ },
+ "snip": {
+  "s0": [
+   "Read the data",
+   "Read the CSV, add a profit column and make days, a table with one row per day.",
+   "Look at the last 5 days with days.tail()."
+  ],
+  "a1": [
+   "Get a feel for the numbers",
+   "See the mean, spread (std), minimum and maximum at once.",
+   "Add \"forecast_pop\" to the list of columns."
+  ],
+  "a2": [
+   "Days by location × weather",
+   "Count the days in each group. Do not trust the average of a group with few days too much.",
+   "Change \"weather\" to \"weekday\"."
+  ],
+  "b1": [
+   "Average profit per day by location",
+   "Compare locations with a bar chart. The number on each bar is the number of days.",
+   "Change \"mean\" to \"median\". Does the order change?"
+  ],
+  "b2": [
+   "Heat map: location × weekday",
+   "See at a glance, by color, which location is strong on which weekday.",
+   "Change values to \"revenue\"."
+  ],
+  "b3": [
+   "Weekdays vs weekends",
+   "You see a reversal that the overall average hides.",
+   "Set the index of pivot_table to \"weather\"."
+  ],
+  "c1": [
+   "Weather and number sold",
+   "See how each item sells on sunny, cloudy and rainy days.",
+   "Change \"sold\" to \"sold_out\" to get the sold-out rate."
+  ],
+  "c2": [
+   "Temperature and number sold (scatter and line)",
+   "The correlation r and the line show the direction and strength of the relation with temperature.",
+   "Change \"temp\" to \"forecast_temp\" (the forecast). Do you see the same relation?"
+  ],
+  "c3": [
+   "Average by temperature band",
+   "Split temperatures into 5℃ bands and draw each item's average as a line.",
+   "Change the bins."
+  ],
+  "d1": [
+   "Lemonade: price and number sold",
+   "Coloring by location shows where people care about price.",
+   "Change \"lemonade\" to \"crepe\"."
+  ],
+  "d2": [
+   "Price and revenue (two axes)",
+   "A higher price sells fewer. What happens to revenue?",
+   "Change \"campus\" to \"office\"."
+  ],
+  "e1": [
+   "Profit over the year",
+   "Daily profit jumps up and down, so a 7-day moving average shows the trend.",
+   "Change rolling(7) to rolling(30)."
+  ],
+  "e2": [
+   "Monthly profit and temperature",
+   "Two axes show how the season and profit go together.",
+   "Change \"profit\" to \"revenue\"."
+  ],
+  "f1": [
+   "Distribution of profit (histogram)",
+   "See how spread out daily profit is, with the mean and the median.",
+   "Change bins=30 to 10 or 60."
+  ],
+  "f2": [
+   "Spread by location (box plot)",
+   "The box is the middle half of the days and the line in it is the median. Close averages can still have different spreads.",
+   "Split by \"weather\" instead of \"location\"."
+  ],
+  "g1": [
+   "Days with and without an event",
+   "Compare profit on days with an event at that location.",
+   "Check the number of days in the count part of the output."
+  ],
+  "h1": [
+   "Sold-out rate",
+   "See which item sells out often, and where.",
+   "Set index to \"weather\"."
+  ],
+  "h2": [
+   "Prepared vs sold",
+   "Red dots on the diagonal are sold out: days that might have sold more.",
+   "Change \"curry\" to \"lemonade\"."
+  ],
+  "i1": [
+   "Is the chance of rain right?",
+   "For each chance of rain, the share of days that really rained. Closer to the dotted line = a more honest forecast.",
+   "Dot size = number of days. Do not trust small dots too much."
+  ],
+  "i2": [
+   "Forecast vs real weather",
+   "A table of how many days the forecast was right or wrong.",
+   "Divide the sum of the diagonal (right) by all days."
+  ],
+  "j1": [
+   "Correlation heat map",
+   "See which numbers move together. A correlation is not always a cause.",
+   "Add \"month\" to cols."
+  ],
+  "k1": [
+   "Compare with my play log",
+   "Read the CSV you saved in the game and compare average profit by location with the past data (the picture uses a sample log).",
+   "Compare by \"weather\" instead of \"location\"."
+  ]
+ },
+ "c": {
+  "load": "Read the data (online, no need to save the file)",
+  "profit": "One row = one item on one day. Rent is the same on all 3 rows, so divide by 3 → the 3 rows add up to the day's profit",
+  "days": "Make days: one row per day",
+  "describe": "Mean, spread, min and max at once",
+  "crosstab": "Count days by location × weather",
+  "groupmean": "Average profit per day and number of days, by location",
+  "labels": "Write the number of days on each bar",
+  "pivot": "Table of average profit: location × weekday",
+  "annot": "Write the numbers in the cells",
+  "zero": "Line at 0 (below = loss)",
+  "itemweather": "Average number sold: item × weather",
+  "fit": "Straight line (degree 1) and correlation r",
+  "bins": "Group temperatures in 5℃ bands",
+  "color": "One color per location (dots moved a little sideways so they do not overlap)",
+  "twin": "A second axis on the right",
+  "rolling": "7-day moving average",
+  "meanmedian": "Mean (red) and median (blue)",
+  "box": "A list of profits for each location",
+  "rate": "Sold-out rate (%) = mean of sold_out × 100",
+  "diag": "Diagonal: dots on it are sold out",
+  "calib": "Share of days that really rained, for each chance of rain",
+  "confusion": "Days: forecast (rows) × real (columns)",
+  "corr": "Table of correlations",
+  "myfile": "Put the CSV you saved in the game in the notebook's folder (use your own file name)",
+  "compare": "Past data and my log side by side"
+ }
+}

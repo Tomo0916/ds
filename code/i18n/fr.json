@@ -1,0 +1,177 @@
+{
+ "ui": {
+  "title": "Visualiser des données avec Python",
+  "lead": "Du code pour Jupyter, pour analyser et visualiser les « données passées » du jeu Food truck (un CSV de 365 jours). Copie un bout de code, colle-le dans une cellule et lance-le.",
+  "howTitle": "Mode d'emploi",
+  "steps": [
+   "Crée un nouveau notebook dans Jupyter (JupyterLab ou Google Colab conviennent aussi)",
+   "Lance d'abord le code « Préparation » tout en haut (il lit les données sur Internet)",
+   "Copie le code d'un thème, colle-le dans une nouvelle cellule et lance-le",
+   "Change des noms de colonnes ou des nombres comme l'indique « Essaie »"
+  ],
+  "copy": "Copier",
+  "copied": "Copié",
+  "output": "Sortie",
+  "chart": "Ce que tu obtiens",
+  "tryLabel": "Essaie",
+  "toc": "Thèmes",
+  "csv": "Télécharger le CSV",
+  "game": "Ouvrir le jeu Food truck",
+  "top": "Accueil",
+  "setupNote": "À lancer une fois, en premier. Les autres codes utilisent df (une ligne = un produit un jour) et days (une ligne = un jour), créés ici.",
+  "lang": "Langue"
+ },
+ "themes": {
+  "setup": "Préparation",
+  "know": "Découvrir les données",
+  "place": "Emplacement et jour",
+  "weather": "Météo et température",
+  "price": "Prix",
+  "time": "Dans le temps",
+  "spread": "Dispersion",
+  "event": "Événements",
+  "soldout": "Ruptures",
+  "forecast": "Prévisions météo",
+  "corr": "Corrélation",
+  "mine": "Mon propre jeu"
+ },
+ "snip": {
+  "s0": [
+   "Lire les données",
+   "Lis le CSV, ajoute une colonne de bénéfice et crée days, un tableau avec une ligne par jour.",
+   "Regarde les 5 derniers jours avec days.tail()."
+  ],
+  "a1": [
+   "Se faire une idée des nombres",
+   "Moyenne, dispersion (std), minimum et maximum d'un coup.",
+   "Ajoute \"forecast_pop\" à la liste des colonnes."
+  ],
+  "a2": [
+   "Jours par emplacement × météo",
+   "Compte les jours de chaque groupe. Ne fais pas trop confiance à la moyenne d'un groupe avec peu de jours.",
+   "Remplace \"weather\" par \"weekday\"."
+  ],
+  "b1": [
+   "Bénéfice moyen par jour selon l'emplacement",
+   "Compare les emplacements avec un diagramme en barres. Le nombre sur chaque barre est le nombre de jours.",
+   "Remplace \"mean\" par \"median\". L'ordre change-t-il ?"
+  ],
+  "b2": [
+   "Carte de chaleur : emplacement × jour",
+   "Vois d'un coup d'œil, par la couleur, quel emplacement marche bien quel jour.",
+   "Remplace values par \"revenue\"."
+  ],
+  "b3": [
+   "Semaine ou week-end",
+   "On voit une inversion que la moyenne générale cache.",
+   "Mets \"weather\" comme index de pivot_table."
+  ],
+  "c1": [
+   "Météo et nombre vendu",
+   "Vois comment chaque produit se vend par soleil, nuages et pluie.",
+   "Remplace \"sold\" par \"sold_out\" pour le taux de rupture."
+  ],
+  "c2": [
+   "Température et nombre vendu (nuage de points et droite)",
+   "Le coefficient r et l'équation de la droite montrent le sens et la force du lien avec la température.",
+   "Remplace \"temp\" par \"forecast_temp\" (la prévision). Le lien est-il le même ?"
+  ],
+  "c3": [
+   "Moyenne par tranche de température",
+   "Découpe la température en tranches de 5 ℃ et trace la moyenne de chaque produit.",
+   "Change les tranches (bins)."
+  ],
+  "d1": [
+   "Limonade : prix et nombre vendu",
+   "Une couleur par emplacement montre où les gens font attention au prix.",
+   "Remplace \"lemonade\" par \"crepe\"."
+  ],
+  "d2": [
+   "Prix et chiffre d'affaires (deux axes)",
+   "Plus le prix est haut, moins on vend. Et le chiffre d'affaires ?",
+   "Remplace \"campus\" par \"office\"."
+  ],
+  "e1": [
+   "Le bénéfice sur l'année",
+   "Le bénéfice du jour monte et descend : une moyenne mobile sur 7 jours montre la tendance.",
+   "Remplace rolling(7) par rolling(30)."
+  ],
+  "e2": [
+   "Bénéfice et température par mois",
+   "Deux axes montrent le lien entre saison et bénéfice.",
+   "Remplace \"profit\" par \"revenue\"."
+  ],
+  "f1": [
+   "Répartition du bénéfice (histogramme)",
+   "Vois comment le bénéfice du jour se disperse, avec la moyenne et la médiane.",
+   "Remplace bins=30 par 10 ou 60."
+  ],
+  "f2": [
+   "Dispersion par emplacement (boîte à moustaches)",
+   "La boîte contient la moitié centrale des jours, le trait est la médiane. Des moyennes proches peuvent cacher des dispersions différentes.",
+   "Sépare par \"weather\" au lieu de \"location\"."
+  ],
+  "g1": [
+   "Jours avec ou sans événement",
+   "Compare le bénéfice les jours où il y a un événement à cet endroit.",
+   "Vérifie le nombre de jours dans la partie count de la sortie."
+  ],
+  "h1": [
+   "Taux de rupture",
+   "Vois quel produit est souvent en rupture, et où.",
+   "Mets \"weather\" comme index."
+  ],
+  "h2": [
+   "Préparé ou vendu",
+   "Les points rouges sur la diagonale sont des ruptures : des jours où l'on aurait peut-être vendu plus.",
+   "Remplace \"curry\" par \"lemonade\"."
+  ],
+  "i1": [
+   "Le risque de pluie est-il juste ?",
+   "Pour chaque risque de pluie, la part des jours vraiment pluvieux. Plus c'est proche du pointillé, plus la prévision est honnête.",
+   "Taille du point = nombre de jours. Ne fais pas trop confiance aux petits points."
+  ],
+  "i2": [
+   "Prévision et météo réelle",
+   "Un tableau des jours où la prévision était juste ou fausse.",
+   "Divise la somme de la diagonale (juste) par le nombre total de jours."
+  ],
+  "j1": [
+   "Carte de chaleur des corrélations",
+   "Vois quels nombres varient ensemble. Une corrélation n'est pas toujours une cause.",
+   "Ajoute \"month\" à cols."
+  ],
+  "k1": [
+   "Comparer avec mon jeu",
+   "Lis le CSV enregistré dans le jeu et compare le bénéfice moyen par emplacement avec les données passées (l'image utilise un exemple).",
+   "Compare par \"weather\" au lieu de \"location\"."
+  ]
+ },
+ "c": {
+  "load": "Lire les données (en ligne, pas besoin d'enregistrer le fichier)",
+  "profit": "Une ligne = un produit un jour. Le loyer est le même sur les 3 lignes, on divise par 3 → les 3 lignes font le bénéfice du jour",
+  "days": "Créer days : une ligne par jour",
+  "describe": "Moyenne, dispersion, min et max d'un coup",
+  "crosstab": "Compter les jours par emplacement × météo",
+  "groupmean": "Bénéfice moyen par jour et nombre de jours, par emplacement",
+  "labels": "Écrire le nombre de jours sur chaque barre",
+  "pivot": "Tableau du bénéfice moyen : emplacement × jour",
+  "annot": "Écrire les nombres dans les cases",
+  "zero": "Ligne du 0 (en dessous = perte)",
+  "itemweather": "Nombre vendu moyen : produit × météo",
+  "fit": "Droite (degré 1) et coefficient de corrélation r",
+  "bins": "Regrouper la température par tranches de 5 ℃",
+  "color": "Une couleur par emplacement (points un peu décalés pour ne pas se superposer)",
+  "twin": "Un second axe à droite",
+  "rolling": "Moyenne mobile sur 7 jours",
+  "meanmedian": "Moyenne (rouge) et médiane (bleu)",
+  "box": "Une liste de bénéfices par emplacement",
+  "rate": "Taux de rupture (%) = moyenne de sold_out × 100",
+  "diag": "Diagonale : les points dessus sont en rupture",
+  "calib": "Part des jours vraiment pluvieux pour chaque risque de pluie",
+  "confusion": "Jours : prévision (lignes) × réel (colonnes)",
+  "corr": "Tableau des corrélations",
+  "myfile": "Mets le CSV enregistré dans le jeu dans le dossier du notebook (avec ton propre nom de fichier)",
+  "compare": "Données passées et mon jeu côte à côte"
+ }
+}

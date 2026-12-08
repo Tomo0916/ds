@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python × Jupyter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261209a">
+<style>
+/* Python code collection: one card per snippet; images are small WebP files loaded only when scrolled near */
+.wrap{max-width:1040px}
+.hero h1{margin:4px 0 8px;line-height:1.3}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.how ol{margin:6px 0 0;padding-left:1.4em}
+.how li{margin:4px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--rule);text-decoration:none;font-weight:600;font-size:15px}
+.toc a:hover{border-color:var(--ink)}
+h2.theme{margin:42px 0 4px;font-size:24px;scroll-margin-top:12px}
+h2.theme small{font-size:14px;color:var(--sub);font-weight:400;margin-left:8px}
+.snip{background:var(--card);border-radius:16px;padding:18px clamp(14px,2.5vw,26px);margin:14px 0;scroll-margin-top:12px}
+.snip h3{margin:0;font-size:19px;line-height:1.4}
+.snip h3 .id{font-family:"Geist Mono",monospace;font-size:13px;color:var(--sub);font-weight:400;margin-right:8px}
+.snip .d{margin:4px 0 10px;color:var(--sub);font-size:15px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.snip.noimg .grid2{grid-template-columns:minmax(0,1fr)}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.codebox{position:relative;background:#16181c;color:#e6e8eb;border-radius:12px;overflow:hidden}
+.codebox pre{margin:0;padding:14px 16px;overflow:auto;font:13.5px/1.6 "Geist Mono",ui-monospace,Menlo,Consolas,monospace;max-height:520px;tab-size:4}
+.codebox .copy{position:absolute;top:8px;right:8px;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #3b3f46;background:#23262b;color:#e6e8eb;font:600 13px "Geist",sans-serif;cursor:pointer}
+.codebox .copy:hover{background:#2e3238}
+.codebox .copy.ok{background:#0b7a43;border-color:#0b7a43}
+.k{color:#ff9e64}.s{color:#9ece6a}.c{color:#7f8a99;font-style:italic}.n{color:#7dcfff}.f{color:#e0af68}
+.out{margin:10px 0 0}
+.out summary{cursor:pointer;font-size:14px;color:var(--sub);font-weight:600}
+.out pre{margin:6px 0 0;padding:10px 12px;background:var(--bg);border-radius:10px;overflow:auto;font:12.5px/1.5 "Geist Mono",ui-monospace,monospace;max-height:320px}
+figure{margin:0}
+figure .lab{font-size:13px;color:var(--sub);font-weight:600;margin:0 0 6px}
+figure img{width:100%;height:auto;border-radius:10px;background:#fff;border:1px solid var(--rule);display:block}
+.try{margin:12px 0 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--accsoft);border-radius:0 10px 10px 0;font-size:15px}
+.try b{color:var(--acctext);margin-right:6px}
+.setup{border:2px solid var(--acc)}
+footer{padding:30px 0;color:var(--sub);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="home" id="home" href="../index.html">← <span id="topTxt"></span></a><label class="langsel"><span id="langTxt"></span><select id="lang"></select></label></div>
+ <div class="hero"><h1 id="title"></h1><p id="lead"></p>
+  <div class="acts"><a class="btn primary" id="csvBtn" href="../data/kitchencar_past_365days.csv" download>⬇ <span id="csvTxt"></span></a><a class="btn" id="gameBtn" href="../sim/kitchencar/">🚚 <span id="gameTxt"></span></a></div></div>
+ <div class="card how"><b id="howTitle"></b><ol id="steps"></ol><div class="toc" id="toc"></div></div>
+ <main id="list"></main>
+ <footer>CSV: data/kitchencar_past_365days.csv · pandas / numpy / matplotlib</footer>
+</div>
+<script src="../assets/core.js?v=20261209a"></script>
+<script>
+{
+const { rb, esc, detect, loadAll, langSelect, apply } = window.AI;
+let lang = detect(), S = null, D = null;
+
+/* tiny Python highlighter: comments, strings, numbers, keywords and called names */
+const KW = new Set("import as from for in if else elif and or not def return lambda True False None with".split(" "));
+function hl(code) {
+  return code.split("\n").map(line => {
+    let out = "", i = 0;
+    while (i < line.length) {
+      const ch = line[i], rest = line.slice(i);
+      if (ch === "#") { out += `<span class="c">${esc(rest)}</span>`; break; }
+      if (ch === '"' || ch === "'") {
+        let j = i + 1; while (j < line.length && line[j] !== ch) j += line[j] === "\\" ? 2 : 1;
+        out += `<span class="s">${esc(line.slice(i, j + 1))}</span>`; i = j + 1; continue;
+      }
+      const m = rest.match(/^[A-Za-z_]\w*/);
+      if (m) {
+        const w = m[0], call = line[i + w.length] === "(";
+        out += KW.has(w) ? `<span class="k">${w}</span>` : call ? `<span class="f">${w}</span>` : esc(w);
+        i += w.length; continue;
+      }
+      const n = rest.match(/^\d+(\.\d+)?/);
+      if (n && !/\w$/.test(line.slice(0, i))) { out += `<span class="n">${n[0]}</span>`; i += n[0].length; continue; }
+      out += esc(ch); i++;
+    }
+    return out;
+  }).join("\n");
+}
+/* "#@key" marker lines become comments in the reader's language */
+const codeFor = s => s.code.replace(/^(\s*)#@(\w+)$/gm, (_, sp, k) => `${sp}# ${AI.plain(D.c[k] || "")}`);
+
+function render() {
+  const u = D.ui;
+  apply(lang);
+  document.title = AI.plain(u.title);
+  document.getElementById("title").innerHTML = "🐍 " + rb(u.title);
+  document.getElementById("lead").innerHTML = rb(u.lead);
+  document.getElementById("topTxt").innerHTML = rb(u.top);
+  document.getElementById("langTxt").innerHTML = rb(u.lang);
+  document.getElementById("csvTxt").innerHTML = rb(u.csv);
+  document.getElementById("gameTxt").innerHTML = rb(u.game);
+  document.getElementById("home").href = `../index.html?lang=${lang}`;
+  document.getElementById("gameBtn").href = `../sim/kitchencar/index.html?lang=${lang}`;
+  document.getElementById("howTitle").innerHTML = rb(u.howTitle);
+  document.getElementById("steps").innerHTML = u.steps.map(t => `<li>${rb(t)}</li>`).join("");
+  document.getElementById("toc").innerHTML = `<span class="note" style="align-self:center">${rb(u.toc)}:</span>` + S.themes.map(t => `<a href="#t-${t}">${rb(D.themes[t])}</a>`).join("");
+  let html = "";
+  S.themes.forEach(t => {
+    const list = S.snippets.filter(s => s.theme === t);
+    html += `<h2 class="theme" id="t-${t}">${rb(D.themes[t])}<small>${list.length}</small></h2>`;
+    list.forEach(s => {
+      const [title, desc, tip] = D.snip[s.id];
+      const img = s.img ? `<figure><p class="lab">📈 ${rb(u.chart)}</p><a href="${s.img}" target="_blank" rel="noopener"><img src="${s.img}" width="${s.size[0]}" height="${s.size[1]}" loading="lazy" decoding="async" alt="${esc(AI.plain(title))}"></a></figure>` : "";
+      html += `<article class="snip ${s.img ? "" : "noimg"} ${s.id === "s0" ? "setup" : ""}" id="${s.id}">
+        <h3><span class="id">${s.id}</span>${rb(title)}</h3><p class="d">${rb(desc)}${s.id === "s0" ? " " + rb(u.setupNote) : ""}</p>
+        <div class="grid2"><div><div class="codebox"><button class="copy" type="button" data-copy="${s.id}">${rb(u.copy)}</button><pre><code>${hl(codeFor(s))}</code></pre></div>
+          ${s.out ? `<details class="out" ${s.img ? "" : "open"}><summary>🖨 ${rb(u.output)}</summary><pre>${esc(s.out)}</pre></details>` : ""}</div>${img}</div>
+        <p class="try"><b>💡 ${rb(u.tryLabel)}</b>${rb(tip)}</p></article>`;
+    });
+  });
+  document.getElementById("list").innerHTML = html;
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copy(b));
+}
+async function copy(b) {
+  const s = S.snippets.find(x => x.id === b.dataset.copy), text = codeFor(s);
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  b.classList.add("ok"); b.innerHTML = "✓ " + rb(D.ui.copied);
+  setTimeout(() => { b.classList.remove("ok"); b.innerHTML = rb(D.ui.copy); }, 1600);
+}
+async function load() {
+  [D] = await loadAll(["i18n"], lang);
+  render();
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+}
+(async () => {
+  S = await (await fetch("snippets.json?v=20261209a")).json();
+  langSelect(document.getElementById("lang"), lang, v => { lang = v; load(); });
+  load();
+})();
+}
+</script>
+</body>
+</html>

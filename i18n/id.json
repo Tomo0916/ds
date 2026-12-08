@@ -1,24 +1,31 @@
 {
- "ui": {
-  "dsTitle": "Analisis Pacuan Kuda dengan Data",
-  "dsLead": "Materi kelas Rabu Jurusan Ilmu Data. Dengan data pacuan kuda, kita melatih kemampuan memotong data yang rumit dengan sebuah sudut pandang. Semua uang bersifat virtual; kita tidak pernah benar-benar bertaruh.",
-  "practice": "Latihan prediksi",
-  "pr1": "Tokyo Sports Hai",
-  "pr2": "Mile Championship",
-  "certs": "Panduan sertifikasi: mana yang ingin dikejar?",
-  "kcGame": "Kitchen Car Quest: game mengelola toko dengan berpikir lewat data"
- },
- "sessions": [
-  "Dasar pacuan kuda dan perkenalan dengan data",
-  "Garis dasar: berapa pengembaliannya jika membeli semua?",
-  "Sudut pandang ①: tingkat balapan dan popularitas",
-  "Sudut pandang ②: joki, musim, jarak, lintasan, gerbang",
-  "Perbedaan nyata?: jumlah data dan variasi",
-  "Jebakan mencari terlalu banyak dan kebocoran data",
-  "Menyusun strategi",
-  "Menguji reprodusibilitas",
-  "Simulasi manajemen modal",
-  "Persiapan presentasi",
-  "Presentasi"
- ]
+  "ui": {
+    "dsTitle": "Analisis Pacuan Kuda dengan Data",
+    "dsLead": "Materi kelas Rabu Jurusan Ilmu Data. Dengan data pacuan kuda, kita melatih kemampuan memotong data yang rumit dengan sebuah sudut pandang. Semua uang bersifat virtual; kita tidak pernah benar-benar bertaruh.",
+    "practice": "Latihan prediksi",
+    "pr1": "Tokyo Sports Hai",
+    "pr2": "Mile Championship",
+    "certs": "Panduan sertifikasi: mana yang ingin dikejar?",
+    "kcGame": "Kitchen Car Quest: game mengelola toko dengan berpikir lewat data",
+    "hubTitle": "Ilmu Data",
+    "hubLead": "Materi jurusan Ilmu Data (setiap Rabu). Buat hipotesis dan uji di dalam game, lalu visualisasikan data dengan Python.",
+    "kcDesc": "Game toko: tiap pagi pilih lokasi, harga, dan jumlah yang disiapkan. Buat hipotesis dari data lalu uji.",
+    "kcStart": "Mulai game",
+    "codeTitle": "Visualisasi data dengan Python (kode untuk Jupyter)",
+    "codeDesc": "Kode per topik dengan data sebelumnya dari game, beserta grafik hasilnya. Salin dan langsung pakai.",
+    "keibaTitle": "Materi sebelumnya: analisis data dengan pacuan kuda"
+  },
+  "sessions": [
+    "Dasar pacuan kuda dan perkenalan dengan data",
+    "Garis dasar: berapa pengembaliannya jika membeli semua?",
+    "Sudut pandang ①: tingkat balapan dan popularitas",
+    "Sudut pandang ②: joki, musim, jarak, lintasan, gerbang",
+    "Perbedaan nyata?: jumlah data dan variasi",
+    "Jebakan mencari terlalu banyak dan kebocoran data",
+    "Menyusun strategi",
+    "Menguji reprodusibilitas",
+    "Simulasi manajemen modal",
+    "Persiapan presentasi",
+    "Presentasi"
+  ]
 }

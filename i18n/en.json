@@ -1,24 +1,31 @@
 {
- "ui": {
-  "dsTitle": "Horse Racing Analytics with Data",
-  "dsLead": "Materials for the Data Science Department's Wednesday classes. Using horse racing data, we build the skill of cutting complex data with a clear point of view. All money is virtual; we never actually bet.",
-  "practice": "Practice prediction",
-  "pr1": "Tokyo Sports Hai",
-  "pr2": "Mile Championship",
-  "certs": "Certification guide: which one to aim for?",
-  "kcGame": "Kitchen Car Quest: a shop game where you think with data"
- },
- "sessions": [
-  "Horse racing basics and meeting the data",
-  "The baseline: what if you bet on every race?",
-  "Viewpoint 1: race grade and popularity",
-  "Viewpoint 2: jockey, season, distance, track, bracket",
-  "A real difference? Sample size and variation",
-  "Searching too hard, and leakage",
-  "Building a strategy",
-  "Testing reproducibility",
-  "Simulating money management",
-  "Preparing presentations",
-  "Presentations"
- ]
+  "ui": {
+    "dsTitle": "Horse Racing Analytics with Data",
+    "dsLead": "Materials for the Data Science Department's Wednesday classes. Using horse racing data, we build the skill of cutting complex data with a clear point of view. All money is virtual; we never actually bet.",
+    "practice": "Practice prediction",
+    "pr1": "Tokyo Sports Hai",
+    "pr2": "Mile Championship",
+    "certs": "Certification guide: which one to aim for?",
+    "kcGame": "Kitchen Car Quest: a shop game where you think with data",
+    "hubTitle": "Data Science",
+    "hubLead": "Materials for the Data Science course (every Wednesday). Make hypotheses and test them in a game, then visualize the data with Python.",
+    "kcDesc": "A shop game: every morning, choose the place, the prices and how much to prepare. Make a hypothesis from data and test it.",
+    "kcStart": "Start the game",
+    "codeTitle": "Visualize data with Python (code for Jupyter)",
+    "codeDesc": "Code by topic using the game's past data, with the resulting charts. Copy and use it as it is.",
+    "keibaTitle": "Earlier materials: data analysis with horse racing"
+  },
+  "sessions": [
+    "Horse racing basics and meeting the data",
+    "The baseline: what if you bet on every race?",
+    "Viewpoint 1: race grade and popularity",
+    "Viewpoint 2: jockey, season, distance, track, bracket",
+    "A real difference? Sample size and variation",
+    "Searching too hard, and leakage",
+    "Building a strategy",
+    "Testing reproducibility",
+    "Simulating money management",
+    "Preparing presentations",
+    "Presentations"
+  ]
 }

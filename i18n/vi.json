@@ -1,24 +1,31 @@
 {
- "ui": {
-  "dsTitle": "Phân tích đua ngựa bằng dữ liệu",
-  "dsLead": "Tài liệu cho các buổi học thứ Tư của khoa Khoa học dữ liệu. Dùng dữ liệu đua ngựa để rèn khả năng nhìn dữ liệu phức tạp bằng một \"góc nhìn\". Tất cả tiền đều là ảo, không đặt cược thật.",
-  "practice": "Luyện dự đoán",
-  "pr1": "Tokyo Sports Hai",
-  "pr2": "Mile Championship",
-  "certs": "Hướng dẫn chứng chỉ: nên nhắm đến cái nào?",
-  "kcGame": "Kitchen Car Quest: trò chơi kinh doanh quán, suy nghĩ bằng dữ liệu"
- },
- "sessions": [
-  "Kiến thức cơ bản về đua ngựa và làm quen với dữ liệu",
-  "Đường cơ sở: mua tất cả thì tỷ lệ thu hồi là bao nhiêu?",
-  "Cắt theo góc nhìn ①: hạng đua và mức ưa chuộng",
-  "Cắt theo góc nhìn ②: nài ngựa, mùa, cự ly, mặt đường, khung",
-  "Khác biệt thật?: số lượng và độ dao động",
-  "Bẫy tìm quá nhiều và rò rỉ dữ liệu",
-  "Xây dựng chiến lược",
-  "Kiểm tra khả năng tái lập",
-  "Mô phỏng quản lý vốn",
-  "Chuẩn bị thuyết trình",
-  "Thuyết trình"
- ]
+  "ui": {
+    "dsTitle": "Phân tích đua ngựa bằng dữ liệu",
+    "dsLead": "Tài liệu cho các buổi học thứ Tư của khoa Khoa học dữ liệu. Dùng dữ liệu đua ngựa để rèn khả năng nhìn dữ liệu phức tạp bằng một \"góc nhìn\". Tất cả tiền đều là ảo, không đặt cược thật.",
+    "practice": "Luyện dự đoán",
+    "pr1": "Tokyo Sports Hai",
+    "pr2": "Mile Championship",
+    "certs": "Hướng dẫn chứng chỉ: nên nhắm đến cái nào?",
+    "kcGame": "Kitchen Car Quest: trò chơi kinh doanh quán, suy nghĩ bằng dữ liệu",
+    "hubTitle": "Khoa học dữ liệu",
+    "hubLead": "Tài liệu ngành Khoa học dữ liệu (mỗi thứ Tư). Đặt giả thuyết và thử trong trò chơi, rồi trực quan hóa dữ liệu bằng Python.",
+    "kcDesc": "Trò chơi kinh doanh: mỗi sáng chọn địa điểm, giá và số lượng chuẩn bị. Đặt giả thuyết từ dữ liệu rồi thử.",
+    "kcStart": "Bắt đầu chơi",
+    "codeTitle": "Trực quan hóa dữ liệu bằng Python (code cho Jupyter)",
+    "codeDesc": "Code theo chủ đề dùng dữ liệu trước đây của trò chơi, kèm hình kết quả. Sao chép và dùng ngay.",
+    "keibaTitle": "Tài liệu trước đây: phân tích dữ liệu với đua ngựa"
+  },
+  "sessions": [
+    "Kiến thức cơ bản về đua ngựa và làm quen với dữ liệu",
+    "Đường cơ sở: mua tất cả thì tỷ lệ thu hồi là bao nhiêu?",
+    "Cắt theo góc nhìn ①: hạng đua và mức ưa chuộng",
+    "Cắt theo góc nhìn ②: nài ngựa, mùa, cự ly, mặt đường, khung",
+    "Khác biệt thật?: số lượng và độ dao động",
+    "Bẫy tìm quá nhiều và rò rỉ dữ liệu",
+    "Xây dựng chiến lược",
+    "Kiểm tra khả năng tái lập",
+    "Mô phỏng quản lý vốn",
+    "Chuẩn bị thuyết trình",
+    "Thuyết trình"
+  ]
 }

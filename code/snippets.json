@@ -1,0 +1,282 @@
+{
+ "url": "https://tomo0916.github.io/ds/data/kitchencar_past_365days.csv",
+ "themes": [
+  "setup",
+  "know",
+  "place",
+  "weather",
+  "price",
+  "time",
+  "spread",
+  "event",
+  "soldout",
+  "forecast",
+  "corr",
+  "mine"
+ ],
+ "snippets": [
+  {
+   "theme": "setup",
+   "id": "s0",
+   "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n#@load\nURL = \"https://tomo0916.github.io/ds/data/kitchencar_past_365days.csv\"\ndf = pd.read_csv(URL)\n\n#@profit\ndf[\"profit\"] = df[\"revenue\"] - df[\"food_cost\"] - df[\"rent\"] / 3\n\n#@days\ndays = df.groupby(\"day\").agg(\n    month=(\"month\", \"first\"), weekday=(\"weekday\", \"first\"),\n    location=(\"location\", \"first\"), weather=(\"weather\", \"first\"),\n    temp=(\"temp\", \"first\"), forecast_weather=(\"forecast_weather\", \"first\"),\n    forecast_temp=(\"forecast_temp\", \"first\"), forecast_pop=(\"forecast_pop\", \"first\"),\n    event=(\"event\", \"first\"), revenue=(\"revenue\", \"sum\"), profit=(\"profit\", \"sum\"),\n).reset_index()\ndays[\"weekend\"] = days[\"weekday\"].isin([\"Sat\", \"Sun\"])\ndays[\"event_here\"] = days[\"event\"].fillna(\"\").str.split(\"@\").str[-1] == days[\"location\"]\n\nprint(df.shape, days.shape)\nprint(days.head())",
+   "out": "(1095, 22) (365, 14)\n   day  month weekday location  ... revenue   profit weekend  event_here\n0    1      1     Wed   office  ...   39900  17900.0   False       False\n1    2      1     Thu   office  ...   32250   8150.0   False       False\n2    3      1     Fri   campus  ...   20700  -6450.0   False       False\n3    4      1     Sat   office  ...   29100   -150.0    True        True\n4    5      1     Sun   office  ...   17800  -9000.0    True       False\n\n[5 rows x 14 columns]",
+   "img": null,
+   "size": null
+  },
+  {
+   "theme": "know",
+   "id": "a1",
+   "code": "#@describe\nprint(days[[\"temp\", \"revenue\", \"profit\"]].describe().round(1))",
+   "out": "        temp  revenue   profit\ncount  365.0    365.0    365.0\nmean    16.0  31877.5   5154.1\nstd      7.6  17282.0  16471.1\nmin      0.0   3100.0 -30550.0\n25%      9.0  16900.0  -8000.0\n50%     16.0  31300.0   5900.0\n75%     23.0  43000.0  17350.0\nmax     31.0  86000.0  58300.0",
+   "img": null,
+   "size": null
+  },
+  {
+   "theme": "know",
+   "id": "a2",
+   "code": "#@crosstab\ntable = pd.crosstab(days[\"location\"], days[\"weather\"])\nprint(table)\n\ntable.plot(kind=\"bar\", figsize=(7, 4))\nplt.title(\"Number of days: location x weather\")\nplt.ylabel(\"days\")\nplt.xticks(rotation=0)\nplt.show()",
+   "out": "weather   cloud  rain  sun\nlocation                  \ncampus       35    25   52\noffice       41    28   72\npark         42    20   50",
+   "img": "img/a2.webp",
+   "size": [
+    551,
+    361
+   ]
+  },
+  {
+   "theme": "place",
+   "id": "b1",
+   "code": "#@groupmean\navg = days.groupby(\"location\")[\"profit\"].agg([\"mean\", \"count\"])\nprint(avg.round(0))\n\nplt.figure(figsize=(6, 4))\nbars = plt.bar(avg.index, avg[\"mean\"], color=[\"#3c8cfc\", \"#e8a317\", \"#2fae5a\"])\n#@labels\nfor b, n in zip(bars, avg[\"count\"]):\n    plt.text(b.get_x() + b.get_width() / 2, b.get_height(), f\"{n} days\", ha=\"center\", va=\"bottom\")\nplt.title(\"Average profit per day by location\")\nplt.ylabel(\"yen\")\nplt.show()",
+   "out": "            mean  count\nlocation               \ncampus    4327.0    112\noffice    7829.0    141\npark      2613.0    112",
+   "img": "img/b1.webp",
+   "size": [
+    497,
+    341
+   ]
+  },
+  {
+   "theme": "place",
+   "id": "b2",
+   "code": "#@pivot\norder = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\npv = days.pivot_table(index=\"location\", columns=\"weekday\", values=\"profit\", aggfunc=\"mean\")[order]\n\nplt.figure(figsize=(9, 3.5))\nplt.imshow(pv, cmap=\"RdYlGn\", aspect=\"auto\")\nplt.colorbar(label=\"yen\")\nplt.xticks(range(7), order)\nplt.yticks(range(len(pv.index)), pv.index)\n#@annot\nfor i in range(len(pv.index)):\n    for j in range(7):\n        plt.text(j, i, f\"{pv.iloc[i, j]:,.0f}\", ha=\"center\", va=\"center\", fontsize=9)\nplt.title(\"Average profit: location x weekday\")\nplt.show()",
+   "out": "",
+   "img": "img/b2.webp",
+   "size": [
+    693,
+    306
+   ]
+  },
+  {
+   "theme": "place",
+   "id": "b3",
+   "code": "pv = days.pivot_table(index=\"location\", columns=\"weekend\", values=\"profit\", aggfunc=\"mean\")\npv.columns = [\"weekday\", \"weekend\"]\nprint(pv.round(0))\n\npv.plot(kind=\"bar\", figsize=(7, 4), color=[\"#217346\", \"#c8691c\"])\n#@zero\nplt.axhline(0, color=\"black\", linewidth=1)\nplt.title(\"Average profit: weekday vs weekend\")\nplt.ylabel(\"yen\")\nplt.xticks(rotation=0)\nplt.show()",
+   "out": "          weekday  weekend\nlocation                  \ncampus    13113.0 -14222.0\noffice    15229.0 -12969.0\npark      -5159.0  22923.0",
+   "img": "img/b3.webp",
+   "size": [
+    580,
+    361
+   ]
+  },
+  {
+   "theme": "weather",
+   "id": "c1",
+   "code": "#@itemweather\npv = df.pivot_table(index=\"item\", columns=\"weather\", values=\"sold\", aggfunc=\"mean\")[[\"sun\", \"cloud\", \"rain\"]]\nprint(pv.round(1))\n\npv.plot(kind=\"bar\", figsize=(7, 4), color=[\"#f2b134\", \"#9aa5b1\", \"#3c8cfc\"])\nplt.title(\"Average number sold by weather\")\nplt.ylabel(\"sold\")\nplt.xticks(rotation=0)\nplt.show()",
+   "out": "weather    sun  cloud  rain\nitem                       \ncrepe     22.8   20.4  16.9\ncurry     25.1   25.3  24.5\nlemonade  20.5   12.9   9.5",
+   "img": "img/c1.webp",
+   "size": [
+    550,
+    361
+   ]
+  },
+  {
+   "theme": "weather",
+   "id": "c2",
+   "code": "items = [\"curry\", \"lemonade\", \"crepe\"]\nfig, axes = plt.subplots(1, 3, figsize=(13, 4), sharey=True)\nfor ax, item in zip(axes, items):\n    d = df[df[\"item\"] == item]\n    ax.scatter(d[\"temp\"], d[\"sold\"], alpha=0.4)\n    #@fit\n    a, b = np.polyfit(d[\"temp\"], d[\"sold\"], 1)\n    x = np.linspace(d[\"temp\"].min(), d[\"temp\"].max(), 50)\n    ax.plot(x, a * x + b, color=\"red\")\n    r = d[\"temp\"].corr(d[\"sold\"])\n    ax.set_title(f\"{item}: r = {r:.2f}, y = {a:.2f}x + {b:.1f}\")\n    ax.set_xlabel(\"temp\")\naxes[0].set_ylabel(\"sold\")\nplt.show()",
+   "out": "",
+   "img": "img/c2.webp",
+   "size": [
+    969,
+    361
+   ]
+  },
+  {
+   "theme": "weather",
+   "id": "c3",
+   "code": "#@bins\ndf[\"temp_band\"] = pd.cut(df[\"temp\"], bins=[-5, 5, 10, 15, 20, 25, 35])\npv = df.pivot_table(index=\"temp_band\", columns=\"item\", values=\"sold\", aggfunc=\"mean\", observed=True)\nprint(pv.round(1))\n\npv.plot(marker=\"o\", figsize=(8, 4))\nplt.title(\"Average sold by temperature band\")\nplt.xlabel(\"temp\")\nplt.ylabel(\"sold\")\nplt.show()",
+   "out": "item       crepe  curry  lemonade\ntemp_band                        \n(-5, 5]     19.6   34.7       3.1\n(5, 10]     20.4   31.7       4.2\n(10, 15]    21.7   31.4      12.0\n(15, 20]    22.6   24.9      20.3\n(20, 25]    18.3   17.0      24.0\n(25, 35]    23.6   13.1      29.8",
+   "img": "img/c3.webp",
+   "size": [
+    620,
+    361
+   ]
+  },
+  {
+   "theme": "price",
+   "id": "d1",
+   "code": "d = df[df[\"item\"] == \"lemonade\"]\nplt.figure(figsize=(7, 4.5))\n#@color\nfor loc, color in [(\"office\", \"#3c8cfc\"), (\"campus\", \"#e8a317\"), (\"park\", \"#2fae5a\")]:\n    x = d[d[\"location\"] == loc]\n    plt.scatter(x[\"price\"] + np.random.uniform(-6, 6, len(x)), x[\"sold\"], alpha=0.5, label=loc, color=color)\nplt.legend()\nplt.title(\"Lemonade: price and number sold\")\nplt.xlabel(\"price (yen)\")\nplt.ylabel(\"sold\")\nplt.show()",
+   "out": "",
+   "img": "img/d1.webp",
+   "size": [
+    551,
+    395
+   ]
+  },
+  {
+   "theme": "price",
+   "id": "d2",
+   "code": "d = df[(df[\"item\"] == \"curry\") & (df[\"location\"] == \"campus\")]\ng = d.groupby(\"price\")[[\"sold\", \"revenue\"]].mean()\nprint(g.round(0))\n\nfig, ax1 = plt.subplots(figsize=(7, 4))\nax1.bar(g.index, g[\"sold\"], width=30, color=\"#9ad0a8\", label=\"sold\")\nax1.set_xlabel(\"price (yen)\")\nax1.set_ylabel(\"sold\")\n#@twin\nax2 = ax1.twinx()\nax2.plot(g.index, g[\"revenue\"], color=\"#c8691c\", marker=\"o\", label=\"revenue\")\nax2.set_ylabel(\"revenue (yen)\")\nplt.title(\"Curry at campus: price, sold and revenue\")\nplt.show()",
+   "out": "       sold  revenue\nprice               \n550    45.0  24544.0\n650    24.0  15903.0\n700    26.0  18200.0\n750    18.0  13159.0\n850    16.0  13721.0\n900    16.0  14529.0",
+   "img": "img/d2.webp",
+   "size": [
+    619,
+    361
+   ]
+  },
+  {
+   "theme": "time",
+   "id": "e1",
+   "code": "#@rolling\ndays[\"ma7\"] = days[\"profit\"].rolling(7).mean()\n\nplt.figure(figsize=(12, 4))\nplt.plot(days[\"day\"], days[\"profit\"], color=\"#bbbbbb\", label=\"profit per day\")\nplt.plot(days[\"day\"], days[\"ma7\"], color=\"#217346\", linewidth=2, label=\"7-day average\")\nplt.axhline(0, color=\"black\", linewidth=1)\nplt.legend()\nplt.title(\"Profit over the year\")\nplt.xlabel(\"day\")\nplt.ylabel(\"yen\")\nplt.show()",
+   "out": "",
+   "img": "img/e1.webp",
+   "size": [
+    930,
+    361
+   ]
+  },
+  {
+   "theme": "time",
+   "id": "e2",
+   "code": "m = days.groupby(\"month\").agg(profit=(\"profit\", \"sum\"), temp=(\"temp\", \"mean\"))\nprint(m.round(1))\n\nfig, ax1 = plt.subplots(figsize=(9, 4))\nax1.bar(m.index, m[\"profit\"], color=\"#9ad0a8\")\nax1.set_xlabel(\"month\")\nax1.set_ylabel(\"total profit (yen)\")\nax2 = ax1.twinx()\nax2.plot(m.index, m[\"temp\"], color=\"#c8691c\", marker=\"o\")\nax2.set_ylabel(\"average temp\")\nplt.title(\"Monthly profit and temperature\")\nplt.xticks(range(1, 13))\nplt.show()",
+   "out": "         profit  temp\nmonth                \n1      209600.0   6.6\n2      150200.0   7.7\n3      244850.0  10.0\n4      161950.0  15.5\n5      256200.0  20.7\n6       38950.0  24.9\n7      -34950.0  25.2\n8       -6950.0  24.8\n9       39200.0  22.1\n10     319350.0  16.0\n11     150950.0  11.0\n12     351900.0   7.4",
+   "img": "img/e2.webp",
+   "size": [
+    777,
+    361
+   ]
+  },
+  {
+   "theme": "spread",
+   "id": "f1",
+   "code": "plt.figure(figsize=(8, 4))\nplt.hist(days[\"profit\"], bins=30, color=\"#9ad0a8\", edgecolor=\"white\")\n#@meanmedian\nplt.axvline(days[\"profit\"].mean(), color=\"red\", label=\"mean\")\nplt.axvline(days[\"profit\"].median(), color=\"blue\", linestyle=\"--\", label=\"median\")\nplt.legend()\nplt.title(\"Distribution of profit per day\")\nplt.xlabel(\"yen\")\nplt.ylabel(\"days\")\nplt.show()",
+   "out": "",
+   "img": "img/f1.webp",
+   "size": [
+    624,
+    361
+   ]
+  },
+  {
+   "theme": "spread",
+   "id": "f2",
+   "code": "#@box\ngroups = [days[days[\"location\"] == loc][\"profit\"] for loc in [\"office\", \"campus\", \"park\"]]\n\nplt.figure(figsize=(7, 4.5))\nplt.boxplot(groups)\nplt.xticks([1, 2, 3], [\"office\", \"campus\", \"park\"])\nplt.axhline(0, color=\"gray\", linewidth=1)\nplt.title(\"Profit per day: spread by location\")\nplt.ylabel(\"yen\")\nplt.show()",
+   "out": "",
+   "img": "img/f2.webp",
+   "size": [
+    582,
+    375
+   ]
+  },
+  {
+   "theme": "event",
+   "id": "g1",
+   "code": "pv = days.pivot_table(index=\"location\", columns=\"event_here\", values=\"profit\", aggfunc=[\"mean\", \"count\"])\nprint(pv.round(0))\n\nmeans = days.pivot_table(index=\"location\", columns=\"event_here\", values=\"profit\", aggfunc=\"mean\")\nmeans.columns = [\"no event\", \"event here\"]\nmeans.plot(kind=\"bar\", figsize=(7, 4), color=[\"#9aa5b1\", \"#e04a8c\"])\nplt.title(\"Average profit: with and without an event\")\nplt.ylabel(\"yen\")\nplt.xticks(rotation=0)\nplt.show()",
+   "out": "              mean          count      \nevent_here   False    True  False True \nlocation                               \ncampus      3075.0  20594.0   104     8\noffice      7546.0  11983.0   132     9\npark        1199.0  18806.0   103     9",
+   "img": "img/g1.webp",
+   "size": [
+    574,
+    361
+   ]
+  },
+  {
+   "theme": "soldout",
+   "id": "h1",
+   "code": "#@rate\nrate = df.pivot_table(index=\"location\", columns=\"item\", values=\"sold_out\", aggfunc=\"mean\") * 100\nprint(rate.round(1))\n\nrate.plot(kind=\"bar\", figsize=(7, 4))\nplt.title(\"Sold-out rate (%)\")\nplt.ylabel(\"%\")\nplt.xticks(rotation=0)\nplt.show()",
+   "out": "item      crepe  curry  lemonade\nlocation                        \ncampus     13.4   17.0      13.4\noffice     12.8   23.4      14.2\npark       14.3   17.9       8.0",
+   "img": "img/h1.webp",
+   "size": [
+    550,
+    361
+   ]
+  },
+  {
+   "theme": "soldout",
+   "id": "h2",
+   "code": "d = df[df[\"item\"] == \"curry\"]\nplt.figure(figsize=(6, 6))\nplt.scatter(d[\"prepared\"], d[\"sold\"], c=d[\"sold_out\"], cmap=\"coolwarm\", alpha=0.6)\n#@diag\nplt.plot([0, 200], [0, 200], color=\"gray\", linestyle=\"--\")\nplt.xlim(0, d[\"prepared\"].max() + 5)\nplt.ylim(0, d[\"prepared\"].max() + 5)\nplt.title(\"Curry: prepared vs sold (red = sold out)\")\nplt.xlabel(\"prepared\")\nplt.ylabel(\"sold\")\nplt.show()",
+   "out": "",
+   "img": "img/h2.webp",
+   "size": [
+    489,
+    499
+   ]
+  },
+  {
+   "theme": "forecast",
+   "id": "i1",
+   "code": "#@calib\ncal = days.assign(rain=(days[\"weather\"] == \"rain\") * 100).groupby(\"forecast_pop\")[\"rain\"].agg([\"mean\", \"count\"])\nprint(cal.round(0))\n\nplt.figure(figsize=(6, 6))\nplt.plot([0, 100], [0, 100], color=\"gray\", linestyle=\"--\", label=\"perfect forecast\")\nplt.scatter(cal.index, cal[\"mean\"], s=cal[\"count\"] * 3, color=\"#3c8cfc\", label=\"real share of rainy days\")\nplt.legend()\nplt.title(\"Chance of rain in the forecast vs real rain\")\nplt.xlabel(\"forecast_pop (%)\")\nplt.ylabel(\"rainy days (%)\")\nplt.show()",
+   "out": "              mean  count\nforecast_pop             \n0              0.0    107\n10             8.0    105\n20             8.0     61\n30             0.0      2\n50            60.0     15\n60            61.0     36\n70            68.0     25\n80            86.0     14",
+   "img": "img/i1.webp",
+   "size": [
+    486,
+    499
+   ]
+  },
+  {
+   "theme": "forecast",
+   "id": "i2",
+   "code": "#@confusion\nct = pd.crosstab(days[\"forecast_weather\"], days[\"weather\"])[[\"sun\", \"cloud\", \"rain\"]].loc[[\"sun\", \"cloud\", \"rain\"]]\nprint(ct)\n\nplt.figure(figsize=(5, 4.5))\nplt.imshow(ct, cmap=\"Blues\")\nplt.xticks(range(3), ct.columns)\nplt.yticks(range(3), ct.index)\nfor i in range(3):\n    for j in range(3):\n        plt.text(j, i, ct.iloc[i, j], ha=\"center\", va=\"center\")\nplt.xlabel(\"real weather\")\nplt.ylabel(\"forecast\")\nplt.title(\"Forecast vs real weather (days)\")\nplt.show()",
+   "out": "weather           sun  cloud  rain\nforecast_weather                  \nsun               134     19     5\ncloud              23     86     8\nrain               17     13    60",
+   "img": "img/i2.webp",
+   "size": [
+    391,
+    395
+   ]
+  },
+  {
+   "theme": "corr",
+   "id": "j1",
+   "code": "cols = [\"temp\", \"forecast_temp\", \"forecast_pop\", \"weekend\", \"event_here\", \"revenue\", \"profit\"]\n#@corr\nc = days[cols].astype(float).corr()\nprint(c.round(2))\n\nplt.figure(figsize=(7, 6))\nplt.imshow(c, cmap=\"RdBu_r\", vmin=-1, vmax=1)\nplt.colorbar()\nplt.xticks(range(len(cols)), cols, rotation=45, ha=\"right\")\nplt.yticks(range(len(cols)), cols)\nfor i in range(len(cols)):\n    for j in range(len(cols)):\n        plt.text(j, i, f\"{c.iloc[i, j]:.2f}\", ha=\"center\", va=\"center\", fontsize=8)\nplt.title(\"Correlation\")\nplt.show()",
+   "out": "               temp  forecast_temp  forecast_pop  ...  event_here  revenue  profit\ntemp           1.00           0.98         -0.18  ...       -0.01    -0.16   -0.15\nforecast_temp  0.98           1.00         -0.17  ...       -0.01    -0.17   -0.16\nforecast_pop  -0.18          -0.17          1.00  ...        0.07    -0.13   -0.12\nweekend       -0.01          -0.01         -0.05  ...        0.04    -0.32   -0.30\nevent_here    -0.01          -0.01          0.07  ...        1.00     0.18    0.20\nrevenue       -0.16          -0.17         -0.13  ...        0.18     1.00    0.93\nprofit        -0.15          -0.16         -0.12  ...        0.20     0.93    1.00\n\n[7 rows x 7 columns]",
+   "img": "img/j1.webp",
+   "size": [
+    590,
+    509
+   ]
+  },
+  {
+   "theme": "mine",
+   "id": "k1",
+   "code": "#@myfile\nmine = pd.read_csv(\"kitchencar_DS2026_yourname.csv\")\nmine[\"profit\"] = mine[\"revenue\"] - mine[\"food_cost\"] - mine[\"rent\"] / 3\nmy_days = mine.groupby([\"day\", \"location\"])[\"profit\"].sum().reset_index()\n\n#@compare\ncompare = pd.DataFrame({\n    \"past data\": days.groupby(\"location\")[\"profit\"].mean(),\n    \"my game\": my_days.groupby(\"location\")[\"profit\"].mean(),\n})\nprint(compare.round(0))\n\ncompare.plot(kind=\"bar\", figsize=(7, 4), color=[\"#9aa5b1\", \"#217346\"])\nplt.title(\"Average profit per day: past data vs my game\")\nplt.ylabel(\"yen\")\nplt.xticks(rotation=0)\nplt.show()",
+   "out": "          past data  my game\nlocation                    \ncampus       4327.0   6310.0\noffice       7829.0  17603.0\npark         2613.0  15256.0",
+   "img": "img/k1.webp",
+   "size": [
+    571,
+    361
+   ]
+  }
+ ],
+ "commentKeys": [
+  "annot",
+  "bins",
+  "box",
+  "calib",
+  "color",
+  "compare",
+  "confusion",
+  "corr",
+  "crosstab",
+  "days",
+  "describe",
+  "diag",
+  "fit",
+  "groupmean",
+  "itemweather",
+  "labels",
+  "load",
+  "meanmedian",
+  "myfile",
+  "pivot",
+  "profit",
+  "rate",
+  "rolling",
+  "twin",
+  "zero"
+ ]
+}

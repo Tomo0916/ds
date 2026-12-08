@@ -10,7 +10,7 @@
 </head>
 <body>
 <div class="wrap">
- <div class="top"><a class="home" id="home" href="../../index.html">← <span data-t="toc"></span></a><label class="langsel"><span data-t="lang"></span><select id="lang"></select></label></div>
+ <div class="top"><a class="home" id="home" href="../../keiba/index.html">← <span data-t="toc"></span></a><label class="langsel"><span data-t="lang"></span><select id="lang"></select></label></div>
  <main id="main"></main>
  <footer data-t="footer"></footer>
 </div>
@@ -28,7 +28,7 @@ async function render() {
   const [U, L] = await loadAll(["../../assets/i18n", "i18n"], lang);
   const u = U.ui;
   apply(lang); fillText(u);
-  document.getElementById("home").href = `../../index.html?lang=${lang}`;
+  document.getElementById("home").href = `../../keiba/index.html?lang=${lang}`;
   const s = SCHEDULE.find(x => x.id === ID);
   document.title = plain(fill(u.cls, { k: s.n }) + " " + L.title);
   const li = a => a.map(x => `<li>${rb(x)}</li>`).join("");
