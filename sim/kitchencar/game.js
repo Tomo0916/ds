@@ -581,6 +581,9 @@
     ["hot", { metric: "sold", item: "lemonade", rows: ["temp"], cols: [] }],
     ["cold", { metric: "sold", item: "curry", rows: ["temp"], cols: [] }],
     ["price", { metric: "sold", item: "lemonade", rows: ["price"], cols: ["location"] }],
+    ["bdCurry", { metric: "sold", item: "curry", rows: ["location", "price"], cols: [] }],
+    ["bdLemon", { metric: "sold", item: "lemonade", rows: ["location", "price"], cols: [] }],
+    ["bdCrepe", { metric: "sold", item: "crepe", rows: ["location", "price"], cols: [] }],
     ["soldout", { metric: "soldout", item: "curry", rows: ["location"], cols: ["weekend"] }],
     ["event", { metric: "profit", rows: ["event"], cols: ["location"] }],
     ["wday", { metric: "profit", rows: ["weekday"], cols: ["location"] }],
@@ -606,7 +609,7 @@
     ["monthRain", { metric: "rain", rows: ["month"], cols: [] }],
     ["mineWeather", { src: "mine", metric: "profit", rows: ["weather"], cols: ["location"] }]
   ];
-  const PQSHOW = 10;
+  const PQSHOW = 13;
   function pivotBlock() {
     const raw = pivotRaw();
     const open = !matchMedia("(max-width:959px)").matches || store.get(PKEY + "-open") === true;

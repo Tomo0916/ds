@@ -654,7 +654,10 @@
       "priceCrepe": "Apakah harga crepe mengubah penjualan?",
       "monthLemon": "Bulan apa limun paling laku?",
       "monthRain": "Bulan apa sering hujan?",
-      "mineWeather": "Dataku: apakah cuaca berpengaruh?"
+      "mineWeather": "Dataku: apakah cuaca berpengaruh?",
+      "bdCurry": "Di atas harga berapa kari tidak laku?",
+      "bdLemon": "Di atas harga berapa limun tidak laku?",
+      "bdCrepe": "Di atas harga berapa crepe tidak laku?"
     },
     "pqMore": "Lihat lagi ({n})",
     "pqLess": "Tutup"

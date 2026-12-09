@@ -654,7 +654,10 @@
       "priceCrepe": "Does crepe's price change sales?",
       "monthLemon": "Which month sells the most lemonade?",
       "monthRain": "Which months are rainy?",
-      "mineWeather": "My log: did weather make a difference?"
+      "mineWeather": "My log: did weather make a difference?",
+      "bdCurry": "Above what price does curry stop selling?",
+      "bdLemon": "Above what price does lemonade stop selling?",
+      "bdCrepe": "Above what price does crepe stop selling?"
     },
     "pqMore": "Show more ({n})",
     "pqLess": "Show less"

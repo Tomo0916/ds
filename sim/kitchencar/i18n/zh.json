@@ -654,7 +654,10 @@
       "priceCrepe": "可丽饼的价格会影响销量吗？",
       "monthLemon": "柠檬水卖得最好的月份？",
       "monthRain": "雨多的月份？",
-      "mineWeather": "我的记录：天气有差别吗？"
+      "mineWeather": "我的记录：天气有差别吗？",
+      "bdCurry": "咖喱超过多少钱就卖不动？",
+      "bdLemon": "柠檬水超过多少钱就卖不动？",
+      "bdCrepe": "可丽饼超过多少钱就卖不动？"
     },
     "pqMore": "查看更多（{n}个）",
     "pqLess": "收起"

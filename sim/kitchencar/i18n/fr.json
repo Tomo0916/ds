@@ -654,7 +654,10 @@
       "priceCrepe": "Le prix de la crêpe change-t-il les ventes ?",
       "monthLemon": "Quel mois vend le plus de limonade ?",
       "monthRain": "Quels mois sont pluvieux ?",
-      "mineWeather": "Mon jeu : la météo a-t-elle compté ?"
+      "mineWeather": "Mon jeu : la météo a-t-elle compté ?",
+      "bdCurry": "À partir de quel prix le curry ne se vend plus ?",
+      "bdLemon": "À partir de quel prix la limonade ne se vend plus ?",
+      "bdCrepe": "À partir de quel prix la crêpe ne se vend plus ?"
     },
     "pqMore": "Voir plus ({n})",
     "pqLess": "Voir moins"

@@ -654,7 +654,10 @@
       "priceCrepe": "Giá crepe có đổi lượng bán?",
       "monthLemon": "Tháng nào nước chanh bán chạy nhất?",
       "monthRain": "Tháng nào mưa nhiều?",
-      "mineWeather": "Dữ liệu của mình: thời tiết có tạo khác biệt?"
+      "mineWeather": "Dữ liệu của mình: thời tiết có tạo khác biệt?",
+      "bdCurry": "Cà ri trên giá bao nhiêu thì không bán được?",
+      "bdLemon": "Nước chanh trên giá bao nhiêu thì không bán được?",
+      "bdCrepe": "Crepe trên giá bao nhiêu thì không bán được?"
     },
     "pqMore": "Xem thêm ({n})",
     "pqLess": "Thu gọn"
