@@ -660,6 +660,8 @@
       "bdCrepe": "À partir de quel prix la crêpe ne se vend plus ?"
     },
     "pqMore": "Voir plus ({n})",
-    "pqLess": "Voir moins"
+    "pqLess": "Voir moins",
+    "histTitle": "Répartition de cette case ({n} jours)",
+    "histHint": "Pointe une case (touche-la sur téléphone) pour voir la répartition de ses jours."
   }
 }

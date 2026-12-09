@@ -627,7 +627,7 @@ window.LAB = (function () {
     });
     const ord = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i][1] !== b[i][1]) return a[i][1] - b[i][1]; return 0; };
     const keys = m => [...m.entries()].sort((x, y) => ord(x[1], y[1])).map(([id, t]) => ({ id, keys: t.map(x => x[0]) }));
-    const st = v => (v && v.length ? { n: v.length, mean: cfg.metric === "days" ? v.length : mean(v) } : null);
+    const st = v => (v && v.length ? { n: v.length, mean: cfg.metric === "days" ? v.length : mean(v), vals: v } : null);
     return {
       cfg, rows, cols, rowKeys: keys(rk), colKeys: keys(ck), items: itemsIn(days), label, fmt: v => fmt(cfg, v),
       cell: (r, q) => st(cells.get(r + "#" + q)), rowTot: r => st(rt.get(r)), colTot: q => st(ct.get(q)), total: st(all)

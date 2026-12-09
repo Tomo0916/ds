@@ -610,6 +610,36 @@
     ["mineWeather", { src: "mine", metric: "profit", rows: ["weather"], cols: ["location"] }]
   ];
   const PQSHOW = 13;
+  let PCELLS = [], PFMT = v => v, PMETRIC = "";
+  /* histogram of one cell's days, shown while the pointer is on the cell (a tap on phones) */
+  function histSVG(vals) {
+    const W = 220, H = 90, lo = Math.min(...vals), hi = Math.max(...vals);
+    const k = PMETRIC === "soldout" || PMETRIC === "rain" ? 2 : Math.max(1, Math.min(12, Math.ceil(Math.log2(vals.length) + 1)));
+    const w = hi > lo ? (hi - lo) / k : 1, cnt = Array(k).fill(0);
+    vals.forEach(v => { cnt[Math.min(k - 1, Math.floor((v - lo) / w))]++; });
+    const top = Math.max(...cnt), bw = W / k;
+    const m = vals.reduce((a, b) => a + b, 0) / vals.length, sorted = vals.slice().sort((a, b) => a - b);
+    const med = (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2;
+    const mx = hi > lo ? (m - lo) / (hi - lo) * W : W / 2;
+    const bars = cnt.map((n, i) => `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - n / top * (H - 4)).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${(n / top * (H - 4)).toFixed(1)}" fill="var(--yt)" opacity=".85"/>`).join("");
+    return `<svg viewBox="0 0 ${W} ${H + 2}" width="${W}" height="${H + 2}" role="img" aria-label="${esc(AI.plain(fill(T.histTitle, { n: vals.length })))}">${bars}<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="0" y2="${H}" stroke="var(--r)" stroke-width="2" stroke-dasharray="4 3"/><line x1="0" x2="${W}" y1="${H + 1}" y2="${H + 1}" stroke="var(--dim)"/></svg>
+      <div class="hx"><span>${PFMT(lo)}</span><span>${PFMT(hi)}</span></div>
+      <div class="hs"><span style="color:var(--r)">┆ ${rb(T.st_mean)} ${PFMT(m)}</span><span>${rb(T.st_median)} ${PFMT(med)}</span></div>`;
+  }
+  function showHist(td, ev) {
+    const x = PCELLS[+td.dataset.ci]; if (!x || !x.vals) return;
+    let tip = document.getElementById("ptip");
+    if (!tip) { tip = document.createElement("div"); tip.id = "ptip"; tip.className = "ptip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip); }
+    tip.innerHTML = `<div class="ht">📊 ${rb(fill(T.histTitle, { n: x.n }))}</div>${histSVG(x.vals)}`;
+    tip.hidden = false;
+    const r = td.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = r.right + 8, top = r.top + r.height / 2 - th / 2;
+    if (left + tw > innerWidth - 8) left = r.left - tw - 8;
+    if (left < 8) { left = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2)); top = r.bottom + 8; if (top + th > innerHeight - 8) top = r.top - th - 8; }
+    tip.style.left = left + "px"; tip.style.top = Math.max(8, Math.min(innerHeight - th - 8, top)) + "px";
+  }
+  const hideHist = () => { const t = document.getElementById("ptip"); if (t) t.hidden = true; };
+  window.addEventListener("scroll", hideHist, { passive: true });
   function pivotBlock() {
     const raw = pivotRaw();
     const open = !matchMedia("(max-width:959px)").matches || store.get(PKEY + "-open") === true;
@@ -641,8 +671,10 @@
     const sure = []; R.rowKeys.forEach(r => R.colKeys.forEach(q => { const x = R.cell(r.id, q.id); if (x && x.n >= 3) sure.push(x.mean); }));
     const top = sure.length > 1 ? Math.max(...sure) : NaN;
     const shade = v => hi > lo ? `style="background:rgba(248,184,0,${(0.08 + 0.42 * (v - lo) / (hi - lo)).toFixed(2)})"` : "";
-    const cell = x => x ? `<td class="num" ${shade(x.mean)}>${x.mean === top && x.n >= 3 ? "👑" : ""}${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim">—</td>`;
-    const tot = (x, cls) => x ? `<td class="num ${cls}">${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim ${cls}">—</td>`;
+    PCELLS = []; PFMT = R.fmt; PMETRIC = c.metric;
+    const ci = x => (c.metric === "days" ? "" : `data-ci="${PCELLS.push(x) - 1}"`);
+    const cell = x => x ? `<td class="num" ${ci(x)} ${shade(x.mean)}>${x.mean === top && x.n >= 3 ? "👑" : ""}${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim">—</td>`;
+    const tot = (x, cls) => x ? `<td class="num ${cls}" ${ci(x)}>${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim ${cls}">—</td>`;
     const nr = Math.max(1, R.rows.length), hasCols = R.cols.length > 0;
     /* header: one row per column axis, cells merged where the outer key repeats */
     let head = "";
@@ -674,9 +706,10 @@
     /* footer: column totals and the grand total */
     const foot = R.rows.length ? `<tr class="ftot"><th colspan="${nr}">${rb(T.ax_all)}</th>${(hasCols ? R.colKeys : [{ id: "" }]).map(q => tot(hasCols ? R.colTot(q.id) : R.total, "")).join("")}${hasCols ? tot(R.total, "tot") : ""}</tr>` : "";
     return `<details class="win pivot" id="pivot" ${open ? "open" : ""}><summary>🧮 ${rb(T.pivotTitle)}</summary>${ctl}
-      ${R.total ? `<div class="rscroll"><table class="ptab">${head}${body}${foot}</table></div><p class="note">${rb(T.pivotNote)}</p>` : `<p class="note">${rb(T.recentNone)}</p>`}</details>`;
+      ${R.total ? `<div class="rscroll"><table class="ptab">${head}${body}${foot}</table></div><p class="note">${rb(T.pivotNote)}${c.metric !== "days" ? " " + rb(T.histHint) : ""}</p>` : `<p class="note">${rb(T.recentNone)}</p>`}</details>`;
   }
   function bindPivot() {
+    hideHist();
     const box = document.getElementById("pivot"); if (!box) return;
     box.addEventListener("toggle", () => { if (matchMedia("(max-width:959px)").matches) store.set(PKEY + "-open", box.open); });
     const upd = patch => {
@@ -689,6 +722,12 @@
       const t = document.createElement("div"); t.innerHTML = pivotBlock(); box.replaceWith(t.firstElementChild); icons(2); bindPivot();
     };
     box.querySelectorAll("select").forEach(s => s.addEventListener("change", () => upd()));
+    box.querySelectorAll("td[data-ci]").forEach(td => {
+      td.addEventListener("mouseenter", e => showHist(td, e));
+      td.addEventListener("mouseleave", hideHist);
+      td.addEventListener("click", e => { const t = document.getElementById("ptip"); if (t && !t.hidden && t.dataset.ci === td.dataset.ci) { hideHist(); return; } showHist(td, e); document.getElementById("ptip").dataset.ci = td.dataset.ci; });
+    });
+    const sc = box.querySelector(".rscroll"); if (sc) sc.addEventListener("scroll", hideHist, { passive: true });
     box.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => upd({ [b.dataset.pv]: b.dataset.v }));
     document.getElementById("pqMore").onclick = () => { store.set(PKEY + "-more", store.get(PKEY + "-more") !== true); upd(); };
     box.querySelectorAll("[data-pq]").forEach(b => b.onclick = () => { const p = PQ.find(q => q[0] === b.dataset.pq)[1]; upd(Object.assign({ src: "past", item: "curry" }, JSON.parse(JSON.stringify(p)))); });

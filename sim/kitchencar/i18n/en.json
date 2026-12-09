@@ -660,6 +660,8 @@
       "bdCrepe": "Above what price does crepe stop selling?"
     },
     "pqMore": "Show more ({n})",
-    "pqLess": "Show less"
+    "pqLess": "Show less",
+    "histTitle": "Distribution in this cell ({n} days)",
+    "histHint": "Point at a cell (tap on a phone) to see how its days are spread."
   }
 }

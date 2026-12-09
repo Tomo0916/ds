@@ -660,6 +660,8 @@
       "bdCrepe": "Crepe trên giá bao nhiêu thì không bán được?"
     },
     "pqMore": "Xem thêm ({n})",
-    "pqLess": "Thu gọn"
+    "pqLess": "Thu gọn",
+    "histTitle": "Phân bố của ô này ({n} ngày)",
+    "histHint": "Đưa chuột vào ô (chạm trên điện thoại) để xem phân bố các ngày."
   }
 }
