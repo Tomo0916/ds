@@ -621,6 +621,7 @@
     "pivotRow": "Hàng",
     "pivotCol": "Cột",
     "pivotVal": "Giá trị",
-    "pivotNote": "Số lớn = trung bình, số nhỏ = số ngày. Màu càng đậm giá trị càng lớn. Đừng quá tin ô có ít ngày."
+    "pivotNote": "Số lớn = trung bình, số nhỏ = số ngày. Màu càng đậm giá trị càng lớn. 👑 = giá trị lớn nhất trong các ô có từ 3 ngày trở lên. Đừng quá tin ô có ít ngày.",
+    "pivotMulti": "Có thể chồng tối đa 3 trục hàng và 2 trục cột. Số nhỏ hơn là nhóm bên ngoài."
   }
 }

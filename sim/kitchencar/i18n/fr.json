@@ -621,6 +621,7 @@
     "pivotRow": "Lignes",
     "pivotCol": "Colonnes",
     "pivotVal": "Valeur",
-    "pivotNote": "Grand nombre = moyenne, petit = nombre de jours. Plus c'est foncé, plus c'est grand. Méfie-toi des cases avec peu de jours."
+    "pivotNote": "Grand nombre = moyenne, petit = nombre de jours. Plus c'est foncé, plus c'est grand. 👑 = la plus grande valeur parmi les cases d'au moins 3 jours. Méfie-toi des cases avec peu de jours.",
+    "pivotMulti": "Tu peux empiler jusqu'à 3 axes en lignes et 2 en colonnes. Les petits numéros sont les groupes extérieurs."
   }
 }

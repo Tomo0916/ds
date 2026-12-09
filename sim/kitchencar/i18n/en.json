@@ -621,6 +621,7 @@
     "pivotRow": "Rows",
     "pivotCol": "Columns",
     "pivotVal": "Value",
-    "pivotNote": "Big number = mean, small number = days. Darker = bigger. Do not trust cells with few days too much."
+    "pivotNote": "Big number = mean, small number = days. Darker = bigger. 👑 = the biggest among cells with 3 days or more. Do not trust cells with few days too much.",
+    "pivotMulti": "Stack up to 3 row and 2 column axes. Lower numbers are the outer groups."
   }
 }

@@ -565,47 +565,85 @@
   const PMET = ["profit", "revenue", "sold", "soldout", "rain", "days"];
   const PEMO = { location: "📍", weekday: "📅", weekend: "🗓", weather: "🌦", fweather: "📡", fpop: "☂", temp: "🌡", ftemp: "🌡", event: "🎪", month: "🗓", price: "💴",
     m_profit: "💰", m_revenue: "🧾", m_sold: "🛍", m_soldout: "🈵", m_rain: "☔", m_days: "📅" };
+  const pivotRaw = () => {
+    const r = Object.assign({ src: S.log.length ? "mine" : "past", metric: "profit", item: "curry" }, store.get(PKEY) || {});
+    if (!Array.isArray(r.rows)) { r.rows = [r.a1 && r.a1 !== "all" ? r.a1 : "location"]; r.cols = r.a2 && r.a2 !== "none" ? [r.a2] : (r.a1 ? [] : ["weekend"]); }   // older one-axis settings
+    if (r.src === "mine" && !S.log.length) r.src = "past";
+    if (r.metric !== "sold" && r.metric !== "soldout") { r.rows = r.rows.filter(a => a !== "price"); r.cols = (r.cols || []).filter(a => a !== "price"); }
+    delete r.a1; delete r.a2;
+    return r;
+  };
   function pivotBlock() {
-    const raw = Object.assign({ src: S.log.length ? "mine" : "past", a1: "location", a2: "weekend", metric: "profit", item: "curry" }, store.get(PKEY) || {});
-    if (raw.src === "mine" && !S.log.length) raw.src = "past";
-    if (raw.metric !== "sold" && raw.metric !== "soldout") { if (raw.a1 === "price") raw.a1 = "location"; if (raw.a2 === "price") raw.a2 = "none"; }
+    const raw = pivotRaw();
     const open = !matchMedia("(max-width:959px)").matches || store.get(PKEY + "-open") === true;
     const P = h => esc(AI.plain(h));
     const R = LAB.pivot(labCtx(), raw), c = R.cfg, im = c.metric === "sold" || c.metric === "soldout";
     const sel = (id, v, opts) => `<select id="${id}">${opts.map(([k, l]) => `<option value="${k}" ${String(k) === String(v) ? "selected" : ""}>${l}</option>`).join("")}</select>`;
-    const ax = excl => PAX.filter(a => a !== excl && (a !== "price" || im)).map(a => [a, PEMO[a] + " " + P(T["ax_" + a])]);
+    const axOpts = PAX.filter(a => a !== "price" || im).map(a => [a, PEMO[a] + " " + P(T["ax_" + a])]);
+    const none = [["", "— " + P(T.ax_none)]];
     const chip = (k, v, on, html) => `<button type="button" class="pchip ${on ? "on" : ""}" data-pv="${k}" data-v="${v}" aria-pressed="${on}">${html}</button>`;
+    /* row axes 1-3 and column axes 1-2: an axis already used earlier is not offered again */
+    const used = (list, upto) => list.slice(0, upto);
+    const rowSel = k => { const taken = used(R.rows, k); return k > R.rows.length ? "" : `<label><span>↕ ${rb(T.pivotRow)} ${k + 1}</span>${sel("pvR" + k, R.rows[k] || "", (k ? none : []).concat(axOpts.filter(o => !taken.includes(o[0]))))}</label>`; };
+    const colSel = k => { const taken = R.rows.concat(used(R.cols, k)); return k > R.cols.length ? "" : `<label><span>↔ ${rb(T.pivotCol)} ${k + 1}</span>${sel("pvC" + k, R.cols[k] || "", none.concat(axOpts.filter(o => !taken.includes(o[0]))))}</label>`; };
     const ctl = `<div class="pchips"><span class="pl">${rb(T.srcLabel)}</span>${chip("src", "mine", c.src === "mine", "📒 " + rb(T.src_mine)).replace("<button", S.log.length ? "<button" : "<button disabled")}${chip("src", "past", c.src !== "mine", "📚 " + rb(T.src_past))}</div>
       <div class="pchips"><span class="pl">${rb(T.pivotVal)}</span>${PMET.map(m => chip("metric", m, c.metric === m, PEMO["m_" + m] + " " + rb(T["m_" + m]))).join("")}</div>
-      ${im || c.a1 === "price" || c.a2 === "price" ? `<div class="pchips"><span class="pl">${rb(T.itemSel)}</span>${R.items.map(i => chip("item", i, c.item === i, `<span data-ic="${i}" class="mini"></span> ${rb(T.item[i])}`)).join("")}</div>` : ""}
-      <div class="pctl"><label><span>↕ ${rb(T.pivotRow)}</span>${sel("pvA1", c.a1, ax(""))}</label><label><span>↔ ${rb(T.pivotCol)}</span>${sel("pvA2", c.a2, [["none", "— " + P(T.ax_none)]].concat(ax(c.a1)))}</label></div>`;
-    /* row and column names: a pixel icon for places and items */
+      ${im || R.rows.includes("price") || R.cols.includes("price") ? `<div class="pchips"><span class="pl">${rb(T.itemSel)}</span>${R.items.map(i => chip("item", i, c.item === i, `<span data-ic="${i}" class="mini"></span> ${rb(T.item[i])}`)).join("")}</div>` : ""}
+      <div class="pctl">${[0, 1, 2].map(rowSel).join("")}</div><div class="pctl">${[0, 1].map(colSel).join("")}</div>
+      <p class="note">${rb(T.pivotMulti)}</p>`;
+    /* names: a pixel icon for places */
     const nm = (axis, k) => (axis === "location" ? `<span data-ic="${k}" class="mini"></span> ` : "") + R.label(axis, k);
-    /* cells: mean (or count) and the number of days; a light colour shows bigger values */
-    const all = [];
-    const rows = R.data.map(g => {
-      const by = new Map(g.groups.map(x => [x.k2, x]));
-      const vals = g.groups.flatMap(x => x.vals);
-      const tot = { n: vals.length, mean: c.metric === "days" ? vals.length : vals.reduce((a, b) => a + b, 0) / (vals.length || 1) };
-      const cells = (c.a2 === "none" ? [g.groups[0]] : R.cols.map(k => by.get(k)));
-      cells.forEach(x => x && all.push(x.mean));
-      return { g, cells, tot };
-    });
-    const lo = Math.min(...all), hi = Math.max(...all);
+    const vals = [];
+    R.rowKeys.forEach(r => R.colKeys.forEach(q => { const x = R.cell(r.id, q.id); if (x) vals.push(x.mean); }));
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    /* the crown goes to the best cell with at least 3 days (one lucky day should not win) */
+    const sure = []; R.rowKeys.forEach(r => R.colKeys.forEach(q => { const x = R.cell(r.id, q.id); if (x && x.n >= 3) sure.push(x.mean); }));
+    const top = sure.length > 1 ? Math.max(...sure) : NaN;
     const shade = v => hi > lo ? `style="background:rgba(248,184,0,${(0.08 + 0.42 * (v - lo) / (hi - lo)).toFixed(2)})"` : "";
-    const cell = x => x ? `<td class="num" ${shade(x.mean)}>${x.mean === hi && hi > lo ? "👑" : ""}${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim">—</td>`;
-    const head = `<tr><th>${PEMO[c.a1]} ${rb(T["ax_" + c.a1])}${c.a2 !== "none" ? ` ＼ ${PEMO[c.a2]} ${rb(T["ax_" + c.a2])}` : ""}</th>${c.a2 === "none" ? `<th>${PEMO["m_" + c.metric]} ${rb(T["m_" + c.metric])}</th>` : R.cols.map(k => `<th>${R.label(c.a2, k)}</th>`).join("") + `<th>${rb(T.ax_all)}</th>`}</tr>`;
-    const body = rows.map(r => `<tr><th>${nm(c.a1, r.g.k1)}</th>${r.cells.map(cell).join("")}${c.a2 !== "none" ? `<td class="num tot">${R.fmt(r.tot.mean)}<small>${r.tot.n}</small></td>` : ""}</tr>`).join("");
+    const cell = x => x ? `<td class="num" ${shade(x.mean)}>${x.mean === top && x.n >= 3 ? "👑" : ""}${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim">—</td>`;
+    const tot = (x, cls) => x ? `<td class="num ${cls}">${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim ${cls}">—</td>`;
+    const nr = Math.max(1, R.rows.length), hasCols = R.cols.length > 0;
+    /* header: one row per column axis, cells merged where the outer key repeats */
+    let head = "";
+    const corner = R.rows.length ? R.rows.map(a => `${PEMO[a]} ${rb(T["ax_" + a])}`).join(" ／ ") : rb(T.ax_all);
+    if (!hasCols) head = `<tr><th colspan="${nr}">${corner}</th><th>${PEMO["m_" + c.metric]} ${rb(T["m_" + c.metric])}</th></tr>`;
+    else R.cols.forEach((a, lv) => {
+      let cells = "", k = 0;
+      while (k < R.colKeys.length) {
+        let n = 1; const pre = R.colKeys[k].keys.slice(0, lv + 1).join("|");
+        while (k + n < R.colKeys.length && R.colKeys[k + n].keys.slice(0, lv + 1).join("|") === pre) n++;
+        cells += `<th colspan="${n}" class="${lv < R.cols.length - 1 ? "grp" : ""}">${nm(a, R.colKeys[k].keys[lv])}</th>`; k += n;
+      }
+      head += `<tr>${lv === R.cols.length - 1 ? `<th colspan="${nr}" class="corner">${corner}</th>` : `<th colspan="${nr}" class="corner ax">${PEMO[a]} ${rb(T["ax_" + a])}</th>`}${cells}${lv === 0 ? `<th rowspan="${R.cols.length}" class="totc">${rb(T.ax_all)}</th>` : ""}</tr>`;
+    });
+    /* body: row names merged (rowspan) where the outer key repeats */
+    const rk = R.rowKeys.length ? R.rowKeys : [{ id: "", keys: [] }];
+    let body = "";
+    rk.forEach((r, i) => {
+      let names = "";
+      if (!R.rows.length) names = `<th class="rn">${rb(T.ax_all)}</th>`;
+      R.rows.forEach((a, lv) => {
+        const pre = r.keys.slice(0, lv + 1).join("|");
+        if (i > 0 && rk[i - 1].keys.slice(0, lv + 1).join("|") === pre) return;
+        let n = 1; while (i + n < rk.length && rk[i + n].keys.slice(0, lv + 1).join("|") === pre) n++;
+        names += `<th rowspan="${n}" class="rn ${lv < R.rows.length - 1 ? "grp" : ""}">${nm(a, r.keys[lv])}</th>`;
+      });
+      body += `<tr>${names}${(hasCols ? R.colKeys : [{ id: "" }]).map(q => cell(R.cell(r.id, q.id))).join("")}${hasCols ? tot(R.rowTot(r.id), "tot") : ""}</tr>`;
+    });
+    /* footer: column totals and the grand total */
+    const foot = R.rows.length ? `<tr class="ftot"><th colspan="${nr}">${rb(T.ax_all)}</th>${(hasCols ? R.colKeys : [{ id: "" }]).map(q => tot(hasCols ? R.colTot(q.id) : R.total, "")).join("")}${hasCols ? tot(R.total, "tot") : ""}</tr>` : "";
     return `<details class="win pivot" id="pivot" ${open ? "open" : ""}><summary>🧮 ${rb(T.pivotTitle)}</summary>${ctl}
-      ${rows.length ? `<div class="rscroll"><table class="ptab">${head}${body}</table></div><p class="note">${rb(T.pivotNote)}</p>` : `<p class="note">${rb(T.recentNone)}</p>`}</details>`;
+      ${R.total ? `<div class="rscroll"><table class="ptab">${head}${body}${foot}</table></div><p class="note">${rb(T.pivotNote)}</p>` : `<p class="note">${rb(T.recentNone)}</p>`}</details>`;
   }
   function bindPivot() {
     const box = document.getElementById("pivot"); if (!box) return;
     box.addEventListener("toggle", () => { if (matchMedia("(max-width:959px)").matches) store.set(PKEY + "-open", box.open); });
     const upd = patch => {
-      const raw = Object.assign({ src: S.log.length ? "mine" : "past", a1: "location", a2: "weekend", metric: "profit", item: "curry" }, store.get(PKEY) || {},
-        { a1: document.getElementById("pvA1").value, a2: document.getElementById("pvA2").value }, patch || {});
-      if (raw.a2 === raw.a1) raw.a2 = "none";
+      const raw = pivotRaw(), v = id => { const e = document.getElementById(id); return e ? e.value : ""; };
+      raw.rows = [v("pvR0"), v("pvR1"), v("pvR2")].filter(Boolean);
+      raw.cols = [v("pvC0"), v("pvC1")].filter(Boolean);
+      Object.assign(raw, patch || {});
+      raw.rows = [...new Set(raw.rows)]; raw.cols = [...new Set(raw.cols)].filter(a => !raw.rows.includes(a));
       store.set(PKEY, raw); SND.click();
       const t = document.createElement("div"); t.innerHTML = pivotBlock(); box.replaceWith(t.firstElementChild); icons(2); bindPivot();
     };

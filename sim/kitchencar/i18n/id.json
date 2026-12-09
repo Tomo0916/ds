@@ -621,6 +621,7 @@
     "pivotRow": "Baris",
     "pivotCol": "Kolom",
     "pivotVal": "Nilai",
-    "pivotNote": "Angka besar = rata-rata, angka kecil = jumlah hari. Makin gelap makin besar. Jangan terlalu percaya kotak dengan sedikit hari."
+    "pivotNote": "Angka besar = rata-rata, angka kecil = jumlah hari. Makin gelap makin besar. 👑 = nilai terbesar di antara kotak dengan 3 hari atau lebih. Jangan terlalu percaya kotak dengan sedikit hari.",
+    "pivotMulti": "Bisa menumpuk sampai 3 sumbu baris dan 2 sumbu kolom. Nomor lebih kecil adalah kelompok luar."
   }
 }

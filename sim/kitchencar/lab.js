@@ -608,20 +608,30 @@ window.LAB = (function () {
   const scatter = cfg => { const days = pastDays(), c = clean(cfg, days); return scatterData(c, days); };
   /* for tests: run SQL on a fresh database (needs a loaded sql.js module) */
   const sqlTest = (SQL, text, myRows) => { SQLjs = SQL; DB = null; dbMine = -1; return runSelect(buildDb(K.pastRows(), myRows || []), text); };
-  /* small pivot table for the game screen: rows × columns of the mean of one metric.
-   * c = the game's context (T, rb, fill, yen, myRows); raw = {src, a1, a2, metric, item} */
+  /* Small pivot table for the game screen: up to 3 row axes and 2 column axes (nested), the mean of one metric per cell,
+   * with row, column and grand totals. c = the game's context (T, rb, fill, yen, myRows);
+   * raw = {src, metric, item, rows: [axis…], cols: [axis…]} */
   function pivot(c, raw) {
     ctx = c;
     const days = raw.src === "mine" ? toDays(c.myRows()) : pastDays();
-    const cfg = clean(Object.assign({}, raw, { mode: "table", filt: undefined }), days);
-    const data = groupStats(cfg, days);
-    let cols = [];
-    if (cfg.a2 !== "none") {
-      const m = new Map();
-      prepare(cfg, days).forEach(d => { const [k, o] = keyOf(cfg.a2, d, cfg.item); m.set(k, o); });
-      cols = [...m.entries()].sort((a, b) => a[1] - b[1]).map(e => e[0]);
-    }
-    return { cfg, data, cols, items: itemsIn(days), label, fmt: v => fmt(cfg, v), n: days.length };
+    const cfg = clean(Object.assign({}, raw, { mode: "table", a1: "all", a2: "none", filt: undefined }), days);
+    const im = itemMetric(cfg.metric), ok = a => AXES.includes(a) && a !== "all" && (a !== "price" || im);
+    const rows = [...new Set(raw.rows || [])].filter(ok).slice(0, 3), cols = [...new Set(raw.cols || [])].filter(a => ok(a) && !rows.includes(a)).slice(0, 2);
+    const cells = new Map(), rk = new Map(), ck = new Map(), rt = new Map(), ct = new Map(), all = [];
+    const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+    prepare(cfg, days).forEach(d => {
+      const r = rows.map(a => keyOf(a, d, cfg.item)), q = cols.map(a => keyOf(a, d, cfg.item));
+      const rid = r.map(x => x[0]).join("|"), cid = q.map(x => x[0]).join("|"), y = yOf(cfg, d);
+      rk.set(rid, r); ck.set(cid, q);
+      push(cells, rid + "#" + cid, y); push(rt, rid, y); push(ct, cid, y); all.push(y);
+    });
+    const ord = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i][1] !== b[i][1]) return a[i][1] - b[i][1]; return 0; };
+    const keys = m => [...m.entries()].sort((x, y) => ord(x[1], y[1])).map(([id, t]) => ({ id, keys: t.map(x => x[0]) }));
+    const st = v => (v && v.length ? { n: v.length, mean: cfg.metric === "days" ? v.length : mean(v) } : null);
+    return {
+      cfg, rows, cols, rowKeys: keys(rk), colKeys: keys(ck), items: itemsIn(days), label, fmt: v => fmt(cfg, v),
+      cell: (r, q) => st(cells.get(r + "#" + q)), rowTot: r => st(rt.get(r)), colTot: q => st(ct.get(q)), total: st(all)
+    };
   }
   return { pivot, HINTS, SQL_EXAMPLES, aggregate, scatter, clean, pastDays, pyCode, sqlTest, show, hide, isOpen: () => open, refresh: c => { if (open) show(c); } };
 })();
