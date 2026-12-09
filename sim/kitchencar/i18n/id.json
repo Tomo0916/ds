@@ -637,7 +637,26 @@
       "month": "Apakah untung berubah per musim?",
       "crepe": "Di mana crepe populer?",
       "fcast": "Apakah peluang hujannya tepat?",
-      "mine": "Bagaimana rencanaku?"
-    }
+      "mine": "Bagaimana rencanaku?",
+      "rainPark": "Apakah taman aman saat akhir pekan hujan?",
+      "curryLoc": "Di mana kari laku?",
+      "lemonLoc": "Di mana limun laku?",
+      "revenue": "Lokasi dengan penjualan terbanyak?",
+      "days": "Berapa hari di tiap lokasi?",
+      "tempLoc": "Apakah suhu mengubah lokasi terbaik?",
+      "ftemp": "Boleh menyiapkan sesuai suhu prakiraan?",
+      "fweather": "Boleh memilih lokasi dari prakiraan?",
+      "popSold": "Apakah kari laku di pagi mendung?",
+      "soLemon": "Apakah limun habis saat panas?",
+      "soWeather": "Apakah crepe habis saat cerah?",
+      "evCrepe": "Apakah crepe laku saat ada acara?",
+      "priceCurry": "Apakah harga kari mengubah penjualan?",
+      "priceCrepe": "Apakah harga crepe mengubah penjualan?",
+      "monthLemon": "Bulan apa limun paling laku?",
+      "monthRain": "Bulan apa sering hujan?",
+      "mineWeather": "Dataku: apakah cuaca berpengaruh?"
+    },
+    "pqMore": "Lihat lagi ({n})",
+    "pqLess": "Tutup"
   }
 }

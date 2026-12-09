@@ -637,7 +637,26 @@
       "month": "Le bénéfice change-t-il selon la saison ?",
       "crepe": "Où la crêpe plaît-elle ?",
       "fcast": "Le risque de pluie est-il juste ?",
-      "mine": "Comment s'est passé mon plan ?"
-    }
+      "mine": "Comment s'est passé mon plan ?",
+      "rainPark": "Le parc, ça va les week-ends pluvieux ?",
+      "curryLoc": "Où le curry se vend-il ?",
+      "lemonLoc": "Où la limonade se vend-elle ?",
+      "revenue": "Quel endroit fait le plus de ventes ?",
+      "days": "Combien de jours à chaque endroit ?",
+      "tempLoc": "La température change-t-elle le meilleur endroit ?",
+      "ftemp": "Préparer selon la température prévue ?",
+      "fweather": "Choisir l'endroit selon la prévision ?",
+      "popSold": "Le curry se vend-il les matins pluvieux ?",
+      "soLemon": "La limonade est-elle en rupture quand il fait chaud ?",
+      "soWeather": "La crêpe est-elle en rupture au soleil ?",
+      "evCrepe": "La crêpe se vend-elle les jours d'événement ?",
+      "priceCurry": "Le prix du curry change-t-il les ventes ?",
+      "priceCrepe": "Le prix de la crêpe change-t-il les ventes ?",
+      "monthLemon": "Quel mois vend le plus de limonade ?",
+      "monthRain": "Quels mois sont pluvieux ?",
+      "mineWeather": "Mon jeu : la météo a-t-elle compté ?"
+    },
+    "pqMore": "Voir plus ({n})",
+    "pqLess": "Voir moins"
   }
 }

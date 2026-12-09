@@ -637,7 +637,26 @@
       "month": "Lợi nhuận có đổi theo mùa?",
       "crepe": "Crepe được ưa chuộng ở đâu?",
       "fcast": "Khả năng mưa có đúng không?",
-      "mine": "Kế hoạch của mình thế nào?"
-    }
+      "mine": "Kế hoạch của mình thế nào?",
+      "rainPark": "Cuối tuần mưa vẫn ổn ở công viên?",
+      "curryLoc": "Cà ri bán chạy ở đâu?",
+      "lemonLoc": "Nước chanh bán chạy ở đâu?",
+      "revenue": "Nơi nào có doanh thu cao nhất?",
+      "days": "Mỗi nơi đã đi bao nhiêu ngày?",
+      "tempLoc": "Nhiệt độ có đổi nơi tốt nhất?",
+      "ftemp": "Chuẩn bị theo nhiệt độ dự báo được không?",
+      "fweather": "Chọn nơi theo dự báo được không?",
+      "popSold": "Sáng trông như mưa cà ri có bán chạy?",
+      "soLemon": "Ngày nóng nước chanh có bán hết?",
+      "soWeather": "Ngày nắng crepe có bán hết?",
+      "evCrepe": "Ngày có sự kiện crepe có bán chạy?",
+      "priceCurry": "Giá cà ri có đổi lượng bán?",
+      "priceCrepe": "Giá crepe có đổi lượng bán?",
+      "monthLemon": "Tháng nào nước chanh bán chạy nhất?",
+      "monthRain": "Tháng nào mưa nhiều?",
+      "mineWeather": "Dữ liệu của mình: thời tiết có tạo khác biệt?"
+    },
+    "pqMore": "Xem thêm ({n})",
+    "pqLess": "Thu gọn"
   }
 }

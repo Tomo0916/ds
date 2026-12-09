@@ -587,8 +587,26 @@
     ["month", { metric: "profit", rows: ["month"], cols: ["location"] }],
     ["crepe", { metric: "sold", item: "crepe", rows: ["location"], cols: ["weekend"] }],
     ["fcast", { metric: "rain", rows: ["fpop"], cols: [] }],
-    ["mine", { src: "mine", metric: "profit", rows: ["location"], cols: ["weekend"] }]
+    ["mine", { src: "mine", metric: "profit", rows: ["location"], cols: ["weekend"] }],
+    ["rainPark", { metric: "profit", rows: ["location", "weather"], cols: ["weekend"] }],
+    ["curryLoc", { metric: "sold", item: "curry", rows: ["location"], cols: ["weather"] }],
+    ["lemonLoc", { metric: "sold", item: "lemonade", rows: ["location"], cols: ["weekend"] }],
+    ["revenue", { metric: "revenue", rows: ["location"], cols: ["weekend"] }],
+    ["days", { metric: "days", rows: ["location"], cols: ["weekend"] }],
+    ["tempLoc", { metric: "profit", rows: ["temp"], cols: ["location"] }],
+    ["ftemp", { metric: "sold", item: "lemonade", rows: ["ftemp"], cols: [] }],
+    ["fweather", { metric: "profit", rows: ["fweather"], cols: ["location"] }],
+    ["popSold", { metric: "sold", item: "curry", rows: ["fpop"], cols: [] }],
+    ["soLemon", { metric: "soldout", item: "lemonade", rows: ["temp"], cols: [] }],
+    ["soWeather", { metric: "soldout", item: "crepe", rows: ["weather"], cols: ["location"] }],
+    ["evCrepe", { metric: "sold", item: "crepe", rows: ["event"], cols: ["location"] }],
+    ["priceCurry", { metric: "sold", item: "curry", rows: ["price"], cols: ["location"] }],
+    ["priceCrepe", { metric: "sold", item: "crepe", rows: ["price"], cols: ["location"] }],
+    ["monthLemon", { metric: "sold", item: "lemonade", rows: ["month"], cols: [] }],
+    ["monthRain", { metric: "rain", rows: ["month"], cols: [] }],
+    ["mineWeather", { src: "mine", metric: "profit", rows: ["weather"], cols: ["location"] }]
   ];
+  const PQSHOW = 10;
   function pivotBlock() {
     const raw = pivotRaw();
     const open = !matchMedia("(max-width:959px)").matches || store.get(PKEY + "-open") === true;
@@ -603,7 +621,9 @@
     const rowSel = k => { const taken = used(R.rows, k); return k > R.rows.length ? "" : `<label><span>↕ ${rb(T.pivotRow)} ${k + 1}</span>${sel("pvR" + k, R.rows[k] || "", (k ? none : []).concat(axOpts.filter(o => !taken.includes(o[0]))))}</label>`; };
     const colSel = k => { const taken = R.rows.concat(used(R.cols, k)); return k > R.cols.length ? "" : `<label><span>↔ ${rb(T.pivotCol)} ${k + 1}</span>${sel("pvC" + k, R.cols[k] || "", none.concat(axOpts.filter(o => !taken.includes(o[0]))))}</label>`; };
     const same = p => (p.src || "past") === c.src && p.metric === c.metric && (!p.item || p.item === c.item) && p.rows.join() === R.rows.join() && p.cols.join() === R.cols.join();
-    const qs = `<div class="pq"><div class="pl">🤔 ${rb(T.pqTitle)}</div><div class="pqs">${PQ.map(([k, p]) => `<button type="button" class="pqb ${same(p) ? "on" : ""}" data-pq="${k}" ${k === "mine" && !S.log.length ? "disabled" : ""}>${rb(T.pq[k])}</button>`).join("")}</div></div>`;
+    const more = store.get(PKEY + "-more") === true;
+    const qs = `<div class="pq"><div class="pl">🤔 ${rb(T.pqTitle)}</div><div class="pqs">${PQ.map(([k, p], i) => `<button type="button" class="pqb ${same(p) ? "on" : ""}" data-pq="${k}" ${p.src === "mine" && !S.log.length ? "disabled" : ""} ${i >= PQSHOW && !more && !same(p) ? "hidden" : ""}>${rb(T.pq[k])}</button>`).join("")}
+      <button type="button" class="pqb pqmore" id="pqMore">${more ? "▲ " + rb(T.pqLess) : "▼ " + rb(fill(T.pqMore, { n: PQ.length - PQSHOW }))}</button></div></div>`;
     const ctl = qs + `<div class="pchips"><span class="pl">${rb(T.srcLabel)}</span>${chip("src", "mine", c.src === "mine", "📒 " + rb(T.src_mine)).replace("<button", S.log.length ? "<button" : "<button disabled")}${chip("src", "past", c.src !== "mine", "📚 " + rb(T.src_past))}</div>
       <div class="pchips"><span class="pl">${rb(T.pivotVal)}</span>${PMET.map(m => chip("metric", m, c.metric === m, PEMO["m_" + m] + " " + rb(T["m_" + m]))).join("")}</div>
       ${im || R.rows.includes("price") || R.cols.includes("price") ? `<div class="pchips"><span class="pl">${rb(T.itemSel)}</span>${R.items.map(i => chip("item", i, c.item === i, `<span data-ic="${i}" class="mini"></span> ${rb(T.item[i])}`)).join("")}</div>` : ""}
@@ -667,6 +687,7 @@
     };
     box.querySelectorAll("select").forEach(s => s.addEventListener("change", () => upd()));
     box.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => upd({ [b.dataset.pv]: b.dataset.v }));
+    document.getElementById("pqMore").onclick = () => { store.set(PKEY + "-more", store.get(PKEY + "-more") !== true); upd(); };
     box.querySelectorAll("[data-pq]").forEach(b => b.onclick = () => { const p = PQ.find(q => q[0] === b.dataset.pq)[1]; upd(Object.assign({ src: "past", item: "curry" }, JSON.parse(JSON.stringify(p)))); });
   }
   function histBlock(open) {

@@ -637,7 +637,26 @@
       "month": "Does profit change by season?",
       "crepe": "Where is crepe popular?",
       "fcast": "Is the chance of rain right?",
-      "mine": "How did my plan go?"
-    }
+      "mine": "How did my plan go?",
+      "rainPark": "Is the park OK on rainy weekends?",
+      "curryLoc": "Where does curry sell?",
+      "lemonLoc": "Where does lemonade sell?",
+      "revenue": "Which place has the most sales?",
+      "days": "How many days at each place?",
+      "tempLoc": "Does temperature change the best place?",
+      "ftemp": "Can I prepare by the forecast temperature?",
+      "fweather": "Can I choose the place by the forecast?",
+      "popSold": "Does curry sell on rainy-looking mornings?",
+      "soLemon": "Does lemonade sell out on hot days?",
+      "soWeather": "Does crepe sell out on sunny days?",
+      "evCrepe": "Does crepe sell on event days?",
+      "priceCurry": "Does curry's price change sales?",
+      "priceCrepe": "Does crepe's price change sales?",
+      "monthLemon": "Which month sells the most lemonade?",
+      "monthRain": "Which months are rainy?",
+      "mineWeather": "My log: did weather make a difference?"
+    },
+    "pqMore": "Show more ({n})",
+    "pqLess": "Show less"
   }
 }
