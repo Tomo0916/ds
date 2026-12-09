@@ -662,6 +662,11 @@
     "pqMore": "Show more ({n})",
     "pqLess": "Show less",
     "histTitle": "Distribution in this cell ({n} days)",
-    "histHint": "Point at a cell (tap on a phone) to see how its days are spread."
+    "histHint": "Point at a cell to see its distribution. Click (tap on a phone) to see it large and in detail.",
+    "histBins": "Number of bins",
+    "histFine": "Finer",
+    "histCoarse": "Coarser",
+    "histBar": "{r}: {n} days",
+    "histStep": "Each bar is {w} wide, {k} bars in all. Point at a bar to see its days."
   }
 }

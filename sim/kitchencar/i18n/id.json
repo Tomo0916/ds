@@ -662,6 +662,11 @@
     "pqMore": "Lihat lagi ({n})",
     "pqLess": "Tutup",
     "histTitle": "Sebaran di kotak ini ({n} hari)",
-    "histHint": "Arahkan kursor ke kotak (ketuk di ponsel) untuk melihat sebaran harinya."
+    "histHint": "Arahkan kursor ke kotak untuk melihat sebarannya. Klik (ketuk di ponsel) untuk melihatnya besar dan rinci.",
+    "histBins": "Jumlah kelas",
+    "histFine": "Lebih rinci",
+    "histCoarse": "Lebih kasar",
+    "histBar": "{r}: {n} hari",
+    "histStep": "Lebar tiap batang {w}, total {k} batang. Arahkan kursor ke batang untuk melihat jumlah hari."
   }
 }

@@ -662,6 +662,11 @@
     "pqMore": "Xem thêm ({n})",
     "pqLess": "Thu gọn",
     "histTitle": "Phân bố của ô này ({n} ngày)",
-    "histHint": "Đưa chuột vào ô (chạm trên điện thoại) để xem phân bố các ngày."
+    "histHint": "Đưa chuột vào ô để xem phân bố. Nhấp (chạm trên điện thoại) để xem lớn và chi tiết.",
+    "histBins": "Số nhóm",
+    "histFine": "Chi tiết hơn",
+    "histCoarse": "Thô hơn",
+    "histBar": "{r}: {n} ngày",
+    "histStep": "Mỗi cột rộng {w}, tổng cộng {k} cột. Đưa chuột vào cột để xem số ngày."
   }
 }

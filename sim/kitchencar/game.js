@@ -612,14 +612,16 @@
   const PQSHOW = 13;
   let PCELLS = [], PFMT = v => v, PMETRIC = "";
   /* histogram of one cell's days, shown while the pointer is on the cell (a tap on phones) */
-  function histSVG(vals) {
-    const W = 300, H = 120, lo = Math.min(...vals), hi = Math.max(...vals);
+  function histSVG(vals, o) {
+    o = o || {};
+    const W = o.W || 300, H = o.H || 120, lo = Math.min(...vals), hi = Math.max(...vals), big = !!o.W;
     const two = PMETRIC === "soldout" || PMETRIC === "rain";
     /* finer bins: about 1.5 × √n of them (5 to 30), on round edges (1, 2, 2.5, 3, 4, 5 × 10ⁿ) */
     let step = 1, start = lo, k = 1;
     if (two) { step = 50; start = 0; k = 2; }
+    else if (hi > lo && o.step) { step = o.step; start = Math.floor(lo / step) * step; k = Math.max(1, Math.floor((hi - start) / step) + 1); }
     else if (hi > lo) {
-      const raw = (hi - lo) / Math.max(5, Math.min(30, Math.ceil(Math.sqrt(vals.length) * 1.5)));
+      const raw = (hi - lo) / (o.bins || Math.max(5, Math.min(30, Math.ceil(Math.sqrt(vals.length) * 1.5))));
       const p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
       step = [10, 5, 4, 3, 2.5, 2, 1].find(x => x <= f) * p;   // round down → at least the target number of bins
       if (PMETRIC === "sold" && step < 1) step = 1;
@@ -631,15 +633,17 @@
     const X = v => (v - start) / (end - start) * W;
     const m = vals.reduce((a, b) => a + b, 0) / vals.length, sorted = vals.slice().sort((a, b) => a - b);
     const med = (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2;
-    const bars = cnt.map((n, i) => n ? `<rect x="${(i * bw + 0.5).toFixed(1)}" y="${(H - n / top * (H - 14)).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${(n / top * (H - 14)).toFixed(1)}" fill="var(--yt)" opacity=".85"/>` : "").join("");
+    const bt = i => (two ? (i ? "100%" : "0%") : `${PFMT(start + i * step)} ～ ${PFMT(start + (i + 1) * step)}`);
+    const bars = cnt.map((n, i) => n ? `<rect x="${(i * bw + 0.5).toFixed(1)}" y="${(H - n / top * (H - 14)).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${(n / top * (H - 14)).toFixed(1)}" fill="var(--yt)" opacity=".85"><title>${esc(AI.plain(fill(T.histBar, { r: bt(i), n })))}</title></rect>${big && bw > 16 ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${(H - n / top * (H - 14) - 3).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--fg)">${n}</text>` : ""}` : "").join("");
     const zero = PMETRIC === "profit" && start < 0 && end > 0 ? `<line x1="${X(0).toFixed(1)}" x2="${X(0).toFixed(1)}" y1="8" y2="${H}" stroke="var(--dim)" stroke-width="1"/>` : "";
     const mx = two ? (m / 100) * W : X(m);
-    const ticks = two ? [[0, 0.25], [100, 0.75]] : [[start, 0], [start + (end - start) / 2, 0.5], [end, 1]];
+    const nt = big ? 6 : 2, ticks = two ? [[0, 0.25], [100, 0.75]] : Array.from({ length: nt + 1 }, (_, i) => [start + (end - start) * i / nt, i / nt]);
     return `<svg viewBox="0 0 ${W} ${H + 2}" width="${W}" height="${H + 2}" role="img" aria-label="${esc(AI.plain(fill(T.histTitle, { n: vals.length })))}">
       <text x="2" y="9" font-size="10" fill="var(--dim)">${top}</text><line x1="0" x2="${W}" y1="${H - (H - 14)}" y2="${H - (H - 14)}" stroke="var(--dash)" stroke-dasharray="2 3"/>
       ${bars}${zero}<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="8" y2="${H}" stroke="var(--r)" stroke-width="2" stroke-dasharray="4 3"/><line x1="0" x2="${W}" y1="${H + 1}" y2="${H + 1}" stroke="var(--dim)"/></svg>
       <div class="hx">${ticks.map(([v, f]) => `<span style="left:${(f * 100).toFixed(0)}%">${PFMT(v)}</span>`).join("")}</div>
-      <div class="hs"><span style="color:var(--r)">┆ ${rb(T.st_mean)} ${PFMT(m)}</span><span>${rb(T.st_median)} ${PFMT(med)}</span></div>`;
+      <div class="hs"><span style="color:var(--r)">┆ ${rb(T.st_mean)} ${PFMT(m)}</span><span>${rb(T.st_median)} ${PFMT(med)}</span></div>
+      ${big ? `<p class="note">${rb(fill(T.histStep, { w: two ? "—" : PFMT(step), k }))}</p>` : ""}`;
   }
   function showHist(td, ev) {
     const x = PCELLS[+td.dataset.ci]; if (!x || !x.vals) return;
@@ -652,6 +656,39 @@
     if (left + tw > innerWidth - 8) left = r.left - tw - 8;
     if (left < 8) { left = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2)); top = r.bottom + 8; if (top + th > innerHeight - 8) top = r.top - th - 8; }
     tip.style.left = left + "px"; tip.style.top = Math.max(8, Math.min(innerHeight - th - 8, top)) + "px";
+  }
+  /* the big view: the finest bins by default, buttons for coarser / finer, and the full summary */
+  function openHist(td) {
+    const x = PCELLS[+td.dataset.ci]; if (!x || !x.vals) return;
+    hideHist();
+    const name = td.dataset.nm || "", n = x.vals.length;
+    /* bin widths on a ladder of round numbers (1, 2, 2.5, 5 × 10ⁿ) giving 2-80 bins; start with the finest */
+    const lo = Math.min(...x.vals), hi = Math.max(...x.vals), range = hi - lo, ladder = [];
+    if (range > 0) for (let e = Math.floor(Math.log10(range / 60)) - 1; e <= Math.ceil(Math.log10(range)); e++)
+      [1, 2, 2.5, 5].forEach(m => { const st = m * Math.pow(10, e), k = Math.floor(range / st) + 1; if (k >= 2 && k <= 80 && (PMETRIC !== "sold" || st >= 1)) ladder.push(st); });
+    let idx = 0;
+    const ov = document.createElement("div"); ov.className = "hov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+    const s = x.vals.slice().sort((a, b) => a - b), mean = s.reduce((a, b) => a + b, 0) / n;
+    const q = p => { const i = (n - 1) * p, a = Math.floor(i), b = Math.ceil(i); return s[a] + (s[b] - s[a]) * (i - a); };
+    const sd = n > 1 ? Math.sqrt(s.reduce((a, v) => a + (v - mean) * (v - mean), 0) / (n - 1)) : NaN;
+    const stats = [[T.st_n, rb(fill(T.nDays, { n }))], [T.st_mean, PFMT(mean)], [T.st_median, PFMT(q(0.5))], [T.st_min, PFMT(s[0])], [T.st_max, PFMT(s[n - 1])], [T.st_sd, Number.isFinite(sd) ? PFMT(sd) : "—"]];
+    const draw = () => {
+      const w = Math.min(760, innerWidth - 60);
+      ov.innerHTML = `<div class="hbox win"><button type="button" class="pbtn small hx-close" id="hClose">✕ ${rb(T.close)}</button>
+        <div class="ht">📊 ${rb(fill(T.histTitle, { n }))}${name ? ` <small>${name}</small>` : ""}</div>
+        ${PMETRIC === "soldout" || PMETRIC === "rain" ? "" : `<div class="hbins"><span>${rb(T.histBins)}</span><button type="button" class="pbtn small" id="hLess" ${idx >= ladder.length - 1 ? "disabled" : ""}>− ${rb(T.histCoarse)}</button><button type="button" class="pbtn small" id="hMore" ${idx <= 0 ? "disabled" : ""}>＋ ${rb(T.histFine)}</button></div>`}
+        <div class="hbig">${histSVG(x.vals, { W: w, H: Math.round(w * 0.42), step: ladder[idx] })}</div>
+        <div class="hstats">${stats.map(([k, v]) => `<div><span>${rb(k)}</span><b>${v}</b></div>`).join("")}</div></div>`;
+      ov.querySelector("#hClose").onclick = close;
+      const l = ov.querySelector("#hLess"), m = ov.querySelector("#hMore");
+      if (l) l.onclick = () => { idx = Math.min(ladder.length - 1, idx + 1); SND.click(); draw(); ov.querySelector("#hLess").focus(); };
+      if (m) m.onclick = () => { idx = Math.max(0, idx - 1); SND.click(); draw(); ov.querySelector("#hMore").focus(); };
+    };
+    const key = e => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    const close = () => { ov.remove(); document.removeEventListener("keydown", key, true); td.focus && td.focus(); };
+    ov.addEventListener("click", e => { if (e.target === ov) close(); });
+    document.addEventListener("keydown", key, true);
+    document.body.appendChild(ov); draw(); ov.querySelector("#hClose").focus();
   }
   const hideHist = () => { const t = document.getElementById("ptip"); if (t) t.hidden = true; };
   window.addEventListener("scroll", hideHist, { passive: true });
@@ -688,6 +725,7 @@
     const shade = v => hi > lo ? `style="background:rgba(248,184,0,${(0.08 + 0.42 * (v - lo) / (hi - lo)).toFixed(2)})"` : "";
     PCELLS = []; PFMT = R.fmt; PMETRIC = c.metric;
     const ci = x => (c.metric === "days" ? "" : `data-ci="${PCELLS.push(x) - 1}"`);
+    const tag = (rkeys, qkeys) => esc(AI.plain(R.rows.map((a, i) => R.label(a, rkeys[i])).concat(R.cols.map((a, i) => R.label(a, qkeys[i]))).join(" × ") || T.ax_all));
     const cell = x => x ? `<td class="num" ${ci(x)} ${shade(x.mean)}>${x.mean === top && x.n >= 3 ? "👑" : ""}${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim">—</td>`;
     const tot = (x, cls) => x ? `<td class="num ${cls}" ${ci(x)}>${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim ${cls}">—</td>`;
     const nr = Math.max(1, R.rows.length), hasCols = R.cols.length > 0;
@@ -716,7 +754,7 @@
         let n = 1; while (i + n < rk.length && rk[i + n].keys.slice(0, lv + 1).join("|") === pre) n++;
         names += `<th rowspan="${n}" class="rn ${lv < R.rows.length - 1 ? "grp" : ""}">${nm(a, r.keys[lv])}</th>`;
       });
-      body += `<tr>${names}${(hasCols ? R.colKeys : [{ id: "" }]).map(q => cell(R.cell(r.id, q.id))).join("")}${hasCols ? tot(R.rowTot(r.id), "tot") : ""}</tr>`;
+      body += `<tr>${names}${(hasCols ? R.colKeys : [{ id: "", keys: [] }]).map(q => cell(R.cell(r.id, q.id)).replace("<td ", `<td data-nm="${tag(r.keys, q.keys)}" `)).join("")}${hasCols ? tot(R.rowTot(r.id), "tot") : ""}</tr>`;
     });
     /* footer: column totals and the grand total */
     const foot = R.rows.length ? `<tr class="ftot"><th colspan="${nr}">${rb(T.ax_all)}</th>${(hasCols ? R.colKeys : [{ id: "" }]).map(q => tot(hasCols ? R.colTot(q.id) : R.total, "")).join("")}${hasCols ? tot(R.total, "tot") : ""}</tr>` : "";
@@ -738,9 +776,10 @@
     };
     box.querySelectorAll("select").forEach(s => s.addEventListener("change", () => upd()));
     box.querySelectorAll("td[data-ci]").forEach(td => {
-      td.addEventListener("mouseenter", e => showHist(td, e));
+      td.addEventListener("mouseenter", e => { if (matchMedia("(hover:hover)").matches) showHist(td, e); });
       td.addEventListener("mouseleave", hideHist);
-      td.addEventListener("click", e => { const t = document.getElementById("ptip"); if (t && !t.hidden && t.dataset.ci === td.dataset.ci) { hideHist(); return; } showHist(td, e); document.getElementById("ptip").dataset.ci = td.dataset.ci; });
+      td.addEventListener("click", () => openHist(td));
+      td.tabIndex = 0; td.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openHist(td); } });
     });
     const sc = box.querySelector(".rscroll"); if (sc) sc.addEventListener("scroll", hideHist, { passive: true });
     box.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => upd({ [b.dataset.pv]: b.dataset.v }));
@@ -799,6 +838,7 @@
   }
   /* PC keyboard: Enter = main action, 1/2/3 = location, Enter/Space while selling = skip. */
   document.addEventListener("keydown", e => {
+    if (document.querySelector(".hov")) return;   // the big histogram is open
     if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey || (window.LAB && window.LAB.isOpen())) return;
     const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
     const skip = document.getElementById("skip");

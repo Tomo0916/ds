@@ -662,6 +662,11 @@
     "pqMore": "Voir plus ({n})",
     "pqLess": "Voir moins",
     "histTitle": "Répartition de cette case ({n} jours)",
-    "histHint": "Pointe une case (touche-la sur téléphone) pour voir la répartition de ses jours."
+    "histHint": "Pointe une case pour voir sa répartition. Clique (touche sur téléphone) pour la voir en grand et en détail.",
+    "histBins": "Nombre de classes",
+    "histFine": "Plus fin",
+    "histCoarse": "Plus large",
+    "histBar": "{r} : {n} jours",
+    "histStep": "Chaque barre fait {w} de large, {k} barres en tout. Pointe une barre pour voir ses jours."
   }
 }
