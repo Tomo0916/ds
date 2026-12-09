@@ -667,6 +667,12 @@
     "histFine": "Plus fin",
     "histCoarse": "Plus large",
     "histBar": "{r} : {n} jours",
-    "histStep": "Chaque barre fait {w} de large, {k} barres en tout. Pointe une barre pour voir ses jours."
+    "histStep": "Chaque barre fait {w} de large, {k} barres en tout. Pointe une barre pour voir ses jours.",
+    "snsTitle": "Sur les réseaux",
+    "snsShort": "Je voulais {item}, mais c'était épuisé… 😢",
+    "snsHigh": "{item} à {y} ? C'est trop cher… 💸",
+    "snsBargain": "{item} à {loc} : pas cher et super ! Je reviendrai 🎉",
+    "snsGood": "{item} à {loc}, délicieux ! 😋",
+    "snsPlain": "C'était correct."
   }
 }

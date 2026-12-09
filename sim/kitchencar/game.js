@@ -17,7 +17,10 @@
 
   const yen = v => fill(T.yen, { v: new Intl.NumberFormat(locale(lang)).format(Math.abs(Math.round(v))), s: v < 0 ? "−" : "" });
   const cls = v => (v > 0 ? "pos" : v < 0 ? "neg" : "");
-  const stars = r => { const n = Math.max(1, Math.min(5, Math.round((r - 0.7) / 0.45 * 4) + 1)); return "★".repeat(n) + "☆".repeat(5 - n); };
+  /* reputation: stars over its range (0.7 to 1.15, or to 1.3 with the v2 rules of new worlds) and "followers" */
+  const repTop = () => (S && K.rulesOf(S.code) === 2 ? K.REP2.CAP : 1.15);
+  const stars = r => { const n = Math.max(1, Math.min(5, Math.round((r - 0.7) / (repTop() - 0.7) * 4) + 1)); return "★".repeat(n) + "☆".repeat(5 - n); };
+  const followers = r => Math.round(r * 1000);
   const cleanCode = c => String(c || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16);
   const put = (sel, el) => { const h = app.querySelector(sel); if (h) { h.innerHTML = ""; h.appendChild(el); } };
   const icons = scale => app.querySelectorAll("[data-ic]").forEach(h => { if (!h.firstChild) h.appendChild(A.icon(h.dataset.ic, h.classList.contains("mini") ? 1 : scale)); });
@@ -94,7 +97,7 @@
     return `<div class="win hud">
       <span><span class="k">${rb(T.dayLabel)}</span><b>${Math.min(S.day + 1, K.DAYS)}</b>/${K.DAYS}</span>
       <span><span class="k">${rb(T.cash)}</span><b>${yen(S.cash)}</b></span>
-      <span><span class="k">${rb(T.rep)}</span><b class="stars">${stars(S.rep)}</b></span>
+      <span><span class="k">${rb(T.rep)}</span><b class="stars">${stars(S.rep)}</b> <small class="fol">👥${new Intl.NumberFormat(locale(lang)).format(followers(S.rep))}</small></span>
       ${theme() ? `<span class="thchip">${rb(T.th[theme()])}</span>` : ""}
       <span class="me">👤 ${esc(S.name || "")} <span id="cloud" class="cloud"></span></span>
       ${sndBtn()}
@@ -412,7 +415,7 @@
     document.getElementById("memo").addEventListener("input", e => { S.draft.memo = e.target.value; save(); });
     document.getElementById("open").onclick = () => {
       const dec = { loc: S.draft.loc, prices: S.draft.prices.slice(), prep: S.draft.prep.slice(), memo: (S.draft.memo || "").trim() };
-      const res = K.runDay(d, dec, S.rep, S.up);
+      const res = K.runDay(d, dec, S.rep, S.up, K.rulesOf(S.code));
       S.log.push({ dec, res, vo: voicesFor(d, dec, res) }); S.draft.memo = "";
       S.cash += res.profit; S.rep = res.repAfter; S.phase = "result";
       S.newBadges = checkBadges();
@@ -486,6 +489,7 @@
         </div>
         ${(S.newBadges || []).length ? `<div class="newb">${rb(T.badgeGet)}<br>${S.newBadges.map(id => `<span>${rb(badgeName(id))}</span>`).join("")}</div>` : ""}
         ${dec.memo ? `<div class="memo"><div class="k">${rb(T.memo)}</div><div>${esc(dec.memo)}</div><div class="note">${rb(T.memoCheck)}</div></div>` : ""}
+        ${snsBlock(S.log.length - 1)}
         <div class="vbox"><div class="k">${rb(T.voicesTitle)}</div>${(S.log[S.log.length - 1].vo || []).map(v => `<p>💬 ${voiceText(v)}</p>`).join("")}</div>
         ${res.items.some(x => x.soldOut) ? `<p class="note">💡 ${rb(T.soldoutTip)}</p>` : ""}
         <div class="row"><button class="pbtn go" id="next">${rb(last ? T.finish : T.next)}</button></div>
@@ -543,7 +547,7 @@
         <td class="wx">☂${d.pop}%<br>${K.WEATHER[d.weather]}${d.temp}℃${d.event ? " 🎪" : ""}</td>
         <td><span data-ic="${dec.loc}" class="mini" title="${esc(AI.plain(T.loc[dec.loc]))}"></span></td>
         ${Array.from({ length: items }, (_, j) => { const it = res.items[j]; return it ? `<td class="num ${it.soldOut ? "so" : ""}"><small class="pr">${yen(it.price)}</small>${it.sold}/${it.prep}${it.soldOut ? "✕" : ""}</td>` : "<td></td>"; }).join("")}
-        <td class="num ${cls(res.profit)}">${yen(res.profit)}</td></tr>${dec.memo ? `<tr class="rmemo ${same ? "same" : ""}"><td></td><td colspan="${items + 3}">💡 ${esc(dec.memo)}</td></tr>` : ""}`;
+        <td class="num ${cls(res.profit)}">${yen(res.profit)}<small class="${cls(followers(res.repAfter) - followers(res.repBefore))}">👥${followers(res.repAfter) - followers(res.repBefore) > 0 ? "+" : ""}${followers(res.repAfter) - followers(res.repBefore)}</small></td></tr>${dec.memo ? `<tr class="rmemo ${same ? "same" : ""}"><td></td><td colspan="${items + 3}">💡 ${esc(dec.memo)}</td></tr>` : ""}`;
     }).join("");
     return `<details class="win recent" id="recent" data-today="${today}" ${open ? "open" : ""}><summary>📒 ${rb(T.recentTitle)}</summary>
       ${S.log.length ? "" : "<!--"}<div class="rbar">${[7, 14, 0].map(k => `<button type="button" class="pbtn small ${k === n ? "on" : ""}" data-rn="${k}">${k ? rb(fill(T.recentN, { n: k })) : rb(T.recentAll)}</button>`).join("")}</div>${S.log.length ? "" : "-->"}
@@ -785,6 +789,27 @@
     box.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => upd({ [b.dataset.pv]: b.dataset.v }));
     document.getElementById("pqMore").onclick = () => { store.set(PKEY + "-more", store.get(PKEY + "-more") !== true); upd(); };
     box.querySelectorAll("[data-pq]").forEach(b => b.onclick = () => { const p = PQ.find(q => q[0] === b.dataset.pq)[1]; upd(Object.assign({ src: "past", item: "curry" }, JSON.parse(JSON.stringify(p)))); });
+  }
+  /* SNS reactions after a day: the posts follow the hidden reputation rules (a big sell-out, a too high price,
+   * a bargain day in v2 worlds), so students can work out what moves the stars. Same day → same posts. */
+  const HANDLES = ["hungry_taro", "lunch_queen", "rain_or_shine", "curry_fan99", "parkwalker", "study_break", "sweets_lover", "office_bee"];
+  function snsBlock(i) {
+    const e = S.log[i]; if (!e) return "";
+    const { dec, res } = e, d = world[i], loc = T.loc[dec.loc];
+    let seed = (i + 1) * 7919 + String(S.code).split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const posts = [];
+    (res.shortItems || []).forEach(id => posts.push([2, fill(T.snsShort, { item: T.item[id] })]));
+    if (res.high) { const j = dec.prices.findIndex((p, k) => p > K.ITEMS[k].ref * 1.4); posts.push([2, fill(T.snsHigh, { item: T.item[K.ITEMS[j].id], y: yen(dec.prices[j]) })]); }
+    if (res.bargain) { const j = dec.prices.findIndex((p, k) => p <= K.ITEMS[k].ref * K.REP2.BARGAIN); posts.push([5, fill(T.snsBargain, { loc, item: T.item[K.ITEMS[Math.max(0, j)].id] })]); }
+    const best = res.items.filter(x => x.sold > 0 && !(res.shortItems || []).includes(x.id)).sort((a, b) => b.sold - a.sold)[0];
+    if (best) posts.push([4, fill(T.snsGood, { loc, item: T.item[best.id] })]);
+    if (!posts.length) posts.push([3, T.snsPlain]);
+    const up = followers(res.repAfter) - followers(res.repBefore);
+    return `<div class="sns"><div class="k">📱 ${rb(T.snsTitle)} <span class="fd ${cls(up)}">👥 ${up > 0 ? "+" : ""}${up}</span></div>${posts.slice(0, 4).map(([st, t]) => {
+      const h = HANDLES[Math.floor(rnd() * HANDLES.length)], likes = Math.round((5 + rnd() * 60) * res.repAfter * (st >= 4 ? 2 : 1));
+      return `<div class="post"><span class="av" aria-hidden="true">${["🙂", "😋", "🧑", "👩", "🧒", "👨"][Math.floor(rnd() * 6)]}</span><div><div class="ph">@${h} <span class="st">${"★".repeat(st)}${"☆".repeat(5 - st)}</span></div><p>${rb(t)}</p><div class="pl">❤️ ${likes}</div></div></div>`;
+    }).join("")}</div>`;
   }
   function histBlock(open) {
     const rows = S.log.map(({ dec, res }, i) => { const d = world[i]; return `<tr><td class="num">${i + 1}</td><td>${rb(T.wdShort[d.wd])}</td><td>${rb(T.loc[dec.loc])}</td><td>${K.WEATHER[d.weather]} ${d.temp}℃</td><td>${d.event ? "🎪" : ""}</td><td class="num ${cls(res.profit)}">${yen(res.profit)}</td><td class="m">${esc(dec.memo || "")}</td></tr>`; }).reverse().join("");

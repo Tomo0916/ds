@@ -667,6 +667,12 @@
     "histFine": "Lebih rinci",
     "histCoarse": "Lebih kasar",
     "histBar": "{r}: {n} hari",
-    "histStep": "Lebar tiap batang {w}, total {k} batang. Arahkan kursor ke batang untuk melihat jumlah hari."
+    "histStep": "Lebar tiap batang {w}, total {k} batang. Arahkan kursor ke batang untuk melihat jumlah hari.",
+    "snsTitle": "Di media sosial",
+    "snsShort": "Mau beli {item}, tapi sudah habis… 😢",
+    "snsHigh": "{item} {y}? Kemahalan… 💸",
+    "snsBargain": "{item} di {loc} murah dan enak! Pasti balik lagi 🎉",
+    "snsGood": "Makan {item} di {loc}, enak! 😋",
+    "snsPlain": "Biasa saja."
   }
 }

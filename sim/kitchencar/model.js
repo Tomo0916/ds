@@ -136,21 +136,30 @@ window.KC = (function () {
     });
   }
 
+  /* Reputation rules. v1: the first version (worlds played before 2026-12-09 and the past data keep it).
+   * v2 (new worlds): a bargain day also builds reputation — items at ≤ BARGAIN × the usual price selling
+   * VOLUME or more in all give +BONUS on top — and the ceiling is higher, so a good name pays later. */
+  const REP2 = { BARGAIN: 0.8, VOLUME: 60, BONUS: 0.04, CAP: 1.3 };   // tuned by simulating 30-day plays at several price levels
+  const LEGACY = new Set(["DS2026", "EYH86N", "COLD-1", "FES-1", "HEAT-1", "MAGAR"]);
+  const rulesOf = code => (LEGACY.has(String(code || "").toUpperCase()) ? 1 : 2);
+  const bargainSold = (dec, items) => items.reduce((n, x, j) => n + (dec.prices[j] <= ITEMS[j].ref * REP2.BARGAIN ? x.sold : 0), 0);
   /* Run one day. Returns the outcome (demand is kept only for the teacher view, never exported). */
-  function runDay(d, dec, rep, up) {
+  function runDay(d, dec, rep, up, rules) {
     const L = LOCS.find(l => l.id === dec.loc);
     const dem = demand(d, dec.loc, dec.prices, rep, up && up.sign ? 1.08 : 1);
     const items = ITEMS.slice(0, dec.prices.length).map((it, j) => {
       const prep = dec.prep[j], sold = Math.min(dem[j], prep);
       return { id: it.id, price: dec.prices[j], prep, sold, soldOut: prep > 0 && sold === prep, waste: prep - sold, revenue: sold * dec.prices[j], food: prep * it.cost };
     });
-    let short = 0;
-    dem.forEach((q, j) => { if (q > dec.prep[j] * 1.2 && q - dec.prep[j] >= 3) short++; });
+    let short = 0; const shortItems = [];
+    dem.forEach((q, j) => { if (q > dec.prep[j] * 1.2 && q - dec.prep[j] >= 3) { short++; shortItems.push(ITEMS[j].id); } });
     let nrep = rep + (short ? -0.04 * short : 0.02);
     if (dec.prices.some((p, j) => p > ITEMS[j].ref * 1.4)) nrep -= 0.02;
-    nrep = Math.round(clamp(nrep, 0.7, 1.15) * 100) / 100;
+    const bargain = rules === 2 && bargainSold(dec, items) >= REP2.VOLUME;
+    if (bargain) nrep += REP2.BONUS;
+    nrep = Math.round(clamp(nrep, 0.7, rules === 2 ? REP2.CAP : 1.15) * 100) / 100;
     const revenue = items.reduce((s, x) => s + x.revenue, 0), food = items.reduce((s, x) => s + x.food, 0);
-    return { items, revenue, food, rent: L.rent, profit: revenue - food - L.rent, repBefore: rep, repAfter: nrep };
+    return { items, revenue, food, rent: L.rent, profit: revenue - food - L.rent, repBefore: rep, repAfter: nrep, shortItems, high: dec.prices.some((p, j) => p > ITEMS[j].ref * 1.4), bargain };
   }
 
   const COLS = ["day", "month", "weekday", "location", "forecast_weather", "forecast_temp", "weather", "temp", "event", "item", "price", "prepared", "sold", "sold_out", "waste", "revenue", "food_cost", "rent", "reputation", "memo", "forecast_pop"];
@@ -179,5 +188,5 @@ window.KC = (function () {
     return rows;
   }
 
-  return { ITEMS, BASE, LOCS, WEATHER, WD, EVENTS, DAYS, START_CASH, MAXPREP, UPGRADES, capOf, themeOf, makeWorld, runDay, demand, priceFactor, rowsOf, toCSV, pastRows, priceSteps };
+  return { REP2, rulesOf, ITEMS, BASE, LOCS, WEATHER, WD, EVENTS, DAYS, START_CASH, MAXPREP, UPGRADES, capOf, themeOf, makeWorld, runDay, demand, priceFactor, rowsOf, toCSV, pastRows, priceSteps };
 })();

@@ -667,6 +667,12 @@
     "histFine": "Finer",
     "histCoarse": "Coarser",
     "histBar": "{r}: {n} days",
-    "histStep": "Each bar is {w} wide, {k} bars in all. Point at a bar to see its days."
+    "histStep": "Each bar is {w} wide, {k} bars in all. Point at a bar to see its days.",
+    "snsTitle": "On social media",
+    "snsShort": "Wanted {item} but it was sold out… 😢",
+    "snsHigh": "{item} for {y}? That's too much… 💸",
+    "snsBargain": "{item} at the {loc}: cheap and great! Coming back 🎉",
+    "snsGood": "Had {item} at the {loc}. Tasty! 😋",
+    "snsPlain": "It was OK."
   }
 }

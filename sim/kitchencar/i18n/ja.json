@@ -667,6 +667,12 @@
     "histFine": "細かく",
     "histCoarse": "粗く",
     "histBar": "{r}：{n}日",
-    "histStep": "1本の幅は {w}、全部で {k} 本。棒にカーソルを合わせると日数が出ます。"
+    "histStep": "1本の幅は {w}、全部で {k} 本。棒にカーソルを合わせると日数が出ます。",
+    "snsTitle": "SNSの反応",
+    "snsShort": "{item}、売り切れてて買えなかった…😢",
+    "snsHigh": "{item}が {y} はさすがに高い…💸",
+    "snsBargain": "{loc}の{item}、安くて最高！また来るね🎉",
+    "snsGood": "{loc}の{item}、おいしかった！😋",
+    "snsPlain": "ふつうだった。"
   }
 }

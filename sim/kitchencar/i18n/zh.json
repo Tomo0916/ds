@@ -667,6 +667,12 @@
     "histFine": "更细",
     "histCoarse": "更粗",
     "histBar": "{r}：{n}天",
-    "histStep": "每根柱子宽 {w}，共 {k} 根。把鼠标移到柱子上可以看到天数。"
+    "histStep": "每根柱子宽 {w}，共 {k} 根。把鼠标移到柱子上可以看到天数。",
+    "snsTitle": "社交媒体上的反应",
+    "snsShort": "想买{item}，结果卖光了…😢",
+    "snsHigh": "{item}要{y}？太贵了…💸",
+    "snsBargain": "{loc}的{item}又便宜又好吃！还会再来🎉",
+    "snsGood": "在{loc}吃了{item}，好吃！😋",
+    "snsPlain": "还行吧。"
   }
 }
