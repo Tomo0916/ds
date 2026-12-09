@@ -622,6 +622,22 @@
     "pivotCol": "Columns",
     "pivotVal": "Value",
     "pivotNote": "Big number = mean, small number = days. Darker = bigger. 👑 = the biggest among cells with 3 days or more. Do not trust cells with few days too much.",
-    "pivotMulti": "Stack up to 3 row and 2 column axes. Lower numbers are the outer groups."
+    "pivotMulti": "Stack up to 3 row and 2 column axes. Lower numbers are the outer groups.",
+    "pqTitle": "I wonder…",
+    "pq": {
+      "wk": "Weekday or weekend: where should I go?",
+      "rain": "Where is best on rainy days?",
+      "pop": "High chance of rain: where to go?",
+      "hot": "Does lemonade sell on hot days?",
+      "cold": "Does curry sell on cold days?",
+      "price": "Does a higher price sell less?",
+      "soldout": "Where does curry sell out?",
+      "event": "Do event days pay?",
+      "wday": "Which weekday pays best?",
+      "month": "Does profit change by season?",
+      "crepe": "Where is crepe popular?",
+      "fcast": "Is the chance of rain right?",
+      "mine": "How did my plan go?"
+    }
   }
 }

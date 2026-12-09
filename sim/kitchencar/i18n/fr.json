@@ -622,6 +622,22 @@
     "pivotCol": "Colonnes",
     "pivotVal": "Valeur",
     "pivotNote": "Grand nombre = moyenne, petit = nombre de jours. Plus c'est foncé, plus c'est grand. 👑 = la plus grande valeur parmi les cases d'au moins 3 jours. Méfie-toi des cases avec peu de jours.",
-    "pivotMulti": "Tu peux empiler jusqu'à 3 axes en lignes et 2 en colonnes. Les petits numéros sont les groupes extérieurs."
+    "pivotMulti": "Tu peux empiler jusqu'à 3 axes en lignes et 2 en colonnes. Les petits numéros sont les groupes extérieurs.",
+    "pqTitle": "Je me demande…",
+    "pq": {
+      "wk": "Semaine ou week-end : où aller ?",
+      "rain": "Où aller les jours de pluie ?",
+      "pop": "Fort risque de pluie : où aller ?",
+      "hot": "La limonade se vend-elle quand il fait chaud ?",
+      "cold": "Le curry se vend-il quand il fait froid ?",
+      "price": "Plus cher = moins de ventes ?",
+      "soldout": "Où le curry est-il en rupture ?",
+      "event": "Les jours d'événement rapportent-ils ?",
+      "wday": "Quel jour rapporte le plus ?",
+      "month": "Le bénéfice change-t-il selon la saison ?",
+      "crepe": "Où la crêpe plaît-elle ?",
+      "fcast": "Le risque de pluie est-il juste ?",
+      "mine": "Comment s'est passé mon plan ?"
+    }
   }
 }

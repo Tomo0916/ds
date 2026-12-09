@@ -573,6 +573,22 @@
     delete r.a1; delete r.a2;
     return r;
   };
+  /* "Things I wonder about": each question sets the pivot table */
+  const PQ = [
+    ["wk", { metric: "profit", rows: ["location"], cols: ["weekend"] }],
+    ["rain", { metric: "profit", rows: ["weather"], cols: ["location"] }],
+    ["pop", { metric: "profit", rows: ["fpop"], cols: ["location"] }],
+    ["hot", { metric: "sold", item: "lemonade", rows: ["temp"], cols: [] }],
+    ["cold", { metric: "sold", item: "curry", rows: ["temp"], cols: [] }],
+    ["price", { metric: "sold", item: "lemonade", rows: ["price"], cols: ["location"] }],
+    ["soldout", { metric: "soldout", item: "curry", rows: ["location"], cols: ["weekend"] }],
+    ["event", { metric: "profit", rows: ["event"], cols: ["location"] }],
+    ["wday", { metric: "profit", rows: ["weekday"], cols: ["location"] }],
+    ["month", { metric: "profit", rows: ["month"], cols: ["location"] }],
+    ["crepe", { metric: "sold", item: "crepe", rows: ["location"], cols: ["weekend"] }],
+    ["fcast", { metric: "rain", rows: ["fpop"], cols: [] }],
+    ["mine", { src: "mine", metric: "profit", rows: ["location"], cols: ["weekend"] }]
+  ];
   function pivotBlock() {
     const raw = pivotRaw();
     const open = !matchMedia("(max-width:959px)").matches || store.get(PKEY + "-open") === true;
@@ -586,7 +602,9 @@
     const used = (list, upto) => list.slice(0, upto);
     const rowSel = k => { const taken = used(R.rows, k); return k > R.rows.length ? "" : `<label><span>↕ ${rb(T.pivotRow)} ${k + 1}</span>${sel("pvR" + k, R.rows[k] || "", (k ? none : []).concat(axOpts.filter(o => !taken.includes(o[0]))))}</label>`; };
     const colSel = k => { const taken = R.rows.concat(used(R.cols, k)); return k > R.cols.length ? "" : `<label><span>↔ ${rb(T.pivotCol)} ${k + 1}</span>${sel("pvC" + k, R.cols[k] || "", none.concat(axOpts.filter(o => !taken.includes(o[0]))))}</label>`; };
-    const ctl = `<div class="pchips"><span class="pl">${rb(T.srcLabel)}</span>${chip("src", "mine", c.src === "mine", "📒 " + rb(T.src_mine)).replace("<button", S.log.length ? "<button" : "<button disabled")}${chip("src", "past", c.src !== "mine", "📚 " + rb(T.src_past))}</div>
+    const same = p => (p.src || "past") === c.src && p.metric === c.metric && (!p.item || p.item === c.item) && p.rows.join() === R.rows.join() && p.cols.join() === R.cols.join();
+    const qs = `<div class="pq"><div class="pl">🤔 ${rb(T.pqTitle)}</div><div class="pqs">${PQ.map(([k, p]) => `<button type="button" class="pqb ${same(p) ? "on" : ""}" data-pq="${k}" ${k === "mine" && !S.log.length ? "disabled" : ""}>${rb(T.pq[k])}</button>`).join("")}</div></div>`;
+    const ctl = qs + `<div class="pchips"><span class="pl">${rb(T.srcLabel)}</span>${chip("src", "mine", c.src === "mine", "📒 " + rb(T.src_mine)).replace("<button", S.log.length ? "<button" : "<button disabled")}${chip("src", "past", c.src !== "mine", "📚 " + rb(T.src_past))}</div>
       <div class="pchips"><span class="pl">${rb(T.pivotVal)}</span>${PMET.map(m => chip("metric", m, c.metric === m, PEMO["m_" + m] + " " + rb(T["m_" + m]))).join("")}</div>
       ${im || R.rows.includes("price") || R.cols.includes("price") ? `<div class="pchips"><span class="pl">${rb(T.itemSel)}</span>${R.items.map(i => chip("item", i, c.item === i, `<span data-ic="${i}" class="mini"></span> ${rb(T.item[i])}`)).join("")}</div>` : ""}
       <div class="pctl">${[0, 1, 2].map(rowSel).join("")}</div><div class="pctl">${[0, 1].map(colSel).join("")}</div>
@@ -649,6 +667,7 @@
     };
     box.querySelectorAll("select").forEach(s => s.addEventListener("change", () => upd()));
     box.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => upd({ [b.dataset.pv]: b.dataset.v }));
+    box.querySelectorAll("[data-pq]").forEach(b => b.onclick = () => { const p = PQ.find(q => q[0] === b.dataset.pq)[1]; upd(Object.assign({ src: "past", item: "curry" }, JSON.parse(JSON.stringify(p)))); });
   }
   function histBlock(open) {
     const rows = S.log.map(({ dec, res }, i) => { const d = world[i]; return `<tr><td class="num">${i + 1}</td><td>${rb(T.wdShort[d.wd])}</td><td>${rb(T.loc[dec.loc])}</td><td>${K.WEATHER[d.weather]} ${d.temp}℃</td><td>${d.event ? "🎪" : ""}</td><td class="num ${cls(res.profit)}">${yen(res.profit)}</td><td class="m">${esc(dec.memo || "")}</td></tr>`; }).reverse().join("");

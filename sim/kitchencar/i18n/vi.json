@@ -622,6 +622,22 @@
     "pivotCol": "Cột",
     "pivotVal": "Giá trị",
     "pivotNote": "Số lớn = trung bình, số nhỏ = số ngày. Màu càng đậm giá trị càng lớn. 👑 = giá trị lớn nhất trong các ô có từ 3 ngày trở lên. Đừng quá tin ô có ít ngày.",
-    "pivotMulti": "Có thể chồng tối đa 3 trục hàng và 2 trục cột. Số nhỏ hơn là nhóm bên ngoài."
+    "pivotMulti": "Có thể chồng tối đa 3 trục hàng và 2 trục cột. Số nhỏ hơn là nhóm bên ngoài.",
+    "pqTitle": "Mình thắc mắc…",
+    "pq": {
+      "wk": "Ngày thường và cuối tuần nên đi đâu?",
+      "rain": "Ngày mưa nên đi đâu?",
+      "pop": "Sáng có khả năng mưa cao nên đi đâu?",
+      "hot": "Ngày nóng nước chanh có bán chạy?",
+      "cold": "Ngày lạnh cà ri có bán chạy?",
+      "price": "Tăng giá có bán ít hơn không?",
+      "soldout": "Cà ri hay bán hết ở đâu?",
+      "event": "Ngày có sự kiện có lời không?",
+      "wday": "Thứ mấy lời nhất?",
+      "month": "Lợi nhuận có đổi theo mùa?",
+      "crepe": "Crepe được ưa chuộng ở đâu?",
+      "fcast": "Khả năng mưa có đúng không?",
+      "mine": "Kế hoạch của mình thế nào?"
+    }
   }
 }

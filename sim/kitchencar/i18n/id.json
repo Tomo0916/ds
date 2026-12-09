@@ -622,6 +622,22 @@
     "pivotCol": "Kolom",
     "pivotVal": "Nilai",
     "pivotNote": "Angka besar = rata-rata, angka kecil = jumlah hari. Makin gelap makin besar. 👑 = nilai terbesar di antara kotak dengan 3 hari atau lebih. Jangan terlalu percaya kotak dengan sedikit hari.",
-    "pivotMulti": "Bisa menumpuk sampai 3 sumbu baris dan 2 sumbu kolom. Nomor lebih kecil adalah kelompok luar."
+    "pivotMulti": "Bisa menumpuk sampai 3 sumbu baris dan 2 sumbu kolom. Nomor lebih kecil adalah kelompok luar.",
+    "pqTitle": "Aku penasaran…",
+    "pq": {
+      "wk": "Hari kerja atau akhir pekan: ke mana?",
+      "rain": "Di mana terbaik saat hujan?",
+      "pop": "Peluang hujan tinggi: ke mana?",
+      "hot": "Apakah limun laku saat panas?",
+      "cold": "Apakah kari laku saat dingin?",
+      "price": "Harga naik, makin kurang laku?",
+      "soldout": "Di mana kari sering habis?",
+      "event": "Apakah hari acara untung?",
+      "wday": "Hari apa paling untung?",
+      "month": "Apakah untung berubah per musim?",
+      "crepe": "Di mana crepe populer?",
+      "fcast": "Apakah peluang hujannya tepat?",
+      "mine": "Bagaimana rencanaku?"
+    }
   }
 }
