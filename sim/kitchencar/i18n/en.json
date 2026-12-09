@@ -604,12 +604,18 @@
       ]
     },
     "offLabel": "Not on today's menu",
-    "itemOff": "Remove from menu",
-    "itemOn": "Back on the menu",
+    "itemOff": "Remove",
+    "itemOn": "Put back",
     "maxRev": "Sales if all sell",
     "maxProfit": "Profit if all sell",
     "ax_fpop": "Chance of rain (forecast)",
     "m_rain": "Share of rainy days",
-    "pyRain": "Rainy day = 100, other days = 0; the average is the share of rainy days (%)"
+    "pyRain": "Rainy day = 100, other days = 0; the average is the share of rainy days (%)",
+    "recentTitle": "Recent results",
+    "recentN": "Last {n} days",
+    "recentAll": "All",
+    "recentWeather": "Forecast → real",
+    "recentNote": "☂ = chance of rain in the morning forecast. Numbers = sold / prepared, ✕ = sold out. ★ = same weekday as today.",
+    "recentNone": "No business days yet. Your results will appear here."
   }
 }

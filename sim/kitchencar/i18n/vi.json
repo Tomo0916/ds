@@ -604,12 +604,18 @@
       ]
     },
     "offLabel": "Hôm nay không bán",
-    "itemOff": "Rút khỏi thực đơn",
-    "itemOn": "Đưa lại vào thực đơn",
+    "itemOff": "Rút",
+    "itemOn": "Đưa lại",
     "maxRev": "Doanh thu nếu bán hết",
     "maxProfit": "Lãi nếu bán hết",
     "ax_fpop": "Khả năng mưa (dự báo)",
     "m_rain": "Tỉ lệ ngày mưa",
-    "pyRain": "Ngày mưa = 100, ngày khác = 0; trung bình là tỉ lệ ngày mưa (%)"
+    "pyRain": "Ngày mưa = 100, ngày khác = 0; trung bình là tỉ lệ ngày mưa (%)",
+    "recentTitle": "Kết quả gần đây",
+    "recentN": "{n} ngày gần nhất",
+    "recentAll": "Tất cả",
+    "recentWeather": "Dự báo → thật",
+    "recentNote": "☂ = khả năng mưa trong dự báo buổi sáng. Số = bán được / chuẩn bị, ✕ = bán hết. ★ = cùng thứ với hôm nay.",
+    "recentNone": "Chưa có ngày bán hàng nào. Kết quả sẽ hiện ở đây."
   }
 }

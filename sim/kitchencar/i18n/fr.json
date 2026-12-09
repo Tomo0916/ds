@@ -604,12 +604,18 @@
       ]
     },
     "offLabel": "Pas au menu aujourd'hui",
-    "itemOff": "Retirer du menu",
-    "itemOn": "Remettre au menu",
+    "itemOff": "Retirer",
+    "itemOn": "Remettre",
     "maxRev": "Ventes si tout part",
     "maxProfit": "Bénéfice si tout part",
     "ax_fpop": "Risque de pluie (prévision)",
     "m_rain": "Part de jours de pluie",
-    "pyRain": "Jour de pluie = 100, autres = 0 ; la moyenne donne la part de jours de pluie (%)"
+    "pyRain": "Jour de pluie = 100, autres = 0 ; la moyenne donne la part de jours de pluie (%)",
+    "recentTitle": "Derniers résultats",
+    "recentN": "{n} derniers jours",
+    "recentAll": "Tout",
+    "recentWeather": "Prévu → réel",
+    "recentNote": "☂ = risque de pluie annoncé le matin. Nombres = vendus / préparés, ✕ = rupture. ★ = même jour de la semaine qu'aujourd'hui.",
+    "recentNone": "Pas encore de jour d'ouverture. Tes résultats apparaîtront ici."
   }
 }

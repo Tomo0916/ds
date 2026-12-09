@@ -20,7 +20,7 @@
   const stars = r => { const n = Math.max(1, Math.min(5, Math.round((r - 0.7) / 0.45 * 4) + 1)); return "★".repeat(n) + "☆".repeat(5 - n); };
   const cleanCode = c => String(c || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16);
   const put = (sel, el) => { const h = app.querySelector(sel); if (h) { h.innerHTML = ""; h.appendChild(el); } };
-  const icons = scale => app.querySelectorAll("[data-ic]").forEach(h => { if (!h.firstChild) h.appendChild(A.icon(h.dataset.ic, scale)); });
+  const icons = scale => app.querySelectorAll("[data-ic]").forEach(h => { if (!h.firstChild) h.appendChild(A.icon(h.dataset.ic, h.classList.contains("mini") ? 1 : scale)); });
 
   /* ---------- server (same Supabase project as the SQL site; see supabase/kitchencar.sql) ---------- */
   const CFG = window.KC_CONFIG || {};
@@ -290,7 +290,7 @@
       rb(T.msgAsk)
     ];
     app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div>
-      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div></div><div class="main">
+      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div>${recentBlock(S.day)}</div><div class="main">
       <div class="win">
         <h2>${rb(T.where)}</h2>
         <div class="tiles">${K.LOCS.map(L => `<label class="tile"><input type="radio" name="loc" value="${L.id}" ${dr.loc === L.id ? "checked" : ""}><span><span data-ic="${L.id}"></span><span>${rb(T.loc[L.id])}</span><span class="r">${rb(fill(T.rent, { y: yen(L.rent) }))}</span></span></label>`).join("")}</div>
@@ -330,7 +330,7 @@
       </div>` + shopHTML() + histBlock() + `</div></div>`;
     const evAt = loc => !!(d.event && d.event.loc === loc);
     const s = screen({ loc: dr.loc, weather: d.fw, event: evAt(dr.loc), mode: "idle" }); put("#scr", s.el);
-    icons(4);
+    icons(4); bindRecent();
     const sync = () => {
       const L = K.LOCS.find(l => l.id === S.draft.loc);
       const food = S.draft.prep.reduce((t, q, j) => t + q * K.ITEMS[j].cost, 0), total = food + L.rent;
@@ -471,7 +471,7 @@
     msg.push(res.profit >= 0 ? rb(fill(T.profitMsg, { y: yen(res.profit) })) : rb(fill(T.lossMsg, { y: yen(-res.profit) })));
     if (res.repAfter > res.repBefore) msg.push(rb(T.repUp)); else if (res.repAfter < res.repBefore) msg.push(rb(T.repDown));
     app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div>
-      <div class="win msg">${lines(msg)}</div></div><div class="main">
+      <div class="win msg">${lines(msg)}</div>${recentBlock(S.day - 1)}</div><div class="main">
       <div class="win">
         <h2>${rb(fill(T.resultTitle, { d: d.i + 1 }))}</h2>
         <div class="scroll"><table class="res">
@@ -491,7 +491,7 @@
         <div class="row"><button class="pbtn go" id="next">${rb(last ? T.finish : T.next)}</button></div>
         <p class="kbd">${rb(T.kbdNext)}</p>
       </div>` + histBlock() + `</div></div>`;
-    icons(3);
+    icons(3); bindRecent();
     const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc), mode: "idle" }); put("#scr", s.el);
     document.getElementById("next").onclick = () => {
       S.day += 1; S.phase = S.day >= K.DAYS ? "end" : "plan"; S.newBadges = [];
@@ -530,6 +530,35 @@
   }
 
   /* ---------- history + downloads ---------- */
+  /* Recent days beside the plan: what happened, so today's choice can lean on the data.
+   * today = index of the day being planned (or just played); rows with its weekday get a ★. */
+  const RKEY = "ds-kc-recentN";
+  function recentBlock(today) {
+    const v = store.get(RKEY), n = v == null ? 7 : v, wd = world[Math.min(Math.max(today, 0), K.DAYS - 1)].wd;
+    const open = !matchMedia("(max-width:959px)").matches || store.get(RKEY + "-open") === true;
+    const items = Math.max(K.BASE, ...S.log.map(e => e.res.items.length));
+    const rows = S.log.map((e, i) => ({ e, i })).slice(n ? -n : 0).reverse().map(({ e: { dec, res }, i }) => {
+      const d = world[i], same = d.wd === wd;
+      return `<tr class="${same ? "same" : ""}"><td class="num">${same ? "★" : ""}${i + 1}<small>${rb(T.wdShort[d.wd])}</small></td>
+        <td class="wx">☂${d.pop}%<br>${K.WEATHER[d.weather]}${d.temp}℃${d.event ? " 🎪" : ""}</td>
+        <td><span data-ic="${dec.loc}" class="mini" title="${esc(AI.plain(T.loc[dec.loc]))}"></span></td>
+        ${Array.from({ length: items }, (_, j) => { const it = res.items[j]; return it ? `<td class="num ${it.soldOut ? "so" : ""}">${it.sold}/${it.prep}${it.soldOut ? "✕" : ""}</td>` : "<td></td>"; }).join("")}
+        <td class="num ${cls(res.profit)}">${yen(res.profit)}</td></tr>${dec.memo ? `<tr class="rmemo ${same ? "same" : ""}"><td></td><td colspan="${items + 3}">💡 ${esc(dec.memo)}</td></tr>` : ""}`;
+    }).join("");
+    return `<details class="win recent" id="recent" data-today="${today}" ${open ? "open" : ""}><summary>📒 ${rb(T.recentTitle)}</summary>
+      ${S.log.length ? "" : "<!--"}<div class="rbar">${[7, 14, 0].map(k => `<button type="button" class="pbtn small ${k === n ? "on" : ""}" data-rn="${k}">${k ? rb(fill(T.recentN, { n: k })) : rb(T.recentAll)}</button>`).join("")}</div>${S.log.length ? "" : "-->"}
+      ${S.log.length ? `<div class="rscroll"><table class="rtab"><thead><tr><th>${rb(T.h_day)}</th><th>${rb(T.recentWeather)}</th><th>${rb(T.loc_)}</th>${K.ITEMS.slice(0, items).map(it => `<th><span data-ic="${it.id}" class="mini"></span></th>`).join("")}<th>${rb(T.profit)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">${rb(T.recentNote)}</p>` : `<p class="note">${rb(T.recentNone)}</p>`}</details>`;
+  }
+  function bindRecent() {
+    const box = document.getElementById("recent"); if (!box) return;
+    box.addEventListener("toggle", () => { if (matchMedia("(max-width:959px)").matches) store.set(RKEY + "-open", box.open); });
+    box.querySelectorAll("[data-rn]").forEach(b => b.onclick = () => {
+      store.set(RKEY, +b.dataset.rn); SND.click();
+      const t = document.createElement("div"); t.innerHTML = recentBlock(+box.dataset.today);
+      box.replaceWith(t.firstElementChild); icons(2); bindRecent();
+    });
+  }
   function histBlock(open) {
     const rows = S.log.map(({ dec, res }, i) => { const d = world[i]; return `<tr><td class="num">${i + 1}</td><td>${rb(T.wdShort[d.wd])}</td><td>${rb(T.loc[dec.loc])}</td><td>${K.WEATHER[d.weather]} ${d.temp}℃</td><td>${d.event ? "🎪" : ""}</td><td class="num ${cls(res.profit)}">${yen(res.profit)}</td><td class="m">${esc(dec.memo || "")}</td></tr>`; }).reverse().join("");
     return `<div class="win">

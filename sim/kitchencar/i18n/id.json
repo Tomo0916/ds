@@ -604,12 +604,18 @@
       ]
     },
     "offLabel": "Tidak dijual hari ini",
-    "itemOff": "Tarik dari menu",
-    "itemOn": "Kembalikan ke menu",
+    "itemOff": "Tarik",
+    "itemOn": "Kembalikan",
     "maxRev": "Penjualan jika habis semua",
     "maxProfit": "Untung jika habis semua",
     "ax_fpop": "Peluang hujan (prakiraan)",
     "m_rain": "Persentase hari hujan",
-    "pyRain": "Hari hujan = 100, lainnya = 0; rata-ratanya adalah persentase hari hujan (%)"
+    "pyRain": "Hari hujan = 100, lainnya = 0; rata-ratanya adalah persentase hari hujan (%)",
+    "recentTitle": "Hasil terakhir",
+    "recentN": "{n} hari terakhir",
+    "recentAll": "Semua",
+    "recentWeather": "Prakiraan → nyata",
+    "recentNote": "☂ = peluang hujan di prakiraan pagi. Angka = terjual / disiapkan, ✕ = habis. ★ = hari yang sama dengan hari ini.",
+    "recentNone": "Belum ada hari berjualan. Hasilnya akan muncul di sini."
   }
 }
