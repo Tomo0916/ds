@@ -615,7 +615,7 @@
     "recentN": "Last {n} days",
     "recentAll": "All",
     "recentWeather": "Forecast → real",
-    "recentNote": "☂ = chance of rain in the morning forecast. Numbers = sold / prepared, ✕ = sold out. ★ = same weekday as today.",
+    "recentNote": "☂ = chance of rain in the morning forecast. Item cells: price on top, then sold / prepared; ✕ = sold out. ★ = same weekday as today.",
     "recentNone": "No business days yet. Your results will appear here."
   }
 }

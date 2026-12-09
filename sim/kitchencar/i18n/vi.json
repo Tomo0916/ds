@@ -615,7 +615,7 @@
     "recentN": "{n} ngày gần nhất",
     "recentAll": "Tất cả",
     "recentWeather": "Dự báo → thật",
-    "recentNote": "☂ = khả năng mưa trong dự báo buổi sáng. Số = bán được / chuẩn bị, ✕ = bán hết. ★ = cùng thứ với hôm nay.",
+    "recentNote": "☂ = khả năng mưa trong dự báo buổi sáng. Ô món: trên là giá, dưới là bán được / chuẩn bị; ✕ = bán hết. ★ = cùng thứ với hôm nay.",
     "recentNone": "Chưa có ngày bán hàng nào. Kết quả sẽ hiện ở đây."
   }
 }

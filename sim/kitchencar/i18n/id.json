@@ -615,7 +615,7 @@
     "recentN": "{n} hari terakhir",
     "recentAll": "Semua",
     "recentWeather": "Prakiraan → nyata",
-    "recentNote": "☂ = peluang hujan di prakiraan pagi. Angka = terjual / disiapkan, ✕ = habis. ★ = hari yang sama dengan hari ini.",
+    "recentNote": "☂ = peluang hujan di prakiraan pagi. Kotak menu: harga di atas, lalu terjual / disiapkan; ✕ = habis. ★ = hari yang sama dengan hari ini.",
     "recentNone": "Belum ada hari berjualan. Hasilnya akan muncul di sini."
   }
 }

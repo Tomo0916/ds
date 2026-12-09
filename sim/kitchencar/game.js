@@ -542,7 +542,7 @@
       return `<tr class="${same ? "same" : ""}"><td class="num">${same ? "★" : ""}${i + 1}<small>${rb(T.wdShort[d.wd])}</small></td>
         <td class="wx">☂${d.pop}%<br>${K.WEATHER[d.weather]}${d.temp}℃${d.event ? " 🎪" : ""}</td>
         <td><span data-ic="${dec.loc}" class="mini" title="${esc(AI.plain(T.loc[dec.loc]))}"></span></td>
-        ${Array.from({ length: items }, (_, j) => { const it = res.items[j]; return it ? `<td class="num ${it.soldOut ? "so" : ""}">${it.sold}/${it.prep}${it.soldOut ? "✕" : ""}</td>` : "<td></td>"; }).join("")}
+        ${Array.from({ length: items }, (_, j) => { const it = res.items[j]; return it ? `<td class="num ${it.soldOut ? "so" : ""}"><small class="pr">${yen(it.price)}</small>${it.sold}/${it.prep}${it.soldOut ? "✕" : ""}</td>` : "<td></td>"; }).join("")}
         <td class="num ${cls(res.profit)}">${yen(res.profit)}</td></tr>${dec.memo ? `<tr class="rmemo ${same ? "same" : ""}"><td></td><td colspan="${items + 3}">💡 ${esc(dec.memo)}</td></tr>` : ""}`;
     }).join("");
     return `<details class="win recent" id="recent" data-today="${today}" ${open ? "open" : ""}><summary>📒 ${rb(T.recentTitle)}</summary>
