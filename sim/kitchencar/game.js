@@ -613,17 +613,32 @@
   let PCELLS = [], PFMT = v => v, PMETRIC = "";
   /* histogram of one cell's days, shown while the pointer is on the cell (a tap on phones) */
   function histSVG(vals) {
-    const W = 220, H = 90, lo = Math.min(...vals), hi = Math.max(...vals);
-    const k = PMETRIC === "soldout" || PMETRIC === "rain" ? 2 : Math.max(1, Math.min(12, Math.ceil(Math.log2(vals.length) + 1)));
-    const w = hi > lo ? (hi - lo) / k : 1, cnt = Array(k).fill(0);
-    vals.forEach(v => { cnt[Math.min(k - 1, Math.floor((v - lo) / w))]++; });
-    const top = Math.max(...cnt), bw = W / k;
+    const W = 300, H = 120, lo = Math.min(...vals), hi = Math.max(...vals);
+    const two = PMETRIC === "soldout" || PMETRIC === "rain";
+    /* finer bins: about 1.5 × √n of them (5 to 30), on round edges (1, 2, 2.5, 3, 4, 5 × 10ⁿ) */
+    let step = 1, start = lo, k = 1;
+    if (two) { step = 50; start = 0; k = 2; }
+    else if (hi > lo) {
+      const raw = (hi - lo) / Math.max(5, Math.min(30, Math.ceil(Math.sqrt(vals.length) * 1.5)));
+      const p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+      step = [10, 5, 4, 3, 2.5, 2, 1].find(x => x <= f) * p;   // round down → at least the target number of bins
+      if (PMETRIC === "sold" && step < 1) step = 1;
+      start = Math.floor(lo / step) * step; k = Math.max(1, Math.floor((hi - start) / step) + 1);
+    }
+    const cnt = Array(k).fill(0);
+    vals.forEach(v => { cnt[Math.min(k - 1, Math.max(0, Math.floor((v - start) / step + 1e-9)))]++; });
+    const top = Math.max(...cnt), bw = W / k, end = start + step * k;
+    const X = v => (v - start) / (end - start) * W;
     const m = vals.reduce((a, b) => a + b, 0) / vals.length, sorted = vals.slice().sort((a, b) => a - b);
     const med = (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2;
-    const mx = hi > lo ? (m - lo) / (hi - lo) * W : W / 2;
-    const bars = cnt.map((n, i) => `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - n / top * (H - 4)).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${(n / top * (H - 4)).toFixed(1)}" fill="var(--yt)" opacity=".85"/>`).join("");
-    return `<svg viewBox="0 0 ${W} ${H + 2}" width="${W}" height="${H + 2}" role="img" aria-label="${esc(AI.plain(fill(T.histTitle, { n: vals.length })))}">${bars}<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="0" y2="${H}" stroke="var(--r)" stroke-width="2" stroke-dasharray="4 3"/><line x1="0" x2="${W}" y1="${H + 1}" y2="${H + 1}" stroke="var(--dim)"/></svg>
-      <div class="hx"><span>${PFMT(lo)}</span><span>${PFMT(hi)}</span></div>
+    const bars = cnt.map((n, i) => n ? `<rect x="${(i * bw + 0.5).toFixed(1)}" y="${(H - n / top * (H - 14)).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${(n / top * (H - 14)).toFixed(1)}" fill="var(--yt)" opacity=".85"/>` : "").join("");
+    const zero = PMETRIC === "profit" && start < 0 && end > 0 ? `<line x1="${X(0).toFixed(1)}" x2="${X(0).toFixed(1)}" y1="8" y2="${H}" stroke="var(--dim)" stroke-width="1"/>` : "";
+    const mx = two ? (m / 100) * W : X(m);
+    const ticks = two ? [[0, 0.25], [100, 0.75]] : [[start, 0], [start + (end - start) / 2, 0.5], [end, 1]];
+    return `<svg viewBox="0 0 ${W} ${H + 2}" width="${W}" height="${H + 2}" role="img" aria-label="${esc(AI.plain(fill(T.histTitle, { n: vals.length })))}">
+      <text x="2" y="9" font-size="10" fill="var(--dim)">${top}</text><line x1="0" x2="${W}" y1="${H - (H - 14)}" y2="${H - (H - 14)}" stroke="var(--dash)" stroke-dasharray="2 3"/>
+      ${bars}${zero}<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="8" y2="${H}" stroke="var(--r)" stroke-width="2" stroke-dasharray="4 3"/><line x1="0" x2="${W}" y1="${H + 1}" y2="${H + 1}" stroke="var(--dim)"/></svg>
+      <div class="hx">${ticks.map(([v, f]) => `<span style="left:${(f * 100).toFixed(0)}%">${PFMT(v)}</span>`).join("")}</div>
       <div class="hs"><span style="color:var(--r)">┆ ${rb(T.st_mean)} ${PFMT(m)}</span><span>${rb(T.st_median)} ${PFMT(med)}</span></div>`;
   }
   function showHist(td, ev) {

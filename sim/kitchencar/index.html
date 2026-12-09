@@ -242,10 +242,14 @@ table.ptab th .mini canvas{height:20px}
 .pqb.pqmore{border-style:dashed;color:var(--yt)}
 table.ptab td[data-ci]{cursor:help}
 table.ptab td[data-ci]:hover{outline:2px solid var(--yt);outline-offset:-2px}
-.ptip{position:fixed;z-index:60;background:var(--win);color:var(--fg);border:3px solid var(--line);border-radius:6px;padding:8px 10px;box-shadow:4px 4px 0 rgba(0,0,0,.35);pointer-events:none;font-family:"Noto Sans JP",sans-serif;font-size:12px;width:244px}
+.ptip{position:fixed;z-index:60;background:var(--win);color:var(--fg);border:3px solid var(--line);border-radius:6px;padding:8px 10px;box-shadow:4px 4px 0 rgba(0,0,0,.35);pointer-events:none;font-family:"Noto Sans JP",sans-serif;font-size:12px;width:326px;max-width:calc(100vw - 16px)}
+.ptip svg{width:100%;height:auto}
 .ptip .ht{font-size:13px;margin-bottom:4px;color:var(--yt)}
 .ptip svg{display:block}
-.ptip .hx,.ptip .hs{display:flex;justify-content:space-between;gap:8px;color:var(--dim)}
+.ptip .hx{position:relative;height:16px;color:var(--dim);font-size:11px}
+.ptip .hx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ptip .hx span:first-child{transform:none}.ptip .hx span:last-child{transform:translateX(-100%)}
+.ptip .hs{display:flex;justify-content:space-between;gap:8px}
 .ptip .hs{margin-top:4px;color:var(--fg)}
 table.ptab{border-collapse:collapse;width:100%;font-size:14px;font-family:"Noto Sans JP",sans-serif}
 table.ptab th{font-weight:400;font-size:12px;color:var(--dim);padding:4px 6px;border-bottom:2px solid var(--rule);text-align:center;white-space:nowrap}
@@ -410,11 +414,11 @@ footer a{color:var(--dim)}
  <div id="app"></div>
  <footer><span data-t="footer"></span> · <a href="teacher.html" data-t="teacherLink"></a></footer>
 </div>
-<script src="../../assets/core.js?v=20261209i"></script>
-<script src="config.js?v=20261209i"></script>
-<script src="model.js?v=20261209i"></script>
-<script src="art.js?v=20261209i"></script>
-<script src="lab.js?v=20261209i"></script>
-<script src="game.js?v=20261209i"></script>
+<script src="../../assets/core.js?v=20261209j"></script>
+<script src="config.js?v=20261209j"></script>
+<script src="model.js?v=20261209j"></script>
+<script src="art.js?v=20261209j"></script>
+<script src="lab.js?v=20261209j"></script>
+<script src="game.js?v=20261209j"></script>
 </body>
 </html>
