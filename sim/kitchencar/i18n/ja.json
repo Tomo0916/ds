@@ -673,6 +673,8 @@
     "snsHigh": "{item}が {y} はさすがに高い…💸",
     "snsBargain": "{loc}の{item}、安くて最高！また来るね🎉",
     "snsGood": "{loc}の{item}、おいしかった！😋",
-    "snsPlain": "ふつうだった。"
+    "snsPlain": "ふつうだった。",
+    "pivotToday": "今日にあてはまる行・列（場所・曜日・予報・イベント・価格）",
+    "pivotTodayDone": "今日（終わった日）にあてはまる行・列（実際の天気・気温も）"
   }
 }

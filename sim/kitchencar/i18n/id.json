@@ -673,6 +673,8 @@
     "snsHigh": "{item} {y}? Kemahalan… 💸",
     "snsBargain": "{item} di {loc} murah dan enak! Pasti balik lagi 🎉",
     "snsGood": "Makan {item} di {loc}, enak! 😋",
-    "snsPlain": "Biasa saja."
+    "snsPlain": "Biasa saja.",
+    "pivotToday": "Baris / kolom yang cocok dengan hari ini (tempat, hari, prakiraan, acara, harga)",
+    "pivotTodayDone": "Baris / kolom yang cocok dengan hari yang baru dimainkan (cuaca dan suhu nyata juga)"
   }
 }

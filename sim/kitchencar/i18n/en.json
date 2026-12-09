@@ -673,6 +673,8 @@
     "snsHigh": "{item} for {y}? That's too much… 💸",
     "snsBargain": "{item} at the {loc}: cheap and great! Coming back 🎉",
     "snsGood": "Had {item} at the {loc}. Tasty! 😋",
-    "snsPlain": "It was OK."
+    "snsPlain": "It was OK.",
+    "pivotToday": "Rows / columns that match today (place, weekday, forecast, event, price)",
+    "pivotTodayDone": "Rows / columns that match the day just played (real weather and temperature too)"
   }
 }

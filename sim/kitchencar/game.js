@@ -293,7 +293,7 @@
       rb(T.msgAsk)
     ];
     app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div>
-      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div>${recentBlock(S.day)}${pivotBlock()}</div><div class="main">
+      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div>${recentBlock(S.day)}${(setToday(S.day, S.draft, false), pivotBlock())}</div><div class="main">
       <div class="win">
         <h2>${rb(T.where)}</h2>
         <div class="tiles">${K.LOCS.map(L => `<label class="tile"><input type="radio" name="loc" value="${L.id}" ${dr.loc === L.id ? "checked" : ""}><span><span data-ic="${L.id}"></span><span>${rb(T.loc[L.id])}</span><span class="r">${rb(fill(T.rent, { y: yen(L.rent) }))}</span></span></label>`).join("")}</div>
@@ -345,12 +345,13 @@
       document.getElementById("err").innerHTML = full ? rb(fill(T.capErr, { n: cap })) : poor ? rb(T.tooPoor) : "";
       save();
     };
-    app.querySelectorAll("input[name=loc]").forEach(el => el.addEventListener("change", () => { S.draft.loc = el.value; SND.click(); s.sc.set({ loc: el.value, event: evAt(el.value) }); sync(); }));
+    app.querySelectorAll("input[name=loc]").forEach(el => el.addEventListener("change", () => { S.draft.loc = el.value; SND.click(); s.sc.set({ loc: el.value, event: evAt(el.value) }); sync(); refreshPivot(); }));
     const steps = K.ITEMS.slice(0, nItems()).map(K.priceSteps);
     const movePrice = (j, k) => {
       const a = steps[j]; let i = a.indexOf(S.draft.prices[j]); if (i < 0) i = a.indexOf(K.ITEMS[j].ref);
       i = Math.max(0, Math.min(a.length - 1, i + k)); S.draft.prices[j] = a[i];
       document.getElementById("pr" + j).textContent = yen(a[i]); SND.click(); sync();
+      const pr = pivotRaw(); if ((pr.rows || []).concat(pr.cols || []).includes("price")) refreshPivot();
     };
     app.querySelectorAll("[data-pd]").forEach(b => b.onclick = () => movePrice(+b.dataset.pd, -1));
     app.querySelectorAll("[data-pu]").forEach(b => b.onclick = () => movePrice(+b.dataset.pu, 1));
@@ -474,7 +475,7 @@
     msg.push(res.profit >= 0 ? rb(fill(T.profitMsg, { y: yen(res.profit) })) : rb(fill(T.lossMsg, { y: yen(-res.profit) })));
     if (res.repAfter > res.repBefore) msg.push(rb(T.repUp)); else if (res.repAfter < res.repBefore) msg.push(rb(T.repDown));
     app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div>
-      <div class="win msg">${lines(msg)}</div>${recentBlock(S.day - 1)}${pivotBlock()}</div><div class="main">
+      <div class="win msg">${lines(msg)}</div>${recentBlock(S.day - 1)}${(setToday(S.log.length - 1, dec, true), pivotBlock())}</div><div class="main">
       <div class="win">
         <h2>${rb(fill(T.resultTitle, { d: d.i + 1 }))}</h2>
         <div class="scroll"><table class="res">
@@ -696,7 +697,19 @@
   }
   const hideHist = () => { const t = document.getElementById("ptip"); if (t) t.hidden = true; };
   window.addEventListener("scroll", hideHist, { passive: true });
+  /* "today" in the pivot: the day being planned (only what is known beforehand: place, weekday, forecast, event, price)
+   * or the day just played (also the real weather and temperature). Its row and column get a 📍 and a blue tint. */
+  let PHL = null, PSRC = null;
+  const setToday = (i, dec, actual) => { PSRC = [i, dec, actual]; };
+  const buildToday = () => {
+    if (!PSRC) { PHL = null; return; }
+    const [i, dec, actual] = PSRC, d = world[i]; if (!d || !dec) { PHL = null; return; }
+    const items = {}; K.ITEMS.forEach((it, j) => { items[it.id] = { price: dec.prices[j] }; });
+    PHL = { actual, d: { day: i + 1, month: d.month, wd: d.wd, location: dec.loc, fw: d.fw, ft: d.ft, pop: d.pop, weather: d.weather, temp: d.temp, eventHere: !!(d.event && d.event.loc === dec.loc), items } };
+  };
+  const todayKey = (a, item) => (!PHL || (!PHL.actual && (a === "weather" || a === "temp")) ? null : LAB.keyOf(a, PHL.d, item)[0]);
   function pivotBlock() {
+    buildToday();
     const raw = pivotRaw();
     const open = !matchMedia("(max-width:959px)").matches || store.get(PKEY + "-open") === true;
     const P = h => esc(AI.plain(h));
@@ -719,6 +732,10 @@
       <div class="pctl">${[0, 1, 2].map(rowSel).join("")}</div><div class="pctl">${[0, 1].map(colSel).join("")}</div>
       <p class="note">${rb(T.pivotMulti)}</p>`;
     /* names: a pixel icon for places */
+    /* does a header (keys of the first lv+1 axes) fit today? axes not known today are skipped; none known → no mark */
+    const fits = (axes, keys, upto) => { let any = false; for (let i = 0; i <= upto; i++) { const t = todayKey(axes[i], c.item); if (t == null) continue; if (t !== keys[i]) return false; any = true; } return any; };
+    const rowT = r => R.rows.length > 0 && fits(R.rows, r.keys, R.rows.length - 1), colT = q => R.cols.length > 0 && fits(R.cols, q.keys, R.cols.length - 1);
+    const pin = on => (on ? "📍" : "");
     const nm = (axis, k) => (axis === "location" ? `<span data-ic="${k}" class="mini"></span> ` : "") + R.label(axis, k);
     const vals = [];
     R.rowKeys.forEach(r => R.colKeys.forEach(q => { const x = R.cell(r.id, q.id); if (x) vals.push(x.mean); }));
@@ -742,13 +759,14 @@
       while (k < R.colKeys.length) {
         let n = 1; const pre = R.colKeys[k].keys.slice(0, lv + 1).join("|");
         while (k + n < R.colKeys.length && R.colKeys[k + n].keys.slice(0, lv + 1).join("|") === pre) n++;
-        cells += `<th colspan="${n}" class="${lv < R.cols.length - 1 ? "grp" : ""}">${nm(a, R.colKeys[k].keys[lv])}</th>`; k += n;
+        const on = fits(R.cols, R.colKeys[k].keys, lv);
+        cells += `<th colspan="${n}" class="${lv < R.cols.length - 1 ? "grp" : ""} ${on ? "tdh" : ""}">${pin(on)}${nm(a, R.colKeys[k].keys[lv])}</th>`; k += n;
       }
       head += `<tr>${lv === R.cols.length - 1 ? `<th colspan="${nr}" class="corner">${corner}</th>` : `<th colspan="${nr}" class="corner ax">${PEMO[a]} ${rb(T["ax_" + a])}</th>`}${cells}${lv === 0 ? `<th rowspan="${R.cols.length}" class="totc">${rb(T.ax_all)}</th>` : ""}</tr>`;
     });
     /* body: row names merged (rowspan) where the outer key repeats */
     const rk = R.rowKeys.length ? R.rowKeys : [{ id: "", keys: [] }];
-    let body = "";
+    let body = "", anyT = false;
     rk.forEach((r, i) => {
       let names = "";
       if (!R.rows.length) names = `<th class="rn">${rb(T.ax_all)}</th>`;
@@ -756,14 +774,20 @@
         const pre = r.keys.slice(0, lv + 1).join("|");
         if (i > 0 && rk[i - 1].keys.slice(0, lv + 1).join("|") === pre) return;
         let n = 1; while (i + n < rk.length && rk[i + n].keys.slice(0, lv + 1).join("|") === pre) n++;
-        names += `<th rowspan="${n}" class="rn ${lv < R.rows.length - 1 ? "grp" : ""}">${nm(a, r.keys[lv])}</th>`;
+        const on = fits(R.rows, r.keys, lv);
+        names += `<th rowspan="${n}" class="rn ${lv < R.rows.length - 1 ? "grp" : ""} ${on ? "tdh" : ""}">${pin(on)}${nm(a, r.keys[lv])}</th>`;
       });
-      body += `<tr>${names}${(hasCols ? R.colKeys : [{ id: "", keys: [] }]).map(q => cell(R.cell(r.id, q.id)).replace("<td ", `<td data-nm="${tag(r.keys, q.keys)}" `)).join("")}${hasCols ? tot(R.rowTot(r.id), "tot") : ""}</tr>`;
+      const rt = rowT(r); if (rt || R.colKeys.some(colT)) anyT = true;
+      body += `<tr class="${rt ? "tdy" : ""}">${names}${(hasCols ? R.colKeys : [{ id: "", keys: [] }]).map(q => { const ct = hasCols && colT(q); return cell(R.cell(r.id, q.id)).replace("<td ", `<td data-nm="${tag(r.keys, q.keys)}" ${ct || rt ? `data-t="${ct && rt ? 2 : 1}"` : ""} `); }).join("")}${hasCols ? tot(R.rowTot(r.id), "tot") : ""}</tr>`;
     });
     /* footer: column totals and the grand total */
     const foot = R.rows.length ? `<tr class="ftot"><th colspan="${nr}">${rb(T.ax_all)}</th>${(hasCols ? R.colKeys : [{ id: "" }]).map(q => tot(hasCols ? R.colTot(q.id) : R.total, "")).join("")}${hasCols ? tot(R.total, "tot") : ""}</tr>` : "";
     return `<details class="win pivot" id="pivot" ${open ? "open" : ""}><summary>🧮 ${rb(T.pivotTitle)}</summary>${ctl}
-      ${R.total ? `<div class="rscroll"><table class="ptab">${head}${body}${foot}</table></div><p class="note">${rb(T.pivotNote)}${c.metric !== "days" ? " " + rb(T.histHint) : ""}</p>` : `<p class="note">${rb(T.recentNone)}</p>`}</details>`;
+      ${R.total ? `<div class="rscroll"><table class="ptab">${head}${body}${foot}</table></div>${anyT ? `<p class="note ptoday">📍 ${rb(PHL.actual ? T.pivotTodayDone : T.pivotToday)}</p>` : ""}<p class="note">${rb(T.pivotNote)}${c.metric !== "days" ? " " + rb(T.histHint) : ""}</p>` : `<p class="note">${rb(T.recentNone)}</p>`}</details>`;
+  }
+  function refreshPivot() {
+    const box = document.getElementById("pivot"); if (!box) return;
+    const t = document.createElement("div"); t.innerHTML = pivotBlock(); box.replaceWith(t.firstElementChild); icons(2); bindPivot();
   }
   function bindPivot() {
     hideHist();

@@ -673,6 +673,8 @@
     "snsHigh": "{item} giá {y}? Đắt quá… 💸",
     "snsBargain": "{item} ở {loc} rẻ mà ngon! Sẽ quay lại 🎉",
     "snsGood": "Ăn {item} ở {loc}, ngon lắm! 😋",
-    "snsPlain": "Bình thường."
+    "snsPlain": "Bình thường.",
+    "pivotToday": "Hàng / cột khớp với hôm nay (địa điểm, thứ, dự báo, sự kiện, giá)",
+    "pivotTodayDone": "Hàng / cột khớp với ngày vừa chơi (cả thời tiết và nhiệt độ thực tế)"
   }
 }

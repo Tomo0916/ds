@@ -633,5 +633,5 @@ window.LAB = (function () {
       cell: (r, q) => st(cells.get(r + "#" + q)), rowTot: r => st(rt.get(r)), colTot: q => st(ct.get(q)), total: st(all)
     };
   }
-  return { pivot, HINTS, SQL_EXAMPLES, aggregate, scatter, clean, pastDays, pyCode, sqlTest, show, hide, isOpen: () => open, refresh: c => { if (open) show(c); } };
+  return { pivot, keyOf, HINTS, SQL_EXAMPLES, aggregate, scatter, clean, pastDays, pyCode, sqlTest, show, hide, isOpen: () => open, refresh: c => { if (open) show(c); } };
 })();

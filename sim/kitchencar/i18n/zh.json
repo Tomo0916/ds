@@ -673,6 +673,8 @@
     "snsHigh": "{item}要{y}？太贵了…💸",
     "snsBargain": "{loc}的{item}又便宜又好吃！还会再来🎉",
     "snsGood": "在{loc}吃了{item}，好吃！😋",
-    "snsPlain": "还行吧。"
+    "snsPlain": "还行吧。",
+    "pivotToday": "与今天相符的行 / 列（地点、星期、预报、活动、价格）",
+    "pivotTodayDone": "与刚结束的这一天相符的行 / 列（包括实际天气和气温）"
   }
 }

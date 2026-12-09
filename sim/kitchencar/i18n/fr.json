@@ -673,6 +673,8 @@
     "snsHigh": "{item} à {y} ? C'est trop cher… 💸",
     "snsBargain": "{item} à {loc} : pas cher et super ! Je reviendrai 🎉",
     "snsGood": "{item} à {loc}, délicieux ! 😋",
-    "snsPlain": "C'était correct."
+    "snsPlain": "C'était correct.",
+    "pivotToday": "Lignes / colonnes qui correspondent à aujourd'hui (lieu, jour, prévision, événement, prix)",
+    "pivotTodayDone": "Lignes / colonnes qui correspondent à la journée jouée (météo et température réelles aussi)"
   }
 }
