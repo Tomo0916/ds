@@ -616,6 +616,11 @@
     "recentAll": "Semua",
     "recentWeather": "Prakiraan → nyata",
     "recentNote": "☂ = peluang hujan di prakiraan pagi. Kotak menu: harga di atas, lalu terjual / disiapkan; ✕ = habis. ★ = hari yang sama dengan hari ini.",
-    "recentNone": "Belum ada hari berjualan. Hasilnya akan muncul di sini."
+    "recentNone": "Belum ada hari berjualan. Hasilnya akan muncul di sini.",
+    "pivotTitle": "Tabel pivot cepat",
+    "pivotRow": "Baris",
+    "pivotCol": "Kolom",
+    "pivotVal": "Nilai",
+    "pivotNote": "Angka besar = rata-rata, angka kecil = jumlah hari. Makin gelap makin besar. Jangan terlalu percaya kotak dengan sedikit hari."
   }
 }

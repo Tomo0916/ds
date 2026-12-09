@@ -608,5 +608,20 @@ window.LAB = (function () {
   const scatter = cfg => { const days = pastDays(), c = clean(cfg, days); return scatterData(c, days); };
   /* for tests: run SQL on a fresh database (needs a loaded sql.js module) */
   const sqlTest = (SQL, text, myRows) => { SQLjs = SQL; DB = null; dbMine = -1; return runSelect(buildDb(K.pastRows(), myRows || []), text); };
-  return { HINTS, SQL_EXAMPLES, aggregate, scatter, clean, pastDays, pyCode, sqlTest, show, hide, isOpen: () => open, refresh: c => { if (open) show(c); } };
+  /* small pivot table for the game screen: rows × columns of the mean of one metric.
+   * c = the game's context (T, rb, fill, yen, myRows); raw = {src, a1, a2, metric, item} */
+  function pivot(c, raw) {
+    ctx = c;
+    const days = raw.src === "mine" ? toDays(c.myRows()) : pastDays();
+    const cfg = clean(Object.assign({}, raw, { mode: "table", filt: undefined }), days);
+    const data = groupStats(cfg, days);
+    let cols = [];
+    if (cfg.a2 !== "none") {
+      const m = new Map();
+      prepare(cfg, days).forEach(d => { const [k, o] = keyOf(cfg.a2, d, cfg.item); m.set(k, o); });
+      cols = [...m.entries()].sort((a, b) => a[1] - b[1]).map(e => e[0]);
+    }
+    return { cfg, data, cols, items: itemsIn(days), label, fmt: v => fmt(cfg, v), n: days.length };
+  }
+  return { pivot, HINTS, SQL_EXAMPLES, aggregate, scatter, clean, pastDays, pyCode, sqlTest, show, hide, isOpen: () => open, refresh: c => { if (open) show(c); } };
 })();

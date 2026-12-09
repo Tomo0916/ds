@@ -616,6 +616,11 @@
     "recentAll": "Tất cả",
     "recentWeather": "Dự báo → thật",
     "recentNote": "☂ = khả năng mưa trong dự báo buổi sáng. Ô món: trên là giá, dưới là bán được / chuẩn bị; ✕ = bán hết. ★ = cùng thứ với hôm nay.",
-    "recentNone": "Chưa có ngày bán hàng nào. Kết quả sẽ hiện ở đây."
+    "recentNone": "Chưa có ngày bán hàng nào. Kết quả sẽ hiện ở đây.",
+    "pivotTitle": "Bảng tổng hợp nhanh",
+    "pivotRow": "Hàng",
+    "pivotCol": "Cột",
+    "pivotVal": "Giá trị",
+    "pivotNote": "Số lớn = trung bình, số nhỏ = số ngày. Màu càng đậm giá trị càng lớn. Đừng quá tin ô có ít ngày."
   }
 }

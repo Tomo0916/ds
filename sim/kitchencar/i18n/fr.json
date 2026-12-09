@@ -616,6 +616,11 @@
     "recentAll": "Tout",
     "recentWeather": "Prévu → réel",
     "recentNote": "☂ = risque de pluie annoncé le matin. Cases des produits : le prix en haut, puis vendus / préparés ; ✕ = rupture. ★ = même jour de la semaine qu'aujourd'hui.",
-    "recentNone": "Pas encore de jour d'ouverture. Tes résultats apparaîtront ici."
+    "recentNone": "Pas encore de jour d'ouverture. Tes résultats apparaîtront ici.",
+    "pivotTitle": "Tableau croisé rapide",
+    "pivotRow": "Lignes",
+    "pivotCol": "Colonnes",
+    "pivotVal": "Valeur",
+    "pivotNote": "Grand nombre = moyenne, petit = nombre de jours. Plus c'est foncé, plus c'est grand. Méfie-toi des cases avec peu de jours."
   }
 }

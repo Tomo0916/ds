@@ -290,7 +290,7 @@
       rb(T.msgAsk)
     ];
     app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div>
-      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div>${recentBlock(S.day)}</div><div class="main">
+      <div class="win msg">${lines(msg)}<span class="more blink">▼</span></div>${recentBlock(S.day)}${pivotBlock()}</div><div class="main">
       <div class="win">
         <h2>${rb(T.where)}</h2>
         <div class="tiles">${K.LOCS.map(L => `<label class="tile"><input type="radio" name="loc" value="${L.id}" ${dr.loc === L.id ? "checked" : ""}><span><span data-ic="${L.id}"></span><span>${rb(T.loc[L.id])}</span><span class="r">${rb(fill(T.rent, { y: yen(L.rent) }))}</span></span></label>`).join("")}</div>
@@ -330,7 +330,7 @@
       </div>` + shopHTML() + histBlock() + `</div></div>`;
     const evAt = loc => !!(d.event && d.event.loc === loc);
     const s = screen({ loc: dr.loc, weather: d.fw, event: evAt(dr.loc), mode: "idle" }); put("#scr", s.el);
-    icons(4); bindRecent();
+    icons(4); bindRecent(); bindPivot();
     const sync = () => {
       const L = K.LOCS.find(l => l.id === S.draft.loc);
       const food = S.draft.prep.reduce((t, q, j) => t + q * K.ITEMS[j].cost, 0), total = food + L.rent;
@@ -471,7 +471,7 @@
     msg.push(res.profit >= 0 ? rb(fill(T.profitMsg, { y: yen(res.profit) })) : rb(fill(T.lossMsg, { y: yen(-res.profit) })));
     if (res.repAfter > res.repBefore) msg.push(rb(T.repUp)); else if (res.repAfter < res.repBefore) msg.push(rb(T.repDown));
     app.innerHTML = `<div class="layout"><div class="side">` + hud() + `<div id="scr"></div>
-      <div class="win msg">${lines(msg)}</div>${recentBlock(S.day - 1)}</div><div class="main">
+      <div class="win msg">${lines(msg)}</div>${recentBlock(S.day - 1)}${pivotBlock()}</div><div class="main">
       <div class="win">
         <h2>${rb(fill(T.resultTitle, { d: d.i + 1 }))}</h2>
         <div class="scroll"><table class="res">
@@ -491,7 +491,7 @@
         <div class="row"><button class="pbtn go" id="next">${rb(last ? T.finish : T.next)}</button></div>
         <p class="kbd">${rb(T.kbdNext)}</p>
       </div>` + histBlock() + `</div></div>`;
-    icons(3); bindRecent();
+    icons(3); bindRecent(); bindPivot();
     const s = screen({ loc: dec.loc, weather: d.weather, event: !!(d.event && d.event.loc === dec.loc), mode: "idle" }); put("#scr", s.el);
     document.getElementById("next").onclick = () => {
       S.day += 1; S.phase = S.day >= K.DAYS ? "end" : "plan"; S.newBadges = [];
@@ -558,6 +558,59 @@
       const t = document.createElement("div"); t.innerHTML = recentBlock(+box.dataset.today);
       box.replaceWith(t.firstElementChild); icons(2); bindRecent();
     });
+  }
+  /* A simple pivot table under the recent results: rows × columns, the mean of one value, with the number of days. */
+  const PKEY = "ds-kc-pivot";
+  const PAX = ["location", "weekday", "weekend", "weather", "fweather", "fpop", "temp", "ftemp", "event", "month", "price"];
+  const PMET = ["profit", "revenue", "sold", "soldout", "rain", "days"];
+  const PEMO = { location: "📍", weekday: "📅", weekend: "🗓", weather: "🌦", fweather: "📡", fpop: "☂", temp: "🌡", ftemp: "🌡", event: "🎪", month: "🗓", price: "💴",
+    m_profit: "💰", m_revenue: "🧾", m_sold: "🛍", m_soldout: "🈵", m_rain: "☔", m_days: "📅" };
+  function pivotBlock() {
+    const raw = Object.assign({ src: S.log.length ? "mine" : "past", a1: "location", a2: "weekend", metric: "profit", item: "curry" }, store.get(PKEY) || {});
+    if (raw.src === "mine" && !S.log.length) raw.src = "past";
+    if (raw.metric !== "sold" && raw.metric !== "soldout") { if (raw.a1 === "price") raw.a1 = "location"; if (raw.a2 === "price") raw.a2 = "none"; }
+    const open = !matchMedia("(max-width:959px)").matches || store.get(PKEY + "-open") === true;
+    const P = h => esc(AI.plain(h));
+    const R = LAB.pivot(labCtx(), raw), c = R.cfg, im = c.metric === "sold" || c.metric === "soldout";
+    const sel = (id, v, opts) => `<select id="${id}">${opts.map(([k, l]) => `<option value="${k}" ${String(k) === String(v) ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+    const ax = excl => PAX.filter(a => a !== excl && (a !== "price" || im)).map(a => [a, PEMO[a] + " " + P(T["ax_" + a])]);
+    const chip = (k, v, on, html) => `<button type="button" class="pchip ${on ? "on" : ""}" data-pv="${k}" data-v="${v}" aria-pressed="${on}">${html}</button>`;
+    const ctl = `<div class="pchips"><span class="pl">${rb(T.srcLabel)}</span>${chip("src", "mine", c.src === "mine", "📒 " + rb(T.src_mine)).replace("<button", S.log.length ? "<button" : "<button disabled")}${chip("src", "past", c.src !== "mine", "📚 " + rb(T.src_past))}</div>
+      <div class="pchips"><span class="pl">${rb(T.pivotVal)}</span>${PMET.map(m => chip("metric", m, c.metric === m, PEMO["m_" + m] + " " + rb(T["m_" + m]))).join("")}</div>
+      ${im || c.a1 === "price" || c.a2 === "price" ? `<div class="pchips"><span class="pl">${rb(T.itemSel)}</span>${R.items.map(i => chip("item", i, c.item === i, `<span data-ic="${i}" class="mini"></span> ${rb(T.item[i])}`)).join("")}</div>` : ""}
+      <div class="pctl"><label><span>↕ ${rb(T.pivotRow)}</span>${sel("pvA1", c.a1, ax(""))}</label><label><span>↔ ${rb(T.pivotCol)}</span>${sel("pvA2", c.a2, [["none", "— " + P(T.ax_none)]].concat(ax(c.a1)))}</label></div>`;
+    /* row and column names: a pixel icon for places and items */
+    const nm = (axis, k) => (axis === "location" ? `<span data-ic="${k}" class="mini"></span> ` : "") + R.label(axis, k);
+    /* cells: mean (or count) and the number of days; a light colour shows bigger values */
+    const all = [];
+    const rows = R.data.map(g => {
+      const by = new Map(g.groups.map(x => [x.k2, x]));
+      const vals = g.groups.flatMap(x => x.vals);
+      const tot = { n: vals.length, mean: c.metric === "days" ? vals.length : vals.reduce((a, b) => a + b, 0) / (vals.length || 1) };
+      const cells = (c.a2 === "none" ? [g.groups[0]] : R.cols.map(k => by.get(k)));
+      cells.forEach(x => x && all.push(x.mean));
+      return { g, cells, tot };
+    });
+    const lo = Math.min(...all), hi = Math.max(...all);
+    const shade = v => hi > lo ? `style="background:rgba(248,184,0,${(0.08 + 0.42 * (v - lo) / (hi - lo)).toFixed(2)})"` : "";
+    const cell = x => x ? `<td class="num" ${shade(x.mean)}>${x.mean === hi && hi > lo ? "👑" : ""}${R.fmt(x.mean)}<small>${x.n}</small></td>` : `<td class="num dim">—</td>`;
+    const head = `<tr><th>${PEMO[c.a1]} ${rb(T["ax_" + c.a1])}${c.a2 !== "none" ? ` ＼ ${PEMO[c.a2]} ${rb(T["ax_" + c.a2])}` : ""}</th>${c.a2 === "none" ? `<th>${PEMO["m_" + c.metric]} ${rb(T["m_" + c.metric])}</th>` : R.cols.map(k => `<th>${R.label(c.a2, k)}</th>`).join("") + `<th>${rb(T.ax_all)}</th>`}</tr>`;
+    const body = rows.map(r => `<tr><th>${nm(c.a1, r.g.k1)}</th>${r.cells.map(cell).join("")}${c.a2 !== "none" ? `<td class="num tot">${R.fmt(r.tot.mean)}<small>${r.tot.n}</small></td>` : ""}</tr>`).join("");
+    return `<details class="win pivot" id="pivot" ${open ? "open" : ""}><summary>🧮 ${rb(T.pivotTitle)}</summary>${ctl}
+      ${rows.length ? `<div class="rscroll"><table class="ptab">${head}${body}</table></div><p class="note">${rb(T.pivotNote)}</p>` : `<p class="note">${rb(T.recentNone)}</p>`}</details>`;
+  }
+  function bindPivot() {
+    const box = document.getElementById("pivot"); if (!box) return;
+    box.addEventListener("toggle", () => { if (matchMedia("(max-width:959px)").matches) store.set(PKEY + "-open", box.open); });
+    const upd = patch => {
+      const raw = Object.assign({ src: S.log.length ? "mine" : "past", a1: "location", a2: "weekend", metric: "profit", item: "curry" }, store.get(PKEY) || {},
+        { a1: document.getElementById("pvA1").value, a2: document.getElementById("pvA2").value }, patch || {});
+      if (raw.a2 === raw.a1) raw.a2 = "none";
+      store.set(PKEY, raw); SND.click();
+      const t = document.createElement("div"); t.innerHTML = pivotBlock(); box.replaceWith(t.firstElementChild); icons(2); bindPivot();
+    };
+    box.querySelectorAll("select").forEach(s => s.addEventListener("change", () => upd()));
+    box.querySelectorAll("[data-pv]").forEach(b => b.onclick = () => upd({ [b.dataset.pv]: b.dataset.v }));
   }
   function histBlock(open) {
     const rows = S.log.map(({ dec, res }, i) => { const d = world[i]; return `<tr><td class="num">${i + 1}</td><td>${rb(T.wdShort[d.wd])}</td><td>${rb(T.loc[dec.loc])}</td><td>${K.WEATHER[d.weather]} ${d.temp}℃</td><td>${d.event ? "🎪" : ""}</td><td class="num ${cls(res.profit)}">${yen(res.profit)}</td><td class="m">${esc(dec.memo || "")}</td></tr>`; }).reverse().join("");

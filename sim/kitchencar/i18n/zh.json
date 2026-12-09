@@ -616,6 +616,11 @@
     "recentAll": "全部",
     "recentWeather": "预报→实际",
     "recentNote": "☂＝早上的降水概率。商品格子上面是价格，下面是卖出/备货，✕＝卖光。★＝和今天同一个星期几。",
-    "recentNone": "还没有营业。营业后结果会显示在这里。"
+    "recentNone": "还没有营业。营业后结果会显示在这里。",
+    "pivotTitle": "简易透视表",
+    "pivotRow": "行",
+    "pivotCol": "列",
+    "pivotVal": "值",
+    "pivotNote": "大的数字是平均值，小的数字是天数。颜色越深数值越大。天数少的格子不要太相信。"
   }
 }
