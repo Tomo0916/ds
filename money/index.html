@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はたらき始めたら知っておきたい お金のこと（給料・税金・NISA・iDeCo）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#22252b;--dim:#6b7078;--rule:#e2ded3;--b:#2f6fd6;--g:#2e9e57;--o:#e8833a;--r:#d9483b;--y:#f2b705;--p:#8a5cd0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:17px;line-height:1.75}
+rt{font-size:.55em;color:var(--dim)}
+body.noruby rt{display:none}
+header{position:sticky;top:0;z-index:5;background:#22252bf2;color:#fff;display:flex;gap:10px;align-items:center;padding:8px 16px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1;min-width:220px}
+header rt{color:#c9ccd2}
+header nav{display:flex;gap:6px;flex-wrap:wrap}
+header a,.btn{font:inherit;font-size:14px;font-weight:700;color:inherit;text-decoration:none;border:2px solid currentColor;border-radius:999px;padding:2px 12px;background:transparent;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+section{background:var(--card);border-radius:18px;padding:20px 22px;margin:18px 0;box-shadow:0 2px 0 var(--rule)}
+h2{font-size:26px;margin:0 0 10px;line-height:1.5}
+h3{font-size:19px;margin:16px 0 6px}
+.lead{font-size:18px;margin:0 0 12px}
+.dim{color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.in{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;background:#f6f4ee;border-radius:14px;padding:12px 14px}
+.in label{display:block;font-weight:700;font-size:15px}
+.in input,.in select{display:block;margin-top:2px}
+.in input,.in select{font:inherit;font-size:20px;font-weight:700;padding:4px 8px;border:2px solid var(--rule);border-radius:10px;width:9em;background:#fff}
+.in select{width:auto;font-size:17px}
+.big{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+.yen{font-variant-numeric:tabular-nums;white-space:nowrap}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.yr{border:3px solid var(--rule);border-radius:16px;padding:12px 14px}
+.yr h3{margin:0 0 4px}
+.yr .tk{font-size:15px;color:var(--dim)}
+.stack{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:8px 0;background:#eee}
+.stack span{display:block;height:100%;transition:width .5s}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+tr.tot td{font-weight:900;border-top:2px solid var(--ink)}
+.card{border-radius:16px;padding:14px 16px;border:3px solid var(--rule)}
+.card.nisa{border-color:var(--g);background:#2e9e570d}
+.card.ideco{border-color:var(--p);background:#8a5cd00d}
+.card ul{margin:6px 0;padding-left:1.2em}
+.card li{margin:3px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:0 10px;color:#fff;background:var(--g);margin-right:6px}
+.warn{border-left:6px solid var(--r);background:#d9483b10;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.ok{border-left:6px solid var(--g);background:#2e9e5710;padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.cmp th{background:#f6f4ee}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.q{font-size:19px;font-weight:700;margin:8px 0;padding:10px 14px;border-radius:12px;background:#2f6fd612;border:2px solid var(--b)}
+.res{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin-top:10px}
+.res b{font-size:28px;font-variant-numeric:tabular-nums}
+.bar2{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:6px 0}
+.src{font-size:13px;color:var(--dim)}
+.src a{color:inherit}
+@media (max-width:640px){#where,.cmp{display:block;overflow-x:auto}main{padding:10px 8px 40px}section{padding:14px 12px}.years{grid-template-columns:1fr}.in input{width:7.5em}h2{font-size:22px}}
+@media print{header{position:static}section{break-inside:avoid;box-shadow:none;border:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-rb>💴 はたらき{始|はじ}めたら{知|し}っておきたい お{金|かね}のこと</h1>
+  <nav><a href="#pay" data-rb>① {給料|きゅうりょう}</a><a href="#nisa">② NISA</a><a href="#ideco">③ iDeCo</a><a href="#cmp" data-rb>④ {比|くら}べる</a><a href="#think" data-rb>⑤ {考|かんが}える</a></nav>
+  <button class="btn" id="rubyBtn" type="button">ふりがな：あり</button>
+</header>
+<main>
+
+<section id="pay">
+  <h2 data-rb>① あなたの{給料|きゅうりょう}、{実際|じっさい}にいくら{入|はい}る？</h2>
+  <p class="lead" data-rb>{内定|ないてい}の{書類|しょるい}（{労働条件通知書|ろうどうじょうけんつうちしょ}）にある「{月給|げっきゅう}」を{入|い}れてみよう。</p>
+  <div class="in">
+    <label data-rb>{月給|げっきゅう}（{額面|がくめん}）<input id="m" type="number" min="100000" max="1000000" step="5000" value="250000" inputmode="numeric"></label>
+    <label data-rb>ボーナス（1{年|ねん}に{月給|げっきゅう}の{何|なん}か{月分|げつぶん}）<input id="bo" type="number" min="0" max="8" step="0.5" value="0" inputmode="decimal"></label>
+    <label data-rb>{働|はたら}く{場所|ばしょ}（{健康保険|けんこうほけん}の{率|りつ}）<select id="pf"></select></label>
+  </div>
+  <div class="years" id="years"></div>
+  <h3 data-rb>{引|ひ}かれるお{金|かね}は、どこへ{行|い}く？</h3>
+  <table id="where"></table>
+  <div class="warn" data-rb>⚠️ 2{年目|ねんめ}の6{月|がつ}から「{住民税|じゅうみんぜい}」が{始|はじ}まって、{手取|てど}りが{減|へ}ります。{住民税|じゅうみんぜい}は{前|まえ}の{年|とし}の{給料|きゅうりょう}にかかる{税金|ぜいきん}なので、1{年目|ねんめ}は{引|ひ}かれません。3{年目|ねんめ}は{前|まえ}の{年|とし}が12か{月|げつ}{分|ぶん}になるので、もう{少|すこ}し{増|ふ}えます。</div>
+  <p class="src" data-rb>{計算|けいさん}の{前提|ぜんてい}：40{歳|さい}{未満|みまん}・{協会|きょうかい}けんぽ・{扶養|ふよう}する{家族|かぞく}なし・4{月|がつ}{入社|にゅうしゃ}。{保険料率|ほけんりょうりつ}は2026{年度|ねんど}、{税金|ぜいきん}は2026〜2027{年分|ねんぶん}のしくみ。{実際|じっさい}の{保険料|ほけんりょう}は「{標準報酬月額|ひょうじゅんほうしゅうげつがく}」で{決|き}まり、{通勤手当|つうきんてあて}なども{含|ふく}むので、{少|すこ}しずれます。<b>{目安|めやす}</b>として{使|つか}ってください。</p>
+</section>
+
+<section id="nisa">
+  <h2><span class="tag">NISA</span><span data-rb>{増|ふ}えたお{金|かね}に、{税金|ぜいきん}がかからない{口座|こうざ}</span></h2>
+  <div class="grid">
+    <div class="card nisa" data-rb>
+      <h3>🌱 どんなもの？</h3>
+      <ul>
+        <li>{証券会社|しょうけんがいしゃ}や{銀行|ぎんこう}で{作|つく}る「{特別|とくべつ}な{口座|こうざ}」。ここで{投資信託|とうししんたく}や{株|かぶ}を{買|か}う</li>
+        <li>ふつうは、もうけの <b>20.315%</b> が{税金|ぜいきん}。NISAなら <b>0{円|えん}</b></li>
+        <li>いつでも{売|う}って、お{金|かね}を{出|だ}せる</li>
+      </ul>
+    </div>
+    <div class="card nisa" data-rb>
+      <h3>📏 いくらまで？ {誰|だれ}が{使|つか}える？</h3>
+      <ul>
+        <li>1{年|ねん}に <b>360{万円|まんえん}</b> まで（つみたて{投資枠|とうしわく} 120{万円|まんえん}＋{成長投資枠|せいちょうとうしわく} 240{万円|まんえん}）</li>
+        <li>{一生|いっしょう}で <b>1,800{万円|まんえん}</b> まで</li>
+        <li><b>{日本|にほん}に{住|す}んでいる18{歳|さい}{以上|いじょう}</b>なら、{国籍|こくせき}に{関係|かんけい}なく1{人|ひとり}1{口座|こうざ}</li>
+      </ul>
+    </div>
+    <div class="card nisa" data-rb>
+      <h3>⚠️ {気|き}をつけること</h3>
+      <ul>
+        <li>{投資|とうし}なので、{減|へ}ることもある（{元本保証|がんぽんほしょう}なし）</li>
+        <li>{国|くに}に{帰|かえ}る・{海外|かいがい}に{引|ひ}っ{越|こ}すときは、{出国|しゅっこく}の{前|まえ}に{証券会社|しょうけんがいしゃ}へ{届|とど}け{出|で}が{必要|ひつよう}。しないとNISAのまま{持|も}っていられない</li>
+        <li>「{必|かなら}ずもうかる」と{言|い}う{人|ひと}・SNSの{投資話|とうしばなし}は{詐欺|さぎ}を{疑|うたが}う</li>
+      </ul>
+    </div>
+  </div>
+  <h3 data-rb>🧮 {計算|けいさん}してみよう：{毎月|まいつき}つみたてたら？</h3>
+  <div class="in">
+    <label data-rb>{毎月|まいつき}<input id="nm" type="number" min="1000" max="300000" step="1000" value="10000" inputmode="numeric"></label>
+    <label data-rb>{年数|ねんすう}<input id="ny" type="number" min="1" max="45" step="1" value="20" inputmode="numeric"></label>
+    <label data-rb>{増|ふ}え{方|かた}（1{年|ねん}あたり・{仮|かり}）<select id="nr"><option value="0">0%（{貯金|ちょきん}と{同|おな}じ）</option><option value="2">2%</option><option value="3" selected>3%</option><option value="5">5%</option></select></label>
+  </div>
+  <div id="nres"></div>
+  <p class="src" data-rb>※{仮|かり}の{計算|けいさん}（{毎月|まいつき}{複利|ふくり}）です。{実際|じっさい}の{投資|とうし}は{毎年|まいとし}{上|あ}がったり{下|さ}がったりします。この{授業|じゅぎょう}は{特定|とくてい}の{商品|しょうひん}をすすめるものではありません。</p>
+</section>
+
+<section id="ideco">
+  <h2><span class="tag" style="background:var(--p)">iDeCo</span><span data-rb>{老後|ろうご}のための{自分|じぶん}{年金|ねんきん}。{今|いま}の{税金|ぜいきん}が{安|やす}くなる</span></h2>
+  <div class="grid">
+    <div class="card ideco" data-rb>
+      <h3>🐢 どんなもの？</h3>
+      <ul>
+        <li>{毎月|まいつき}{自分|じぶん}でお{金|かね}を{出|だ}して（{掛金|かけきん}）、{投資信託|とうししんたく}などで{運用|うんよう}する{年金|ねんきん}</li>
+        <li><b>{掛金|かけきん}の{全部|ぜんぶ}が{所得|しょとく}から{引|ひ}かれる</b> → {所得税|しょとくぜい}と{住民税|じゅうみんぜい}が{毎年|まいとし}{安|やす}くなる</li>
+        <li>{増|ふ}えた{分|ぶん}にも{税金|ぜいきん}がかからない</li>
+      </ul>
+    </div>
+    <div class="card ideco" data-rb>
+      <h3>📏 いくらまで？</h3>
+      <ul>
+        <li>{会社員|かいしゃいん}は、2026{年|ねん}12{月分|がつぶん}から <b>{月|つき}6.2{万円|まんえん}</b> まで（{会社|かいしゃ}の{企業年金|きぎょうねんきん}の{分|ぶん}を{引|ひ}いた{額|がく}。{企業年金|きぎょうねんきん}がない{会社|かいしゃ}なら、それまでの{月|つき}2.3{万円|まんえん}から{上|あ}がった）</li>
+        <li>{最低|さいてい}は{月|つき}5,000{円|えん}から</li>
+      </ul>
+    </div>
+    <div class="card ideco" data-rb style="border-color:var(--r);background:#d9483b0d">
+      <h3>⛔ いちばん{大事|だいじ}な{注意|ちゅうい}</h3>
+      <ul>
+        <li><b>{原則|げんそく}60{歳|さい}まで{引|ひ}き{出|だ}せない</b>。{結婚|けっこん}・{引|ひ}っ{越|こ}し・{車|くるま}のためには{使|つか}えない</li>
+        <li>{外国籍|がいこくせき}で{国|くに}に{帰|かえ}る{人|ひと}は、{掛金|かけきん}を{出|だ}した{期間|きかん}が<b>5{年|ねん}{以内|いない}</b>か、{資産|しさん}が<b>25{万円|まんえん}{以下|いか}</b>などの{条件|じょうけん}を{満|み}たせば「{脱退一時金|だったいいちじきん}」で{受|う}け{取|と}れる。{条件|じょうけん}に{合|あ}わないと、{帰国後|きこくご}も60{歳|さい}まで{受|う}け{取|と}れない</li>
+      </ul>
+    </div>
+  </div>
+  <h3 data-rb>🧮 {計算|けいさん}してみよう：iDeCoで{税金|ぜいきん}はいくら{安|やす}くなる？（①の{給料|きゅうりょう}で{計算|けいさん}）</h3>
+  <div class="in"><label data-rb>{毎月|まいつき}の{掛金|かけきん}<input id="im" type="number" min="5000" max="62000" step="1000" value="10000" inputmode="numeric"></label></div>
+  <div id="ires"></div>
+</section>
+
+<section id="cmp">
+  <h2 data-rb>④ {貯金|ちょきん}・NISA・iDeCo を{比|くら}べる</h2>
+  <table class="cmp" data-rb>
+    <tr><th></th><th>🐷 {銀行|ぎんこう}の{貯金|ちょきん}</th><th>🌱 NISA</th><th>🐢 iDeCo</th></tr>
+    <tr><td>{引|ひ}き{出|だ}し</td><td>いつでも</td><td>いつでも</td><td><b>{原則|げんそく}60{歳|さい}から</b></td></tr>
+    <tr><td>{減|へ}ることは？</td><td>ほぼない</td><td>ある</td><td>ある（{商品|しょうひん}による）</td></tr>
+    <tr><td>{増|ふ}えた{分|ぶん}の{税金|ぜいきん}</td><td>{利息|りそく}に20.315%</td><td><b>0{円|えん}</b></td><td><b>0{円|えん}</b></td></tr>
+    <tr><td>{今|いま}の{税金|ぜいきん}</td><td>{変|か}わらない</td><td>{変|か}わらない</td><td><b>{安|やす}くなる</b></td></tr>
+    <tr><td>{向|む}いているお{金|かね}</td><td>もしもの{時|とき}のお{金|かね}（{生活費|せいかつひ}の3〜6か{月分|げつぶん}）</td><td>5{年|ねん}・10{年|ねん}{先|さき}に{使|つか}うお{金|かね}</td><td>{老後|ろうご}のお{金|かね}</td></tr>
+  </table>
+  <div class="ok" data-rb>💡 よく{言|い}われる{順番|じゅんばん}：①まず{生活費|せいかつひ}の{数|すう}か{月分|げつぶん}を{貯金|ちょきん} → ②{余裕|よゆう}が{出|で}たらNISAで{少|すこ}しずつ → ③{日本|にほん}で{長|なが}く{働|はたら}くなら iDeCo も{考|かんが}える</div>
+</section>
+
+<section id="think">
+  <h2 data-rb>⑤ {考|かんが}えてみよう</h2>
+  <p class="q" data-rb>🤔 ①の{手取|てど}りで、{家賃|やちん}・{食費|しょくひ}・スマホ・{貯金|ちょきん}・{遊|あそ}び に いくらずつ{使|つか}う？（{家賃|やちん}は{手取|てど}りの3{分|ぶん}の1までが{目安|めやす}）</p>
+  <p class="q" data-rb>🤔 あなたは{日本|にほん}で{何年|なんねん}{働|はたら}く{予定|よてい}？ それによって、NISA と iDeCo のどちらが{合|あ}っている？</p>
+  <p class="q" data-rb>🤔 {毎月|まいつき}{給料明細|きゅうりょうめいさい}を{見|み}て、{何|なに}がいくら{引|ひ}かれているか{確|たし}かめられる？</p>
+  <p class="dim" data-rb>わからないことは、{会社|かいしゃ}の{総務|そうむ}・{人事|じんじ}、{市役所|しやくしょ}、{年金事務所|ねんきんじむしょ}、iDeCoはiDeCoのコールセンターに{聞|き}きましょう。</p>
+  <p class="src" data-rb>{出典|しゅってん}：{金融庁|きんゆうちょう}「NISA」、{厚生労働省|こうせいろうどうしょう}「iDeCoの{制度改正|せいどかいせい}」「{雇用保険料率|こようほけんりょうりつ}（2026{年度|ねんど}）」、{協会|きょうかい}けんぽ「2026{年度|ねんど}{保険料率|ほけんりょうりつ}」、{国税庁|こくぜいちょう}・{財務省|ざいむしょう}「{令和|れいわ}7・8{年度|ねんど}{税制改正|ぜいせいかいせい}」、{日本年金機構|にほんねんきんきこう}「{脱退一時金|だったいいちじきん}」。2026{年|ねん}12{月|がつ}{時点|じてん}。</p>
+</section>
+</main>
+<script>
+/* Take-home pay simulator (rough, for class): employee halves of health insurance + child support levy,
+ * pension 9.15 %, employment insurance 0.5 %, income tax (annual calc, 2026-27 rules) and resident tax (from year 2). */
+const $ = s => document.querySelector(s);
+const rbs = s => s.replace(/\{([^|{}]+)\|([^{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
+document.querySelectorAll("[data-rb]").forEach(e => { e.innerHTML = rbs(e.innerHTML); });
+let ruby = true; try { ruby = localStorage.getItem("money-ruby") !== "0"; } catch (e) {}
+const setRuby = () => { document.body.classList.toggle("noruby", !ruby); $("#rubyBtn").textContent = "ふりがな：" + (ruby ? "あり" : "なし"); try { localStorage.setItem("money-ruby", ruby ? "1" : "0"); } catch (e) {} };
+$("#rubyBtn").onclick = () => { ruby = !ruby; setRuby(); }; setRuby();
+const yen = v => Math.round(v).toLocaleString("ja-JP") + "円";
+
+// 2026 kyokai kenpo health insurance rates (whole, employee pays half)
+const PF = [["東京都", 9.85], ["神奈川県", 9.92], ["埼玉県", 9.67], ["千葉県", 9.73], ["大阪府", 10.13], ["愛知県", 9.93], ["北海道", 10.28], ["静岡県", 9.61], ["新潟県", 9.21], ["全国平均", 9.9]];
+$("#pf").innerHTML = PF.map(([n, r], i) => `<option value="${i}">${n}（${r}%）</option>`).join("");
+const KIDS = 0.23, PEN = 18.3, EMP = 0.5;
+const kyuyo = g => (g <= 1900000 ? Math.min(g, 650000) : g <= 3600000 ? g * 0.3 + 80000 : g <= 6600000 ? g * 0.2 + 440000 : g <= 8500000 ? g * 0.1 + 1100000 : 1950000);
+const kisoIT = inc => (inc <= 4890000 ? 1040000 : inc <= 6550000 ? 670000 : 620000);   // 2026-2027 (incl. special addition)
+function incomeTax(taxable) {
+  const B = [[1950000, .05, 0], [3300000, .10, 97500], [6950000, .20, 427500], [9000000, .23, 636000], [18000000, .33, 1536000], [40000000, .40, 2796000], [Infinity, .45, 4796000]];
+  const [, r, d] = B.find(b => taxable <= b[0]); return { tax: Math.max(0, taxable * r - d) * 1.021, rate: r };
+}
+const resTax = taxable => (taxable <= 0 ? 0 : Math.max(0, taxable * 0.10 - 2500) + 5000);
+function calc() {
+  const m = Math.max(0, +$("#m").value || 0), bo = Math.max(0, +$("#bo").value || 0), hr = PF[+$("#pf").value][1];
+  const rates = { hk: (hr + KIDS) / 2 / 100, pen: PEN / 2 / 100, emp: EMP / 100 };
+  const soc = x => x * (rates.hk + rates.pen + rates.emp);
+  // year 1: April-December (9 months) + bonus half (assume summer/winter, new hires often get less); full year from year 2
+  const yearOf = months => { const g = m * months + m * bo * (months / 12), s = soc(g), inc = g - kyuyo(g); return { g, s, inc, taxable: Math.max(0, inc - s - kisoIT(inc)), rtTaxable: Math.max(0, inc - s - 430000) }; };
+  const y9 = yearOf(9), y12 = yearOf(12);
+  const itFull = incomeTax(y12.taxable), itMonth = itFull.tax / 12 * (m * 12 / Math.max(1, y12.g));   // share falling on monthly pay
+  const parts = { hk: m * rates.hk, pen: m * rates.pen, emp: m * rates.emp, it: itMonth };
+  const rt2 = resTax(y9.rtTaxable) / 12, rt3 = resTax(y12.rtTaxable) / 12;
+  const COL = { hk: "#2f6fd6", pen: "#8a5cd0", emp: "#2e9e57", it: "#e8833a", rt: "#d9483b", tk: "#f2b705" };
+  const NAME = { hk: "{健康保険|けんこうほけん}＋{子|こ}ども・{子育|こそだ}て{支援金|しえんきん}", pen: "{厚生年金|こうせいねんきん}", emp: "{雇用保険|こようほけん}", it: "{所得税|しょとくぜい}（{国|くに}）", rt: "{住民税|じゅうみんぜい}（{市区町村|しくちょうそん}・{都道府県|とどうふけん}）", tk: "{手取|てど}り" };
+  const yr = (title, rt, note, hi) => {
+    const p = { ...parts, rt }, ded = Object.values(p).reduce((a, b) => a + b, 0), tk = m - ded;
+    const seg = Object.entries({ ...p, tk }).map(([k, v]) => `<span style="width:${Math.max(0, v / m * 100)}%;background:${COL[k]}" title="${k}"></span>`).join("");
+    return `<div class="yr" style="${hi ? "border-color:var(--r)" : ""}"><h3>${rbs(title)}</h3><div class="tk">${rbs("{毎月|まいつき}の{手取|てど}り")}</div><div class="big">${yen(tk)}</div><div class="tk">${rbs("{額面|がくめん}の")} ${(tk / m * 100).toFixed(0)}%　${rbs(note)}</div>
+      <div class="stack">${seg}</div><table>${Object.entries(p).map(([k, v]) => `<tr><td><span class="sw" style="background:${COL[k]}"></span>${rbs(NAME[k])}</td><td class="n">${v ? "−" + yen(v) : rbs("0{円|えん}")}</td></tr>`).join("")}<tr class="tot"><td><span class="sw" style="background:${COL.tk}"></span>${rbs(NAME.tk)}</td><td class="n">${yen(tk)}</td></tr></table></div>`;
+  };
+  $("#years").innerHTML = m ? yr("1{年目|ねんめ}（4{月|がつ}〜{次|つぎ}の5{月|がつ}）", 0, "{住民税|じゅうみんぜい}はまだ なし") + yr("2{年目|ねんめ}の6{月|がつ}から", rt2, "{住民税|じゅうみんぜい}スタート", true) + yr("3{年目|ねんめ}の6{月|がつ}から", rt3, "{住民税|じゅうみんぜい}が1{年分|ねんぶん}に") : "";
+  $("#where").innerHTML = `<tr><th>${rbs("{引|ひ}かれるもの")}</th><th>${rbs("どこへ？ {何|なに}に{使|つか}われる？")}</th><th>${rbs("あなたに{返|かえ}ってくること")}</th></tr>
+    <tr><td><span class="sw" style="background:${COL.hk}"></span>${rbs(NAME.hk)}</td><td>${rbs("{病院|びょういん}の{費用|ひよう}。{子育|こそだ}て{支援|しえん}は2026{年|ねん}4{月|がつ}から")}</td><td>${rbs("{病院|びょういん}の{支払|しはら}いが3{割|わり}で{済|す}む。{病気|びょうき}で{休|やす}んだ{時|とき}の{手当|てあて}")}</td></tr>
+    <tr><td><span class="sw" style="background:${COL.pen}"></span>${rbs(NAME.pen)}</td><td>${rbs("{国|くに}の{年金|ねんきん}")}</td><td>${rbs("{将来|しょうらい}の{年金|ねんきん}。けがで{障害|しょうがい}が{残|のこ}った{時|とき}の{年金|ねんきん}。{国|くに}に{帰|かえ}るなら「{脱退一時金|だったいいちじきん}」（6か{月|げつ}{以上|いじょう}{加入|かにゅう}・{出国後|しゅっこくご}2{年|ねん}{以内|いない}に{請求|せいきゅう}）")}</td></tr>
+    <tr><td><span class="sw" style="background:${COL.emp}"></span>${rbs(NAME.emp)}</td><td>${rbs("{国|くに}の{雇用保険|こようほけん}")}</td><td>${rbs("{会社|かいしゃ}を{辞|や}めた{時|とき}の{失業手当|しつぎょうてあて}、{育児休業|いくじきゅうぎょう}の{給付|きゅうふ}")}</td></tr>
+    <tr><td><span class="sw" style="background:${COL.it}"></span>${rbs(NAME.it)}</td><td>${rbs("{国|くに}の{税金|ぜいきん}。{毎月|まいつき}{少|すこ}し{多|おお}めに{引|ひ}いて、12{月|がつ}の「{年末調整|ねんまつちょうせい}」で{調整|ちょうせい}")}</td><td>${rbs("{道路|どうろ}・{教育|きょういく}・{医療|いりょう}などの{国|くに}の{仕事|しごと}")}</td></tr>
+    <tr><td><span class="sw" style="background:${COL.rt}"></span>${rbs(NAME.rt)}</td><td>${rbs("{住|す}んでいる{町|まち}の{税金|ぜいきん}（{前|まえ}の{年|とし}の{給料|きゅうりょう}に10%＋{少|すこ}し）")}</td><td>${rbs("ごみ{収集|しゅうしゅう}・{学校|がっこう}・{福祉|ふくし}など{町|まち}のサービス")}</td></tr>`;
+  // iDeCo
+  const im = Math.min(62000, Math.max(5000, +$("#im").value || 0)), a = im * 12;
+  const itA = incomeTax(y12.taxable).tax - incomeTax(Math.max(0, y12.taxable - a)).tax, rtA = (resTax(y12.rtTaxable) - resTax(Math.max(0, y12.rtTaxable - a)));
+  $("#ires").innerHTML = m ? `<div class="res"><span>${rbs("1{年|ねん}の{掛金|かけきん}")} <b>${yen(a)}</b></span><span>${rbs("{安|やす}くなる{税金|ぜいきん}（1{年|ねん}）")} <b style="color:var(--p)">${yen(itA + rtA)}</b></span><span class="dim">${rbs("{所得税|しょとくぜい}")} ${yen(itA)} ＋ ${rbs("{住民税|じゅうみんぜい}")} ${yen(rtA)}（${rbs("{住民税|じゅうみんぜい}は{次|つぎ}の{年|とし}に{安|やす}くなる")}）</span></div>
+    <p class="dim">${rbs(`{掛金|かけきん}の{約|やく}${(Math.round((itA + rtA) / a * 100))}%が{戻|もど}ってくるイメージ。でも、そのお{金|かね}は60{歳|さい}までロックされます。{税率|ぜいりつ}が{低|ひく}い{人|ひと}ほど、{得|とく}は{小|ちい}さくなります。`)}</p>` : "";
+  // NISA growth
+  const nm = Math.max(0, +$("#nm").value || 0), ny = Math.min(45, Math.max(1, +$("#ny").value || 1)), r = +$("#nr").value / 100 / 12, n = ny * 12;
+  const fv = r ? nm * ((Math.pow(1 + r, n) - 1) / r) : nm * n, base = nm * n, gain = fv - base;
+  $("#nres").innerHTML = `<div class="res"><span>${rbs("{出|だ}したお{金|かね}")} <b>${yen(base)}</b></span><span>${rbs("{増|ふ}えた{分|ぶん}")} <b style="color:var(--g)">${yen(gain)}</b></span><span>${rbs("{合計|ごうけい}")} <b>${yen(fv)}</b></span></div>
+    <div class="bar2"><span style="width:${base / fv * 100}%;background:#9aa3ad"></span><span style="width:${gain / fv * 100}%;background:var(--g)"></span></div>
+    <p class="dim">${rbs(`ふつうの{口座|こうざ}なら、{増|ふ}えた{分|ぶん}に{約|やく}${yen(gain * 0.20315)}の{税金|ぜいきん}。NISAなら0{円|えん}。`)}</p>`;
+}
+["#m", "#bo", "#pf", "#im", "#nm", "#ny", "#nr"].forEach(s => $(s).addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>
