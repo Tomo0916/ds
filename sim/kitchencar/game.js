@@ -72,6 +72,7 @@
     if (!valid(local) && valid(old)) { local = old; store.del(SAVE + w); }
     const srv = res && valid(res.save) ? res.save : null;
     const s = srv && valid(local) ? (local.log.length > srv.log.length ? local : srv) : srv || (valid(local) ? local : null);
+    if (cls && cls.code) code = cls.code;                 // an old class code moves to the class's current code
     ME = { world: w, code, cls, name, pin }; store.set(MEK, ME);
     world = K.makeWorld(w, "game");
     S = s || fresh(w, name); S.code = w; S.name = name; if (S.draft.memo === undefined) S.draft.memo = "";

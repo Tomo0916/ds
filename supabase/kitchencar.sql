@@ -38,10 +38,11 @@ revoke all on public.kc_players from public, anon, authenticated;
 -- ---------- classes (the teacher makes them on teacher.html) ----------
 create table if not exists public.kc_classes (
   id         uuid primary key default gen_random_uuid(),
-  code       text not null unique check (code ~ '^[A-Z2-9]{6}$'),
+  code       text not null unique check (code ~ '^[A-Z0-9]{4,12}$'),   -- the teacher can change it (kc_class_set_code)
   name       text not null check (char_length(btrim(name)) between 1 and 80),
   teacher_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   world      text not null check (world ~ '^[A-Z0-9-]{1,16}$'),
+  old_codes  text[] not null default '{}',   -- earlier codes, still accepted
   open       boolean not null default true,
   created_at timestamptz not null default now()
 );
@@ -96,6 +97,7 @@ returns jsonb language plpgsql security definer set search_path = public, extens
 declare a jsonb; c public.kc_classes; w text := upper(btrim(coalesce(p_world, ''))); cls jsonb := null;
 begin
   select * into c from public.kc_classes where code = w;
+  if not found then select * into c from public.kc_classes where w = any(old_codes) order by created_at desc limit 1; end if;
   if found then
     if not c.open and not exists (select 1 from public.kc_players p where p.world = c.world and lower(p.name) = lower(btrim(coalesce(p_name, '')))) then
       return jsonb_build_object('ok', false, 'error', 'class_closed');
@@ -164,7 +166,7 @@ begin
   loop
     new_code := '';
     for i in 1..6 loop new_code := new_code || substr(alphabet, 1 + floor(random() * length(alphabet))::int, 1); end loop;
-    exit when not exists (select 1 from public.kc_classes where code = new_code);
+    exit when not exists (select 1 from public.kc_classes where code = new_code or new_code = any(old_codes));
   end loop;
   if w = '' then w := case when th = '' then new_code else th || '-' || new_code end; end if;
   insert into public.kc_classes (code, name, teacher_id, world) values (new_code, left(btrim(p_name), 80), auth.uid(), w) returning * into c;
@@ -176,7 +178,7 @@ create or replace function public.kc_my_classes()
 returns jsonb language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_teacher() then raise exception 'not_teacher' using errcode = '42501'; end if;
-  return coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'code', c.code, 'name', c.name, 'world', c.world, 'open', c.open, 'created', c.created_at,
+  return coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'code', c.code, 'name', c.name, 'world', c.world, 'old_codes', c.old_codes, 'open', c.open, 'created', c.created_at,
       'players', (select count(*) from public.kc_players p where p.world = c.world),
       'active', (select count(*) from public.kc_players p where p.world = c.world and p.day > 0),
       'last', (select max(p.updated_at) from public.kc_players p where p.world = c.world)) order by c.created_at desc)
@@ -230,3 +232,31 @@ grant execute on function public.kc_my_classes() to authenticated;
 grant execute on function public.kc_class_players(uuid) to authenticated;
 grant execute on function public.kc_class_set_pin(uuid, uuid, text) to authenticated;
 grant execute on function public.kc_class_remove(uuid, uuid) to authenticated;
+
+-- ---------- editable class codes (teacher.html → 設定) ----------
+-- A class code can be changed by the teacher (4-12 letters A-Z / digits). Old codes keep working as aliases, so students
+-- who saved the old code (or an old QR / URL) still land in the same class. Saves are tied to the world, never to the code.
+alter table public.kc_classes add column if not exists old_codes text[] not null default '{}';   -- for databases made before this column
+alter table public.kc_classes drop constraint if exists kc_classes_code_check;
+alter table public.kc_classes add constraint kc_classes_code_check check (code ~ '^[A-Z0-9]{4,12}$');
+
+create or replace function public.kc_class_set_code(p_class uuid, p_code text)
+returns public.kc_classes language plpgsql security definer set search_path = public as $$
+declare c public.kc_classes; v text := upper(btrim(coalesce(p_code, '')));
+begin
+  if not public.kc_is_teacher_of(p_class) then raise exception 'not_teacher' using errcode = '42501'; end if;
+  if v !~ '^[A-Z0-9]{4,12}$' then raise exception 'bad_code' using errcode = '22023'; end if;
+  select * into c from public.kc_classes where id = p_class;
+  if v = c.code then return c; end if;
+  -- the new code must not point anywhere else: another class (or its old codes), or a world that is not this class's world
+  if exists (select 1 from public.kc_classes x where x.id <> c.id and (x.code = v or v = any(x.old_codes)))
+     or (v <> c.world and (exists (select 1 from public.kc_players p where p.world = v)
+                           or exists (select 1 from public.kc_classes x where x.world = v))) then
+    raise exception 'code_taken' using errcode = '23505';
+  end if;
+  update public.kc_classes set old_codes = array_append(array_remove(old_codes, v), code), code = v where id = c.id returning * into c;
+  return c;
+end $$;
+revoke all on function public.kc_class_set_code(uuid, text) from public, anon;
+grant execute on function public.kc_class_set_code(uuid, text) to authenticated;
+

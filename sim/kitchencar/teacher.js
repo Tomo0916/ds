@@ -39,6 +39,8 @@ const errText = e => {
   if (/not_teacher/.test(m)) return "先生として登録されたアカウントでログインしてください。";
   if (/bad_world/.test(m)) return "ワールドコードは英大文字・数字・ハイフン（16文字まで）で入れてください。";
   if (/bad_name/.test(m)) return "クラス名を入れてください。";
+  if (/bad_code/.test(m)) return "クラスコードは英字と数字だけで、4〜12文字にしてください。";
+  if (/code_taken/.test(m)) return "そのコードはほかのクラスかワールドで使われています。別のコードにしてください。";
   if (/bad_pin/.test(m)) return "パスコードは4桁の数字です。";
   if (/not_found/.test(m)) return "見つかりませんでした。一覧を更新してください。";
   if (/PGRST202|could not find the function|schema cache/i.test(m)) return "サーバーの準備がまだです（supabase/kitchencar.sql を SQL Editor で Run してください）。";
@@ -398,6 +400,8 @@ function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))), f 
 function tabSettings(box) {
   const c = S.cls;
   box.innerHTML = `<section class="card"><h2>クラス名</h2><div class="row"><input type="text" id="rn" maxlength="80" value="${esc(c.name)}" style="width:min(28em,100%)"><button class="btn" id="rnb" type="button">変更</button></div></section>
+    <section class="card"><h2>クラスコード</h2><div class="row"><input type="text" id="cc" maxlength="12" value="${esc(c.code)}" autocapitalize="characters" spellcheck="false" style="width:10em;text-transform:uppercase;font-family:monospace"><button class="btn" id="ccb" type="button">変更</button></div>
+      <p class="small muted">英字と数字で4〜12文字（例：DS1WED）。変えても生徒の記録はそのままです。前のコード${(c.old_codes || []).length ? `（${(c.old_codes || []).map(esc).join("、")}）` : ""}・前のQRやURLでも、このクラスに入れます。</p></section>
     <section class="card"><h2>参加の受付</h2><p class="muted">締め切ると、新しい名前では参加できなくなります（もう参加している生徒は、続きから遊べます）。</p>
       <button class="btn" id="tog" type="button">${c.open ? "🚫 新しい参加を締め切る" : "✅ 参加の受付を再開する"}</button></section>
     <section class="card"><h2>生徒の参加方法</h2><p>生徒の画面 <a href="${esc(studentURL(c.code))}" target="_blank" rel="noopener">${esc(studentURL(c.code))}</a> を開き、名前・4桁のパスコード・クラスコード <b>${esc(c.code)}</b> を入れます（このURLならコードは入力済み）。</p>
@@ -411,6 +415,12 @@ function tabSettings(box) {
   document.getElementById("rnb").onclick = async () => {
     const v = document.getElementById("rn").value.trim(); if (!v) return ng(new Error("bad_name"));
     try { await upd({ name: v }); document.getElementById("cname").textContent = v; ok("クラス名を変えました。"); } catch (x) { ng(x); }
+  };
+  document.getElementById("ccb").onclick = async () => {
+    const v = document.getElementById("cc").value.trim().toUpperCase();
+    if (!/^[A-Z0-9]{4,12}$/.test(v)) return ng(new Error("bad_code"));
+    if (v === c.code) return;
+    try { const r = await rpc("kc_class_set_code", { p_class: c.id, p_code: v }); Object.assign(c, { code: r.code, old_codes: r.old_codes }); renderClass(); ok(`クラスコードを ${r.code} にしました。`); } catch (x) { ng(x); }
   };
   document.getElementById("tog").onclick = async () => { try { await upd({ open: !c.open }); drawHead(); drawTab(); ok(c.open ? "参加の受付を再開しました。" : "新しい参加を締め切りました。"); } catch (x) { ng(x); } };
   const del = document.getElementById("del");
