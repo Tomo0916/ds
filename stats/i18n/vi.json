@@ -1,0 +1,771 @@
+{
+ "ui": {
+  "title": "Học thống kê cùng xe bán đồ ăn",
+  "lead": "Bạn đã nhận lại xe bán đồ ăn cùng ghi chép cả một năm từ người tiền nhiệm. Để tìm ra \"làm thế nào để có lãi\" từ đống số liệu đó, bạn sẽ học từng cách tư duy thống kê một. Mỗi bài học mất khoảng 10 phút.",
+  "chapter": "Chương {n}",
+  "lesson": "Bài {n}",
+  "min": "khoảng {n} phút",
+  "soon": "Đang chuẩn bị",
+  "start": "Bắt đầu",
+  "again": "Học lại",
+  "resume": "Học tiếp",
+  "continue": "Tiếp tục",
+  "check": "Kiểm tra",
+  "hint": "Gợi ý",
+  "showAns": "Xem đáp án",
+  "correct": "Chính xác!",
+  "tryAgain": "Hãy suy nghĩ lại",
+  "opinion": "Hãy chọn ý kiến của bạn rồi tiếp tục",
+  "taskDone": "Xong!",
+  "finish": "Hoàn thành bài học!",
+  "finishLead": "Bạn làm tốt lắm. Hãy sang bài tiếp theo.",
+  "next": "Bài tiếp theo",
+  "map": "Về danh sách khóa học",
+  "back": "← Khóa học",
+  "senpai": "Người tiền nhiệm",
+  "you": "Bạn (chủ xe mới)",
+  "key": "Ý chính",
+  "memo": "Ghi chú của chủ xe",
+  "game": "Thử trong trò chơi",
+  "qual": "Biến định tính",
+  "quant": "Biến định lượng",
+  "tapChip": "Chạm vào tên cột bên dưới, rồi chạm vào ô muốn đặt vào",
+  "perItem": "1 hàng = 1 ngày × 1 món",
+  "perDay": "1 hàng = 1 ngày (cộng 3 món)",
+  "rows": "{n} hàng",
+  "profit": "Lợi nhuận (nghìn yên)",
+  "mean": "Trung bình",
+  "median": "Trung vị",
+  "sd": "Độ lệch chuẩn",
+  "days": "Số ngày",
+  "office": "Khu văn phòng",
+  "campus": "Trường đại học",
+  "park": "Công viên",
+  "all": "Tất cả",
+  "weekday": "Ngày thường",
+  "weekend": "Cuối tuần",
+  "sun": "Nắng",
+  "cloud": "Nhiều mây",
+  "rain": "Mưa",
+  "location": "Địa điểm",
+  "dayType": "Ngày thường / cuối tuần",
+  "weather": "Thời tiết",
+  "none": "Không chia",
+  "drop": "Thả 1 điểm",
+  "dropAll": "Thả tất cả",
+  "binw": "Độ rộng lớp",
+  "split": "Chia theo {x}",
+  "balanced": "Cân bằng rồi!",
+  "tiltL": "Đang nghiêng sang trái",
+  "tiltR": "Đang nghiêng sang phải",
+  "fulcrum": "Điểm tựa",
+  "sumDev": "Tổng các độ lệch",
+  "meanSq": "Diện tích trung bình của các hình vuông (phương sai)",
+  "side": "Cạnh của hình vuông đó (độ lệch chuẩn)",
+  "target": "Mục tiêu",
+  "value": "Giá trị",
+  "dev": "Độ lệch",
+  "dev2": "Bình phương độ lệch",
+  "total": "Tổng",
+  "groupBy": "Chia dữ liệu",
+  "best": "Nhóm có trung bình cao nhất",
+  "nDays": "{n} ngày",
+  "step1": "Xem 1 ngày",
+  "stepAll": "Xem tất cả",
+  "rainRate": "Tỉ lệ ngày mưa",
+  "forecastPop": "Xác suất mưa dự báo (%)",
+  "ifExact": "Nếu dự báo đúng hoàn toàn, cột sẽ nằm trên đường này",
+  "allDays": "Tất cả các ngày",
+  "onlySun": "Chỉ ngày dự báo nắng",
+  "onlyRain": "Chỉ ngày dự báo mưa",
+  "rainDays": "Ngày mưa",
+  "otherDays": "Ngày không mưa",
+  "fitMu": "Trung bình",
+  "fitSd": "Độ lệch chuẩn",
+  "fit": "Khớp hoàn hảo!",
+  "within1": "Trung bình ± 1 độ lệch chuẩn",
+  "within2": "Trung bình ± 2 độ lệch chuẩn",
+  "theory": "Phân phối chuẩn",
+  "actual": "Dữ liệu thực tế",
+  "below": "Xác suất nhỏ hơn x",
+  "footer": "Dữ liệu: dữ liệu quá khứ (365 ngày) của trò chơi mô phỏng kinh doanh xe bán đồ ăn. Tham khảo: Brilliant, Seeing Theory (Đại học Brown), GAISE (Hiệp hội Thống kê Hoa Kỳ), quy trình khám phá thống kê PPDAC."
+ },
+ "chapters": [
+  {
+   "title": "Nhìn dữ liệu",
+   "lead": "Đọc \"mức bình thường\" và \"độ dao động\" của cửa hàng từ bảng và biểu đồ.",
+   "lessons": [
+    {
+     "title": "Dữ liệu có hình dạng thế nào?",
+     "sub": "Hàng, cột, biến",
+     "min": 8,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Giao cửa hàng cho bạn nhé! Đây là ghi chép một năm. Tổng cộng có 1095 hàng."
+      },
+      {
+       "t": "sim",
+       "id": "table",
+       "task": "Trước tiên hãy xem bảng. Ngày thứ 2 bán được bao nhiêu cốc nước chanh? Hãy tìm trong bảng dưới và nhập đáp án.",
+       "ans": 4
+      },
+      {
+       "t": "choice",
+       "q": "Một năm có 365 ngày, nhưng bảng có 1095 hàng. Tại sao?",
+       "o": [
+        "Ghi nhầm cùng một ngày 3 lần",
+        "Mỗi ngày bán 3 món, mỗi món ghi 1 hàng",
+        "Ngày mưa ghi 2 hàng"
+       ],
+       "a": 1,
+       "fb": [
+        "Đúng là mỗi ngày xuất hiện 3 lần, nhưng đó không phải lỗi. Hãy xem cột item để biết các hàng khác nhau ở đâu.",
+        "Đúng vậy. 1 hàng ＝ ghi chép của \"1 ngày × 1 món\".",
+        "Ngày mưa hay ngày nắng thì số hàng mỗi ngày đều như nhau."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Một dải ngang của bảng gọi là **hàng**, một dải dọc gọi là **cột**. Một hàng là \"một bản ghi\", một cột là \"mục được ghi lại\" (**biến**). Trước khi phân tích, hãy kiểm tra \"một hàng là bản ghi của cái gì\"."
+      },
+      {
+       "t": "sim",
+       "id": "grain",
+       "task": "Muốn tìm hiểu \"lợi nhuận mỗi ngày\" thì gộp mỗi ngày thành 1 hàng. Hãy bấm nút và xem số hàng thay đổi thế nào."
+      },
+      {
+       "t": "key",
+       "x": "Biến có hai loại. **Biến định tính** là loại hay phân loại (địa điểm, thời tiết, món ăn...). **Biến định lượng** là con số có độ lớn mang ý nghĩa (nhiệt độ, giá, số lượng bán...). Biến định tính không thể cộng hay tính trung bình."
+      },
+      {
+       "t": "sim",
+       "id": "sort",
+       "task": "Hãy chia các cột vào ô \"biến định tính\" và \"biến định lượng\"."
+      },
+      {
+       "t": "choice",
+       "q": "Hôm trước bạn quyết định \"ngày mai chuẩn bị bao nhiêu phần cà ri\". Cột nào có thể dùng để quyết định?",
+       "o": [
+        "sold (số lượng bán)",
+        "weather (thời tiết thực tế)",
+        "forecast_pop (xác suất mưa dự báo)"
+       ],
+       "a": 2,
+       "fb": [
+        "Số lượng bán phải hết ngày mới biết.",
+        "Thời tiết thực tế phải đến ngày đó mới biết.",
+        "Đúng vậy. Dự báo được biết từ hôm trước. Chỉ có thể dùng những biến đã biết vào lúc quyết định."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Trước tiên, kiểm tra một hàng là bản ghi của cái gì.",
+        "Biến định tính là phân loại, biến định lượng có độ lớn mang ý nghĩa.",
+        "Chỉ dùng được những biến đã biết vào lúc đó."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Xem phân phối bằng biểu đồ",
+     "sub": "Biểu đồ chấm, biểu đồ tần suất",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Đây là lợi nhuận 104 ngày thường ở khu văn phòng. Nhưng chỉ xếp các con số thì khó hiểu lắm, đúng không?"
+      },
+      {
+       "t": "sim",
+       "id": "numbers",
+       "task": "Đây là 104 con số. Nhìn qua, bạn nghĩ \"một ngày bình thường\" lãi khoảng bao nhiêu? Hãy cuộn xem rồi tiếp tục."
+      },
+      {
+       "t": "sim",
+       "id": "dots",
+       "task": "Biến mỗi ngày thành một điểm và thả xuống trục số. Bấm \"Thả tất cả\" để xếp đủ 104 ngày."
+      },
+      {
+       "t": "choice",
+       "q": "Các điểm tập trung nhiều nhất ở khoảng nào?",
+       "o": [
+        "−10 đến 0 nghìn yên",
+        "10 đến 20 nghìn yên",
+        "40 đến 50 nghìn yên"
+       ],
+       "a": 1,
+       "fb": [
+        "Khoảng này cũng có vài ngày, nhưng rất ít.",
+        "Đúng vậy. Nhiều ngày tập trung ở 10 đến 20 nghìn yên.",
+        "Chỉ có vài ngày vượt quá 40 nghìn yên."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Dữ liệu nằm ở các giá trị nào và nhiều bao nhiêu, cách phân tán đó gọi là **phân phối**. Biểu đồ chia giá trị thành các khoảng (**lớp**) và vẽ số lượng trong mỗi khoảng (**tần số**) bằng cột gọi là **biểu đồ tần suất**."
+      },
+      {
+       "t": "sim",
+       "id": "hist",
+       "task": "Hãy thay đổi độ rộng lớp. Nếu quá nhỏ hoặc quá lớn, hình dạng sẽ khó nhìn."
+      },
+      {
+       "t": "choice",
+       "q": "Bạn nghĩ phân phối lợi nhuận \"cuối tuần\" ở công viên so với ngày thường ở khu văn phòng sẽ thế nào?",
+       "o": [
+        "Lệch về bên phải (cao hơn) và rộng hơn",
+        "Lệch về bên trái (thấp hơn) và hẹp hơn",
+        "Gần như giống nhau"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Hãy kiểm tra ở màn hình tiếp theo."
+      },
+      {
+       "t": "sim",
+       "id": "compare",
+       "task": "Hãy so sánh hai phân phối."
+      },
+      {
+       "t": "num",
+       "q": "Trong biểu đồ tần suất dưới đây (khu văn phòng, ngày thường), có khoảng bao nhiêu ngày lỗ (dưới 0 nghìn yên)?",
+       "fig": "histLoss",
+       "a": 5,
+       "tol": 1,
+       "u": "ngày",
+       "h": "Cộng chiều cao các cột bên trái số 0.",
+       "e": "5 ngày. Chỉ khoảng 5% trong 104 ngày."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Dãy số khi vẽ thành biểu đồ sẽ thấy được hình dạng.",
+        "Xem \"trung tâm\", \"độ trải rộng\" và \"hình dạng\" của phân phối.",
+        "Biểu đồ tần suất trông khác nhau tùy độ rộng lớp."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Ở giữa là ở đâu?",
+     "sub": "Trung bình, trung vị",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Tôi đã bán ở khu văn phòng 5 ngày thường. Lợi nhuận là 18, 8, 18, 13, 38 nghìn yên."
+      },
+      {
+       "t": "choice",
+       "q": "Nếu dùng một con số để nói lợi nhuận \"ngày bình thường\" ở đây, bạn nghĩ là bao nhiêu?",
+       "o": [
+        "13 nghìn yên",
+        "18 nghìn yên",
+        "19 nghìn yên",
+        "25 nghìn yên"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "after": "Thật ra có nhiều cách xác định \"ở giữa\". Hãy xem hai cách nghĩ."
+      },
+      {
+       "t": "sim",
+       "id": "balance",
+       "task": "Hãy coi trục số là tấm ván, các điểm là quả cân. Di chuyển điểm tựa hình tam giác để tìm chỗ tấm ván cân bằng."
+      },
+      {
+       "t": "key",
+       "x": "Điểm cân bằng là **trung bình**. Cộng tất cả giá trị rồi chia cho số lượng dữ liệu.",
+       "f": "Trung bình ＝ (18 ＋ 8 ＋ 18 ＋ 13 ＋ 38) ÷ 5 ＝ 19"
+      },
+      {
+       "t": "sim",
+       "id": "median",
+       "task": "Khi xếp từ nhỏ đến lớn, hãy chạm vào điểm nằm đúng ở giữa."
+      },
+      {
+       "t": "key",
+       "x": "Giá trị ở giữa khi xếp thứ tự gọi là **trung vị**. Khi số lượng dữ liệu là số chẵn, lấy trung bình của hai số ở giữa."
+      },
+      {
+       "t": "sim",
+       "id": "outlier",
+       "task": "Hãy biến ngày 38 nghìn yên thành ngày lãi lớn nhờ sự kiện. Kéo điểm ngoài cùng bên phải để trung bình từ 25 trở lên. Trung vị sẽ thế nào?"
+      },
+      {
+       "t": "choice",
+       "q": "Khi có một giá trị rất lớn (giá trị ngoại lai), cái nào hợp hơn để mô tả \"ngày bình thường\"?",
+       "o": [
+        "Trung bình",
+        "Trung vị"
+       ],
+       "a": 1,
+       "fb": [
+        "Trung bình bị giá trị ngoại lai kéo lên, lớn hơn ngày bình thường.",
+        "Đúng vậy. Trung vị chỉ phụ thuộc thứ tự nên ít bị ảnh hưởng bởi giá trị ngoại lai. Tuy nhiên, khi ước tính tổng doanh thu một năm thì dùng trung bình (trung bình × số ngày ＝ tổng)."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Lợi nhuận 7 ngày thường ở trường đại học là −6, 6, 12, 3, 22, 8, 24 nghìn yên. Trung bình là bao nhiêu (lấy 1 chữ số thập phân)?",
+       "a": 9.9,
+       "tol": 0.05,
+       "u": "nghìn yên",
+       "h": "Tổng của 7 số là 69.",
+       "e": "69 ÷ 7 ≈ 9,9 nghìn yên."
+      },
+      {
+       "t": "num",
+       "q": "Trung vị của 7 ngày đó là bao nhiêu?",
+       "a": 8,
+       "tol": 0,
+       "u": "nghìn yên",
+       "h": "Xếp từ nhỏ đến lớn: −6, 3, 6, …",
+       "e": "Xếp thành −6, 3, 6, 8, 12, 22, 24, số thứ 4 là 8 nghìn yên."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Trung bình là \"điểm cân bằng\": cộng tất cả rồi chia cho số lượng.",
+        "Trung vị là giá trị giữa khi xếp thứ tự, ít bị ảnh hưởng bởi ngoại lai.",
+        "Xem cả hai sẽ nhận ra dữ liệu bị lệch."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Dao động bao nhiêu?",
+     "sub": "Độ lệch, phương sai, độ lệch chuẩn",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Tôi có ghi chép của hai cửa hàng. Cả hai đều có lợi nhuận trung bình 15 nghìn yên."
+      },
+      {
+       "t": "sim",
+       "id": "twoShops",
+       "task": "Đây là lợi nhuận 5 ngày của cửa hàng A và cửa hàng B."
+      },
+      {
+       "t": "choice",
+       "q": "Nếu bạn nhận làm chủ, bạn chọn cửa hàng nào?",
+       "o": [
+        "Cửa hàng A (ngày nào cũng gần giống nhau)",
+        "Cửa hàng B (có ngày lãi lớn, có ngày lỗ lớn)"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        ""
+       ],
+       "after": "Dù trung bình giống nhau, tính chất hai cửa hàng hoàn toàn khác. Hãy nghĩ cách biểu diễn \"độ phân tán\" này bằng con số."
+      },
+      {
+       "t": "sim",
+       "id": "devs",
+       "task": "Hiệu giữa mỗi giá trị và trung bình gọi là **độ lệch**. Mũi tên là độ lệch. Kéo các điểm và xem tổng các độ lệch thay đổi thế nào."
+      },
+      {
+       "t": "choice",
+       "q": "Dù di chuyển điểm thế nào, tổng các độ lệch luôn bằng cùng một giá trị. Đó là bao nhiêu?",
+       "o": [
+        "0",
+        "Bằng trung bình",
+        "Bằng số lượng dữ liệu"
+       ],
+       "a": 0,
+       "fb": [
+        "Đúng vậy. Phần dương và âm triệt tiêu nhau nên luôn bằng 0. Vì vậy không thể đo độ dao động bằng cách cộng thẳng các độ lệch.",
+        "Các giá trị lớn hơn và nhỏ hơn trung bình triệt tiêu nhau. Hãy di chuyển điểm và kiểm tra lại.",
+        "Không liên quan đến số lượng dữ liệu. Hãy di chuyển điểm và kiểm tra lại."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "squares",
+       "task": "Vì vậy, hãy nghĩ đến hình vuông có cạnh bằng độ lệch (số âm khi thành hình vuông cũng thành số dương). Di chuyển các điểm để cạnh hình vuông (độ lệch chuẩn) từ 5 trở xuống."
+      },
+      {
+       "t": "key",
+       "x": "Diện tích trung bình của các hình vuông là **phương sai**, cạnh của hình vuông đó là **độ lệch chuẩn**. Độ lệch chuẩn có cùng đơn vị với dữ liệu (nghìn yên) và cho biết \"các giá trị cách trung bình khoảng bao xa\".",
+       "f": "Phương sai ＝ (tổng bình phương độ lệch) ÷ (n − 1)　　Độ lệch chuẩn ＝ √phương sai",
+       "sub": "Khi tính từ mẫu, quy tắc là chia cho n − 1 chứ không phải n."
+      },
+      {
+       "t": "sim",
+       "id": "devtable",
+       "task": "Với 18, 8, 18, 13, 38 (trung bình 19), hãy điền bảng và tính độ lệch chuẩn."
+      },
+      {
+       "t": "choice",
+       "q": "Ngày thường ở khu văn phòng và cuối tuần ở trường đại học. Bạn nghĩ cái nào có độ lệch chuẩn lợi nhuận mỗi ngày lớn hơn?",
+       "o": [
+        "Ngày thường ở khu văn phòng",
+        "Cuối tuần ở trường đại học"
+       ],
+       "a": 0,
+       "fb": [
+        "Đúng vậy. Ngày thường ở khu văn phòng có độ lệch chuẩn 10,5 nghìn yên, cuối tuần ở trường đại học là 6,6. Cuối tuần ở trường đại học \"lần nào cũng lỗ gần như nhau\".",
+        "Cuối tuần ở trường đại học lần nào cũng lỗ gần như nhau, độ lệch chuẩn là 6,6 nghìn yên. Ngày thường ở khu văn phòng (10,5) dao động nhiều hơn."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Lợi nhuận 5 ngày cuối tuần ở trường đại học là −19, −14, −17, −12, −11 nghìn yên (trung bình −14,6). Độ lệch chuẩn là bao nhiêu (lấy 1 chữ số thập phân)?",
+       "a": 3.4,
+       "tol": 0.05,
+       "u": "nghìn yên",
+       "h": "Các độ lệch là −4,4; 0,6; −2,4; 2,6; 3,6. Tổng bình phương là 45,2.",
+       "e": "Phương sai 45,2 ÷ 4 ＝ 11,3; độ lệch chuẩn √11,3 ≈ 3,4 nghìn yên."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Dù trung bình giống nhau, độ dao động có thể khác.",
+        "Tổng độ lệch luôn bằng 0, nên ta bình phương lên.",
+        "Độ lệch chuẩn là \"cách trung bình khoảng bao xa\"."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "So sánh theo nhóm",
+     "sub": "Bảng chéo, biểu đồ hộp, tương tác",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Tôi đã tính lợi nhuận trung bình theo địa điểm: khu văn phòng 7,8, trường đại học 4,3, công viên 2,6 (nghìn yên). Công viên đứng cuối."
+      },
+      {
+       "t": "choice",
+       "q": "Có nên ngừng bán ở công viên không?",
+       "o": [
+        "Có, vì trung bình thấp nhất",
+        "Chưa quyết được. Tôi muốn nhìn theo cách khác"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        ""
+       ],
+       "after": "Hãy xem dữ liệu công viên kỹ hơn một chút."
+      },
+      {
+       "t": "sim",
+       "id": "splitPark",
+       "task": "Đây là lợi nhuận 112 ngày ở công viên. Hãy bấm \"Chia theo ngày thường / cuối tuần\"."
+      },
+      {
+       "t": "key",
+       "x": "Chia dữ liệu thành nhóm theo biến định tính rồi tính trung bình... cho từng nhóm gọi là **bảng chéo** (tổng hợp chéo). Khi chia ra, những đặc điểm bị che khuất trong trung bình chung sẽ hiện ra."
+      },
+      {
+       "t": "sim",
+       "id": "explore",
+       "task": "Chọn cách chia và tìm nhóm có lợi nhuận trung bình cao nhất. Tìm được thì chạm vào hàng của nhóm đó."
+      },
+      {
+       "t": "key",
+       "x": "Vào cuối tuần, lợi nhuận ở khu văn phòng và trường đại học giảm, chỉ công viên tăng. Khi tác động của một biến (loại ngày) thay đổi theo một biến khác (địa điểm), ta gọi là **tương tác**."
+      },
+      {
+       "t": "sim",
+       "id": "box",
+       "task": "So sánh 6 nhóm theo địa điểm và loại ngày bằng **biểu đồ hộp**. Chạm vào hộp để xem số. Đường trong hộp là trung vị, hai đầu hộp là vị trí \"25% từ dưới lên\" và \"75% từ dưới lên\"."
+      },
+      {
+       "t": "choice",
+       "q": "Nhóm nào có trung bình cao nhất nhưng độ dao động (rủi ro) cũng lớn nhất?",
+       "o": [
+        "Khu văn phòng, ngày thường",
+        "Trường đại học, cuối tuần",
+        "Công viên, cuối tuần"
+       ],
+       "a": 2,
+       "fb": [
+        "Khu văn phòng ngày thường có hộp khá hẹp, ổn định.",
+        "Trường đại học cuối tuần gần như luôn lỗ, nhưng dao động nhỏ.",
+        "Đúng vậy. Công viên cuối tuần có hộp và râu dài, ngày mưa có thể bị lỗ."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Lợi nhuận trung bình ở công viên là ngày thường −5,2, cuối tuần 22,9 (nghìn yên). \"Cuối tuần − ngày thường\" là bao nhiêu?",
+       "a": 28.1,
+       "tol": 0.05,
+       "u": "nghìn yên",
+       "h": "Tính 22,9 − (−5,2).",
+       "e": "＋28,1 nghìn yên. Ngược chiều với khu văn phòng (−28,2). Đây chính là tương tác."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Trung bình gộp quá nhiều sẽ che giấu đặc điểm quan trọng.",
+        "Khi chia nhóm, hãy xem số ngày cùng với trung bình.",
+        "Tác động thay đổi theo một biến khác gọi là tương tác."
+       ],
+       "memo": "Ngày thường đến khu văn phòng hoặc trường đại học, cuối tuần đến công viên. Hãy thử trong trò chơi!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Xác suất và phân phối",
+   "lead": "Biểu diễn bằng con số khả năng xảy ra của mỗi kết quả.",
+   "lessons": [
+    {
+     "title": "Kiểm tra xác suất bằng dữ liệu",
+     "sub": "Tần suất tương đối, luật số lớn",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Ngày mưa ở công viên là lỗ to. Vì vậy sáng nào tôi cũng xem xác suất mưa trong dự báo rồi mới chọn địa điểm."
+      },
+      {
+       "t": "choice",
+       "q": "Nếu gom 10 ngày có \"xác suất mưa 70%\", bạn nghĩ khoảng mấy ngày mưa?",
+       "o": [
+        "Đúng 7 ngày",
+        "Khoảng 7 ngày (đôi khi 6 hoặc 8 ngày)",
+        "Dự báo không đúng nên không biết được"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Hãy kiểm tra bằng dữ liệu quá khứ."
+      },
+      {
+       "t": "sim",
+       "id": "freq",
+       "task": "Ta xem lần lượt từng ngày trong 25 ngày có xác suất mưa 70%. Hãy xem tỉ lệ ngày mưa thay đổi thế nào."
+      },
+      {
+       "t": "key",
+       "x": "Số lần một việc xảy ra chia cho tổng số lần gọi là **tần suất tương đối**. Khi số lần ít, nó dao động mạnh, nhưng càng nhiều lần thì càng tiến gần một giá trị cố định (**luật số lớn**). Giá trị đó là **xác suất**.",
+       "f": "Xác suất ≈ (số lần xảy ra) ÷ (tổng số lần)"
+      },
+      {
+       "t": "sim",
+       "id": "calib",
+       "task": "Với mỗi mức xác suất mưa dự báo, ta đã xem tỉ lệ ngày thực sự mưa. Chạm vào cột để xem số ngày."
+      },
+      {
+       "t": "num",
+       "q": "Có 14 ngày xác suất mưa 80%, trong đó 12 ngày mưa. Tỉ lệ ngày mưa là bao nhiêu phần trăm (số nguyên)?",
+       "a": 86,
+       "tol": 0.5,
+       "u": "%",
+       "h": "Tính 12 ÷ 14 rồi nhân 100.",
+       "e": "12 ÷ 14 ≈ 0,857, khoảng 86%."
+      },
+      {
+       "t": "choice",
+       "q": "\"86%\" ở các ngày dự báo 80% và \"8%\" ở các ngày dự báo 10% (105 ngày). Con số nào đáng tin hơn?",
+       "o": [
+        "86% của các ngày 80%",
+        "8% của các ngày 10%",
+        "Gần như nhau"
+       ],
+       "a": 1,
+       "fb": [
+        "Ngày 80% chỉ có 14 ngày, chênh 1 ngày là tỉ lệ thay đổi 7%.",
+        "Đúng vậy. Có tới 105 ngày nên dao động ngẫu nhiên nhỏ hơn. Khi xem tỉ lệ, luôn phải xem nó được tính từ bao nhiêu ngày.",
+        "Số ngày khác nhau nên mức độ đáng tin cũng khác nhau."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Xác suất là \"tỉ lệ khi nhìn về lâu dài\".",
+        "Khi số lần ít, tỉ lệ dao động mạnh.",
+        "Hãy xem cả số gốc (bao nhiêu ngày) cùng với tỉ lệ."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Xác suất \"khi ...\"",
+     "sub": "Xác suất có điều kiện, độc lập",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Trong 365 ngày, có 73 ngày mưa. Khoảng 5 ngày có 1 ngày."
+      },
+      {
+       "t": "choice",
+       "q": "Ngày mai dự báo \"nắng\". Xác suất mai mưa cao hơn hay thấp hơn 1 trên 5 (20%)?",
+       "o": [
+        "Cao hơn 20%",
+        "Khoảng 20%",
+        "Thấp hơn 20% rất nhiều"
+       ],
+       "a": 2,
+       "fb": [
+        "Dự báo nắng mà xác suất mưa lại tăng sao? Hãy kiểm tra ở màn hình tiếp theo.",
+        "Xác suất hẳn sẽ thay đổi theo dự báo. Hãy kiểm tra ở màn hình tiếp theo.",
+        "Nghĩ như vậy là tự nhiên. Hãy kiểm tra ở màn hình tiếp theo xem có đúng không."
+       ],
+       "after": ""
+      },
+      {
+       "t": "sim",
+       "id": "grid",
+       "task": "Mỗi ô là 1 ngày. Màu là thời tiết thực tế. Bấm \"Chỉ ngày dự báo nắng\" và đếm số ngày mưa trong đó."
+      },
+      {
+       "t": "key",
+       "x": "\"Xác suất A xảy ra khi B xảy ra\" gọi là **xác suất có điều kiện**, viết là P(A｜B). Điểm mấu chốt là chỉ coi những ngày B xảy ra là toàn bộ để đếm, chứ không phải tất cả các ngày.",
+       "f": "P(mưa｜dự báo nắng) ＝ 5 ÷ 158 ≈ 3%"
+      },
+      {
+       "t": "num",
+       "q": "Có 90 ngày dự báo mưa, trong đó 60 ngày thực sự mưa. P(mưa｜dự báo mưa) là bao nhiêu phần trăm (số nguyên)?",
+       "a": 67,
+       "tol": 0.5,
+       "u": "%",
+       "h": "Là 60 ÷ 90.",
+       "e": "60 ÷ 90 ≈ 0,667, khoảng 67%. Cao hơn nhiều so với 20% chung."
+      },
+      {
+       "t": "key",
+       "x": "Khi xác suất của A không đổi dù B có xảy ra hay không, ta nói A và B **độc lập**. Dự báo và mưa không độc lập. Vì vậy dự báo là manh mối để chọn địa điểm."
+      },
+      {
+       "t": "choice",
+       "q": "Tỉ lệ bánh crepe bán hết: trường đại học 13%, khu văn phòng 13%, công viên 14%. Có thể nói gì về \"bán hết\" và \"địa điểm\"?",
+       "o": [
+        "Có liên quan mạnh",
+        "Hầu như không liên quan (gần độc lập)",
+        "Chỉ công viên là đặc biệt"
+       ],
+       "a": 1,
+       "fb": [
+        "Tỉ lệ gần như giống nhau ở mọi địa điểm.",
+        "Đúng vậy. Xác suất bán hết hầu như không đổi theo địa điểm, nên có thể nói gần độc lập.",
+        "Chênh lệch 1% hoàn toàn có thể xảy ra do ngẫu nhiên."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Xác suất có điều kiện: chỉ coi những ngày thỏa điều kiện là toàn bộ để đếm.",
+        "Nếu P(A｜B) bằng P(A) thì A và B độc lập.",
+        "Thông tin không độc lập là manh mối cho việc quyết định."
+       ],
+       "memo": "Cuối tuần dự báo nắng thì đến công viên, ngày dự báo mưa thì đến khu văn phòng hoặc trường đại học."
+      }
+     ]
+    },
+    {
+     "title": "Phân phối chuẩn",
+     "sub": "Phân phối hình chuông, chuẩn hóa",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Khu văn phòng ngày thường: trung bình 15,2 nghìn yên, độ lệch chuẩn 10,5 nghìn yên. Nhưng ngày lỗ có khoảng bao nhiêu?"
+      },
+      {
+       "t": "sim",
+       "id": "bell",
+       "task": "Đặt một đường cong hình chuông lên biểu đồ tần suất. Di chuyển hai thanh trượt để đường cong khớp với biểu đồ."
+      },
+      {
+       "t": "key",
+       "x": "Phân phối hình chuông đối xứng, với nhiều giá trị tập trung quanh trung bình, gọi là **phân phối chuẩn**. Hình dạng của nó chỉ do hai số quyết định: trung bình và độ lệch chuẩn."
+      },
+      {
+       "t": "sim",
+       "id": "within",
+       "task": "Trong phân phối chuẩn, khoảng 68% nằm trong trung bình ± 1 độ lệch chuẩn, khoảng 95% nằm trong trung bình ± 2 độ lệch chuẩn. Hãy so sánh với dữ liệu thực tế."
+      },
+      {
+       "t": "key",
+       "x": "Con số cho biết một giá trị cách trung bình bao nhiêu độ lệch chuẩn gọi là **z**. Tìm z gọi là **chuẩn hóa**. Biết z thì có thể tìm xác suất bằng phân phối chuẩn.",
+       "f": "z ＝ (x − trung bình) ÷ độ lệch chuẩn"
+      },
+      {
+       "t": "sim",
+       "id": "zfind",
+       "task": "Di chuyển x bằng thanh trượt và tìm x sao cho \"xác suất nhỏ hơn x\" khoảng 5%. Đó là lợi nhuận của \"ngày tệ khoảng 20 ngày có 1 lần\"."
+      },
+      {
+       "t": "num",
+       "q": "Tìm z khi lợi nhuận một ngày là 30 nghìn yên (lấy 2 chữ số thập phân). Trung bình là 15,2, độ lệch chuẩn là 10,5.",
+       "a": 1.41,
+       "tol": 0.005,
+       "u": "",
+       "h": "Là (30 − 15,2) ÷ 10,5.",
+       "e": "z ≈ 1,41. Ngày đó cao hơn trung bình 1,41 độ lệch chuẩn. Khoảng 8% số ngày tốt hơn mức này."
+      },
+      {
+       "t": "choice",
+       "q": "\"Xác suất lỗ\" tính bằng phân phối chuẩn là khoảng 7%, còn dữ liệu thực tế là khoảng 5%. Nên nghĩ thế nào?",
+       "o": [
+        "Tính sai rồi",
+        "Phân phối chuẩn là phép xấp xỉ tiện lợi; hãy kiểm tra cả bằng dữ liệu thực",
+        "Dữ liệu thực tế bị sai"
+       ],
+       "a": 1,
+       "fb": [
+        "Phép tính đúng. Chỉ là mô hình và thực tế lệch nhau một chút.",
+        "Đúng vậy. Phân phối chuẩn rất tiện lợi, nhưng đó là phép xấp xỉ (mô hình).",
+        "Dữ liệu không sai. Là mô hình lệch một chút."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Hình dạng phân phối chuẩn chỉ do trung bình và độ lệch chuẩn quyết định.",
+        "Khoảng 68% trong ±1 độ lệch chuẩn, khoảng 95% trong ±2.",
+        "z ＝ (x − trung bình) ÷ độ lệch chuẩn giúp tìm xác suất."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ước lượng",
+   "lead": "Ước lượng trung bình thực từ ít dữ liệu.",
+   "lessons": []
+  },
+  {
+   "title": "Kiểm định",
+   "lead": "Xác định sự khác biệt là ngẫu nhiên hay thật.",
+   "lessons": []
+  },
+  {
+   "title": "Tương quan và hồi quy",
+   "lead": "Tìm hiểu quan hệ giữa hai đại lượng và dùng để dự đoán.",
+   "lessons": []
+  }
+ ]
+}

@@ -1,0 +1,771 @@
+{
+ "ui": {
+  "title": "Belajar Statistika dengan Kitchen Car",
+  "lead": "Kamu mewarisi sebuah kitchen car beserta catatan satu tahun penuh dari seniormu. Untuk menemukan \"cara supaya untung\" dari tumpukan angka itu, kamu akan mempelajari cara berpikir statistika satu per satu. Setiap pelajaran sekitar 10 menit.",
+  "chapter": "Bab {n}",
+  "lesson": "Pelajaran {n}",
+  "min": "sekitar {n} menit",
+  "soon": "Segera hadir",
+  "start": "Mulai",
+  "again": "Ulangi",
+  "resume": "Lanjutkan",
+  "continue": "Lanjut",
+  "check": "Periksa",
+  "hint": "Petunjuk",
+  "showAns": "Lihat jawaban",
+  "correct": "Benar!",
+  "tryAgain": "Coba pikirkan lagi",
+  "opinion": "Pilih pendapatmu dulu untuk lanjut",
+  "taskDone": "Berhasil!",
+  "finish": "Pelajaran selesai!",
+  "finishLead": "Kerja bagus. Ayo lanjut ke pelajaran berikutnya.",
+  "next": "Pelajaran berikutnya",
+  "map": "Kembali ke daftar kursus",
+  "back": "← Kursus",
+  "senpai": "Senior",
+  "you": "Kamu (pemilik baru)",
+  "key": "Inti",
+  "memo": "Catatan pemilik",
+  "game": "Coba di game",
+  "qual": "Variabel kualitatif",
+  "quant": "Variabel kuantitatif",
+  "tapChip": "Ketuk nama kolom di bawah, lalu ketuk kotak tujuannya",
+  "perItem": "1 baris = 1 hari × 1 menu",
+  "perDay": "1 baris = 1 hari (3 menu dijumlahkan)",
+  "rows": "{n} baris",
+  "profit": "Laba (ribu yen)",
+  "mean": "Rata-rata",
+  "median": "Median",
+  "sd": "Simpangan baku",
+  "days": "Jumlah hari",
+  "office": "Kawasan perkantoran",
+  "campus": "Kampus",
+  "park": "Taman",
+  "all": "Semua",
+  "weekday": "Hari kerja",
+  "weekend": "Akhir pekan",
+  "sun": "Cerah",
+  "cloud": "Berawan",
+  "rain": "Hujan",
+  "location": "Lokasi",
+  "dayType": "Hari kerja / akhir pekan",
+  "weather": "Cuaca",
+  "none": "Tidak dibagi",
+  "drop": "Jatuhkan 1 titik",
+  "dropAll": "Jatuhkan semua",
+  "binw": "Lebar kelas",
+  "split": "Bagi menurut {x}",
+  "balanced": "Seimbang!",
+  "tiltL": "Miring ke kiri",
+  "tiltR": "Miring ke kanan",
+  "fulcrum": "Titik tumpu",
+  "sumDev": "Jumlah deviasi",
+  "meanSq": "Rata-rata luas persegi (varians)",
+  "side": "Sisi persegi itu (simpangan baku)",
+  "target": "Target",
+  "value": "Nilai",
+  "dev": "Deviasi",
+  "dev2": "Deviasi kuadrat",
+  "total": "Jumlah",
+  "groupBy": "Bagi data",
+  "best": "Kelompok dengan rata-rata tertinggi",
+  "nDays": "{n} hari",
+  "step1": "Lihat 1 hari",
+  "stepAll": "Lihat semua",
+  "rainRate": "Persentase hari hujan",
+  "forecastPop": "Peluang hujan prakiraan (%)",
+  "ifExact": "Jika prakiraan selalu tepat, batang akan berada di garis ini",
+  "allDays": "Semua hari",
+  "onlySun": "Hanya hari prakiraan cerah",
+  "onlyRain": "Hanya hari prakiraan hujan",
+  "rainDays": "Hari hujan",
+  "otherDays": "Hari tidak hujan",
+  "fitMu": "Rata-rata",
+  "fitSd": "Simpangan baku",
+  "fit": "Pas sekali!",
+  "within1": "Rata-rata ± 1 simpangan baku",
+  "within2": "Rata-rata ± 2 simpangan baku",
+  "theory": "Distribusi normal",
+  "actual": "Data sebenarnya",
+  "below": "Peluang lebih kecil dari x",
+  "footer": "Data: data masa lalu (365 hari) dari Simulasi Bisnis Kitchen Car. Referensi: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), siklus penyelidikan statistik PPDAC."
+ },
+ "chapters": [
+  {
+   "title": "Melihat data",
+   "lead": "Membaca \"keadaan biasa\" dan \"variasi\" toko dari tabel dan grafik.",
+   "lessons": [
+    {
+     "title": "Seperti apa bentuk datanya?",
+     "sub": "Baris, kolom, variabel",
+     "min": 8,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Toko ini kuserahkan padamu! Ini catatan satu tahun. Jumlahnya 1.095 baris."
+      },
+      {
+       "t": "sim",
+       "id": "table",
+       "task": "Lihat tabelnya dulu. Berapa gelas limun terjual pada hari ke-2? Cari di tabel di bawah lalu masukkan jawabannya.",
+       "ans": 4
+      },
+      {
+       "t": "choice",
+       "q": "Setahun ada 365 hari, tetapi tabel punya 1.095 baris. Kenapa?",
+       "o": [
+        "Hari yang sama tercatat 3 kali karena salah",
+        "Setiap hari menjual 3 menu, dan setiap menu ditulis 1 baris",
+        "Hari hujan ditulis 2 baris"
+       ],
+       "a": 1,
+       "fb": [
+        "Memang setiap hari muncul 3 kali, tetapi itu bukan kesalahan. Lihat kolom item untuk mengetahui perbedaannya.",
+        "Benar. 1 baris ＝ catatan \"1 hari × 1 menu\".",
+        "Hari hujan maupun cerah, jumlah baris per hari sama."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Satu deret mendatar pada tabel disebut **baris**, satu deret tegak disebut **kolom**. Satu baris adalah \"satu catatan\", satu kolom adalah \"hal yang dicatat\" (**variabel**). Sebelum menganalisis, pastikan dulu \"satu baris itu catatan tentang apa\"."
+      },
+      {
+       "t": "sim",
+       "id": "grain",
+       "task": "Untuk meneliti \"laba per hari\", gabungkan setiap hari menjadi 1 baris. Tekan tombol dan lihat bagaimana jumlah baris berubah."
+      },
+      {
+       "t": "key",
+       "x": "Variabel ada dua jenis. **Variabel kualitatif** berupa jenis atau kategori (lokasi, cuaca, menu, dll.). **Variabel kuantitatif** berupa angka yang besarnya bermakna (suhu, harga, jumlah terjual, dll.). Variabel kualitatif tidak bisa dijumlahkan atau dirata-ratakan."
+      },
+      {
+       "t": "sim",
+       "id": "sort",
+       "task": "Masukkan kolom ke kotak \"variabel kualitatif\" dan \"variabel kuantitatif\"."
+      },
+      {
+       "t": "choice",
+       "q": "Sehari sebelumnya kamu memutuskan \"besok menyiapkan berapa porsi kari\". Kolom mana yang bisa dipakai untuk memutuskan?",
+       "o": [
+        "sold (jumlah terjual)",
+        "weather (cuaca sebenarnya)",
+        "forecast_pop (peluang hujan prakiraan)"
+       ],
+       "a": 2,
+       "fb": [
+        "Jumlah terjual baru diketahui setelah hari itu selesai.",
+        "Cuaca sebenarnya baru diketahui pada hari itu.",
+        "Benar. Prakiraan sudah diketahui sehari sebelumnya. Yang bisa dipakai untuk memutuskan hanya variabel yang sudah diketahui saat itu."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Pastikan dulu satu baris itu catatan tentang apa.",
+        "Kualitatif = kategori; kuantitatif = besar angkanya bermakna.",
+        "Keputusan hanya bisa memakai variabel yang sudah diketahui saat itu."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Melihat distribusi dengan grafik",
+     "sub": "Diagram titik, histogram",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Ini laba 104 hari kerja di kawasan perkantoran. Tapi kalau angkanya hanya dijajarkan, sulit dipahami, kan?"
+      },
+      {
+       "t": "sim",
+       "id": "numbers",
+       "task": "Ini 104 angka. Sekilas, menurutmu \"hari biasa\" untung berapa? Gulir dulu, lalu lanjutkan."
+      },
+      {
+       "t": "sim",
+       "id": "dots",
+       "task": "Jadikan setiap hari satu titik dan jatuhkan ke garis bilangan. Tekan \"Jatuhkan semua\" untuk menjajarkan 104 hari."
+      },
+      {
+       "t": "choice",
+       "q": "Di mana titik-titik paling banyak berkumpul?",
+       "o": [
+        "−10 sampai 0 ribu yen",
+        "10 sampai 20 ribu yen",
+        "40 sampai 50 ribu yen"
+       ],
+       "a": 1,
+       "fb": [
+        "Ada beberapa hari di sini, tetapi sedikit.",
+        "Benar. Banyak hari berkumpul di 10 sampai 20 ribu yen.",
+        "Hari yang lebih dari 40 ribu yen hanya beberapa."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Seberapa banyak data berada di tiap nilai, cara menyebarnya, disebut **distribusi**. Grafik yang membagi nilai menjadi beberapa interval (**kelas**) dan menggambarkan banyaknya data di tiap kelas (**frekuensi**) dengan batang disebut **histogram**."
+      },
+      {
+       "t": "sim",
+       "id": "hist",
+       "task": "Ubah lebar kelasnya. Jika terlalu kecil atau terlalu besar, bentuknya sulit terlihat."
+      },
+      {
+       "t": "choice",
+       "q": "Menurutmu, bagaimana distribusi laba taman di \"akhir pekan\" dibandingkan kawasan perkantoran di hari kerja?",
+       "o": [
+        "Lebih ke kanan (lebih tinggi) dan lebih lebar",
+        "Lebih ke kiri (lebih rendah) dan lebih sempit",
+        "Hampir sama"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Periksa di layar berikutnya."
+      },
+      {
+       "t": "sim",
+       "id": "compare",
+       "task": "Bandingkan kedua distribusi."
+      },
+      {
+       "t": "num",
+       "q": "Pada histogram di bawah (kawasan perkantoran, hari kerja), kira-kira berapa hari yang rugi (kurang dari 0 ribu yen)?",
+       "fig": "histLoss",
+       "a": 5,
+       "tol": 1,
+       "u": "hari",
+       "h": "Jumlahkan tinggi batang di sebelah kiri 0.",
+       "e": "5 hari. Hanya sekitar 5% dari 104 hari."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Deretan angka akan terlihat bentuknya bila dibuat grafik.",
+        "Lihat \"pusat\", \"sebaran\", dan \"bentuk\" distribusi.",
+        "Tampilan histogram berubah tergantung lebar kelas."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Di mana tengahnya?",
+     "sub": "Rata-rata, median",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Aku berjualan di kawasan perkantoran selama 5 hari kerja. Labanya 18, 8, 18, 13, 38 ribu yen."
+      },
+      {
+       "t": "choice",
+       "q": "Jika laba \"hari biasa\" di tempat ini dinyatakan dengan satu angka, menurutmu berapa?",
+       "o": [
+        "13 ribu yen",
+        "18 ribu yen",
+        "19 ribu yen",
+        "25 ribu yen"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "after": "Sebenarnya cara menentukan \"tengah\" tidak hanya satu. Mari lihat dua cara berpikir."
+      },
+      {
+       "t": "sim",
+       "id": "balance",
+       "task": "Anggap garis bilangan sebagai papan dan titik sebagai beban. Geser titik tumpu segitiga dan temukan tempat papan seimbang."
+      },
+      {
+       "t": "key",
+       "x": "Titik seimbang itulah **rata-rata**. Jumlahkan semua nilai lalu bagi dengan banyaknya data.",
+       "f": "Rata-rata ＝ (18 ＋ 8 ＋ 18 ＋ 13 ＋ 38) ÷ 5 ＝ 19"
+      },
+      {
+       "t": "sim",
+       "id": "median",
+       "task": "Saat diurutkan dari yang terkecil, ketuk titik yang tepat berada di tengah."
+      },
+      {
+       "t": "key",
+       "x": "Nilai tengah setelah diurutkan disebut **median**. Jika banyaknya data genap, ambil rata-rata dua nilai di tengah."
+      },
+      {
+       "t": "sim",
+       "id": "outlier",
+       "task": "Ubah hari 38 ribu yen menjadi hari untung besar karena acara. Seret titik paling kanan agar rata-rata menjadi 25 atau lebih. Bagaimana dengan mediannya?"
+      },
+      {
+       "t": "choice",
+       "q": "Jika ada satu nilai yang sangat besar (pencilan), mana yang lebih cocok untuk menggambarkan \"hari biasa\"?",
+       "o": [
+        "Rata-rata",
+        "Median"
+       ],
+       "a": 1,
+       "fb": [
+        "Rata-rata tertarik oleh pencilan sehingga lebih besar dari hari biasa.",
+        "Benar. Median hanya ditentukan oleh urutan, jadi tidak banyak terpengaruh pencilan. Namun untuk memperkirakan total penjualan setahun, gunakan rata-rata (rata-rata × jumlah hari ＝ total)."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Laba 7 hari kerja di kampus adalah −6, 6, 12, 3, 22, 8, 24 ribu yen. Berapa rata-ratanya (1 angka desimal)?",
+       "a": 9.9,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Jumlah ketujuh nilai adalah 69.",
+       "e": "69 ÷ 7 ≈ 9,9 ribu yen."
+      },
+      {
+       "t": "num",
+       "q": "Berapa median ketujuh hari itu?",
+       "a": 8,
+       "tol": 0,
+       "u": "ribu yen",
+       "h": "Diurutkan dari terkecil: −6, 3, 6, …",
+       "e": "Dalam urutan −6, 3, 6, 8, 12, 22, 24, nilai ke-4 adalah 8 ribu yen."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Rata-rata adalah \"titik seimbang\": jumlahkan semua lalu bagi banyaknya.",
+        "Median adalah nilai tengah setelah diurutkan, tahan terhadap pencilan.",
+        "Melihat keduanya membantu menyadari data yang miring."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Seberapa besar variasinya?",
+     "sub": "Deviasi, varians, simpangan baku",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Aku punya catatan dua toko. Keduanya punya laba rata-rata 15 ribu yen."
+      },
+      {
+       "t": "sim",
+       "id": "twoShops",
+       "task": "Ini laba toko A dan toko B selama 5 hari."
+      },
+      {
+       "t": "choice",
+       "q": "Jika kamu mengambil alih sebagai pemilik, toko mana yang kamu pilih?",
+       "o": [
+        "Toko A (setiap hari hampir sama)",
+        "Toko B (ada hari untung besar dan rugi besar)"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        ""
+       ],
+       "after": "Meski rata-ratanya sama, sifat kedua toko sangat berbeda. Mari cari cara menyatakan \"besar sebaran\" ini dengan angka."
+      },
+      {
+       "t": "sim",
+       "id": "devs",
+       "task": "Selisih setiap nilai dengan rata-rata disebut **deviasi**. Panah adalah deviasi. Seret titik-titik dan lihat apa yang terjadi pada jumlah deviasi."
+      },
+      {
+       "t": "choice",
+       "q": "Bagaimanapun titiknya digeser, jumlah deviasi selalu sama. Berapa nilainya?",
+       "o": [
+        "0",
+        "Sama dengan rata-rata",
+        "Sama dengan banyaknya data"
+       ],
+       "a": 0,
+       "fb": [
+        "Benar. Nilai plus dan minus saling meniadakan sehingga selalu 0. Karena itu, variasi tidak bisa diukur hanya dengan menjumlahkan deviasi.",
+        "Nilai di atas dan di bawah rata-rata saling meniadakan. Geser lagi titiknya dan periksa.",
+        "Tidak ada hubungannya dengan banyaknya data. Geser lagi titiknya dan periksa."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "squares",
+       "task": "Maka, bayangkan persegi yang sisinya adalah deviasi (nilai minus pun menjadi plus bila dibuat persegi). Geser titik-titik agar sisi persegi (simpangan baku) menjadi 5 atau kurang."
+      },
+      {
+       "t": "key",
+       "x": "Rata-rata luas persegi adalah **varians**, dan sisi persegi itu adalah **simpangan baku**. Simpangan baku memakai satuan yang sama dengan data (ribu yen) dan menunjukkan \"kira-kira seberapa jauh dari rata-rata\".",
+       "f": "Varians ＝ (jumlah deviasi kuadrat) ÷ (n − 1)　　Simpangan baku ＝ √varians",
+       "sub": "Saat menghitung dari sampel, aturannya dibagi n − 1, bukan n."
+      },
+      {
+       "t": "sim",
+       "id": "devtable",
+       "task": "Dengan 18, 8, 18, 13, 38 (rata-rata 19), isi tabel dan hitung simpangan bakunya."
+      },
+      {
+       "t": "choice",
+       "q": "Kawasan perkantoran di hari kerja dan kampus di akhir pekan. Menurutmu, mana yang simpangan baku laba hariannya lebih besar?",
+       "o": [
+        "Kawasan perkantoran di hari kerja",
+        "Kampus di akhir pekan"
+       ],
+       "a": 0,
+       "fb": [
+        "Benar. Kawasan perkantoran di hari kerja punya simpangan baku 10,5 ribu yen, kampus di akhir pekan 6,6. Akhir pekan di kampus \"selalu rugi kira-kira sama\".",
+        "Akhir pekan di kampus selalu rugi kira-kira sama, simpangan bakunya 6,6 ribu yen. Kawasan perkantoran di hari kerja (10,5) lebih bervariasi."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Laba 5 akhir pekan di kampus adalah −19, −14, −17, −12, −11 ribu yen (rata-rata −14,6). Berapa simpangan bakunya (1 angka desimal)?",
+       "a": 3.4,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Deviasinya −4,4; 0,6; −2,4; 2,6; 3,6. Jumlah kuadratnya 45,2.",
+       "e": "Varians 45,2 ÷ 4 ＝ 11,3; simpangan baku √11,3 ≈ 3,4 ribu yen."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Meski rata-ratanya sama, sebarannya bisa berbeda.",
+        "Jumlah deviasi selalu 0, jadi kita kuadratkan.",
+        "Simpangan baku adalah \"kira-kira seberapa jauh dari rata-rata\"."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Membandingkan per kelompok",
+     "sub": "Tabulasi silang, diagram kotak, interaksi",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Aku sudah menghitung laba rata-rata per lokasi: kawasan perkantoran 7,8, kampus 4,3, taman 2,6 (ribu yen). Taman paling rendah."
+      },
+      {
+       "t": "choice",
+       "q": "Apakah sebaiknya berhenti berjualan di taman?",
+       "o": [
+        "Ya, karena rata-ratanya paling rendah",
+        "Belum bisa memutuskan. Aku ingin melihat dari sisi lain"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        ""
+       ],
+       "after": "Mari lihat data taman sedikit lebih rinci."
+      },
+      {
+       "t": "sim",
+       "id": "splitPark",
+       "task": "Ini laba 112 hari di taman. Tekan \"Bagi menurut hari kerja / akhir pekan\"."
+      },
+      {
+       "t": "key",
+       "x": "Membagi data menjadi kelompok menurut variabel kualitatif lalu menghitung rata-rata dll. untuk tiap kelompok disebut **tabulasi silang**. Setelah dibagi, ciri yang tersembunyi dalam rata-rata keseluruhan akan terlihat."
+      },
+      {
+       "t": "sim",
+       "id": "explore",
+       "task": "Pilih cara membagi dan cari kelompok dengan laba rata-rata tertinggi. Jika ketemu, ketuk baris kelompok itu."
+      },
+      {
+       "t": "key",
+       "x": "Pada akhir pekan, laba di kawasan perkantoran dan kampus turun, hanya taman yang naik. Jika pengaruh suatu variabel (jenis hari) berubah menurut variabel lain (lokasi), ini disebut **interaksi**."
+      },
+      {
+       "t": "sim",
+       "id": "box",
+       "task": "Bandingkan 6 kelompok lokasi dan jenis hari dengan **diagram kotak**. Ketuk kotak untuk melihat angkanya. Garis di dalam kotak adalah median; ujung kotak adalah posisi \"25% dari bawah\" dan \"75% dari bawah\"."
+      },
+      {
+       "t": "choice",
+       "q": "Kelompok mana yang rata-ratanya tertinggi tetapi variasinya (risikonya) juga terbesar?",
+       "o": [
+        "Kawasan perkantoran, hari kerja",
+        "Kampus, akhir pekan",
+        "Taman, akhir pekan"
+       ],
+       "a": 2,
+       "fb": [
+        "Kawasan perkantoran di hari kerja punya kotak yang cukup sempit dan stabil.",
+        "Kampus di akhir pekan hampir selalu rugi, tetapi variasinya kecil.",
+        "Benar. Taman di akhir pekan punya kotak dan kumis yang panjang, dan hari hujan bisa membuat rugi."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Laba rata-rata taman adalah −5,2 di hari kerja dan 22,9 di akhir pekan (ribu yen). Berapa \"akhir pekan − hari kerja\"?",
+       "a": 28.1,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Hitung 22,9 − (−5,2).",
+       "e": "＋28,1 ribu yen. Arahnya berlawanan dengan kawasan perkantoran (−28,2). Inilah interaksi."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Rata-rata yang terlalu digabung bisa menyembunyikan ciri penting.",
+        "Saat membagi kelompok, lihat jumlah hari bersama rata-ratanya.",
+        "Pengaruh yang berubah menurut variabel lain disebut interaksi."
+       ],
+       "memo": "Hari kerja di kawasan perkantoran atau kampus, akhir pekan di taman. Coba buktikan di game!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Peluang dan distribusi",
+   "lead": "Menyatakan dengan angka seberapa mungkin setiap hasil terjadi.",
+   "lessons": [
+    {
+     "title": "Memeriksa peluang dengan data",
+     "sub": "Frekuensi relatif, hukum bilangan besar",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Hari hujan di taman berarti rugi besar. Jadi setiap pagi aku melihat peluang hujan di prakiraan cuaca sebelum memilih lokasi."
+      },
+      {
+       "t": "choice",
+       "q": "Jika kamu mengumpulkan 10 hari dengan \"peluang hujan 70%\", menurutmu berapa hari yang hujan?",
+       "o": [
+        "Tepat 7 hari",
+        "Sekitar 7 hari (kadang 6 atau 8)",
+        "Prakiraan tidak pernah tepat, jadi tidak tahu"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Mari periksa dengan data masa lalu."
+      },
+      {
+       "t": "sim",
+       "id": "freq",
+       "task": "Kita lihat 25 hari dengan peluang hujan 70% satu per satu. Perhatikan bagaimana persentase hari hujan berubah."
+      },
+      {
+       "t": "key",
+       "x": "Banyaknya suatu kejadian terjadi dibagi jumlah seluruh percobaan disebut **frekuensi relatif**. Saat percobaannya sedikit, nilainya naik turun, tetapi makin banyak percobaan, makin mendekati nilai tertentu (**hukum bilangan besar**). Nilai itu adalah **peluang**.",
+       "f": "Peluang ≈ (banyaknya terjadi) ÷ (jumlah seluruh percobaan)"
+      },
+      {
+       "t": "sim",
+       "id": "calib",
+       "task": "Untuk setiap peluang hujan prakiraan, kami memeriksa persentase hari yang benar-benar hujan. Ketuk batang untuk melihat jumlah harinya."
+      },
+      {
+       "t": "num",
+       "q": "Ada 14 hari dengan peluang hujan 80%, dan 12 di antaranya hujan. Berapa persen yang hujan (bilangan bulat)?",
+       "a": 86,
+       "tol": 0.5,
+       "u": "%",
+       "h": "Hitung 12 ÷ 14 lalu kalikan 100.",
+       "e": "12 ÷ 14 ≈ 0,857, sekitar 86%."
+      },
+      {
+       "t": "choice",
+       "q": "\"86%\" pada hari prakiraan 80% dan \"8%\" pada hari prakiraan 10% (105 hari). Mana yang lebih bisa dipercaya?",
+       "o": [
+        "86% dari hari-hari 80%",
+        "8% dari hari-hari 10%",
+        "Kira-kira sama"
+       ],
+       "a": 1,
+       "fb": [
+        "Hari 80% hanya 14 hari, selisih satu hari saja mengubah persentase 7%.",
+        "Benar. Dengan 105 hari, variasi acaknya lebih kecil. Saat melihat persentase, selalu periksa dari berapa hari persentase itu dihitung.",
+        "Jumlah harinya berbeda, jadi tingkat kepercayaannya juga berbeda."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Peluang adalah \"persentase dalam jangka panjang\".",
+        "Jika percobaannya sedikit, persentasenya sangat naik turun.",
+        "Lihat jumlah aslinya (berapa hari) bersama persentasenya."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Peluang \"ketika ...\"",
+     "sub": "Peluang bersyarat, saling bebas",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Dari 365 hari, 73 hari hujan. Kira-kira 1 dari 5 hari."
+      },
+      {
+       "t": "choice",
+       "q": "Prakiraan besok \"cerah\". Apakah peluang besok hujan lebih tinggi atau lebih rendah dari 1 dari 5 (20%)?",
+       "o": [
+        "Lebih tinggi dari 20%",
+        "Sekitar 20%",
+        "Jauh lebih rendah dari 20%"
+       ],
+       "a": 2,
+       "fb": [
+        "Dengan prakiraan cerah, apakah peluang hujan naik? Periksa di layar berikutnya.",
+        "Peluangnya seharusnya berubah menurut prakiraan. Periksa di layar berikutnya.",
+        "Wajar berpikir begitu. Periksa di layar berikutnya apakah memang benar."
+       ],
+       "after": ""
+      },
+      {
+       "t": "sim",
+       "id": "grid",
+       "task": "Satu kotak adalah 1 hari. Warnanya adalah cuaca sebenarnya. Tekan \"Hanya hari prakiraan cerah\" dan hitung hari hujan di antaranya."
+      },
+      {
+       "t": "key",
+       "x": "\"Peluang A terjadi ketika B terjadi\" disebut **peluang bersyarat**, ditulis P(A｜B). Kuncinya adalah hanya menghitung hari ketika B terjadi sebagai keseluruhan, bukan semua hari.",
+       "f": "P(hujan｜prakiraan cerah) ＝ 5 ÷ 158 ≈ 3%"
+      },
+      {
+       "t": "num",
+       "q": "Ada 90 hari dengan prakiraan hujan, dan 60 di antaranya benar-benar hujan. Berapa persen P(hujan｜prakiraan hujan) (bilangan bulat)?",
+       "a": 67,
+       "tol": 0.5,
+       "u": "%",
+       "h": "Yaitu 60 ÷ 90.",
+       "e": "60 ÷ 90 ≈ 0,667, sekitar 67%. Jauh lebih tinggi dari 20% secara keseluruhan."
+      },
+      {
+       "t": "key",
+       "x": "Jika peluang A tidak berubah baik B terjadi atau tidak, A dan B disebut **saling bebas**. Prakiraan dan hujan tidak saling bebas. Karena itu prakiraan menjadi petunjuk untuk memilih lokasi."
+      },
+      {
+       "t": "choice",
+       "q": "Crepe habis terjual pada 13% hari di kampus, 13% di kawasan perkantoran, dan 14% di taman. Apa yang bisa dikatakan tentang \"habis terjual\" dan \"lokasi\"?",
+       "o": [
+        "Sangat berhubungan",
+        "Hampir tidak berhubungan (mendekati saling bebas)",
+        "Hanya taman yang istimewa"
+       ],
+       "a": 1,
+       "fb": [
+        "Persentasenya hampir sama di setiap lokasi.",
+        "Benar. Peluang habis terjual hampir tidak berubah menurut lokasi, jadi bisa dikatakan mendekati saling bebas.",
+        "Selisih 1% sangat mungkin terjadi secara kebetulan."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Pada peluang bersyarat, hanya hari yang memenuhi syarat yang dihitung sebagai keseluruhan.",
+        "Jika P(A｜B) sama dengan P(A), A dan B saling bebas.",
+        "Informasi yang tidak saling bebas menjadi petunjuk untuk mengambil keputusan."
+       ],
+       "memo": "Akhir pekan dengan prakiraan cerah ke taman; hari dengan prakiraan hujan ke kawasan perkantoran atau kampus."
+      }
+     ]
+    },
+    {
+     "title": "Distribusi normal",
+     "sub": "Distribusi berbentuk lonceng, standardisasi",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Kawasan perkantoran di hari kerja: rata-rata 15,2 ribu yen, simpangan baku 10,5 ribu yen. Tapi seberapa sering terjadi rugi?"
+      },
+      {
+       "t": "sim",
+       "id": "bell",
+       "task": "Letakkan kurva berbentuk lonceng di atas histogram. Geser dua slider agar kurva pas dengan histogram."
+      },
+      {
+       "t": "key",
+       "x": "Distribusi simetris berbentuk lonceng, dengan banyak nilai berkumpul di sekitar rata-rata, disebut **distribusi normal**. Bentuknya hanya ditentukan oleh dua angka: rata-rata dan simpangan baku."
+      },
+      {
+       "t": "sim",
+       "id": "within",
+       "task": "Pada distribusi normal, sekitar 68% berada dalam rata-rata ± 1 simpangan baku, dan sekitar 95% dalam rata-rata ± 2 simpangan baku. Bandingkan dengan data sebenarnya."
+      },
+      {
+       "t": "key",
+       "x": "Angka yang menunjukkan berapa simpangan baku suatu nilai jauhnya dari rata-rata disebut **z**. Mencari z disebut **standardisasi**. Jika z diketahui, peluang bisa dicari dengan distribusi normal.",
+       "f": "z ＝ (x − rata-rata) ÷ simpangan baku"
+      },
+      {
+       "t": "sim",
+       "id": "zfind",
+       "task": "Geser x dengan slider dan cari x yang membuat \"peluang lebih kecil dari x\" sekitar 5%. Itulah laba pada \"hari buruk yang terjadi sekitar 1 dari 20 hari\"."
+      },
+      {
+       "t": "num",
+       "q": "Cari z untuk laba harian 30 ribu yen (2 angka desimal). Rata-ratanya 15,2 dan simpangan bakunya 10,5.",
+       "a": 1.41,
+       "tol": 0.005,
+       "u": "",
+       "h": "Yaitu (30 − 15,2) ÷ 10,5.",
+       "e": "z ≈ 1,41. Hari itu 1,41 simpangan baku di atas rata-rata. Sekitar 8% hari lebih baik dari ini."
+      },
+      {
+       "t": "choice",
+       "q": "\"Peluang rugi\" dari distribusi normal sekitar 7%, sedangkan data sebenarnya sekitar 5%. Bagaimana sebaiknya kita memandangnya?",
+       "o": [
+        "Perhitungannya salah",
+        "Distribusi normal adalah pendekatan yang praktis; periksa juga dengan data nyata",
+        "Data sebenarnya salah"
+       ],
+       "a": 1,
+       "fb": [
+        "Perhitungannya benar. Model dan kenyataan hanya sedikit berbeda.",
+        "Benar. Distribusi normal sangat berguna, tetapi itu adalah pendekatan (model).",
+        "Datanya tidak salah. Modelnya yang sedikit meleset."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Bentuk distribusi normal hanya ditentukan oleh rata-rata dan simpangan baku.",
+        "Sekitar 68% dalam ±1 simpangan baku, sekitar 95% dalam ±2.",
+        "z ＝ (x − rata-rata) ÷ simpangan baku membantu mencari peluang."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Estimasi",
+   "lead": "Memperkirakan rata-rata sebenarnya dari sedikit data.",
+   "lessons": []
+  },
+  {
+   "title": "Uji hipotesis",
+   "lead": "Menentukan apakah suatu perbedaan kebetulan atau nyata.",
+   "lessons": []
+  },
+  {
+   "title": "Korelasi dan regresi",
+   "lead": "Meneliti hubungan dua besaran dan memakainya untuk memprediksi.",
+   "lessons": []
+  }
+ ]
+}

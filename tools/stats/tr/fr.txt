@@ -1,0 +1,319 @@
+Les statistiques avec le food truck
+Vous avez repris un food truck et une année entière de ses registres. Pour trouver « comment gagner de l'argent » dans cette montagne de chiffres, vous allez apprendre les idées de la statistique une par une. Chaque leçon dure environ 10 minutes.
+Chapitre {n}
+Leçon {n}
+environ {n} min
+Bientôt disponible
+Commencer
+Recommencer
+Reprendre
+Continuer
+Vérifier
+Indice
+Voir la réponse
+Correct !
+Réfléchissez encore
+Choisissez votre avis pour continuer
+Réussi !
+Leçon terminée !
+Bravo. Passons à la leçon suivante.
+Leçon suivante
+Retour aux cours
+← Cours
+L'ancien gérant
+Vous (nouveau gérant)
+À retenir
+Notes du gérant
+Essayer dans le jeu
+Variable qualitative
+Variable quantitative
+Touchez un nom de colonne ci-dessous, puis la boîte où le ranger
+1 ligne = 1 jour × 1 produit
+1 ligne = 1 jour (3 produits additionnés)
+{n} lignes
+Bénéfice (milliers de yens)
+Moyenne
+Médiane
+Écart-type
+Jours
+Quartier de bureaux
+Université
+Parc
+Tout
+Semaine
+Week-end
+Soleil
+Nuageux
+Pluie
+Lieu
+Semaine / week-end
+Météo
+Sans séparer
+Lâcher un point
+Tout lâcher
+Largeur des classes
+Séparer par {x}
+Équilibré !
+Penche à gauche
+Penche à droite
+Pivot
+Somme des écarts
+Aire moyenne des carrés (variance)
+Côté de ce carré (écart-type)
+Objectif
+Valeur
+Écart
+Écart au carré
+Total
+Séparer les données
+Groupe avec la moyenne la plus élevée
+{n} jours
+Voir 1 jour
+Tout voir
+Part des jours de pluie
+Probabilité de pluie prévue (%)
+Si les prévisions étaient exactes, les barres seraient sur cette ligne
+Tous les jours
+Seulement les jours prévus ensoleillés
+Seulement les jours prévus pluvieux
+Jours de pluie
+Jours sans pluie
+Moyenne
+Écart-type
+Parfait !
+Moyenne ± 1 écart-type
+Moyenne ± 2 écarts-types
+Loi normale
+Données réelles
+Probabilité d'être inférieur à x
+Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC.
+Regarder les données
+Lire le « normal » et la « variation » d'une boutique dans des tableaux et des graphiques.
+Quelle forme ont les données ?
+Lignes, colonnes, variables
+La boutique est à vous ! Voici les registres d'une année. Il y a 1 095 lignes au total.
+Regardez d'abord le tableau. Combien de verres de limonade ont été vendus le jour 2 ? Cherchez dans le tableau ci-dessous et entrez la réponse.
+Une année compte 365 jours, mais le tableau a 1 095 lignes. Pourquoi ?
+Le même jour a été noté 3 fois par erreur
+On vend 3 produits par jour, et chaque produit a sa ligne
+Les jours de pluie ont 2 lignes
+Chaque jour apparaît bien 3 fois, mais ce n'est pas une erreur. Regardez la colonne item pour voir ce qui change.
+Exactement. 1 ligne ＝ l'enregistrement de « 1 jour × 1 produit ».
+Pluie ou soleil, chaque jour a le même nombre de lignes.
+Une bande horizontale du tableau est une **ligne**, une bande verticale une **colonne**. Une ligne est « un enregistrement », une colonne « ce qu'on enregistre » (une **variable**). Avant toute analyse, vérifiez d'abord « de quoi une ligne est l'enregistrement ».
+Pour étudier le « bénéfice par jour », on regroupe chaque jour en 1 ligne. Appuyez sur les boutons et voyez comment le nombre de lignes change.
+Il existe deux sortes de variables. Les **variables qualitatives** sont des types ou catégories (lieu, météo, produit…). Les **variables quantitatives** sont des nombres dont la taille a un sens (température, prix, quantité vendue…). On ne peut ni additionner ni faire la moyenne de variables qualitatives.
+Rangez les colonnes dans les boîtes « qualitative » et « quantitative ».
+La veille, vous décidez « combien de currys préparer demain ». Quelle colonne pouvez-vous utiliser pour décider ?
+sold (quantité vendue)
+weather (météo réelle)
+forecast_pop (probabilité de pluie prévue)
+On ne connaît la quantité vendue qu'à la fin de la journée.
+On ne connaît la météo réelle que le jour même.
+Exactement. La prévision est connue la veille. On ne peut utiliser que les variables déjà connues au moment de décider.
+Vérifier d'abord de quoi une ligne est l'enregistrement.
+Qualitative = catégories ; quantitative = la taille du nombre a un sens.
+On ne décide qu'avec les variables connues à ce moment-là.
+Voir les distributions en graphique
+Diagramme en points, histogramme
+Voici le bénéfice de 104 jours de semaine au quartier de bureaux. Mais une simple liste de nombres ne dit pas grand-chose, n'est-ce pas ?
+Voici 104 nombres. D'un coup d'œil, combien rapporte à votre avis un « jour normal » ? Faites défiler, puis continuez.
+Transformez chaque jour en un point et lâchez-le sur une droite graduée. Appuyez sur « Tout lâcher » pour aligner les 104 jours.
+Où les points sont-ils les plus nombreux ?
+−10 à 0 millier de yens
+10 à 20 milliers de yens
+40 à 50 milliers de yens
+Il y a quelques jours ici, mais très peu.
+Exactement. Beaucoup de jours se situent entre 10 et 20 milliers de yens.
+Seuls quelques jours dépassent 40 milliers de yens.
+La façon dont les données se répartissent sur les valeurs s'appelle la **distribution**. Un graphique qui découpe les valeurs en intervalles (**classes**) et montre par des barres le nombre de données dans chacun (l'**effectif**) s'appelle un **histogramme**.
+Changez la largeur des classes. Trop petite ou trop grande, la forme devient difficile à voir.
+Selon vous, comment se compare la distribution du bénéfice au parc le « week-end » avec celle du quartier de bureaux en semaine ?
+Plus à droite (plus haut) et plus étalée
+Plus à gauche (plus bas) et plus resserrée
+Presque pareille
+Vérifiez sur l'écran suivant.
+Comparez les deux distributions.
+Dans l'histogramme ci-dessous (bureaux, semaine), combien de jours environ sont en perte (moins de 0 millier de yens) ?
+jours
+Additionnez la hauteur des barres à gauche de 0.
+5 jours. Seulement environ 5 % des 104 jours.
+Une liste de nombres révèle sa forme quand on en fait un graphique.
+Regarder le « centre », la « dispersion » et la « forme » d'une distribution.
+L'aspect d'un histogramme change selon la largeur des classes.
+Où est le milieu ?
+Moyenne, médiane
+J'ai vendu au quartier de bureaux 5 jours de semaine. Le bénéfice était de 18, 8, 18, 13 et 38 milliers de yens.
+S'il fallait un seul nombre pour le bénéfice d'un « jour normal » ici, lequel serait-ce ?
+13 milliers de yens
+18 milliers de yens
+19 milliers de yens
+25 milliers de yens
+En fait, il y a plusieurs façons de définir le « milieu ». Voyons deux idées.
+Imaginez la droite graduée comme une planche et les points comme des poids. Déplacez le pivot triangulaire et trouvez où la planche est en équilibre.
+Le point d'équilibre est la **moyenne**. On additionne toutes les valeurs et on divise par leur nombre.
+Moyenne ＝ (18 ＋ 8 ＋ 18 ＋ 13 ＋ 38) ÷ 5 ＝ 19
+Rangez les points du plus petit au plus grand et touchez celui qui est exactement au milieu.
+La valeur du milieu après rangement s'appelle la **médiane**. Avec un nombre pair de valeurs, c'est la moyenne des deux du milieu.
+Transformons le jour à 38 milliers de yens en grand jour d'événement. Faites glisser le point le plus à droite pour que la moyenne atteigne 25 ou plus. Que devient la médiane ?
+Avec une valeur très grande (valeur aberrante), laquelle décrit le mieux un « jour normal » ?
+Moyenne
+Médiane
+La moyenne est tirée par la valeur aberrante et devient plus grande qu'un jour normal.
+Exactement. La médiane ne dépend que de l'ordre, elle est donc peu influencée par les valeurs aberrantes. Mais pour estimer le total des ventes d'une année, on utilise la moyenne (moyenne × jours ＝ total).
+Le bénéfice de 7 jours de semaine à l'université était de −6, 6, 12, 3, 22, 8 et 24 milliers de yens. Quelle est la moyenne (1 décimale) ?
+milliers de yens
+Le total des 7 valeurs est 69.
+69 ÷ 7 ≈ 9,9 milliers de yens.
+Quelle est la médiane de ces 7 jours ?
+milliers de yens
+Dans l'ordre croissant : −6, 3, 6, …
+Dans l'ordre −6, 3, 6, 8, 12, 22, 24, la 4e valeur est 8 milliers de yens.
+La moyenne est le « point d'équilibre » : tout additionner puis diviser par le nombre.
+La médiane est le milieu après rangement ; elle résiste aux valeurs aberrantes.
+Regarder les deux aide à repérer des données asymétriques.
+Quelle est la dispersion ?
+Écart, variance, écart-type
+J'ai les registres de deux boutiques. Toutes deux ont un bénéfice moyen de 15 milliers de yens.
+Voici le bénéfice des boutiques A et B sur 5 jours.
+Si vous deveniez gérant, quelle boutique choisiriez-vous ?
+Boutique A (à peu près pareil chaque jour)
+Boutique B (gros gains et grosses pertes)
+Même avec la même moyenne, les boutiques sont très différentes. Cherchons à exprimer cette « taille de la dispersion » par un nombre.
+La différence entre chaque valeur et la moyenne s'appelle un **écart**. Les flèches sont les écarts. Faites glisser les points et voyez ce que devient la somme des écarts.
+Quelle que soit la position des points, la somme des écarts est toujours la même. Combien vaut-elle ?
+0
+La même que la moyenne
+Le même que le nombre de valeurs
+Exactement. Les plus et les moins s'annulent : c'est toujours 0. On ne peut donc pas mesurer la dispersion en additionnant simplement les écarts.
+Les valeurs au-dessus et au-dessous de la moyenne s'annulent. Déplacez à nouveau les points pour vérifier.
+Cela n'a rien à voir avec le nombre de valeurs. Déplacez à nouveau les points pour vérifier.
+Pensons alors à un carré dont le côté est l'écart (un écart négatif devient positif dans un carré). Déplacez les points pour que le côté du carré (l'écart-type) soit de 5 ou moins.
+L'aire moyenne des carrés est la **variance**, et le côté de ce carré est l'**écart-type**. L'écart-type a la même unité que les données (milliers de yens) et indique « à peu près à quelle distance de la moyenne » se trouvent les valeurs.
+Variance ＝ (somme des écarts au carré) ÷ (n − 1)　　Écart-type ＝ √variance
+Quand on calcule à partir d'un échantillon, la règle est de diviser par n − 1 et non par n.
+Avec 18, 8, 18, 13, 38 (moyenne 19), remplissez le tableau et calculez l'écart-type.
+Le quartier de bureaux en semaine ou l'université le week-end : lequel a, selon vous, le plus grand écart-type du bénéfice journalier ?
+Quartier de bureaux en semaine
+Université le week-end
+Exactement. Le quartier de bureaux en semaine a un écart-type de 10,5 milliers de yens, l'université le week-end 6,6. Le week-end à l'université, c'est « à peu près la même perte à chaque fois ».
+Le week-end à l'université, la perte est à peu près la même à chaque fois, avec un écart-type de 6,6 milliers de yens. Le quartier de bureaux en semaine (10,5) varie davantage.
+Le bénéfice de 5 week-ends à l'université était de −19, −14, −17, −12 et −11 milliers de yens (moyenne −14,6). Quel est l'écart-type (1 décimale) ?
+milliers de yens
+Les écarts sont −4,4 ; 0,6 ; −2,4 ; 2,6 ; 3,6. La somme de leurs carrés est 45,2.
+Variance 45,2 ÷ 4 ＝ 11,3 ; écart-type √11,3 ≈ 3,4 milliers de yens.
+Même avec la même moyenne, la dispersion peut différer.
+La somme des écarts vaut toujours 0 : on les met donc au carré.
+L'écart-type, c'est « à peu près à quelle distance de la moyenne ».
+Comparer par groupes
+Tableau croisé, boîte à moustaches, interaction
+J'ai calculé le bénéfice moyen par lieu : bureaux 7,8, université 4,3, parc 2,6 (milliers de yens). Le parc est dernier.
+Faut-il arrêter d'aller au parc ?
+Oui, car sa moyenne est la plus basse
+Impossible de décider. Je veux regarder autrement
+Regardons les données du parc plus en détail.
+Voici le bénéfice de 112 jours au parc. Appuyez sur « Séparer par semaine / week-end ».
+Séparer les données en groupes selon une variable qualitative et calculer la moyenne, etc. de chaque groupe s'appelle un **tableau croisé**. En séparant, on voit des caractéristiques cachées dans la moyenne globale.
+Choisissez comment séparer et trouvez le groupe au bénéfice moyen le plus élevé. Quand vous l'avez trouvé, touchez la ligne de ce groupe.
+Le week-end, le bénéfice baisse aux bureaux et à l'université, et n'augmente qu'au parc. Quand l'effet d'une variable (type de jour) change selon une autre variable (lieu), on parle d'**interaction**.
+Comparez les six groupes lieu × type de jour avec des **boîtes à moustaches**. Touchez une boîte pour voir les chiffres. Le trait dans la boîte est la médiane ; les bords sont les positions « 25 % depuis le bas » et « 75 % depuis le bas ».
+Quel groupe a la moyenne la plus élevée, mais aussi la plus grande dispersion (risque) ?
+Bureaux, semaine
+Université, week-end
+Parc, week-end
+Les bureaux en semaine ont une boîte assez étroite et stable.
+L'université le week-end est presque toujours en perte, mais la dispersion est faible.
+Exactement. Le parc le week-end a une boîte et des moustaches longues, et les jours de pluie peuvent donner une perte.
+Le bénéfice moyen du parc est de −5,2 en semaine et 22,9 le week-end (milliers de yens). Combien vaut « week-end − semaine » ?
+milliers de yens
+Calculez 22,9 − (−5,2).
+＋28,1 milliers de yens. Le sens est inverse de celui des bureaux (−28,2). C'est une interaction.
+Une moyenne trop globale peut cacher des caractéristiques importantes.
+En séparant en groupes, regardez le nombre de jours avec la moyenne.
+Un effet qui change selon une autre variable s'appelle une interaction.
+En semaine aux bureaux ou à l'université, le week-end au parc. Vérifiez dans le jeu !
+Probabilités et lois
+Chiffrer la probabilité de chaque résultat.
+Vérifier une probabilité avec des données
+Fréquence relative, loi des grands nombres
+Au parc, un jour de pluie, c'est une grosse perte. Alors chaque matin je regarde la probabilité de pluie avant de choisir le lieu.
+Si l'on réunit 10 jours avec « 70 % de risque de pluie », combien seront pluvieux à votre avis ?
+Exactement 7 jours
+Environ 7 jours (parfois 6 ou 8)
+Les prévisions ne sont jamais justes, on ne peut pas savoir
+Vérifions avec les données passées.
+Regardons un par un les 25 jours avec 70 % de risque de pluie. Observez comment évolue la part des jours de pluie.
+Le nombre de fois où un événement se produit divisé par le nombre total d'essais s'appelle la **fréquence relative**. Avec peu d'essais, elle varie beaucoup, mais plus il y en a, plus elle se rapproche d'une valeur fixe (**loi des grands nombres**). Cette valeur est la **probabilité**.
+Probabilité ≈ (nombre de fois où c'est arrivé) ÷ (nombre total)
+Pour chaque probabilité de pluie prévue, nous avons regardé la part des jours réellement pluvieux. Touchez une barre pour voir le nombre de jours.
+Il y a eu 14 jours à 80 % de risque de pluie, dont 12 pluvieux. Quel pourcentage était pluvieux (nombre entier) ?
+%
+Calculez 12 ÷ 14 et multipliez par 100.
+12 ÷ 14 ≈ 0,857, soit environ 86 %.
+« 86 % » pour les jours prévus à 80 %, et « 8 % » pour les jours prévus à 10 % (105 jours). Lequel est le plus fiable ?
+Les 86 % des jours à 80 %
+Les 8 % des jours à 10 %
+À peu près pareil
+Il n'y a que 14 jours à 80 % : un seul jour change la part de 7 %.
+Exactement. Avec 105 jours, la variation due au hasard est plus faible. Quand on regarde une part, il faut toujours vérifier sur combien de jours elle est calculée.
+Le nombre de jours diffère, donc la fiabilité aussi.
+La probabilité, c'est « la part sur le long terme ».
+Avec peu d'essais, la part varie beaucoup.
+Regardez le nombre d'origine (combien de jours) avec la part.
+La probabilité « quand ... »
+Probabilité conditionnelle, indépendance
+Sur 365 jours, 73 ont été pluvieux. Environ 1 jour sur 5.
+Demain, la prévision est « ensoleillé ». La probabilité qu'il pleuve demain est-elle plus haute ou plus basse que 1 sur 5 (20 %) ?
+Plus haute que 20 %
+Environ 20 %
+Bien plus basse que 20 %
+Avec une prévision ensoleillée, le risque de pluie augmenterait-il ? Vérifiez sur l'écran suivant.
+La probabilité devrait changer selon la prévision. Vérifiez sur l'écran suivant.
+C'est naturel de penser ainsi. Vérifiez sur l'écran suivant si c'est vrai.
+Chaque case est un jour. La couleur est la météo réelle. Appuyez sur « Seulement les jours prévus ensoleillés » et comptez les jours de pluie parmi eux.
+« La probabilité que A se produise quand B se produit » s'appelle une **probabilité conditionnelle**, notée P(A｜B). L'essentiel est de compter comme ensemble uniquement les jours où B s'est produit, pas tous les jours.
+P(pluie｜prévision ensoleillée) ＝ 5 ÷ 158 ≈ 3 %
+Il y a eu 90 jours prévus pluvieux, dont 60 réellement pluvieux. Quel est P(pluie｜prévision de pluie) en pourcentage (nombre entier) ?
+%
+C'est 60 ÷ 90.
+60 ÷ 90 ≈ 0,667, soit environ 67 %. Bien plus que les 20 % globaux.
+Quand la probabilité de A ne change pas, que B se produise ou non, on dit que A et B sont **indépendants**. Les prévisions et la pluie ne sont pas indépendantes. C'est pourquoi les prévisions aident à choisir le lieu.
+La crêpe a été en rupture 13 % des jours à l'université, 13 % aux bureaux et 14 % au parc. Que peut-on dire de la « rupture » et du « lieu » ?
+Ils sont fortement liés
+Ils sont à peine liés (presque indépendants)
+Seul le parc est particulier
+La part est presque la même partout.
+Exactement. La probabilité de rupture change à peine selon le lieu : on peut dire qu'ils sont presque indépendants.
+Une différence de 1 % peut très bien venir du hasard.
+Pour une probabilité conditionnelle, on ne compte comme ensemble que les jours qui remplissent la condition.
+Si P(A｜B) est égale à P(A), A et B sont indépendants.
+Une information non indépendante est un indice utile pour décider.
+Week-end prévu ensoleillé : le parc ; jour prévu pluvieux : les bureaux ou l'université.
+La loi normale
+Distribution en cloche, centrage-réduction
+Bureaux en semaine : moyenne 15,2 milliers de yens, écart-type 10,5. Mais combien de jours sont en perte ?
+Superposez une courbe en cloche à l'histogramme. Déplacez les deux curseurs pour ajuster la courbe à l'histogramme.
+Une distribution symétrique en forme de cloche, avec beaucoup de valeurs autour de la moyenne, s'appelle une **loi normale**. Sa forme ne dépend que de deux nombres : la moyenne et l'écart-type.
+Pour une loi normale, environ 68 % des valeurs sont dans moyenne ± 1 écart-type, et environ 95 % dans moyenne ± 2 écarts-types. Comparez avec les données réelles.
+Le nombre qui indique à combien d'écarts-types une valeur se trouve de la moyenne s'appelle **z**. Calculer z s'appelle le **centrage-réduction**. Connaissant z, on peut trouver des probabilités avec la loi normale.
+z ＝ (x − moyenne) ÷ écart-type
+Déplacez x avec le curseur et trouvez le x pour lequel « la probabilité d'être inférieur à x » vaut environ 5 %. C'est le bénéfice d'un « mauvais jour, qui arrive environ 1 jour sur 20 ».
+Trouvez z pour un bénéfice journalier de 30 milliers de yens (2 décimales). La moyenne est 15,2 et l'écart-type 10,5.
+C'est (30 − 15,2) ÷ 10,5.
+z ≈ 1,41. Ce jour est 1,41 écart-type au-dessus de la moyenne. Environ 8 % des jours font mieux.
+La « probabilité de perte » calculée avec la loi normale était d'environ 7 %, et d'environ 5 % dans les données réelles. Comment l'interpréter ?
+Le calcul est faux
+La loi normale est une approximation pratique ; vérifiez aussi avec les vraies données
+Les données réelles sont fausses
+Le calcul est juste. Le modèle et la réalité diffèrent seulement un peu.
+Exactement. La loi normale est très utile, mais c'est une approximation (un modèle).
+Les données ne sont pas fausses. C'est le modèle qui s'écarte un peu.
+La forme d'une loi normale ne dépend que de la moyenne et de l'écart-type.
+Environ 68 % dans ±1 écart-type, environ 95 % dans ±2.
+z ＝ (x − moyenne) ÷ écart-type permet de trouver des probabilités.
+Estimation
+Estimer la vraie moyenne à partir de peu de données.
+Tests d'hypothèse
+Décider si une différence est due au hasard ou réelle.
+Corrélation et régression
+Étudier la relation entre deux grandeurs et l'utiliser pour prévoir.

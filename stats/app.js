@@ -8,10 +8,13 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const md = s => rb(s ?? '').replace(/\*\*(.+?)\*\*/g, '<span class="term">$1</span>');
   const ui = (k, v) => md(fill(T.ui[k] ?? k, v));
+  const sep = () => (lang === 'ja' || lang === 'easy' ? '・' : ' · ');
   const P = { get() { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) { return {}; } },
     set(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {} } };
   const f1 = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace('-', '−');
   const neg = v => String(v).replace('-', '−');
+  // student input: accept native digits (Devanagari, Bengali, Myanmar, full-width) and comma decimals
+  const nd = v => String(v).replace(/[\u0966-\u096F\u09E6-\u09EF\u1040-\u1049\uFF10-\uFF19]/g, c => { const k = c.charCodeAt(0); return String(k - (k >= 0xFF10 ? 0xFF10 : k >= 0x1040 ? 0x1040 : k >= 0x09E6 ? 0x09E6 : 0x0966)); });
 
   /* ---------- data ---------- */
   const COLS = ['day','month','weekday','location','forecast_weather','forecast_temp','weather','temp','event','item','price','prepared','sold','sold_out','waste','revenue','food_cost','rent','reputation','memo','forecast_pop'];
@@ -57,7 +60,7 @@
     const cs = ['day','weekday','location','weather','temp','item','price','prepared','sold'];
     el.innerHTML = `<div class="scroll"><table class="t mono"><tr>${cs.map(k => `<th>${k}</th>`).join('')}</tr>` + ROWS.slice(0, 9).map(r => `<tr>${cs.map(k => `<td>${esc(r[k])}</td>`).join('')}</tr>`).join('') + `<tr><td colspan="${cs.length}">… ${ui('rows', { n: ROWS.length })}</td></tr></table></div>
       <div class="row"><input class="in" inputmode="numeric"> <button class="btn acc">${ui('check')}</button><span class="fb"></span></div>`;
-    const go = () => { const ok = parseFloat(el.querySelector('input').value) === c.ans; el.querySelector('.fb').innerHTML = ok ? `<span class="ok">✓ ${ui('correct')}</span>` : `<span class="ng">${ui('tryAgain')}</span>`; if (ok) done(); };
+    const go = () => { const ok = parseFloat(nd(el.querySelector('input').value).replace(/[^\d.\-]/g, '')) === c.ans; el.querySelector('.fb').innerHTML = ok ? `<span class="ok">✓ ${ui('correct')}</span>` : `<span class="ng">${ui('tryAgain')}</span>`; if (ok) done(); };
     el.querySelector('button').onclick = go; el.querySelector('input').onkeydown = e => e.key === 'Enter' && go();
   };
 
@@ -118,7 +121,7 @@
   WID.compare = (el, c, done) => {
     const x = sc(-40, 70), pw = pick('park', 'weekend');
     const row = (v, y0, lab) => `<text class="lab" x="${x(-40)}" y="${y0 - 70}">${esc(lab)}　${esc(plain(T.ui.mean))} ${f1(mean(v))}</text>` + histBars(v, -40, 70, 5, x, y0, 60) + `<line class="ml" x1="${x(mean(v))}" x2="${x(mean(v))}" y1="${y0 - 66}" y2="${y0}"/>`;
-    el.innerHTML = `<svg viewBox="0 0 ${W} 255">${row(OW, 100, plain(T.ui.office) + '・' + plain(T.ui.weekday))}${row(pw, 220, plain(T.ui.park) + '・' + plain(T.ui.weekend))}${axis(x, -40, 70, 222, 10)}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} 255">${row(OW, 100, plain(T.ui.office) + sep() + plain(T.ui.weekday))}${row(pw, 220, plain(T.ui.park) + sep() + plain(T.ui.weekend))}${axis(x, -40, 70, 222, 10)}</svg>`;
     done();
   };
 
@@ -168,7 +171,7 @@
 
   WID.twoShops = (el, c, done) => {
     const x = sc(-15, 45), rows = [['A：13, 16, 15, 14, 17', [13, 16, 15, 14, 17]], ['B：−10, 35, 5, 40, 5', [-10, 35, 5, 40, 5]]];
-    el.innerHTML = `<svg viewBox="0 0 ${W} 195">${rows.map((r, k) => { const y = 55 + k * 70; return `<text class="lab" x="${x(-15)}" y="${y - 22}">${r[0]}</text>` + r[1].map(v => `<circle class="dot" cx="${x(v)}" cy="${y}" r="8"/>`).join('') + `<line class="ml" x1="${x(15)}" x2="${x(15)}" y1="${y - 18}" y2="${y + 18}"/>`; }).join('')}${axis(x, -15, 45, 165, 5)}</svg><p class="hintx">${ui('mean')} ＝ 15（A・B）</p>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} 195">${rows.map((r, k) => { const y = 55 + k * 70; return `<text class="lab" x="${x(-15)}" y="${y - 22}">${r[0]}</text>` + r[1].map(v => `<circle class="dot" cx="${x(v)}" cy="${y}" r="8"/>`).join('') + `<line class="ml" x1="${x(15)}" x2="${x(15)}" y1="${y - 18}" y2="${y + 18}"/>`; }).join('')}${axis(x, -15, 45, 165, 5)}</svg><p class="hintx">${ui('mean')} = 15 (A${sep()}B)</p>`;
     done();
   };
 
@@ -208,7 +211,7 @@
   WID.devtable = (el, c, done) => {
     const v = FIVE, m = 19;
     el.innerHTML = `<div class="scroll"><table class="t devt"><tr><th>${ui('value')}</th><th>${ui('dev')}（x − 19）</th><th>${ui('dev2')}</th></tr>` + v.map((t, i) => `<tr><td>${t}</td><td><input class="in" inputmode="decimal" data-i="${i}" data-k="d"></td><td><input class="in" inputmode="decimal" data-i="${i}" data-k="s"></td></tr>`).join('') + `<tr><th>${ui('total')}</th><td id="t1"></td><td id="t2"></td></tr></table></div><p class="big" id="dr"></p>`;
-    const num = s => parseFloat(String(s).replace(/[−ー－]/g, '-'));
+    const num = s => parseFloat(nd(s).replace(/[−ー－]/g, '-').replace(/,(?=\d)/, '.'));
     el.querySelectorAll('input').forEach(inp => inp.oninput = () => {
       let all = true;
       el.querySelectorAll('input').forEach(q => { const i = +q.dataset.i, want = q.dataset.k === 'd' ? v[i] - m : (v[i] - m) ** 2, ok = num(q.value) === want; q.classList.toggle('good', ok); q.classList.toggle('bad', q.value !== '' && !ok); if (!ok) all = false; });
@@ -226,7 +229,7 @@
       const rows = split ? [['weekday', pk.filter(d => !d.we)], ['weekend', pk.filter(d => d.we)]] : [['all', pk]];
       rows.forEach(([k, ds], r) => { const y = split ? 62 + r * 92 : 105, m = mean(ds.map(d => d.p));
         s += `<text class="lab" x="${x(-40)}" y="${y - 32}">${esc(plain(T.ui[k]))}（${esc(plain(fill(T.ui.nDays, { n: ds.length })))}）　${esc(plain(T.ui.mean))} ${f1(m)}</text>` + ds.map(d => `<circle class="dot sm ${d.we && split ? 'we' : ''}" cx="${x(d.p)}" cy="${y + jit(d.day) * 36}" r="4"/>`).join('') + `<line class="ml" x1="${x(m)}" x2="${x(m)}" y1="${y - 26}" y2="${y + 26}"/>`; });
-      el.innerHTML = `<svg viewBox="0 0 ${W} 235">${s}<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="22" y2="200"/>${axis(x, -40, 70, 200, 10)}</svg><div class="row"><button class="btn ${split ? 'on' : 'acc'}">${ui('dayType')}${ui('split')}</button></div>`;
+      el.innerHTML = `<svg viewBox="0 0 ${W} 235">${s}<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="22" y2="200"/>${axis(x, -40, 70, 200, 10)}</svg><div class="row"><button class="btn ${split ? 'on' : 'acc'}">${ui('split', { x: T.ui.dayType })}</button></div>`;
       el.querySelector('button').onclick = () => { split = !split; if (split) done(); draw(); };
     };
     draw();
@@ -241,10 +244,10 @@
       const mx = Math.max(...g.map(q => q.m)), x = sc(-20, 30, 230, W - 50);
       const opt = (vs, cur) => vs.map(v => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(plain(T.ui[v]))}</option>`).join('');
       el.innerHTML = `<div class="row">${ui('groupBy')}：<select data-s="r">${opt(['location', 'dayType', 'weather'], r)}</select> × <select data-s="k">${opt(['none', 'dayType', 'location', 'weather'].filter(v => v !== r), k)}</select></div>
-        <svg viewBox="0 0 ${W} ${g.length * 34 + 16}">${g.map((q, i) => { const y = 6 + i * 34; return `<g class="tapg" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="30" class="hit"/><text class="lab" x="4" y="${y + 20}">${esc(plain(T.ui[q.a]))}${q.b === 'all' ? '' : '・' + esc(plain(T.ui[q.b]))}（${q.n}）</text><rect class="${q.m >= 0 ? 'barp' : 'barn'}" x="${Math.min(x(0), x(q.m))}" y="${y + 6}" width="${Math.abs(x(q.m) - x(0))}" height="18"/><text class="tk" x="${x(q.m) + (q.m >= 0 ? 22 : -22)}" y="${y + 20}">${f1(q.m)}</text></g>`; }).join('')}<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="2" y2="${g.length * 34 + 6}"/></svg><p class="big">${msg}</p>`;
+        <svg viewBox="0 0 ${W} ${g.length * 34 + 16}">${g.map((q, i) => { const y = 6 + i * 34; return `<g class="tapg" data-i="${i}"><rect x="0" y="${y}" width="${W}" height="30" class="hit"/><text class="lab" x="4" y="${y + 20}">${esc(plain(T.ui[q.a]))}${q.b === 'all' ? '' : sep() + esc(plain(T.ui[q.b]))}（${q.n}）</text><rect class="${q.m >= 0 ? 'barp' : 'barn'}" x="${Math.min(x(0), x(q.m))}" y="${y + 6}" width="${Math.abs(x(q.m) - x(0))}" height="18"/><text class="tk" x="${x(q.m) + (q.m >= 0 ? 22 : -22)}" y="${y + 20}">${f1(q.m)}</text></g>`; }).join('')}<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="2" y2="${g.length * 34 + 6}"/></svg><p class="big">${msg}</p>`;
       el.querySelectorAll('select').forEach(s => s.onchange = () => { if (s.dataset.s === 'r') { r = s.value; if (k === r) k = 'none'; } else k = s.value; msg = ''; draw(); });
       el.querySelectorAll('.tapg').forEach(t => t.onclick = () => { const q = g[+t.dataset.i];
-        if (q.m === mx && g.length >= 6) { msg = `<span class="ok">✓ ${ui('correct')}</span>　${ui(q.a)}${q.b === 'all' ? '' : '・' + ui(q.b)}：<b>${f1(q.m)}</b>`; done(); }
+        if (q.m === mx && g.length >= 6) { msg = `<span class="ok">✓ ${ui('correct')}</span>　${ui(q.a)}${q.b === 'all' ? '' : sep() + ui(q.b)}：<b>${f1(q.m)}</b>`; done(); }
         else msg = `<span class="ng">${ui('tryAgain')}</span>`; draw(); });
     };
     draw();
@@ -258,7 +261,7 @@
     gs.forEach((g, i) => { const cx = 100 + i * 95, q = [0, .25, .5, .75, 1].map(p => quant(g.v, p)); g.q = q;
       s += `<g class="tapg" data-i="${i}"><rect x="${cx - 46}" y="0" width="92" height="310" class="hit"/><line x1="${cx}" x2="${cx}" y1="${y(q[4])}" y2="${y(q[0])}" class="ax"/><rect class="${g.d === 'weekend' ? 'boxw' : 'boxd'}" x="${cx - bw / 2}" y="${y(q[3])}" width="${bw}" height="${y(q[1]) - y(q[3])}"/><line x1="${cx - bw / 2}" x2="${cx + bw / 2}" y1="${y(q[2])}" y2="${y(q[2])}" class="mdl"/><text class="tk" x="${cx}" y="284">${esc(plain(T.ui[g.l]))}</text><text class="tk" x="${cx}" y="301">${esc(plain(T.ui[g.d]))}</text></g>`; });
     el.innerHTML = s + `</svg><p class="stat" id="bx"></p>`;
-    const show = i => { const g = gs[i]; el.querySelector('#bx').innerHTML = `<b>${ui(g.l)}・${ui(g.d)}</b>　${ui('median')} <b>${f1(g.q[2])}</b>　25%：${f1(g.q[1])}　75%：${f1(g.q[3])}　（${ui('nDays', { n: g.v.length })}）`; };
+    const show = i => { const g = gs[i]; el.querySelector('#bx').innerHTML = `<b>${ui(g.l)}${sep()}${ui(g.d)}</b>　${ui('median')} <b>${f1(g.q[2])}</b>　25%：${f1(g.q[1])}　75%：${f1(g.q[3])}　（${ui('nDays', { n: g.v.length })}）`; };
     el.querySelectorAll('.tapg').forEach(t => t.onclick = () => show(+t.dataset.i)); show(5); done();
   };
 
@@ -364,7 +367,7 @@
       h += `<section class="chap ${ch.lessons.length ? '' : 'locked'}"><div class="chh"><span class="chn">${ui('chapter', { n: ci + 1 })}</span><h2>${md(ch.title)}</h2><p>${md(ch.lead)}</p></div>`;
       if (!ch.lessons.length) h += `<p class="soon">${ui('soon')}</p>`;
       ch.lessons.forEach((l, li) => { const id = `${ci + 1}-${li + 1}`, st = p[id] || {}, pct = st.done ? 100 : Math.round((st.i || 0) / l.cards.length * 100);
-        h += `<a class="les ${st.done ? 'done' : ''}" href="#${id}"><span class="ring" style="--p:${pct}"><span>${st.done ? '✓' : li + 1}</span></span><span class="lt2"><b>${md(l.title)}</b><small>${md(l.sub)}・${ui('min', { n: l.min })}</small></span><span class="go">${st.done ? ui('again') : st.i ? ui('resume') : ui('start')} →</span></a>`; });
+        h += `<a class="les ${st.done ? 'done' : ''}" href="#${id}"><span class="ring" style="--p:${pct}"><span>${st.done ? '✓' : li + 1}</span></span><span class="lt2"><b>${md(l.title)}</b><small>${md(l.sub)}${sep()}${ui('min', { n: l.min })}</small></span><span class="go">${st.done ? ui('again') : st.i ? ui('resume') : ui('start')} →</span></a>`; });
       h += '</section>';
     });
     $('#main').innerHTML = h;
@@ -373,7 +376,7 @@
   function renderLesson(id) {
     const all = lessons(), k = all.findIndex(x => x.id === id), L = all[k].l, st = P.get()[id] || {};
     const upto = st.done ? L.cards.length - 1 : Math.min(st.i || 0, L.cards.length - 1);
-    $('#main').innerHTML = `<div class="lhead"><a href="#" class="back">${ui('back')}</a><div class="pbar"><i></i></div></div><p class="kick">${ui('chapter', { n: all[k].ch })}・${ui('lesson', { n: all[k].n })}</p><h1 class="lt">${md(L.title)}</h1><div id="cards"></div><div id="end"></div>`;
+    $('#main').innerHTML = `<div class="lhead"><a href="#" class="back">${ui('back')}</a><div class="pbar"><i></i></div></div><p class="kick">${ui('chapter', { n: all[k].ch })}${sep()}${ui('lesson', { n: all[k].n })}</p><h1 class="lt">${md(L.title)}</h1><div id="cards"></div><div id="end"></div>`;
     const box = $('#cards');
     const save = i => { const q = P.get(); q[id] = Object.assign(q[id] || {}, { i: Math.max(q[id]?.i || 0, i) }); P.set(q); };
     const bar = i => { $('.pbar i').style.width = `${(i + 1) / L.cards.length * 100}%`; };
@@ -400,7 +403,7 @@
         let tries = 0;
         el.innerHTML = `<p class="q">${md(c.q)}</p>${c.fig ? FIG[c.fig]() : ''}<div class="row"><input class="in" inputmode="decimal"> ${md(c.u || '')} <button class="btn acc" data-c>${ui('check')}</button><button class="btn" data-h>${ui('hint')}</button></div><div class="fb"></div>`;
         const inp = el.querySelector('input'), fb = el.querySelector('.fb');
-        const go = () => { const v = parseFloat(inp.value.replace(/[−ー－]/g, '-').replace(/[^\d.\-]/g, '')); tries++;
+        const go = () => { const v = parseFloat(nd(inp.value).replace(/[−ー－]/g, '-').replace(/,(?=\d)/, '.').replace(/[^\d.\-]/g, '')); tries++;
           if (!isNaN(v) && Math.abs(v - c.a) <= c.tol + 1e-9) { fb.innerHTML = `<span class="ok">✓ ${ui('correct')}</span> ${md(c.e)}`; done(); return; }
           fb.innerHTML = `<span class="ng">${ui('tryAgain')}</span>` + (tries >= 2 ? ` <button class="btn" data-s>${ui('showAns')}</button>` : '');
           const sa = fb.querySelector('[data-s]'); if (sa) sa.onclick = () => { fb.innerHTML = `<b>${neg(c.a)} ${md(c.u || '')}</b>　${md(c.e)}`; done(); }; };

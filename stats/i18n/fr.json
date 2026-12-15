@@ -1,0 +1,771 @@
+{
+ "ui": {
+  "title": "Les statistiques avec le food truck",
+  "lead": "Vous avez repris un food truck et une année entière de ses registres. Pour trouver « comment gagner de l'argent » dans cette montagne de chiffres, vous allez apprendre les idées de la statistique une par une. Chaque leçon dure environ 10 minutes.",
+  "chapter": "Chapitre {n}",
+  "lesson": "Leçon {n}",
+  "min": "environ {n} min",
+  "soon": "Bientôt disponible",
+  "start": "Commencer",
+  "again": "Recommencer",
+  "resume": "Reprendre",
+  "continue": "Continuer",
+  "check": "Vérifier",
+  "hint": "Indice",
+  "showAns": "Voir la réponse",
+  "correct": "Correct !",
+  "tryAgain": "Réfléchissez encore",
+  "opinion": "Choisissez votre avis pour continuer",
+  "taskDone": "Réussi !",
+  "finish": "Leçon terminée !",
+  "finishLead": "Bravo. Passons à la leçon suivante.",
+  "next": "Leçon suivante",
+  "map": "Retour aux cours",
+  "back": "← Cours",
+  "senpai": "L'ancien gérant",
+  "you": "Vous (nouveau gérant)",
+  "key": "À retenir",
+  "memo": "Notes du gérant",
+  "game": "Essayer dans le jeu",
+  "qual": "Variable qualitative",
+  "quant": "Variable quantitative",
+  "tapChip": "Touchez un nom de colonne ci-dessous, puis la boîte où le ranger",
+  "perItem": "1 ligne = 1 jour × 1 produit",
+  "perDay": "1 ligne = 1 jour (3 produits additionnés)",
+  "rows": "{n} lignes",
+  "profit": "Bénéfice (milliers de yens)",
+  "mean": "Moyenne",
+  "median": "Médiane",
+  "sd": "Écart-type",
+  "days": "Jours",
+  "office": "Quartier de bureaux",
+  "campus": "Université",
+  "park": "Parc",
+  "all": "Tout",
+  "weekday": "Semaine",
+  "weekend": "Week-end",
+  "sun": "Soleil",
+  "cloud": "Nuageux",
+  "rain": "Pluie",
+  "location": "Lieu",
+  "dayType": "Semaine / week-end",
+  "weather": "Météo",
+  "none": "Sans séparer",
+  "drop": "Lâcher un point",
+  "dropAll": "Tout lâcher",
+  "binw": "Largeur des classes",
+  "split": "Séparer par {x}",
+  "balanced": "Équilibré !",
+  "tiltL": "Penche à gauche",
+  "tiltR": "Penche à droite",
+  "fulcrum": "Pivot",
+  "sumDev": "Somme des écarts",
+  "meanSq": "Aire moyenne des carrés (variance)",
+  "side": "Côté de ce carré (écart-type)",
+  "target": "Objectif",
+  "value": "Valeur",
+  "dev": "Écart",
+  "dev2": "Écart au carré",
+  "total": "Total",
+  "groupBy": "Séparer les données",
+  "best": "Groupe avec la moyenne la plus élevée",
+  "nDays": "{n} jours",
+  "step1": "Voir 1 jour",
+  "stepAll": "Tout voir",
+  "rainRate": "Part des jours de pluie",
+  "forecastPop": "Probabilité de pluie prévue (%)",
+  "ifExact": "Si les prévisions étaient exactes, les barres seraient sur cette ligne",
+  "allDays": "Tous les jours",
+  "onlySun": "Seulement les jours prévus ensoleillés",
+  "onlyRain": "Seulement les jours prévus pluvieux",
+  "rainDays": "Jours de pluie",
+  "otherDays": "Jours sans pluie",
+  "fitMu": "Moyenne",
+  "fitSd": "Écart-type",
+  "fit": "Parfait !",
+  "within1": "Moyenne ± 1 écart-type",
+  "within2": "Moyenne ± 2 écarts-types",
+  "theory": "Loi normale",
+  "actual": "Données réelles",
+  "below": "Probabilité d'être inférieur à x",
+  "footer": "Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC."
+ },
+ "chapters": [
+  {
+   "title": "Regarder les données",
+   "lead": "Lire le « normal » et la « variation » d'une boutique dans des tableaux et des graphiques.",
+   "lessons": [
+    {
+     "title": "Quelle forme ont les données ?",
+     "sub": "Lignes, colonnes, variables",
+     "min": 8,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "La boutique est à vous ! Voici les registres d'une année. Il y a 1 095 lignes au total."
+      },
+      {
+       "t": "sim",
+       "id": "table",
+       "task": "Regardez d'abord le tableau. Combien de verres de limonade ont été vendus le jour 2 ? Cherchez dans le tableau ci-dessous et entrez la réponse.",
+       "ans": 4
+      },
+      {
+       "t": "choice",
+       "q": "Une année compte 365 jours, mais le tableau a 1 095 lignes. Pourquoi ?",
+       "o": [
+        "Le même jour a été noté 3 fois par erreur",
+        "On vend 3 produits par jour, et chaque produit a sa ligne",
+        "Les jours de pluie ont 2 lignes"
+       ],
+       "a": 1,
+       "fb": [
+        "Chaque jour apparaît bien 3 fois, mais ce n'est pas une erreur. Regardez la colonne item pour voir ce qui change.",
+        "Exactement. 1 ligne ＝ l'enregistrement de « 1 jour × 1 produit ».",
+        "Pluie ou soleil, chaque jour a le même nombre de lignes."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Une bande horizontale du tableau est une **ligne**, une bande verticale une **colonne**. Une ligne est « un enregistrement », une colonne « ce qu'on enregistre » (une **variable**). Avant toute analyse, vérifiez d'abord « de quoi une ligne est l'enregistrement »."
+      },
+      {
+       "t": "sim",
+       "id": "grain",
+       "task": "Pour étudier le « bénéfice par jour », on regroupe chaque jour en 1 ligne. Appuyez sur les boutons et voyez comment le nombre de lignes change."
+      },
+      {
+       "t": "key",
+       "x": "Il existe deux sortes de variables. Les **variables qualitatives** sont des types ou catégories (lieu, météo, produit…). Les **variables quantitatives** sont des nombres dont la taille a un sens (température, prix, quantité vendue…). On ne peut ni additionner ni faire la moyenne de variables qualitatives."
+      },
+      {
+       "t": "sim",
+       "id": "sort",
+       "task": "Rangez les colonnes dans les boîtes « qualitative » et « quantitative »."
+      },
+      {
+       "t": "choice",
+       "q": "La veille, vous décidez « combien de currys préparer demain ». Quelle colonne pouvez-vous utiliser pour décider ?",
+       "o": [
+        "sold (quantité vendue)",
+        "weather (météo réelle)",
+        "forecast_pop (probabilité de pluie prévue)"
+       ],
+       "a": 2,
+       "fb": [
+        "On ne connaît la quantité vendue qu'à la fin de la journée.",
+        "On ne connaît la météo réelle que le jour même.",
+        "Exactement. La prévision est connue la veille. On ne peut utiliser que les variables déjà connues au moment de décider."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Vérifier d'abord de quoi une ligne est l'enregistrement.",
+        "Qualitative = catégories ; quantitative = la taille du nombre a un sens.",
+        "On ne décide qu'avec les variables connues à ce moment-là."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Voir les distributions en graphique",
+     "sub": "Diagramme en points, histogramme",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Voici le bénéfice de 104 jours de semaine au quartier de bureaux. Mais une simple liste de nombres ne dit pas grand-chose, n'est-ce pas ?"
+      },
+      {
+       "t": "sim",
+       "id": "numbers",
+       "task": "Voici 104 nombres. D'un coup d'œil, combien rapporte à votre avis un « jour normal » ? Faites défiler, puis continuez."
+      },
+      {
+       "t": "sim",
+       "id": "dots",
+       "task": "Transformez chaque jour en un point et lâchez-le sur une droite graduée. Appuyez sur « Tout lâcher » pour aligner les 104 jours."
+      },
+      {
+       "t": "choice",
+       "q": "Où les points sont-ils les plus nombreux ?",
+       "o": [
+        "−10 à 0 millier de yens",
+        "10 à 20 milliers de yens",
+        "40 à 50 milliers de yens"
+       ],
+       "a": 1,
+       "fb": [
+        "Il y a quelques jours ici, mais très peu.",
+        "Exactement. Beaucoup de jours se situent entre 10 et 20 milliers de yens.",
+        "Seuls quelques jours dépassent 40 milliers de yens."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "La façon dont les données se répartissent sur les valeurs s'appelle la **distribution**. Un graphique qui découpe les valeurs en intervalles (**classes**) et montre par des barres le nombre de données dans chacun (l'**effectif**) s'appelle un **histogramme**."
+      },
+      {
+       "t": "sim",
+       "id": "hist",
+       "task": "Changez la largeur des classes. Trop petite ou trop grande, la forme devient difficile à voir."
+      },
+      {
+       "t": "choice",
+       "q": "Selon vous, comment se compare la distribution du bénéfice au parc le « week-end » avec celle du quartier de bureaux en semaine ?",
+       "o": [
+        "Plus à droite (plus haut) et plus étalée",
+        "Plus à gauche (plus bas) et plus resserrée",
+        "Presque pareille"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Vérifiez sur l'écran suivant."
+      },
+      {
+       "t": "sim",
+       "id": "compare",
+       "task": "Comparez les deux distributions."
+      },
+      {
+       "t": "num",
+       "q": "Dans l'histogramme ci-dessous (bureaux, semaine), combien de jours environ sont en perte (moins de 0 millier de yens) ?",
+       "fig": "histLoss",
+       "a": 5,
+       "tol": 1,
+       "u": "jours",
+       "h": "Additionnez la hauteur des barres à gauche de 0.",
+       "e": "5 jours. Seulement environ 5 % des 104 jours."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Une liste de nombres révèle sa forme quand on en fait un graphique.",
+        "Regarder le « centre », la « dispersion » et la « forme » d'une distribution.",
+        "L'aspect d'un histogramme change selon la largeur des classes."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Où est le milieu ?",
+     "sub": "Moyenne, médiane",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "J'ai vendu au quartier de bureaux 5 jours de semaine. Le bénéfice était de 18, 8, 18, 13 et 38 milliers de yens."
+      },
+      {
+       "t": "choice",
+       "q": "S'il fallait un seul nombre pour le bénéfice d'un « jour normal » ici, lequel serait-ce ?",
+       "o": [
+        "13 milliers de yens",
+        "18 milliers de yens",
+        "19 milliers de yens",
+        "25 milliers de yens"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "after": "En fait, il y a plusieurs façons de définir le « milieu ». Voyons deux idées."
+      },
+      {
+       "t": "sim",
+       "id": "balance",
+       "task": "Imaginez la droite graduée comme une planche et les points comme des poids. Déplacez le pivot triangulaire et trouvez où la planche est en équilibre."
+      },
+      {
+       "t": "key",
+       "x": "Le point d'équilibre est la **moyenne**. On additionne toutes les valeurs et on divise par leur nombre.",
+       "f": "Moyenne ＝ (18 ＋ 8 ＋ 18 ＋ 13 ＋ 38) ÷ 5 ＝ 19"
+      },
+      {
+       "t": "sim",
+       "id": "median",
+       "task": "Rangez les points du plus petit au plus grand et touchez celui qui est exactement au milieu."
+      },
+      {
+       "t": "key",
+       "x": "La valeur du milieu après rangement s'appelle la **médiane**. Avec un nombre pair de valeurs, c'est la moyenne des deux du milieu."
+      },
+      {
+       "t": "sim",
+       "id": "outlier",
+       "task": "Transformons le jour à 38 milliers de yens en grand jour d'événement. Faites glisser le point le plus à droite pour que la moyenne atteigne 25 ou plus. Que devient la médiane ?"
+      },
+      {
+       "t": "choice",
+       "q": "Avec une valeur très grande (valeur aberrante), laquelle décrit le mieux un « jour normal » ?",
+       "o": [
+        "Moyenne",
+        "Médiane"
+       ],
+       "a": 1,
+       "fb": [
+        "La moyenne est tirée par la valeur aberrante et devient plus grande qu'un jour normal.",
+        "Exactement. La médiane ne dépend que de l'ordre, elle est donc peu influencée par les valeurs aberrantes. Mais pour estimer le total des ventes d'une année, on utilise la moyenne (moyenne × jours ＝ total)."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Le bénéfice de 7 jours de semaine à l'université était de −6, 6, 12, 3, 22, 8 et 24 milliers de yens. Quelle est la moyenne (1 décimale) ?",
+       "a": 9.9,
+       "tol": 0.05,
+       "u": "milliers de yens",
+       "h": "Le total des 7 valeurs est 69.",
+       "e": "69 ÷ 7 ≈ 9,9 milliers de yens."
+      },
+      {
+       "t": "num",
+       "q": "Quelle est la médiane de ces 7 jours ?",
+       "a": 8,
+       "tol": 0,
+       "u": "milliers de yens",
+       "h": "Dans l'ordre croissant : −6, 3, 6, …",
+       "e": "Dans l'ordre −6, 3, 6, 8, 12, 22, 24, la 4e valeur est 8 milliers de yens."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "La moyenne est le « point d'équilibre » : tout additionner puis diviser par le nombre.",
+        "La médiane est le milieu après rangement ; elle résiste aux valeurs aberrantes.",
+        "Regarder les deux aide à repérer des données asymétriques."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Quelle est la dispersion ?",
+     "sub": "Écart, variance, écart-type",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "J'ai les registres de deux boutiques. Toutes deux ont un bénéfice moyen de 15 milliers de yens."
+      },
+      {
+       "t": "sim",
+       "id": "twoShops",
+       "task": "Voici le bénéfice des boutiques A et B sur 5 jours."
+      },
+      {
+       "t": "choice",
+       "q": "Si vous deveniez gérant, quelle boutique choisiriez-vous ?",
+       "o": [
+        "Boutique A (à peu près pareil chaque jour)",
+        "Boutique B (gros gains et grosses pertes)"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        ""
+       ],
+       "after": "Même avec la même moyenne, les boutiques sont très différentes. Cherchons à exprimer cette « taille de la dispersion » par un nombre."
+      },
+      {
+       "t": "sim",
+       "id": "devs",
+       "task": "La différence entre chaque valeur et la moyenne s'appelle un **écart**. Les flèches sont les écarts. Faites glisser les points et voyez ce que devient la somme des écarts."
+      },
+      {
+       "t": "choice",
+       "q": "Quelle que soit la position des points, la somme des écarts est toujours la même. Combien vaut-elle ?",
+       "o": [
+        "0",
+        "La même que la moyenne",
+        "Le même que le nombre de valeurs"
+       ],
+       "a": 0,
+       "fb": [
+        "Exactement. Les plus et les moins s'annulent : c'est toujours 0. On ne peut donc pas mesurer la dispersion en additionnant simplement les écarts.",
+        "Les valeurs au-dessus et au-dessous de la moyenne s'annulent. Déplacez à nouveau les points pour vérifier.",
+        "Cela n'a rien à voir avec le nombre de valeurs. Déplacez à nouveau les points pour vérifier."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "squares",
+       "task": "Pensons alors à un carré dont le côté est l'écart (un écart négatif devient positif dans un carré). Déplacez les points pour que le côté du carré (l'écart-type) soit de 5 ou moins."
+      },
+      {
+       "t": "key",
+       "x": "L'aire moyenne des carrés est la **variance**, et le côté de ce carré est l'**écart-type**. L'écart-type a la même unité que les données (milliers de yens) et indique « à peu près à quelle distance de la moyenne » se trouvent les valeurs.",
+       "f": "Variance ＝ (somme des écarts au carré) ÷ (n − 1)　　Écart-type ＝ √variance",
+       "sub": "Quand on calcule à partir d'un échantillon, la règle est de diviser par n − 1 et non par n."
+      },
+      {
+       "t": "sim",
+       "id": "devtable",
+       "task": "Avec 18, 8, 18, 13, 38 (moyenne 19), remplissez le tableau et calculez l'écart-type."
+      },
+      {
+       "t": "choice",
+       "q": "Le quartier de bureaux en semaine ou l'université le week-end : lequel a, selon vous, le plus grand écart-type du bénéfice journalier ?",
+       "o": [
+        "Quartier de bureaux en semaine",
+        "Université le week-end"
+       ],
+       "a": 0,
+       "fb": [
+        "Exactement. Le quartier de bureaux en semaine a un écart-type de 10,5 milliers de yens, l'université le week-end 6,6. Le week-end à l'université, c'est « à peu près la même perte à chaque fois ».",
+        "Le week-end à l'université, la perte est à peu près la même à chaque fois, avec un écart-type de 6,6 milliers de yens. Le quartier de bureaux en semaine (10,5) varie davantage."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Le bénéfice de 5 week-ends à l'université était de −19, −14, −17, −12 et −11 milliers de yens (moyenne −14,6). Quel est l'écart-type (1 décimale) ?",
+       "a": 3.4,
+       "tol": 0.05,
+       "u": "milliers de yens",
+       "h": "Les écarts sont −4,4 ; 0,6 ; −2,4 ; 2,6 ; 3,6. La somme de leurs carrés est 45,2.",
+       "e": "Variance 45,2 ÷ 4 ＝ 11,3 ; écart-type √11,3 ≈ 3,4 milliers de yens."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Même avec la même moyenne, la dispersion peut différer.",
+        "La somme des écarts vaut toujours 0 : on les met donc au carré.",
+        "L'écart-type, c'est « à peu près à quelle distance de la moyenne »."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Comparer par groupes",
+     "sub": "Tableau croisé, boîte à moustaches, interaction",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "J'ai calculé le bénéfice moyen par lieu : bureaux 7,8, université 4,3, parc 2,6 (milliers de yens). Le parc est dernier."
+      },
+      {
+       "t": "choice",
+       "q": "Faut-il arrêter d'aller au parc ?",
+       "o": [
+        "Oui, car sa moyenne est la plus basse",
+        "Impossible de décider. Je veux regarder autrement"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        ""
+       ],
+       "after": "Regardons les données du parc plus en détail."
+      },
+      {
+       "t": "sim",
+       "id": "splitPark",
+       "task": "Voici le bénéfice de 112 jours au parc. Appuyez sur « Séparer par semaine / week-end »."
+      },
+      {
+       "t": "key",
+       "x": "Séparer les données en groupes selon une variable qualitative et calculer la moyenne, etc. de chaque groupe s'appelle un **tableau croisé**. En séparant, on voit des caractéristiques cachées dans la moyenne globale."
+      },
+      {
+       "t": "sim",
+       "id": "explore",
+       "task": "Choisissez comment séparer et trouvez le groupe au bénéfice moyen le plus élevé. Quand vous l'avez trouvé, touchez la ligne de ce groupe."
+      },
+      {
+       "t": "key",
+       "x": "Le week-end, le bénéfice baisse aux bureaux et à l'université, et n'augmente qu'au parc. Quand l'effet d'une variable (type de jour) change selon une autre variable (lieu), on parle d'**interaction**."
+      },
+      {
+       "t": "sim",
+       "id": "box",
+       "task": "Comparez les six groupes lieu × type de jour avec des **boîtes à moustaches**. Touchez une boîte pour voir les chiffres. Le trait dans la boîte est la médiane ; les bords sont les positions « 25 % depuis le bas » et « 75 % depuis le bas »."
+      },
+      {
+       "t": "choice",
+       "q": "Quel groupe a la moyenne la plus élevée, mais aussi la plus grande dispersion (risque) ?",
+       "o": [
+        "Bureaux, semaine",
+        "Université, week-end",
+        "Parc, week-end"
+       ],
+       "a": 2,
+       "fb": [
+        "Les bureaux en semaine ont une boîte assez étroite et stable.",
+        "L'université le week-end est presque toujours en perte, mais la dispersion est faible.",
+        "Exactement. Le parc le week-end a une boîte et des moustaches longues, et les jours de pluie peuvent donner une perte."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Le bénéfice moyen du parc est de −5,2 en semaine et 22,9 le week-end (milliers de yens). Combien vaut « week-end − semaine » ?",
+       "a": 28.1,
+       "tol": 0.05,
+       "u": "milliers de yens",
+       "h": "Calculez 22,9 − (−5,2).",
+       "e": "＋28,1 milliers de yens. Le sens est inverse de celui des bureaux (−28,2). C'est une interaction."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Une moyenne trop globale peut cacher des caractéristiques importantes.",
+        "En séparant en groupes, regardez le nombre de jours avec la moyenne.",
+        "Un effet qui change selon une autre variable s'appelle une interaction."
+       ],
+       "memo": "En semaine aux bureaux ou à l'université, le week-end au parc. Vérifiez dans le jeu !"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Probabilités et lois",
+   "lead": "Chiffrer la probabilité de chaque résultat.",
+   "lessons": [
+    {
+     "title": "Vérifier une probabilité avec des données",
+     "sub": "Fréquence relative, loi des grands nombres",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Au parc, un jour de pluie, c'est une grosse perte. Alors chaque matin je regarde la probabilité de pluie avant de choisir le lieu."
+      },
+      {
+       "t": "choice",
+       "q": "Si l'on réunit 10 jours avec « 70 % de risque de pluie », combien seront pluvieux à votre avis ?",
+       "o": [
+        "Exactement 7 jours",
+        "Environ 7 jours (parfois 6 ou 8)",
+        "Les prévisions ne sont jamais justes, on ne peut pas savoir"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Vérifions avec les données passées."
+      },
+      {
+       "t": "sim",
+       "id": "freq",
+       "task": "Regardons un par un les 25 jours avec 70 % de risque de pluie. Observez comment évolue la part des jours de pluie."
+      },
+      {
+       "t": "key",
+       "x": "Le nombre de fois où un événement se produit divisé par le nombre total d'essais s'appelle la **fréquence relative**. Avec peu d'essais, elle varie beaucoup, mais plus il y en a, plus elle se rapproche d'une valeur fixe (**loi des grands nombres**). Cette valeur est la **probabilité**.",
+       "f": "Probabilité ≈ (nombre de fois où c'est arrivé) ÷ (nombre total)"
+      },
+      {
+       "t": "sim",
+       "id": "calib",
+       "task": "Pour chaque probabilité de pluie prévue, nous avons regardé la part des jours réellement pluvieux. Touchez une barre pour voir le nombre de jours."
+      },
+      {
+       "t": "num",
+       "q": "Il y a eu 14 jours à 80 % de risque de pluie, dont 12 pluvieux. Quel pourcentage était pluvieux (nombre entier) ?",
+       "a": 86,
+       "tol": 0.5,
+       "u": "%",
+       "h": "Calculez 12 ÷ 14 et multipliez par 100.",
+       "e": "12 ÷ 14 ≈ 0,857, soit environ 86 %."
+      },
+      {
+       "t": "choice",
+       "q": "« 86 % » pour les jours prévus à 80 %, et « 8 % » pour les jours prévus à 10 % (105 jours). Lequel est le plus fiable ?",
+       "o": [
+        "Les 86 % des jours à 80 %",
+        "Les 8 % des jours à 10 %",
+        "À peu près pareil"
+       ],
+       "a": 1,
+       "fb": [
+        "Il n'y a que 14 jours à 80 % : un seul jour change la part de 7 %.",
+        "Exactement. Avec 105 jours, la variation due au hasard est plus faible. Quand on regarde une part, il faut toujours vérifier sur combien de jours elle est calculée.",
+        "Le nombre de jours diffère, donc la fiabilité aussi."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "La probabilité, c'est « la part sur le long terme ».",
+        "Avec peu d'essais, la part varie beaucoup.",
+        "Regardez le nombre d'origine (combien de jours) avec la part."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "La probabilité « quand ... »",
+     "sub": "Probabilité conditionnelle, indépendance",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Sur 365 jours, 73 ont été pluvieux. Environ 1 jour sur 5."
+      },
+      {
+       "t": "choice",
+       "q": "Demain, la prévision est « ensoleillé ». La probabilité qu'il pleuve demain est-elle plus haute ou plus basse que 1 sur 5 (20 %) ?",
+       "o": [
+        "Plus haute que 20 %",
+        "Environ 20 %",
+        "Bien plus basse que 20 %"
+       ],
+       "a": 2,
+       "fb": [
+        "Avec une prévision ensoleillée, le risque de pluie augmenterait-il ? Vérifiez sur l'écran suivant.",
+        "La probabilité devrait changer selon la prévision. Vérifiez sur l'écran suivant.",
+        "C'est naturel de penser ainsi. Vérifiez sur l'écran suivant si c'est vrai."
+       ],
+       "after": ""
+      },
+      {
+       "t": "sim",
+       "id": "grid",
+       "task": "Chaque case est un jour. La couleur est la météo réelle. Appuyez sur « Seulement les jours prévus ensoleillés » et comptez les jours de pluie parmi eux."
+      },
+      {
+       "t": "key",
+       "x": "« La probabilité que A se produise quand B se produit » s'appelle une **probabilité conditionnelle**, notée P(A｜B). L'essentiel est de compter comme ensemble uniquement les jours où B s'est produit, pas tous les jours.",
+       "f": "P(pluie｜prévision ensoleillée) ＝ 5 ÷ 158 ≈ 3 %"
+      },
+      {
+       "t": "num",
+       "q": "Il y a eu 90 jours prévus pluvieux, dont 60 réellement pluvieux. Quel est P(pluie｜prévision de pluie) en pourcentage (nombre entier) ?",
+       "a": 67,
+       "tol": 0.5,
+       "u": "%",
+       "h": "C'est 60 ÷ 90.",
+       "e": "60 ÷ 90 ≈ 0,667, soit environ 67 %. Bien plus que les 20 % globaux."
+      },
+      {
+       "t": "key",
+       "x": "Quand la probabilité de A ne change pas, que B se produise ou non, on dit que A et B sont **indépendants**. Les prévisions et la pluie ne sont pas indépendantes. C'est pourquoi les prévisions aident à choisir le lieu."
+      },
+      {
+       "t": "choice",
+       "q": "La crêpe a été en rupture 13 % des jours à l'université, 13 % aux bureaux et 14 % au parc. Que peut-on dire de la « rupture » et du « lieu » ?",
+       "o": [
+        "Ils sont fortement liés",
+        "Ils sont à peine liés (presque indépendants)",
+        "Seul le parc est particulier"
+       ],
+       "a": 1,
+       "fb": [
+        "La part est presque la même partout.",
+        "Exactement. La probabilité de rupture change à peine selon le lieu : on peut dire qu'ils sont presque indépendants.",
+        "Une différence de 1 % peut très bien venir du hasard."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Pour une probabilité conditionnelle, on ne compte comme ensemble que les jours qui remplissent la condition.",
+        "Si P(A｜B) est égale à P(A), A et B sont indépendants.",
+        "Une information non indépendante est un indice utile pour décider."
+       ],
+       "memo": "Week-end prévu ensoleillé : le parc ; jour prévu pluvieux : les bureaux ou l'université."
+      }
+     ]
+    },
+    {
+     "title": "La loi normale",
+     "sub": "Distribution en cloche, centrage-réduction",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Bureaux en semaine : moyenne 15,2 milliers de yens, écart-type 10,5. Mais combien de jours sont en perte ?"
+      },
+      {
+       "t": "sim",
+       "id": "bell",
+       "task": "Superposez une courbe en cloche à l'histogramme. Déplacez les deux curseurs pour ajuster la courbe à l'histogramme."
+      },
+      {
+       "t": "key",
+       "x": "Une distribution symétrique en forme de cloche, avec beaucoup de valeurs autour de la moyenne, s'appelle une **loi normale**. Sa forme ne dépend que de deux nombres : la moyenne et l'écart-type."
+      },
+      {
+       "t": "sim",
+       "id": "within",
+       "task": "Pour une loi normale, environ 68 % des valeurs sont dans moyenne ± 1 écart-type, et environ 95 % dans moyenne ± 2 écarts-types. Comparez avec les données réelles."
+      },
+      {
+       "t": "key",
+       "x": "Le nombre qui indique à combien d'écarts-types une valeur se trouve de la moyenne s'appelle **z**. Calculer z s'appelle le **centrage-réduction**. Connaissant z, on peut trouver des probabilités avec la loi normale.",
+       "f": "z ＝ (x − moyenne) ÷ écart-type"
+      },
+      {
+       "t": "sim",
+       "id": "zfind",
+       "task": "Déplacez x avec le curseur et trouvez le x pour lequel « la probabilité d'être inférieur à x » vaut environ 5 %. C'est le bénéfice d'un « mauvais jour, qui arrive environ 1 jour sur 20 »."
+      },
+      {
+       "t": "num",
+       "q": "Trouvez z pour un bénéfice journalier de 30 milliers de yens (2 décimales). La moyenne est 15,2 et l'écart-type 10,5.",
+       "a": 1.41,
+       "tol": 0.005,
+       "u": "",
+       "h": "C'est (30 − 15,2) ÷ 10,5.",
+       "e": "z ≈ 1,41. Ce jour est 1,41 écart-type au-dessus de la moyenne. Environ 8 % des jours font mieux."
+      },
+      {
+       "t": "choice",
+       "q": "La « probabilité de perte » calculée avec la loi normale était d'environ 7 %, et d'environ 5 % dans les données réelles. Comment l'interpréter ?",
+       "o": [
+        "Le calcul est faux",
+        "La loi normale est une approximation pratique ; vérifiez aussi avec les vraies données",
+        "Les données réelles sont fausses"
+       ],
+       "a": 1,
+       "fb": [
+        "Le calcul est juste. Le modèle et la réalité diffèrent seulement un peu.",
+        "Exactement. La loi normale est très utile, mais c'est une approximation (un modèle).",
+        "Les données ne sont pas fausses. C'est le modèle qui s'écarte un peu."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "La forme d'une loi normale ne dépend que de la moyenne et de l'écart-type.",
+        "Environ 68 % dans ±1 écart-type, environ 95 % dans ±2.",
+        "z ＝ (x − moyenne) ÷ écart-type permet de trouver des probabilités."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Estimation",
+   "lead": "Estimer la vraie moyenne à partir de peu de données.",
+   "lessons": []
+  },
+  {
+   "title": "Tests d'hypothèse",
+   "lead": "Décider si une différence est due au hasard ou réelle.",
+   "lessons": []
+  },
+  {
+   "title": "Corrélation et régression",
+   "lead": "Étudier la relation entre deux grandeurs et l'utiliser pour prévoir.",
+   "lessons": []
+  }
+ ]
+}

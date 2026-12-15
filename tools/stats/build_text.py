@@ -20,7 +20,7 @@ UI = {
  'profit': '利益（千円）', 'mean': '平均', 'median': '中央値', 'sd': '標準偏差', 'days': '日数',
  'office': 'オフィス街', 'campus': '大学', 'park': '公園', 'all': 'すべて', 'weekday': '平日', 'weekend': '週末',
  'sun': '晴れ', 'cloud': 'くもり', 'rain': '雨', 'location': '場所', 'dayType': '平日・週末', 'weather': '天気', 'none': '分けない',
- 'drop': '点を落とす', 'dropAll': '全部落とす', 'binw': '階級の幅', 'split': 'で分ける',
+ 'drop': '点を落とす', 'dropAll': '全部落とす', 'binw': '階級の幅', 'split': '{x}で分ける',
  'balanced': 'つりあった！', 'tiltL': '左にかたむいている', 'tiltR': '右にかたむいている', 'fulcrum': '支点',
  'sumDev': '偏差の合計', 'meanSq': '正方形の面積の平均（分散）', 'side': 'その正方形の1辺（標準偏差）',
  'target': '目標', 'value': '値', 'dev': '偏差', 'dev2': '偏差の2乗', 'total': '合計',
@@ -154,7 +154,7 @@ def conv(s, easy):
     return re.sub(r'<ruby>(.*?)<rt>(.*?)</rt></ruby>', r'{\1|\2}', keep_spaces(s))
 
 def walk(o, easy):
-    if isinstance(o, dict): return {k: (v if k in KEEP else walk(v, easy)) for k, v in o.items()}
+    if isinstance(o, dict): return {k: (v if k in KEEP and not (k == 'min' and isinstance(v, str)) else walk(v, easy)) for k, v in o.items()}
     if isinstance(o, list): return [walk(x, easy) for x in o]
     return conv(o, easy)
 

@@ -1,0 +1,771 @@
+{
+ "ui": {
+  "title": "Statistics with the Kitchen Car",
+  "lead": "You have taken over a kitchen car and a full year of its records. To find out \"how to make more money\" from that pile of numbers, you will learn the ideas of statistics one at a time. Each lesson takes about 10 minutes.",
+  "chapter": "Chapter {n}",
+  "lesson": "Lesson {n}",
+  "min": "about {n} min",
+  "soon": "Coming soon",
+  "start": "Start",
+  "again": "Again",
+  "resume": "Continue",
+  "continue": "Continue",
+  "check": "Check",
+  "hint": "Hint",
+  "showAns": "Show answer",
+  "correct": "Correct!",
+  "tryAgain": "Think again",
+  "opinion": "Choose your answer to move on",
+  "taskDone": "Done!",
+  "finish": "Lesson complete!",
+  "finishLead": "Well done. Let's go on to the next lesson.",
+  "next": "Next lesson",
+  "map": "Back to the course",
+  "back": "← Course",
+  "senpai": "Senior owner",
+  "you": "You (new owner)",
+  "key": "Key idea",
+  "memo": "Owner's notes",
+  "game": "Try it in the game",
+  "qual": "Qualitative variable",
+  "quant": "Quantitative variable",
+  "tapChip": "Tap a column name below, then tap the box to put it in",
+  "perItem": "1 row = 1 day × 1 item",
+  "perDay": "1 row = 1 day (3 items added up)",
+  "rows": "{n} rows",
+  "profit": "Profit (thousand yen)",
+  "mean": "Mean",
+  "median": "Median",
+  "sd": "Standard deviation",
+  "days": "Days",
+  "office": "Office district",
+  "campus": "University",
+  "park": "Park",
+  "all": "All",
+  "weekday": "Weekday",
+  "weekend": "Weekend",
+  "sun": "Sunny",
+  "cloud": "Cloudy",
+  "rain": "Rain",
+  "location": "Location",
+  "dayType": "Weekday / weekend",
+  "weather": "Weather",
+  "none": "No split",
+  "drop": "Drop one point",
+  "dropAll": "Drop all",
+  "binw": "Bin width",
+  "split": "Split by {x}",
+  "balanced": "Balanced!",
+  "tiltL": "Tilting to the left",
+  "tiltR": "Tilting to the right",
+  "fulcrum": "Pivot",
+  "sumDev": "Sum of deviations",
+  "meanSq": "Mean area of the squares (variance)",
+  "side": "Side of that square (standard deviation)",
+  "target": "Goal",
+  "value": "Value",
+  "dev": "Deviation",
+  "dev2": "Deviation squared",
+  "total": "Total",
+  "groupBy": "Split the data",
+  "best": "Group with the highest mean",
+  "nDays": "{n} days",
+  "step1": "Look at 1 day",
+  "stepAll": "Show all",
+  "rainRate": "Share of rainy days",
+  "forecastPop": "Forecast chance of rain (%)",
+  "ifExact": "If forecasts were exact, bars would sit on this line",
+  "allDays": "All days",
+  "onlySun": "Sunny forecast only",
+  "onlyRain": "Rain forecast only",
+  "rainDays": "Rainy days",
+  "otherDays": "Days without rain",
+  "fitMu": "Mean",
+  "fitSd": "Standard deviation",
+  "fit": "Perfect fit!",
+  "within1": "Mean ± 1 standard deviation",
+  "within2": "Mean ± 2 standard deviations",
+  "theory": "Normal distribution",
+  "actual": "Actual data",
+  "below": "Probability of being less than x",
+  "footer": "Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle."
+ },
+ "chapters": [
+  {
+   "title": "Looking at data",
+   "lead": "Read a shop's \"usual\" and its \"variation\" from tables and graphs.",
+   "lessons": [
+    {
+     "title": "What shape is the data?",
+     "sub": "Rows, columns, variables",
+     "min": 8,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "The shop is yours now! Here is one year of records. There are 1,095 rows in total."
+      },
+      {
+       "t": "sim",
+       "id": "table",
+       "task": "First, look over the table. How many cups of lemonade were sold on day 2? Find it in the table below and enter the answer.",
+       "ans": 4
+      },
+      {
+       "t": "choice",
+       "q": "A year has 365 days, but the table has 1,095 rows. Why?",
+       "o": [
+        "The same day was recorded 3 times by mistake",
+        "3 items are sold each day, and each item gets its own row",
+        "Rainy days get 2 rows"
+       ],
+       "a": 1,
+       "fb": [
+        "It is true that each day appears 3 times, but it is not a mistake. Look at the item column to see how the rows differ.",
+        "That's right. 1 row = the record of \"1 day × 1 item\".",
+        "Rainy days and sunny days have the same number of rows."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "A horizontal line of the table is a **row**, and a vertical line is a **column**. One row is \"one record\", and one column is \"one thing being recorded\" (a **variable**). Before any analysis, first check \"what one row is a record of\"."
+      },
+      {
+       "t": "sim",
+       "id": "grain",
+       "task": "To study \"profit per day\", combine each day into 1 row. Press the buttons and see how the number of rows changes."
+      },
+      {
+       "t": "key",
+       "x": "There are two kinds of variables. **Qualitative variables** are types or categories (location, weather, item, etc.). **Quantitative variables** are numbers whose size has meaning (temperature, price, number sold, etc.). You cannot add or average qualitative variables."
+      },
+      {
+       "t": "sim",
+       "id": "sort",
+       "task": "Sort the columns into the \"qualitative\" and \"quantitative\" boxes."
+      },
+      {
+       "t": "choice",
+       "q": "You decide the day before \"how many curries to prepare tomorrow\". Which column can you use for the decision?",
+       "o": [
+        "sold (number sold)",
+        "weather (actual weather)",
+        "forecast_pop (forecast chance of rain)"
+       ],
+       "a": 2,
+       "fb": [
+        "You do not know the number sold until the day is over.",
+        "You do not know the actual weather until that day comes.",
+        "That's right. The forecast is known the day before. You can only use variables you already know at the time you decide."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "First check what one row is a record of.",
+        "Qualitative = categories; quantitative = the size of the number has meaning.",
+        "You can only decide using variables you know at that time."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Seeing distributions in graphs",
+     "sub": "Dot plots, histograms",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "This is the profit for 104 weekdays at the office district. But just listing numbers doesn't tell you much, does it?"
+      },
+      {
+       "t": "sim",
+       "id": "numbers",
+       "task": "Here are 104 numbers. At a glance, how much do you think a \"usual day\" makes? Scroll through, then move on."
+      },
+      {
+       "t": "sim",
+       "id": "dots",
+       "task": "Turn each day into one point and drop it on a number line. Press \"Drop all\" to line up all 104 days."
+      },
+      {
+       "t": "choice",
+       "q": "Where are the points most crowded?",
+       "o": [
+        "−10 to 0 thousand yen",
+        "10 to 20 thousand yen",
+        "40 to 50 thousand yen"
+       ],
+       "a": 1,
+       "fb": [
+        "There are some days here, but only a few.",
+        "That's right. Many days are gathered between 10 and 20 thousand yen.",
+        "Only a handful of days are over 40 thousand yen."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "How the data is spread over its values is called its **distribution**. A graph that splits the values into ranges (**bins**) and shows the count in each (the **frequency**) as bars is called a **histogram**."
+      },
+      {
+       "t": "sim",
+       "id": "hist",
+       "task": "Change the bin width. If it is too small or too large, the shape becomes hard to see."
+      },
+      {
+       "t": "choice",
+       "q": "How do you think the profit distribution of the park on weekends compares with the office district on weekdays?",
+       "o": [
+        "Further right (higher) and wider",
+        "Further left (lower) and narrower",
+        "Almost the same"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Check it on the next screen."
+      },
+      {
+       "t": "sim",
+       "id": "compare",
+       "task": "Compare the two distributions."
+      },
+      {
+       "t": "num",
+       "q": "In the histogram below (office district, weekdays), about how many days were a loss (less than 0 thousand yen)?",
+       "fig": "histLoss",
+       "a": 5,
+       "tol": 1,
+       "u": "days",
+       "h": "Add up the heights of the bars left of 0.",
+       "e": "5 days. That is only about 5% of the 104 days."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "A list of numbers shows its shape when you make a graph.",
+        "Look at a distribution's \"center\", \"spread\" and \"shape\".",
+        "A histogram looks different depending on the bin width."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Where is the middle?",
+     "sub": "Mean, median",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "We opened at the office district on 5 weekdays. The profit was 18, 8, 18, 13 and 38 thousand yen."
+      },
+      {
+       "t": "choice",
+       "q": "If you had to give one number for a \"usual day\" at this place, what would it be?",
+       "o": [
+        "13 thousand yen",
+        "18 thousand yen",
+        "19 thousand yen",
+        "25 thousand yen"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "after": "In fact, there is more than one way to decide the \"middle\". Let's look at two ideas."
+      },
+      {
+       "t": "sim",
+       "id": "balance",
+       "task": "Think of the number line as a board and the points as weights. Move the triangle pivot and find where the board balances."
+      },
+      {
+       "t": "key",
+       "x": "The balance point is the **mean**. Add all the values and divide by how many there are.",
+       "f": "Mean = (18 + 8 + 18 + 13 + 38) ÷ 5 = 19"
+      },
+      {
+       "t": "sim",
+       "id": "median",
+       "task": "Put the points in order from smallest, and tap the point exactly in the middle."
+      },
+      {
+       "t": "key",
+       "x": "The middle value after sorting is called the **median**. When there is an even number of values, it is the mean of the middle two."
+      },
+      {
+       "t": "sim",
+       "id": "outlier",
+       "task": "Let's turn the 38-thousand-yen day into a big event day. Drag the rightmost point to make the mean 25 or more. What happens to the median?"
+      },
+      {
+       "t": "choice",
+       "q": "When there is one very large value (an outlier), which is better for describing a \"usual day\"?",
+       "o": [
+        "Mean",
+        "Median"
+       ],
+       "a": 1,
+       "fb": [
+        "The mean is pulled by the outlier and becomes larger than a usual day.",
+        "That's right. The median depends only on the order, so outliers affect it little. But to estimate a year's total sales, use the mean (mean × days = total)."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "The profits on 7 weekdays at the university were −6, 6, 12, 3, 22, 8 and 24 thousand yen. What is the mean (to 1 decimal place)?",
+       "a": 9.9,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "The total of the 7 values is 69.",
+       "e": "69 ÷ 7 ≈ 9.9 thousand yen."
+      },
+      {
+       "t": "num",
+       "q": "What is the median of the same 7 days?",
+       "a": 8,
+       "tol": 0,
+       "u": "thousand yen",
+       "h": "In order from smallest: −6, 3, 6, …",
+       "e": "In the order −6, 3, 6, 8, 12, 22, 24, the 4th value is 8 thousand yen."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "The mean is the \"balance point\": add everything and divide by the count.",
+        "The median is the middle after sorting. It is robust to outliers.",
+        "Looking at both helps you notice when data is skewed."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "How spread out is it?",
+     "sub": "Deviation, variance, standard deviation",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "I have records from two shops. Both have an average profit of 15 thousand yen."
+      },
+      {
+       "t": "sim",
+       "id": "twoShops",
+       "task": "Here is the profit of shop A and shop B over 5 days."
+      },
+      {
+       "t": "choice",
+       "q": "If you were taking over as owner, which shop would you choose?",
+       "o": [
+        "Shop A (about the same every day)",
+        "Shop B (big wins and big losses)"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        ""
+       ],
+       "after": "Even with the same mean, the shops are completely different. Let's find a way to put this \"size of the spread\" into a number."
+      },
+      {
+       "t": "sim",
+       "id": "devs",
+       "task": "The difference between each value and the mean is called a **deviation**. The arrows are deviations. Drag the points and see what happens to the sum of the deviations."
+      },
+      {
+       "t": "choice",
+       "q": "No matter how you move the points, the sum of the deviations is always the same. What is it?",
+       "o": [
+        "0",
+        "The same as the mean",
+        "The same as the number of values"
+       ],
+       "a": 0,
+       "fb": [
+        "That's right. The pluses and minuses cancel out and always make 0. So you cannot measure spread just by adding deviations.",
+        "Values above and below the mean cancel each other out. Move the points again and check.",
+        "It has nothing to do with the number of values. Move the points again and check."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "squares",
+       "task": "So, think of a square whose side is the deviation (a minus becomes a plus when you make it a square). Move the points and make the side of the square (the standard deviation) 5 or less."
+      },
+      {
+       "t": "key",
+       "x": "The mean area of the squares is the **variance**, and the side of that square is the **standard deviation**. The standard deviation uses the same unit as the data (thousand yen) and shows \"roughly how far from the mean\" values are.",
+       "f": "Variance = (sum of squared deviations) ÷ (n − 1)　　Standard deviation = √variance",
+       "sub": "When calculating from a sample, the rule is to divide by n − 1, not n."
+      },
+      {
+       "t": "sim",
+       "id": "devtable",
+       "task": "Using 18, 8, 18, 13, 38 (mean 19), fill in the table and calculate the standard deviation."
+      },
+      {
+       "t": "choice",
+       "q": "Office district on weekdays, or university on weekends: which do you think has the larger standard deviation of daily profit?",
+       "o": [
+        "Office district on weekdays",
+        "University on weekends"
+       ],
+       "a": 0,
+       "fb": [
+        "That's right. The office district on weekdays has a standard deviation of 10.5 thousand yen; the university on weekends, 6.6. University weekends are \"about the same loss every time\".",
+        "University weekends lose about the same amount each time, with a standard deviation of 6.6 thousand yen. The office district on weekdays (10.5) varies more."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "The profits on 5 weekends at the university were −19, −14, −17, −12 and −11 thousand yen (mean −14.6). What is the standard deviation (to 1 decimal place)?",
+       "a": 3.4,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "The deviations are −4.4, 0.6, −2.4, 2.6, 3.6. The sum of their squares is 45.2.",
+       "e": "Variance 45.2 ÷ 4 = 11.3; standard deviation √11.3 ≈ 3.4 thousand yen."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Even with the same mean, the spread can differ.",
+        "The sum of deviations is always 0, so we square them.",
+        "The standard deviation is \"roughly how far from the mean\"."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Comparing by groups",
+     "sub": "Cross tabulation, box plots, interaction",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "I worked out the average profit for each location: office district 7.8, university 4.3, park 2.6 (thousand yen). The park is last."
+      },
+      {
+       "t": "choice",
+       "q": "Should we stop opening at the park?",
+       "o": [
+        "Yes, because its mean is the lowest",
+        "Can't decide yet. I want to look at it another way"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        ""
+       ],
+       "after": "Let's look at the park data in more detail."
+      },
+      {
+       "t": "sim",
+       "id": "splitPark",
+       "task": "This is the profit for 112 days at the park. Press \"Split by weekday / weekend\"."
+      },
+      {
+       "t": "key",
+       "x": "Splitting data into groups by a qualitative variable and calculating the mean etc. for each group is called **cross tabulation**. Splitting reveals features hidden in an overall average."
+      },
+      {
+       "t": "sim",
+       "id": "explore",
+       "task": "Choose how to split the data and find the group with the highest mean profit. When you find it, tap that group's row."
+      },
+      {
+       "t": "key",
+       "x": "On weekends, profit falls at the office district and the university, but rises only at the park. When the effect of one variable (day type) changes with another variable (location), this is called an **interaction**."
+      },
+      {
+       "t": "sim",
+       "id": "box",
+       "task": "Compare the six groups of location and day type with **box plots**. Tap a box to see the numbers. The line inside the box is the median; the ends of the box are the \"25% from the bottom\" and \"75% from the bottom\" points."
+      },
+      {
+       "t": "choice",
+       "q": "Which group has the highest mean but also the largest spread (risk)?",
+       "o": [
+        "Office district, weekdays",
+        "University, weekends",
+        "Park, weekends"
+       ],
+       "a": 2,
+       "fb": [
+        "The office district on weekdays has a fairly narrow, stable box.",
+        "University weekends are almost always a loss, but the spread is small.",
+        "That's right. Park weekends have a long box and whiskers, and rainy days can bring a loss."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "The park's mean profit is −5.2 on weekdays and 22.9 on weekends (thousand yen). What is \"weekend − weekday\"?",
+       "a": 28.1,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "Calculate 22.9 − (−5.2).",
+       "e": "+28.1 thousand yen. The opposite direction from the office district (−28.2). This is an interaction."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Averages that combine too much can hide important features.",
+        "When splitting into groups, look at the number of days together with the mean.",
+        "When an effect changes with another variable, it is called an interaction."
+       ],
+       "memo": "Weekdays at the office district or university, weekends at the park. Check it in the game!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Probability and distributions",
+   "lead": "Put numbers on how likely each outcome is.",
+   "lessons": [
+    {
+     "title": "Checking probability with data",
+     "sub": "Relative frequency, law of large numbers",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Rainy days at the park mean big losses. So every morning I check the forecast chance of rain before choosing a place."
+      },
+      {
+       "t": "choice",
+       "q": "If you collected 10 days with a \"70% chance of rain\", how many of them do you think would be rainy?",
+       "o": [
+        "Exactly 7 days",
+        "Around 7 days (sometimes 6 or 8)",
+        "Forecasts are never right, so you can't tell"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Let's check with past data."
+      },
+      {
+       "t": "sim",
+       "id": "freq",
+       "task": "We will look at the 25 days with a 70% chance of rain, one day at a time. Watch how the share of rainy days changes."
+      },
+      {
+       "t": "key",
+       "x": "The number of times something happened divided by the total number of times is its **relative frequency**. With few trials it jumps around a lot, but as the number of trials grows it settles near a fixed value (the **law of large numbers**). That value is the **probability**.",
+       "f": "Probability ≈ (times it happened) ÷ (total times)"
+      },
+      {
+       "t": "sim",
+       "id": "calib",
+       "task": "For each forecast chance of rain, we checked the share of days that actually had rain. Tap a bar to see the number of days."
+      },
+      {
+       "t": "num",
+       "q": "There were 14 days with an 80% chance of rain, and 12 of them were rainy. What percentage were rainy (whole number)?",
+       "a": 86,
+       "tol": 0.5,
+       "u": "%",
+       "h": "Calculate 12 ÷ 14 and multiply by 100.",
+       "e": "12 ÷ 14 ≈ 0.857, about 86%."
+      },
+      {
+       "t": "choice",
+       "q": "\"86%\" on the 80%-forecast days, and \"8%\" on the 10%-forecast days (105 days). Which is more trustworthy?",
+       "o": [
+        "86% on the 80% days",
+        "8% on the 10% days",
+        "About the same"
+       ],
+       "a": 1,
+       "fb": [
+        "There are only 14 days at 80%, so one day changes the share by 7%.",
+        "That's right. With 105 days, random variation is smaller. When you look at a share, always check how many days it came from.",
+        "The number of days differs, so how much we can trust them differs too."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Probability is \"the share in the long run\".",
+        "With few trials, the share jumps around a lot.",
+        "Look at the original count (how many days) together with the share."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Probability \"when ...\"",
+     "sub": "Conditional probability, independence",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Out of 365 days, 73 were rainy. That's about 1 day in 5."
+      },
+      {
+       "t": "choice",
+       "q": "Tomorrow's forecast is \"sunny\". Is the chance of rain tomorrow higher or lower than 1 in 5 (20%)?",
+       "o": [
+        "Higher than 20%",
+        "About 20%",
+        "Much lower than 20%"
+       ],
+       "a": 2,
+       "fb": [
+        "With a sunny forecast, would the chance of rain go up? Check on the next screen.",
+        "The chance should change with the forecast. Check on the next screen.",
+        "That is the natural way to think. Check on the next screen whether it is really true."
+       ],
+       "after": ""
+      },
+      {
+       "t": "sim",
+       "id": "grid",
+       "task": "Each square is one day. The color is the actual weather. Press \"Sunny forecast only\" and count the rainy days among them."
+      },
+      {
+       "t": "key",
+       "x": "\"The probability of A happening when B happens\" is called a **conditional probability**, written P(A｜B). The key is to count only the days when B happened as the whole, not all days.",
+       "f": "P(rain｜sunny forecast) = 5 ÷ 158 ≈ 3%"
+      },
+      {
+       "t": "num",
+       "q": "There were 90 days with a rain forecast, and 60 of them were actually rainy. What is P(rain｜rain forecast) as a percentage (whole number)?",
+       "a": 67,
+       "tol": 0.5,
+       "u": "%",
+       "h": "It is 60 ÷ 90.",
+       "e": "60 ÷ 90 ≈ 0.667, about 67%. Much higher than the overall 20%."
+      },
+      {
+       "t": "key",
+       "x": "When the probability of A stays the same whether or not B happens, A and B are called **independent**. Forecasts and rain are not independent. That is why forecasts are a useful clue for choosing a place."
+      },
+      {
+       "t": "choice",
+       "q": "The crepe sold out on 13% of days at the university, 13% at the office district and 14% at the park. What can you say about \"selling out\" and \"location\"?",
+       "o": [
+        "They are strongly related",
+        "They are hardly related (close to independent)",
+        "Only the park is special"
+       ],
+       "a": 1,
+       "fb": [
+        "The share is almost the same at every location.",
+        "That's right. The chance of selling out hardly changes with location, so they are close to independent.",
+        "A 1% difference can easily happen by chance."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "For a conditional probability, count only the days that meet the condition as the whole.",
+        "If P(A｜B) equals P(A), A and B are independent.",
+        "Information that is not independent is a useful clue for decisions."
+       ],
+       "memo": "Sunny-forecast weekends at the park; rain-forecast days at the office district or university."
+      }
+     ]
+    },
+    {
+     "title": "The normal distribution",
+     "sub": "Bell-shaped distributions, standardization",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Office district weekdays: mean 15.2 thousand yen, standard deviation 10.5 thousand yen. But how often is it a loss?"
+      },
+      {
+       "t": "sim",
+       "id": "bell",
+       "task": "Lay a bell-shaped curve over the histogram. Move the two sliders to fit the curve to the histogram."
+      },
+      {
+       "t": "key",
+       "x": "A symmetric, bell-shaped distribution with many values gathered around the mean is called a **normal distribution**. Its shape is decided by just two numbers: the mean and the standard deviation."
+      },
+      {
+       "t": "sim",
+       "id": "within",
+       "task": "In a normal distribution, about 68% falls within mean ± 1 standard deviation, and about 95% within mean ± 2 standard deviations. Compare with the actual data."
+      },
+      {
+       "t": "key",
+       "x": "The number that tells how many standard deviations a value is from the mean is called **z**. Finding z is called **standardization**. Once you know z, you can find probabilities using the normal distribution.",
+       "f": "z = (x − mean) ÷ standard deviation"
+      },
+      {
+       "t": "sim",
+       "id": "zfind",
+       "task": "Move x with the slider and find the x where \"the probability of being less than x\" is about 5%. That is the profit on a \"bad day that happens about 1 day in 20\"."
+      },
+      {
+       "t": "num",
+       "q": "Find z for a daily profit of 30 thousand yen (to 2 decimal places). The mean is 15.2 and the standard deviation is 10.5.",
+       "a": 1.41,
+       "tol": 0.005,
+       "u": "",
+       "h": "It is (30 − 15.2) ÷ 10.5.",
+       "e": "z ≈ 1.41. The day is 1.41 standard deviations above the mean. About 8% of days are better than this."
+      },
+      {
+       "t": "choice",
+       "q": "The \"chance of a loss\" from the normal distribution was about 7%; in the actual data it was about 5%. How should we think about this?",
+       "o": [
+        "The calculation is wrong",
+        "The normal distribution is a useful approximation; check with real data too",
+        "The actual data is wrong"
+       ],
+       "a": 1,
+       "fb": [
+        "The calculation is correct. The model and reality just differ a little.",
+        "That's right. The normal distribution is very useful, but it is an approximation (a model).",
+        "The data is not wrong. It is the model that is a little off."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "A normal distribution's shape is decided by just its mean and standard deviation.",
+        "About 68% within ±1 standard deviation; about 95% within ±2.",
+        "z = (x − mean) ÷ standard deviation lets you find probabilities."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Estimation",
+   "lead": "Estimate the true mean from a small amount of data.",
+   "lessons": []
+  },
+  {
+   "title": "Hypothesis testing",
+   "lead": "Decide whether a difference is chance or real.",
+   "lessons": []
+  },
+  {
+   "title": "Correlation and regression",
+   "lead": "Study the relationship between two quantities and use it to predict.",
+   "lessons": []
+  }
+ ]
+}
