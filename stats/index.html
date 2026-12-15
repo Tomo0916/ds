@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キッチンカーで学ぶ統計学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261209a">
+<style>
+:root{--blue:light-dark(#1d4ed8,#7aa2ff);--soft:light-dark(#f4f5f7,#24262a)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}
+.home{font-weight:700;text-decoration:none}
+.langsel select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.card{background:var(--card);border-radius:16px;padding:20px 22px;margin:16px 0}
+.kick{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.08em;margin:0}
+.goal{border:2px solid var(--line);border-radius:12px;padding:10px 16px;margin:14px 0}
+.goal b{display:block;font-size:13px;color:var(--sub)}
+.term{font-weight:700;background:linear-gradient(transparent 62%,var(--accsoft) 62%)}
+.def{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;background:var(--soft);border-radius:12px;padding:12px 16px;margin:12px 0}
+.def dt{font-weight:700}.def dd{margin:0}
+.fbox{border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;text-align:center;font-size:19px}
+.fbox .cap{font-size:13px;font-weight:700;text-align:left;color:var(--sub)}
+.fbox .sub{font-size:14px;color:var(--sub);text-align:left;margin-top:6px}
+.note{border-left:4px solid var(--acc);background:var(--accsoft);padding:8px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15px}
+.note.point{border-color:var(--blue)}
+.sec{display:flex;align-items:center;gap:10px;margin:26px 0 8px}
+.sec .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.sec h2{margin:0;font-size:21px}
+.wid{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0}
+.wid .wt{font-size:13px;font-weight:700;color:var(--acc);margin:0 0 8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 10px;font-size:15px}
+.ctrl select,.ctrl input[type=number]{font:inherit;padding:3px 6px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.btn{font:inherit;font-size:15px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--card)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+table.t th,table.t td{border:1px solid var(--rule);padding:4px 9px;text-align:center;white-space:nowrap}
+table.t th{background:var(--soft)}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.stat{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:6px}
+.stat b{font-size:20px}
+svg text{fill:var(--ink)}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+.ex{background:var(--card);border-radius:16px;padding:18px 20px;margin:20px 0}
+.ex .tag{display:inline-block;background:var(--ink);color:var(--card);font-weight:700;border-radius:6px;padding:1px 12px;font-size:14px}
+.step{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:8px 0;border-bottom:1px dashed var(--rule)}
+.step b{font-weight:700}
+.ans{border:2px solid var(--line);border-radius:12px;padding:8px 14px;margin-top:12px}
+.q{background:var(--card);border-radius:14px;padding:14px 18px;margin:12px 0;border:2px solid transparent}
+.q.done{border-color:var(--ok)}
+.q .qn{font-weight:700;margin-right:6px}
+.q input[type=text]{font:inherit;width:9em;padding:4px 8px;border-radius:8px;border:2px solid var(--rule);background:var(--card);color:var(--ink)}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opts button{text-align:left;font:inherit;font-size:16px;padding:7px 12px;border-radius:10px;border:2px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.opts button.sel-ok{border-color:var(--ok)}.opts button.sel-ng{border-color:var(--ng)}
+.fb{margin-top:8px;font-size:15px}
+.hintx{font-size:15px;color:var(--sub)}
+.sum ul{margin:6px 0;padding-left:1.2em}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:28px 0}
+.lessons{display:grid;gap:12px;margin:18px 0}
+.lesson{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:16px 18px;text-decoration:none;border:2px solid transparent}
+.lesson:hover{border-color:var(--line)}
+.lesson .n{font-size:13px;font-weight:700;color:var(--acc)}
+.lesson .tt{font-weight:700;font-size:18px}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;width:90px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.cq{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px 10px;align-items:center;font-size:15px}
+.cq .pair{display:flex;gap:4px;flex-wrap:wrap}
+.cq .pair .btn{font-size:13px;padding:3px 10px}
+.devt input{width:5em;font:inherit;text-align:center;padding:2px;border-radius:6px;border:2px solid var(--rule);background:var(--card);color:var(--ink)}
+.devt input.good{border-color:var(--ok)}.devt input.bad{border-color:var(--ng)}
+.sl{display:grid;grid-template-columns:3em 1fr 3em;gap:8px;align-items:center;font-size:14px}
+footer{padding:26px 0;color:var(--sub);font-size:14px}
+@media (max-width:600px){.step{grid-template-columns:1fr;gap:2px}.lesson{grid-template-columns:1fr auto}.lesson .n{grid-column:1/-1}.cq{grid-template-columns:1fr}.def{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="home" id="homeLink" href="../index.html">DS</a><label class="langsel"><span data-t="lang"></span> <select id="lang"></select></label></div>
+ <main id="main"></main>
+ <footer id="foot"></footer>
+</div>
+<script src="../assets/core.js?v=20261209a"></script>
+<script src="../sim/kitchencar/model.js?v=20261210a"></script>
+<script src="app.js?v=20261215a"></script>
+</body>
+</html>

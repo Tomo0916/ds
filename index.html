@@ -39,6 +39,7 @@ footer{padding:26px 0;color:var(--sub);font-size:14px}
   <span class="truck" aria-hidden="true">🚚</span>
  </section>
  <div class="tiles">
+  <a class="tile" id="statsLink" href="stats/index.html"><span class="ic" aria-hidden="true">📊</span><div class="t" id="statsTitle"></div><p class="d" id="statsDesc"></p></a>
   <a class="tile" id="codeLink" href="code/index.html"><span class="ic" aria-hidden="true">🐍</span><div class="t" id="codeTitle"></div><p class="d" id="codeDesc"></p></a>
   <a class="tile" id="certLink" href="certs/index.html"><span class="ic" aria-hidden="true">🎓</span><div class="t" id="certTitle"></div></a>
  </div>
@@ -58,10 +59,11 @@ async function render() {
   document.title = AI.plain(u.hubTitle);
   set("siteName", rb(u.hubTitle)); set("lead", rb(u.hubLead));
   set("kcName", rb(u.kcGame)); set("kcDesc", rb(u.kcDesc)); set("kcStart", rb(u.kcStart));
-  set("codeTitle", rb(u.codeTitle)); set("codeDesc", rb(u.codeDesc)); set("certTitle", rb(u.certs)); set("keibaLink", rb(u.keibaTitle));
+  set("codeTitle", rb(u.codeTitle)); set("codeDesc", rb(u.codeDesc)); set("certTitle", rb(u.certs)); set("keibaLink", rb(u.keibaTitle)); set("statsTitle", rb(u.statsTitle)); set("statsDesc", rb(u.statsDesc));
   document.getElementById("kcGo").href = `sim/kitchencar/index.html?lang=${lang}`;
   document.getElementById("codeLink").href = `code/index.html?lang=${lang}`;
   document.getElementById("certLink").href = `certs/index.html?lang=${lang}`;
+  document.getElementById("statsLink").href = `stats/index.html?lang=${lang}`;
   document.getElementById("keibaLink").href = `keiba/index.html?lang=${lang}`;
 }
 langSelect(document.getElementById("lang"), lang, v => { lang = v; render(); });

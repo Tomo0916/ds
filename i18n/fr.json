@@ -13,7 +13,9 @@
     "kcStart": "Commencer le jeu",
     "codeTitle": "Visualiser les données avec Python (code pour Jupyter)",
     "codeDesc": "Du code par thème avec les données passées du jeu, et les graphiques obtenus. À copier et utiliser tel quel.",
-    "keibaTitle": "Anciens supports : analyse de données avec les courses hippiques"
+    "keibaTitle": "Anciens supports : analyse de données avec les courses hippiques",
+    "statsTitle": "Les statistiques avec le food truck",
+    "statsDesc": "Moyenne, dispersion et distributions avec une année de données du food truck."
   },
   "sessions": [
     "Bases des courses et première rencontre avec les données",

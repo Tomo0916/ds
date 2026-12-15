@@ -13,7 +13,9 @@
     "kcStart": "Bắt đầu chơi",
     "codeTitle": "Trực quan hóa dữ liệu bằng Python (code cho Jupyter)",
     "codeDesc": "Code theo chủ đề dùng dữ liệu trước đây của trò chơi, kèm hình kết quả. Sao chép và dùng ngay.",
-    "keibaTitle": "Tài liệu trước đây: phân tích dữ liệu với đua ngựa"
+    "keibaTitle": "Tài liệu trước đây: phân tích dữ liệu với đua ngựa",
+    "statsTitle": "Thống kê cùng xe bán đồ ăn",
+    "statsDesc": "Học trung bình, độ phân tán và phân phối với dữ liệu một năm của cửa hàng."
   },
   "sessions": [
     "Kiến thức cơ bản về đua ngựa và làm quen với dữ liệu",

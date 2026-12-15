@@ -13,7 +13,9 @@
     "kcStart": "Start the game",
     "codeTitle": "Visualize data with Python (code for Jupyter)",
     "codeDesc": "Code by topic using the game's past data, with the resulting charts. Copy and use it as it is.",
-    "keibaTitle": "Earlier materials: data analysis with horse racing"
+    "keibaTitle": "Earlier materials: data analysis with horse racing",
+    "statsTitle": "Statistics with the Kitchen Car",
+    "statsDesc": "Learn averages, spread and distributions by playing with a year of shop data."
   },
   "sessions": [
     "Horse racing basics and meeting the data",

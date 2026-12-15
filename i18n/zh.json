@@ -13,7 +13,9 @@
     "kcStart": "开始游戏",
     "codeTitle": "用 Python 可视化数据（Jupyter 代码）",
     "codeDesc": "使用游戏“过去的数据”的分主题代码和运行结果图。复制后可以直接使用。",
-    "keibaTitle": "以前的教材：用赛马学数据分析"
+    "keibaTitle": "以前的教材：用赛马学数据分析",
+    "statsTitle": "用餐车学统计",
+    "statsDesc": "用餐车一年的销售数据，动手学习平均值、离散程度和分布。"
   },
   "sessions": [
     "赛马基础与数据的相遇",
