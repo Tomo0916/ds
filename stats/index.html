@@ -92,6 +92,14 @@ svg text{fill:var(--ink)}
 .fin{text-align:center;border:2px solid var(--ok)}.fin .row{justify-content:center}
 footer{padding:26px 0;color:var(--sub);font-size:13px}
 @media (max-width:600px){.les{grid-template-columns:48px 1fr}.les .go{grid-column:2}.task,.q,.talk p{font-size:17px}.card{padding:16px}}
+.days{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.dd{width:26px;height:26px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:15px}
+.dd.rain{background:#dbeafe;color:#1d4ed8}.dd.sun{background:#fef3c7}.dd.cloud{background:#e5e7eb}
+.linep{fill:none;stroke:var(--acc);stroke-width:3}.diag{stroke:var(--acc);stroke-width:2;stroke-dasharray:6 5}
+.grid365{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:3px;margin:10px 0}
+.g{display:inline-block;aspect-ratio:1;border-radius:3px;min-width:12px}.g.rain{background:#3b82f6}.g.cloud{background:#cbd5e1}.g.sun{background:#fcd34d}.g.off{opacity:.12}
+.legend{font-size:14px}.legend .g{width:12px;vertical-align:middle}
+.bell{fill:none;stroke:var(--acc);stroke-width:3}.band{fill:var(--blue);opacity:.12}.area{fill:var(--acc);opacity:.25}
+.sl2{display:grid;gap:8px;font-size:16px}.sl2 label{display:grid;grid-template-columns:6em 1fr 3em;gap:10px;align-items:center}
 </style>
 </head>
 <body>
@@ -102,6 +110,6 @@ footer{padding:26px 0;color:var(--sub);font-size:13px}
 </div>
 <script src="../assets/core.js?v=20261209a"></script>
 <script src="../sim/kitchencar/model.js?v=20261210a"></script>
-<script src="app.js?v=20261215b"></script>
+<script src="app.js?v=20261216a"></script>
 </body>
 </html>

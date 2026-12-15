@@ -262,6 +262,98 @@
     el.querySelectorAll('.tapg').forEach(t => t.onclick = () => show(+t.dataset.i)); show(5); done();
   };
 
+  /* ----- chapter 2 ----- */
+  const erf = x => { const t = 1 / (1 + .3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+  const ncdf = z => .5 * (1 + erf(z / Math.SQRT2));
+  const DSET = DAYS.map(d => ({ ...d, pop: +ROWS[(d.day - 1) * 3].forecast_pop, fw: ROWS[(d.day - 1) * 3].forecast_weather }));
+
+  WID.freq = (el, c, done) => {
+    const ds = DSET.filter(d => d.pop === 70), seen = [];
+    el.innerHTML = `<div class="days"></div><svg viewBox="0 0 ${W} 200"></svg><div class="row"><button class="btn" data-a="1">${ui('step1')}</button><button class="btn acc" data-a="all">${ui('stepAll')}</button></div><p class="big" id="fq"></p>`;
+    const x = sc(1, ds.length, 40), y = v => 170 - v * 150;
+    const draw = () => {
+      el.querySelector('.days').innerHTML = ds.map((d, i) => `<span class="dd ${i < seen.length ? d.weather : ''}">${i < seen.length ? (d.weather === 'rain' ? '☂' : d.weather === 'sun' ? '☀' : '☁') : ''}</span>`).join('');
+      let path = '', r = 0; seen.forEach((d, i) => { r += d.weather === 'rain'; path += (i ? 'L' : 'M') + x(i + 1) + ' ' + y(r / (i + 1)); });
+      el.querySelector('svg').innerHTML = `<line class="grid" x1="40" x2="${W - 30}" y1="${y(.7)}" y2="${y(.7)}"/><text class="tk" x="22" y="${y(.7) + 4}">70%</text><line class="ax" x1="40" x2="${W - 30}" y1="${y(0)}" y2="${y(0)}"/><text class="tk" x="22" y="${y(0) + 4}">0%</text><line class="grid" x1="40" x2="${W - 30}" y1="${y(1)}" y2="${y(1)}"/><text class="tk" x="22" y="${y(1) + 4}">100%</text>` + (path ? `<path d="${path}" class="linep"/>` + seen.map((d, i) => { let k = 0; for (let j = 0; j <= i; j++) k += seen[j].weather === 'rain'; return `<circle class="dot" cx="${x(i + 1)}" cy="${y(k / (i + 1))}" r="3.5"/>`; }).join('') : '');
+      const rr = seen.filter(d => d.weather === 'rain').length;
+      el.querySelector('#fq').innerHTML = seen.length ? `${ui('rainRate')}：${rr} / ${seen.length} ＝ <b>${Math.round(rr / seen.length * 100)}%</b>` : '';
+      if (seen.length === ds.length) done();
+    };
+    el.querySelector('[data-a="1"]').onclick = () => { if (seen.length < ds.length) seen.push(ds[seen.length]); draw(); };
+    el.querySelector('[data-a="all"]').onclick = () => { const t = setInterval(() => { if (seen.length >= ds.length) return clearInterval(t); seen.push(ds[seen.length]); draw(); }, 90); };
+    draw();
+  };
+
+  WID.calib = (el, c, done) => {
+    const pops = [0, 10, 20, 50, 60, 70, 80], st = pops.map(p => { const ds = DSET.filter(d => d.pop === p); return { p, n: ds.length, r: ds.filter(d => d.weather === 'rain').length }; });
+    const x = sc(-5, 85, 50), y = v => 190 - v * 1.7;
+    let s = `<svg viewBox="0 0 ${W} 235"><line x1="${x(0)}" y1="${y(0)}" x2="${x(80)}" y2="${y(80)}" class="diag"/><text class="lab acc" x="${x(22)}" y="${y(30)}" transform="rotate(-${Math.atan2(y(0) - y(80), x(80) - x(0)) * 180 / Math.PI} ${x(22)} ${y(30)})">${esc(plain(T.ui.ifExact))}</text>`;
+    st.forEach((q, i) => { const v = q.r / q.n * 100; s += `<g class="tapg" data-i="${i}"><rect class="bar" x="${x(q.p) - 16}" y="${y(v)}" width="32" height="${y(0) - y(v)}"/><text class="tk" x="${x(q.p)}" y="${y(v) - 5}">${Math.round(v)}%</text></g>`; });
+    for (let t = 0; t <= 100; t += 50) s += `<text class="tk" x="30" y="${y(t) + 4}">${t}%</text>`;
+    s += axis(x, 0, 80, y(0), 10) + `<text class="tk" x="${x(40)}" y="232">${esc(plain(T.ui.forecastPop))}</text></svg><p class="big" id="cb"></p>`;
+    el.innerHTML = s;
+    el.querySelectorAll('.tapg').forEach(t => t.onclick = () => { const q = st[+t.dataset.i]; el.querySelector('#cb').innerHTML = `${q.p}%：${ui('rainDays')} <b>${q.r}</b> / ${ui('nDays', { n: q.n })} ＝ <b>${Math.round(q.r / q.n * 100)}%</b>`; });
+    done();
+  };
+
+  WID.grid = (el, c, done) => {
+    let f = 'all';
+    const draw = () => {
+      const sub = DSET.filter(d => f === 'all' || d.fw === f), rain = sub.filter(d => d.weather === 'rain').length;
+      el.innerHTML = `<div class="row">${['all', 'sun', 'rain'].map(k => `<button class="btn ${f === k ? 'on' : ''}" data-f="${k}">${ui(k === 'all' ? 'allDays' : k === 'sun' ? 'onlySun' : 'onlyRain')}</button>`).join('')}</div>
+        <div class="grid365">${DSET.map(d => `<i class="g ${d.weather} ${f !== 'all' && d.fw !== f ? 'off' : ''}"></i>`).join('')}</div>
+        <div class="row legend"><span><i class="g rain"></i> ${ui('rain')}</span><span><i class="g cloud"></i> ${ui('cloud')}</span><span><i class="g sun"></i> ${ui('sun')}</span></div>
+        <p class="big">${ui('rainDays')} <b>${rain}</b> / ${ui('nDays', { n: sub.length })} ＝ <b>${Math.round(rain / sub.length * 100)}%</b></p>`;
+      el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { f = b.dataset.f; if (f === 'sun') done(); draw(); });
+    };
+    draw();
+  };
+
+  const bellPath = (x, y, m, s, n, bw, lo, hi) => { let d = ''; for (let t = lo; t <= hi; t += .5) d += (d ? 'L' : 'M') + x(t) + ' ' + y(n * bw * Math.exp(-((t - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI))); return d; };
+  const owCounts = (bw, lo, hi) => { const c = Array(Math.round((hi - lo) / bw)).fill(0); OW.forEach(t => c[Math.min(c.length - 1, Math.max(0, Math.floor((t - lo) / bw)))]++); return c; };
+
+  WID.bell = (el, c, done) => {
+    let m = 0, s = 20, ok = false; const lo = -20, hi = 50, bw = 5, x = sc(lo, hi), cnt = owCounts(bw, lo, hi), mx = Math.max(...cnt) * 1.6, y = v => 190 - v / mx * 175;
+    el.innerHTML = `<svg viewBox="0 0 ${W} 220"></svg><div class="sl2"><label>${ui('fitMu')} <input type="range" min="-10" max="40" step=".5" value="0" data-k="m"> <b id="vm"></b></label><label>${ui('fitSd')} <input type="range" min="3" max="25" step=".5" value="20" data-k="s"> <b id="vs"></b></label></div><p class="big" id="bf"></p>`;
+    const draw = () => {
+      el.querySelector('svg').innerHTML = cnt.map((k, i) => `<rect class="bar" x="${x(lo + i * bw) + 1}" y="${y(k)}" width="${x(lo + bw) - x(lo) - 2}" height="${190 - y(k)}"/>`).join('') + `<path d="${bellPath(x, y, m, s, OW.length, bw, lo, hi)}" class="bell"/>` + axis(x, lo, hi, 190, 10);
+      el.querySelector('#vm').textContent = f1(m); el.querySelector('#vs').textContent = f1(s);
+      if (!ok && Math.abs(m - 15.2) <= 2 && Math.abs(s - 10.5) <= 2) { ok = true; done(); }
+      el.querySelector('#bf').innerHTML = ok ? `<span class="ok">✓ ${ui('fit')}</span>　${ui('mean')} 15.2、${ui('sd')} 10.5` : '';
+    };
+    el.querySelectorAll('input').forEach(r => r.oninput = () => { if (r.dataset.k === 'm') m = +r.value; else s = +r.value; draw(); });
+    draw();
+  };
+
+  WID.within = (el, c, done) => {
+    let k = 1; const lo = -20, hi = 50, bw = 5, x = sc(lo, hi), cnt = owCounts(bw, lo, hi), mx = Math.max(...cnt) * 1.3, y = v => 190 - v / mx * 175, m = mean(OW), s = sdv(OW);
+    const draw = () => {
+      const a = m - k * s, b = m + k * s, n = OW.filter(t => t > a && t < b).length;
+      el.innerHTML = `<div class="row">${[1, 2].map(j => `<button class="btn ${k === j ? 'on' : ''}" data-k="${j}">${ui('within' + j)}</button>`).join('')}</div><svg viewBox="0 0 ${W} 220"><rect class="band" x="${x(a)}" y="10" width="${x(b) - x(a)}" height="180"/>` + cnt.map((q, i) => `<rect class="bar" x="${x(lo + i * bw) + 1}" y="${y(q)}" width="${x(lo + bw) - x(lo) - 2}" height="${190 - y(q)}"/>`).join('') + `<path d="${bellPath(x, y, m, s, OW.length, bw, lo, hi)}" class="bell"/>` + axis(x, lo, hi, 190, 10) + `</svg>
+        <div class="scroll"><table class="t"><tr><th></th><th>${ui('actual')}</th><th>${ui('theory')}</th></tr><tr><th>${ui('within' + k)}（${f1(a)}〜${f1(b)}）</th><td><b>${Math.round(n / OW.length * 100)}%</b>（${n}/${OW.length}）</td><td>${k === 1 ? 68 : 95}%</td></tr></table></div>`;
+      el.querySelectorAll('[data-k]').forEach(bt => bt.onclick = () => { k = +bt.dataset.k; if (k === 2) done(); draw(); });
+    };
+    draw();
+  };
+
+  WID.zfind = (el, c, done) => {
+    const m = mean(OW), s = sdv(OW); let xv = 15;
+    el.innerHTML = `<svg viewBox="0 0 ${W} 190" class="touch"></svg><div class="row"><input type="range" min="-20" max="45" value="15" style="flex:1"></div><div class="stat"></div>`;
+    const x = sc(-25, 55), yy = t => 160 - Math.exp(-((t - m) ** 2) / (2 * s * s)) * 140;
+    const draw = () => {
+      const z = (xv - m) / s, p = ncdf(z), act = OW.filter(t => t < xv).length / OW.length;
+      let d = '', fp = `M${x(-25)} 160`;
+      for (let t = -25; t <= 55; t += .5) { d += (d ? 'L' : 'M') + x(t) + ' ' + yy(t); if (t <= xv) fp += `L${x(t)} ${yy(t)}`; }
+      fp += `L${x(xv)} 160Z`;
+      el.querySelector('svg').innerHTML = `<path d="${fp}" class="area"/><path d="${d}" class="bell"/><line class="ml" x1="${x(xv)}" x2="${x(xv)}" y1="12" y2="160"/><text class="lab acc" x="${x(xv) + 6}" y="22">x = ${neg(xv)}</text>` + axis(x, -25, 55, 160, 10);
+      const ok = Math.abs(p - .05) <= .01;
+      el.querySelector('.stat').innerHTML = `<span>z ＝ (${neg(xv)} − ${f1(m)}) ÷ ${f1(s)} ≒ <b>${f1(z, 2)}</b></span><span>${ui('below')}：${ui('theory')} <b class="${ok ? 'ok' : 'acc'}">${f1(p * 100)}%</b>　${ui('actual')} <b>${f1(act * 100)}%</b></span>${ok ? `<span class="ok">✓ ${ui('taskDone')}</span>` : ''}`;
+      if (ok) done();
+    };
+    el.querySelector('input').oninput = e => { xv = +e.target.value; draw(); };
+    draw();
+  };
+
   /* ---------- course & cards ---------- */
   const lessons = () => T.chapters.flatMap((ch, ci) => ch.lessons.map((l, li) => ({ ch: ci + 1, n: li + 1, id: `${ci + 1}-${li + 1}`, l })));
 
