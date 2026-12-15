@@ -27,7 +27,18 @@ Owner's notes
 Try it in the game
 Qualitative variable
 Quantitative variable
-Tap a column name below, then tap the box to put it in
+Which kind of variable is this column?
+e.g.
+Does the size of the number mean something? Can you add or average it?
+Sorted columns
+Where we set up
+Actual temperature (°C)
+Product name
+Number sold
+Actual weather
+Price of one item (yen)
+Day of the week
+Number prepared
 1 row = 1 day × 1 item
 1 row = 1 day (3 items added up)
 {n} rows

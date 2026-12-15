@@ -27,7 +27,18 @@ Notes du gérant
 Essayer dans le jeu
 Variable qualitative
 Variable quantitative
-Touchez un nom de colonne ci-dessous, puis la boîte où le ranger
+Quel type de variable est cette colonne ?
+Ex.
+La taille du nombre a-t-elle un sens ? Peut-on l'additionner ou en faire la moyenne ?
+Colonnes classées
+Lieu de vente
+Température réelle (°C)
+Nom du produit
+Nombre vendu
+Météo réelle
+Prix d'une unité (yens)
+Jour de la semaine
+Nombre préparé
 1 ligne = 1 jour × 1 produit
 1 ligne = 1 jour (3 produits additionnés)
 {n} lignes

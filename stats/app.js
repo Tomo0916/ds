@@ -78,15 +78,22 @@
 
   WID.sort = (el, c, done) => {
     const items = [['location','qual'],['temp','quant'],['item','qual'],['sold','quant'],['weather','qual'],['price','quant'],['weekday','qual'],['prepared','quant']];
-    const place = {}; let sel = null, msg = '';
+    const ex = k => { const t = items.find(i => i[0] === k)[1]; const v = ROWS.map(r => r[k]);
+      return (t === 'qual' ? [...new Set(v)].slice(0, 3) : v.filter((x, i) => i % 7 === 0).slice(0, 4)).map(esc).join(', ') + ' …'; };
+    const place = {}; let k = 0, miss = false;
     const draw = () => {
-      el.innerHTML = `<p class="hintx">${ui('tapChip')}</p><div class="bins">${['qual', 'quant'].map(b => `<div class="binbox" data-b="${b}"><b>${ui(b)}</b><div>${items.filter(i => place[i[0]] === b).map(i => `<span class="chip done">${i[0]}</span>`).join('')}</div></div>`).join('')}</div>
-        <div class="chips">${items.filter(i => !place[i[0]]).map(i => `<button class="chip ${sel === i[0] ? 'sel' : ''}" data-k="${i[0]}">${i[0]}</button>`).join('')}</div><p class="fb">${msg}</p>`;
-      el.querySelectorAll('.chip[data-k]').forEach(b => b.onclick = () => { sel = b.dataset.k; msg = ''; draw(); });
-      el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => {
-        if (!sel) return; const it = items.find(i => i[0] === sel);
-        if (it[1] === b.dataset.b) { place[sel] = b.dataset.b; msg = ''; } else msg = `<span class="ng">${esc(sel)}：${ui('tryAgain')}</span>`;
-        sel = null; draw(); if (Object.keys(place).length === items.length) done();
+      const cur = items[k];
+      const box = b => `<div class="binbox2"><b>${ui(b)}</b><div>${items.filter(i => place[i[0]] === b).map(i => `<span class="chip done">${i[0]}</span>`).join('') || '<span class="hintx">—</span>'}</div></div>`;
+      el.innerHTML = (cur ? `<div class="colcard ${miss ? 'shake' : ''}"><div class="cc-n">${Object.keys(place).length + 1} / ${items.length}</div>
+          <div class="cc-name mono">${cur[0]}</div><div class="cc-d">${ui('cd_' + cur[0])}</div>
+          <div class="cc-ex"><span>${ui('eg')}</span> <span class="mono">${ex(cur[0])}</span></div></div>
+          <p class="hintx">${ui('tapChip')}</p>
+          <div class="pick2"><button class="btn" data-b="qual">${ui('qual')}</button><button class="btn" data-b="quant">${ui('quant')}</button></div>
+          <p class="fb">${miss ? `<span class="ng">${ui('tryAgain')}</span> ${ui('sortHint')}` : ''}</p>` : '')
+        + `<div class="bins2">${box('qual')}${box('quant')}</div>`;
+      el.querySelectorAll('[data-b]').forEach(btn => btn.onclick = () => {
+        if (btn.dataset.b === cur[1]) { place[cur[0]] = cur[1]; k++; miss = false; } else miss = true;
+        draw(); if (k === items.length) done();
       });
     };
     draw();

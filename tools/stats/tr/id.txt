@@ -27,7 +27,18 @@ Catatan pemilik
 Coba di game
 Variabel kualitatif
 Variabel kuantitatif
-Ketuk nama kolom di bawah, lalu ketuk kotak tujuannya
+Kolom ini termasuk variabel apa?
+Contoh
+Apakah besar angkanya bermakna? Bisakah dijumlahkan atau dirata-ratakan?
+Kolom yang sudah dipilah
+Lokasi berjualan
+Suhu sebenarnya (°C)
+Nama produk
+Jumlah terjual
+Cuaca sebenarnya
+Harga satu buah (yen)
+Hari
+Jumlah yang disiapkan
 1 baris = 1 hari × 1 menu
 1 baris = 1 hari (3 menu dijumlahkan)
 {n} baris

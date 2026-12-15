@@ -27,7 +27,18 @@ Ghi chú của chủ xe
 Thử trong trò chơi
 Biến định tính
 Biến định lượng
-Chạm vào tên cột bên dưới, rồi chạm vào ô muốn đặt vào
+Cột này là loại biến nào?
+Ví dụ
+Độ lớn của số có ý nghĩa không? Có thể cộng hoặc tính trung bình không?
+Các cột đã phân loại
+Địa điểm bán
+Nhiệt độ thực tế (°C)
+Tên sản phẩm
+Số lượng bán được
+Thời tiết thực tế
+Giá một món (yên)
+Thứ trong tuần
+Số lượng chuẩn bị
 1 hàng = 1 ngày × 1 món
 1 hàng = 1 ngày (cộng 3 món)
 {n} hàng
