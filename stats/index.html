@@ -111,6 +111,25 @@ footer{padding:26px 0;color:var(--sub);font-size:13px}
 .legend{font-size:14px}.legend .g{width:12px;vertical-align:middle}
 .bell{fill:none;stroke:var(--acc);stroke-width:3}.band{fill:var(--blue);opacity:.12}.area{fill:var(--acc);opacity:.25}
 .sl2{display:grid;gap:8px;font-size:16px}.sl2 label{display:grid;grid-template-columns:6em 1fr 3em;gap:10px;align-items:center}
+/* view settings (PC / projector) */
+.wrap{zoom:var(--zoom,1)}
+body.v-wide .wrap{max-width:none}
+body.v-wide main svg{max-width:960px;margin-left:auto;margin-right:auto}
+body.v-right{padding-right:var(--bw)}body.v-left{padding-left:var(--bw)}
+#board{display:none;position:fixed;top:0;bottom:0;width:var(--bw);background:#fff;z-index:5}
+body.v-right #board{display:block;right:0;border-left:3px solid var(--rule)}
+body.v-left #board{display:block;left:0;border-right:3px solid var(--rule)}
+body.v-black #board{background:#000;border-color:#000}
+.vhold{position:relative}
+.top .langsel{margin-left:auto}
+.vbtn{font-size:18px;line-height:1;padding:8px 10px;border-radius:10px;border:1px solid var(--rule);background:var(--card);cursor:pointer}
+.vpanel{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.15);width:max-content;font-size:14px}
+body.v-left .vpanel{right:auto;left:0}
+.vrow{display:flex;align-items:center;gap:6px;margin:6px 0}.vrow>span{width:3em;color:var(--sub);font-weight:700}
+.vrow button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.vrow button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.vrow input[type=range]{width:120px}#vz{min-width:3.2em;text-align:center}
+@media (max-width:899px){.vhold{display:none}body.v-right,body.v-left{padding:0}#board{display:none!important}.wrap{zoom:1}}
 </style>
 </head>
 <body>
@@ -122,5 +141,6 @@ footer{padding:26px 0;color:var(--sub);font-size:13px}
 <script src="../assets/core.js?v=20261209a"></script>
 <script src="../sim/kitchencar/model.js?v=20261210a"></script>
 <script src="app.js?v=20261216f"></script>
+<script src="view.js?v=20261216a"></script>
 </body>
 </html>
