@@ -60,3 +60,11 @@ h2 .eni{font-size:10pt;margin-left:4px}
 .intro{margin:2px 0 6px}
 .hg .ht2{font-size:9.5px;font-family:"Noto Sans",sans-serif;fill:#333}
 .ans .eni{font-size:7.5pt;color:#777}
+/* chapters 2–5 */
+.hg.bell{margin:2px 0 4px}.hg .curve{fill:none;stroke:#111;stroke-width:1.6}.hg .tick{stroke:#888;stroke-width:.8;stroke-dasharray:3 2}.hg .mid{stroke:#111;stroke-width:1}
+.zt th,.zt td{min-width:15mm;height:8mm;padding:1px 6px}.t1 th,.t1 td{min-width:13mm;height:8mm;padding:0 6px}.t1 th{min-width:30mm}.t2 td{min-width:26mm}
+.fill td.blank{background:#fff}.hg .dot{fill:#111}.hg .act{stroke:#c00;stroke-width:1.6}.hg .actl{font-size:9px;fill:#c00;text-anchor:middle}
+.hrow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin:6px 0}
+.wide td{min-width:17mm;height:9mm;padding:1px 4px}.wide th{padding:1px 4px;font-size:9pt}
+.fm{font-size:9.5pt;margin:3px 0 4px;padding:3px 8px;background:#f2f2f2;border-radius:4px;line-height:1.7}.fm .en{font-size:8.6pt;margin:0}
+.wide th{font-family:"Noto Sans",sans-serif}
