@@ -169,6 +169,12 @@
   "overall": "Tổng thể",
   "lemonSold": "Số nước chanh bán được",
   "currySold": "Số cà ri bán được",
+  "rhMean": "① Tính trung bình",
+  "rhDev": "② Tính độ lệch",
+  "rhSq": "③ Tính bình phương và tích",
+  "rhTot": "④ Tính tổng và r",
+  "rhPlus": "Tích dương (trên phải, dưới trái)",
+  "rhMinus": "Tích âm (trên trái, dưới phải)",
   "numOnly": "Hãy trả lời bằng số (ví dụ: 12,5)",
   "footer": "Dữ liệu: dữ liệu quá khứ (365 ngày) của trò chơi mô phỏng kinh doanh xe bán đồ ăn. Tham khảo: Brilliant, Seeing Theory (Đại học Brown), GAISE (Hiệp hội Thống kê Hoa Kỳ), quy trình khám phá thống kê PPDAC."
  },
@@ -1847,6 +1853,25 @@
        "x": "r chỉ biểu thị độ mạnh của mối quan hệ “đường thẳng”. Với quan hệ dạng hình núi, dù r gần 0 vẫn có thể có quan hệ. Không chỉ xem r, hãy luôn xem cả biểu đồ phân tán."
       },
       {
+       "t": "key",
+       "x": "Bạn cũng có thể tính r bằng tay. Nếu một điểm nằm ở phía trên bên phải hoặc dưới bên trái so với các giá trị trung bình, tích độ lệch (x − x̄)(y − ȳ) là số dương; nếu nằm ở trên bên trái hoặc dưới bên phải thì là số âm. r là tổng các tích chia cho độ phân tán của x và y.",
+       "f": "r ＝ tổng (x − x̄)(y − ȳ) ÷ √(tổng (x − x̄)² × tổng (y − ȳ)²)"
+      },
+      {
+       "t": "sim",
+       "id": "rhand",
+       "task": "Đây là nhiệt độ x (℃) và số ly nước chanh bán được y (ly) trong 5 ngày. Hãy vẽ bảng giống vậy vào vở và tính, rồi bấm nút để kiểm tra từng bước."
+      },
+      {
+       "t": "num",
+       "q": "Hãy tính hệ số tương quan r của 5 ngày này (đến 2 chữ số thập phân).",
+       "a": 0.97,
+       "tol": 0.005,
+       "u": "",
+       "h": "Tính 280 ÷ √(160 × 520). √83200 ≈ 288,4.",
+       "e": "r ≈ 0,97. Tương quan dương rất mạnh. Mạnh hơn r của cả 141 ngày (0,74) vì 5 ngày này tình cờ gần với một đường thẳng."
+      },
+      {
        "t": "sum",
        "x": [
         "Dùng biểu đồ phân tán để xem mối quan hệ giữa hai đại lượng.",
@@ -1879,6 +1904,29 @@
       {
        "t": "key",
        "x": "Đường hồi quy của nước chanh là y = −6,4 + 1,6 × x (x: nhiệt độ, y: số lượng bán). Độ dốc 1,6 nghĩa là “nhiệt độ tăng 1°C thì số bán được tăng trung bình 1,6 ly”."
+      },
+      {
+       "t": "key",
+       "x": "Bạn cũng có thể tính độ dốc b và tung độ gốc a của đường hồi quy bằng tay.",
+       "f": "b ＝ tổng (x − x̄)(y − ȳ) ÷ tổng (x − x̄)²　　a ＝ ȳ − b × x̄"
+      },
+      {
+       "t": "num",
+       "q": "Với 5 ngày ở Bài học 1 (x̄ ＝ 22, ȳ ＝ 32, tổng các tích độ lệch 280, tổng (x − x̄)² 160), hãy tính độ dốc b.",
+       "a": 1.75,
+       "tol": 0.005,
+       "u": "",
+       "h": "Là 280 ÷ 160.",
+       "e": "b ＝ 1,75. Trong 5 ngày này, khi nhiệt độ tăng 1℃, trung bình bán thêm 1,75 ly."
+      },
+      {
+       "t": "num",
+       "q": "Với cùng 5 ngày đó, hãy tính tung độ gốc a.",
+       "a": -6.5,
+       "tol": 0.05,
+       "u": "",
+       "h": "Là 32 − 1,75 × 22.",
+       "e": "a ＝ 32 − 38,5 ＝ −6,5. Đường hồi quy là y ＝ −6,5 ＋ 1,75 × x. Rất gần với đường của cả 141 ngày (y ＝ −6,4 ＋ 1,6 × x)."
       },
       {
        "t": "num",

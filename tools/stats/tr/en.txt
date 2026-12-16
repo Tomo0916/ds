@@ -167,6 +167,12 @@ Hot (24°C or above)
 Overall
 Lemonade sold
 Curry sold
+① Find the means
+② Find the deviations
+③ Find the squares and products
+④ Find the totals and r
+Positive product (upper right, lower left)
+Negative product (upper left, lower right)
 Please answer with a number (e.g. 12.5)
 Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle.
 Looking at data
@@ -748,6 +754,12 @@ Right. It is a “tendency”. Even on hot days, curry sometimes sells well.
 Not “always”. The points are scattered.
 r = −0.46 is a moderate negative correlation.
 r only shows the strength of a straight-line relationship. With a curved relationship, there can be a relation even when r is close to 0. Always look at the scatter plot, not only at r.
+You can also calculate r by hand. If a point is to the upper right or lower left of the means, the product of deviations (x − x̄)(y − ȳ) is positive; if it is to the upper left or lower right, it is negative. r is the total of the products divided by the spread of x and y.
+r = total of (x − x̄)(y − ȳ) ÷ √(total of (x − x̄)² × total of (y − ȳ)²)
+Here are the temperature x (°C) and the number of lemonades sold y (cups) on 5 days. Draw the same table in your notebook and calculate, then press the button to check one step at a time.
+Find the correlation coefficient r for these 5 days (to 2 decimal places).
+Calculate 280 ÷ √(160 × 520). √83200 ≈ 288.4.
+r ≈ 0.97. A very strong positive correlation. It is stronger than r for all 141 days (0.74) because these 5 days happened to be close to a straight line.
 Use a scatter plot to see how two quantities relate.
 The correlation coefficient r is from −1 to 1: near 1 is a strong positive correlation, near −1 a strong negative one.
 Look not only at r but also at the shape of the scatter plot.
@@ -758,6 +770,14 @@ Drag the two circles to draw the line that fits the points best. Make the sum of
 The line that makes the sum of squared vertical gaps (**residuals**) to the points as small as possible is the **regression line**. This method is called **least squares**.
 y = a + b × x (b: slope, a: intercept)
 The regression line for lemonade was y = −6.4 + 1.6 × x (x: temperature, y: number sold). The slope 1.6 means “when the temperature rises by 1°C, sales increase by 1.6 cups on average”.
+You can also calculate the slope b and the intercept a of the regression line by hand.
+b = total of (x − x̄)(y − ȳ) ÷ total of (x − x̄)²　　a = ȳ − b × x̄
+Using the 5 days from Lesson 1 (x̄ = 22, ȳ = 32, total of the products of deviations 280, total of (x − x̄)² 160), find the slope b.
+It is 280 ÷ 160.
+b = 1.75. For these 5 days, when the temperature goes up by 1 °C, sales go up by 1.75 cups on average.
+Using the same 5 days, find the intercept a.
+It is 32 − 1.75 × 22.
+a = 32 − 38.5 = −6.5. The regression line is y = −6.5 + 1.75 × x. It is close to the line for all 141 days (y = −6.4 + 1.6 × x).
 When the forecast is 30°C, what is the predicted number sold (a whole number)?
 cups
 Calculate −6.4 + 1.6 × 30.

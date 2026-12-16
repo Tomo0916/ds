@@ -167,6 +167,12 @@ Nóng (từ 24°C)
 Tổng thể
 Số nước chanh bán được
 Số cà ri bán được
+① Tính trung bình
+② Tính độ lệch
+③ Tính bình phương và tích
+④ Tính tổng và r
+Tích dương (trên phải, dưới trái)
+Tích âm (trên trái, dưới phải)
 Hãy trả lời bằng số (ví dụ: 12,5)
 Dữ liệu: dữ liệu quá khứ (365 ngày) của trò chơi mô phỏng kinh doanh xe bán đồ ăn. Tham khảo: Brilliant, Seeing Theory (Đại học Brown), GAISE (Hiệp hội Thống kê Hoa Kỳ), quy trình khám phá thống kê PPDAC.
 Nhìn dữ liệu
@@ -748,6 +754,12 @@ Cà ri và nhiệt độ không liên quan
 Không phải “chắc chắn”. Các điểm phân tán.
 r = −0,46 là tương quan âm mức vừa.
 r chỉ biểu thị độ mạnh của mối quan hệ “đường thẳng”. Với quan hệ dạng hình núi, dù r gần 0 vẫn có thể có quan hệ. Không chỉ xem r, hãy luôn xem cả biểu đồ phân tán.
+Bạn cũng có thể tính r bằng tay. Nếu một điểm nằm ở phía trên bên phải hoặc dưới bên trái so với các giá trị trung bình, tích độ lệch (x − x̄)(y − ȳ) là số dương; nếu nằm ở trên bên trái hoặc dưới bên phải thì là số âm. r là tổng các tích chia cho độ phân tán của x và y.
+r ＝ tổng (x − x̄)(y − ȳ) ÷ √(tổng (x − x̄)² × tổng (y − ȳ)²)
+Đây là nhiệt độ x (℃) và số ly nước chanh bán được y (ly) trong 5 ngày. Hãy vẽ bảng giống vậy vào vở và tính, rồi bấm nút để kiểm tra từng bước.
+Hãy tính hệ số tương quan r của 5 ngày này (đến 2 chữ số thập phân).
+Tính 280 ÷ √(160 × 520). √83200 ≈ 288,4.
+r ≈ 0,97. Tương quan dương rất mạnh. Mạnh hơn r của cả 141 ngày (0,74) vì 5 ngày này tình cờ gần với một đường thẳng.
 Dùng biểu đồ phân tán để xem mối quan hệ giữa hai đại lượng.
 Hệ số tương quan r từ −1 đến 1. Gần 1 là tương quan dương mạnh, gần −1 là tương quan âm mạnh.
 Không chỉ xem r mà còn xem hình dạng của biểu đồ phân tán.
@@ -758,6 +770,14 @@ Kéo hai vòng tròn để vẽ đường thẳng phù hợp nhất với các �
 Đường thẳng làm cho tổng bình phương khoảng lệch dọc (**phần dư**) với các điểm nhỏ nhất gọi là **đường hồi quy**. Cách tìm này gọi là **phương pháp bình phương nhỏ nhất**.
 y = a + b × x (b: độ dốc, a: tung độ gốc)
 Đường hồi quy của nước chanh là y = −6,4 + 1,6 × x (x: nhiệt độ, y: số lượng bán). Độ dốc 1,6 nghĩa là “nhiệt độ tăng 1°C thì số bán được tăng trung bình 1,6 ly”.
+Bạn cũng có thể tính độ dốc b và tung độ gốc a của đường hồi quy bằng tay.
+b ＝ tổng (x − x̄)(y − ȳ) ÷ tổng (x − x̄)²　　a ＝ ȳ − b × x̄
+Với 5 ngày ở Bài học 1 (x̄ ＝ 22, ȳ ＝ 32, tổng các tích độ lệch 280, tổng (x − x̄)² 160), hãy tính độ dốc b.
+Là 280 ÷ 160.
+b ＝ 1,75. Trong 5 ngày này, khi nhiệt độ tăng 1℃, trung bình bán thêm 1,75 ly.
+Với cùng 5 ngày đó, hãy tính tung độ gốc a.
+Là 32 − 1,75 × 22.
+a ＝ 32 − 38,5 ＝ −6,5. Đường hồi quy là y ＝ −6,5 ＋ 1,75 × x. Rất gần với đường của cả 141 ngày (y ＝ −6,4 ＋ 1,6 × x).
 Khi dự báo là 30°C, dự đoán số lượng bán là bao nhiêu (số nguyên)?
 ly
 Tính −6,4 + 1,6 × 30.

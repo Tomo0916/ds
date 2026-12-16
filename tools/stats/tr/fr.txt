@@ -167,6 +167,12 @@ Chaud (24 °C et plus)
 Ensemble
 Limonades vendues
 Currys vendus
+① Calculer les moyennes
+② Calculer les écarts
+③ Calculer les carrés et les produits
+④ Calculer les totaux et r
+Produit positif (en haut à droite, en bas à gauche)
+Produit négatif (en haut à gauche, en bas à droite)
 Répondez par un nombre (ex. : 12,5)
 Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC.
 Regarder les données
@@ -748,6 +754,12 @@ Exact. C’est une « tendance ». Même par temps chaud, le curry se vend bien 
 Pas « toujours ». Les points sont dispersés.
 r = −0,46 est une corrélation négative moyenne.
 r ne mesure que la force d’un lien « en ligne droite ». Pour un lien en forme de colline, il peut y avoir un lien même si r est proche de 0. Regardez toujours le nuage de points, pas seulement r.
+On peut aussi calculer r à la main. Si un point est en haut à droite ou en bas à gauche des moyennes, le produit des écarts (x − x̄)(y − ȳ) est positif ; s’il est en haut à gauche ou en bas à droite, il est négatif. r est la somme des produits divisée par la dispersion de x et de y.
+r ＝ somme des (x − x̄)(y − ȳ) ÷ √(somme des (x − x̄)² × somme des (y − ȳ)²)
+Voici la température x (℃) et le nombre de limonades vendues y (verres) sur 5 jours. Recopiez le tableau dans votre cahier et calculez, puis appuyez sur le bouton pour vérifier étape par étape.
+Calculez le coefficient de corrélation r de ces 5 jours (à 2 décimales).
+Calculez 280 ÷ √(160 × 520). √83200 ≈ 288,4.
+r ≈ 0,97. Corrélation positive très forte. Elle est plus forte que le r des 141 jours (0,74), car ces 5 jours sont, par hasard, proches d’une droite.
 Le nuage de points montre le lien entre deux grandeurs.
 Le coefficient de corrélation r va de −1 à 1 : près de 1, forte corrélation positive ; près de −1, forte corrélation négative.
 Regardez non seulement r mais aussi la forme du nuage.
@@ -758,6 +770,14 @@ Faites glisser les deux cercles pour tracer la droite qui colle le mieux aux poi
 La droite qui rend la plus petite possible la somme des carrés des écarts verticaux (**résidus**) aux points s’appelle la **droite de régression**. Cette méthode s’appelle les **moindres carrés**.
 y = a + b × x (b : pente, a : ordonnée à l’origine)
 La droite de régression de la limonade est y = −6,4 + 1,6 × x (x : température, y : nombre vendu). La pente 1,6 veut dire : « quand la température monte de 1 °C, on vend en moyenne 1,6 verre de plus ».
+On peut aussi calculer à la main la pente b et l’ordonnée à l’origine a de la droite de régression.
+b ＝ somme des (x − x̄)(y − ȳ) ÷ somme des (x − x̄)²　　a ＝ ȳ − b × x̄
+Avec les 5 jours de la leçon 1 (x̄ ＝ 22, ȳ ＝ 32, somme des produits des écarts 280, somme des (x − x̄)² 160), calculez la pente b.
+C’est 280 ÷ 160.
+b ＝ 1,75. Sur ces 5 jours, quand la température monte de 1 ℃, on vend en moyenne 1,75 verre de plus.
+Avec les mêmes 5 jours, calculez l’ordonnée à l’origine a.
+C’est 32 − 1,75 × 22.
+a ＝ 32 − 38,5 ＝ −6,5. La droite de régression est y ＝ −6,5 ＋ 1,75 × x. Elle est proche de celle des 141 jours (y ＝ −6,4 ＋ 1,6 × x).
 Si la prévision est de 30 °C, quelle est la vente prévue (nombre entier) ?
 verres
 Calculez −6,4 + 1,6 × 30.

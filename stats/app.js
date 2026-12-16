@@ -564,6 +564,31 @@
   const scatterAxes = (x, y, x0, x1, y0, y1, xs, ys, xl, yl) => { let s = axis(x, x0, x1, y(y0), xs); for (let v = y0; v <= y1; v += ys) s += `<line class="grid" x1="${x(x0)}" x2="${x(x1)}" y1="${y(v)}" y2="${y(v)}"/><text class="tk" x="${x(x0) - 8}" y="${y(v) + 4}" style="text-anchor:end">${v}</text>`;
     return s + `<text class="tk" x="${x(x1)}" y="${y(y0) + 34}" style="text-anchor:end">${xl}</text><text class="tk" x="${x(x0) - 8}" y="${y(y1) - 10}" style="text-anchor:start">${yl}</text>`; };
 
+  WID.rhand = (el, c, done) => {
+    const X = [14, 18, 22, 26, 30], Y = [20, 22, 34, 36, 48], mx = 22, my = 32;
+    const dx = X.map(v => v - mx), dy = Y.map(v => v - my), pr = dx.map((v, i) => v * dy[i]);
+    const sxx = dx.reduce((a, v) => a + v * v, 0), syy = dy.reduce((a, v) => a + v * v, 0), sxy = pr.reduce((a, v) => a + v, 0);
+    const steps = ['rhMean', 'rhDev', 'rhSq', 'rhTot'];
+    let k = 0;
+    const x = sc(10, 34, 46, W - 24), y = v => 190 - (v - 10) / 45 * 170;
+    const draw = () => {
+      const sg = v => (v > 0 ? 'pos' : v < 0 ? 'negv' : '');
+      const cell = (show, v, cls = '') => `<td class="${cls}">${show ? neg(v) : '<span class="q">?</span>'}</td>`;
+      let t = `<div class="scroll"><table class="t rh"><tr><th>x</th><th>y</th><th>x − x̄</th><th>y − ȳ</th><th>(x − x̄)²</th><th>(y − ȳ)²</th><th>(x − x̄)<br>(y − ȳ)</th></tr>`;
+      X.forEach((v, i) => { t += `<tr><td>${v}</td><td>${Y[i]}</td>${cell(k >= 2, dx[i])}${cell(k >= 2, dy[i])}${cell(k >= 3, dx[i] ** 2)}${cell(k >= 3, dy[i] ** 2)}${cell(k >= 3, pr[i], k >= 3 ? sg(pr[i]) : '')}</tr>`; });
+      t += `<tr class="sub"><th>${k >= 1 ? `x̄${eq()}${mx}` : ui('mean')}</th><th>${k >= 1 ? `ȳ${eq()}${my}` : ''}</th><td colspan="5"></td></tr>`;
+      t += `<tr class="sub"><th colspan="2">${ui('total')}</th>${cell(k >= 4, 0)}${cell(k >= 4, 0)}${cell(k >= 4, sxx)}${cell(k >= 4, syy)}${cell(k >= 4, sxy)}</tr></table></div>`;
+      let g = scatterAxes(x, y, 10, 34, 10, 55, 4, 10, ui('tempC'), ui('soldN'));
+      if (k >= 1) g += `<line class="ml dash" x1="${x(mx)}" x2="${x(mx)}" y1="${y(55)}" y2="${y(10)}"/><line class="ml dash" x1="${x(10)}" x2="${x(34)}" y1="${y(my)}" y2="${y(my)}"/><text class="lab" x="${x(mx) + 4}" y="${y(55) + 12}">x̄</text><text class="lab" x="${x(34) - 4}" y="${y(my) - 6}" style="text-anchor:end">ȳ</text>`;
+      g += X.map((v, i) => `<circle class="dot ${k >= 3 ? sg(pr[i]) : ''}" cx="${x(v)}" cy="${y(Y[i])}" r="7"/>`).join('');
+      const fin = k >= 4 ? `<p class="big"><span class="ok">✓</span> r${eq()}${sxy} ÷ √(${sxx} × ${syy})${eq()}${sxy} ÷ ${f1(Math.sqrt(sxx * syy))} ${ap()} <b>${f1(sxy / Math.sqrt(sxx * syy), 2)}</b></p>` : '';
+      const lg = k >= 3 ? `<p class="legend2"><span><span class="lg pos"></span>${ui('rhPlus')}</span><span><span class="lg negv"></span>${ui('rhMinus')}</span></p>` : '';
+      el.innerHTML = `<svg viewBox="0 0 ${W} 230">${g}</svg>${lg}${t}${fin}` + (k < 4 ? `<div class="row"><button class="btn acc" data-n>${ui(steps[k])}</button></div>` : '');
+      const b = el.querySelector('[data-n]'); if (b) b.onclick = () => { k++; draw(); if (k >= 4) done(); };
+    };
+    draw();
+  };
+
   WID.scatter3 = (el, c, done) => {
     const items = ['lemonade', 'curry', 'crepe'], seen = new Set(); let k = 'lemonade';
     const x = sc(0, 35, 50, W - 20), y = v => 230 - v / 70 * 210;

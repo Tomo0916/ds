@@ -167,6 +167,12 @@ Panas (24°C ke atas)
 Keseluruhan
 Limun terjual
 Kari terjual
+① Hitung rata-rata
+② Hitung deviasi
+③ Hitung kuadrat dan hasil kali
+④ Hitung jumlah dan r
+Hasil kali positif (kanan atas, kiri bawah)
+Hasil kali negatif (kiri atas, kanan bawah)
 Jawab dengan angka (contoh: 12,5)
 Data: data masa lalu (365 hari) dari Simulasi Bisnis Kitchen Car. Referensi: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), siklus penyelidikan statistik PPDAC.
 Melihat data
@@ -748,6 +754,12 @@ Benar. Itu “kecenderungan”. Pada hari panas pun, kadang kari laku.
 Bukan “pasti”. Titik-titiknya menyebar.
 r = −0,46 adalah korelasi negatif sedang.
 r hanya menunjukkan kekuatan hubungan “garis lurus”. Untuk hubungan berbentuk gunung, bisa ada hubungan walau r dekat 0. Selalu lihat diagram pencarnya, bukan hanya r.
+r juga bisa dihitung dengan tangan. Jika titik berada di kanan atas atau kiri bawah dari rata-rata, hasil kali deviasi (x − x̄)(y − ȳ) positif; jika di kiri atas atau kanan bawah, hasilnya negatif. r adalah jumlah hasil kali dibagi dengan sebaran x dan y.
+r ＝ jumlah (x − x̄)(y − ȳ) ÷ √(jumlah (x − x̄)² × jumlah (y − ȳ)²)
+Ini adalah suhu x (℃) dan jumlah limun yang terjual y (gelas) selama 5 hari. Gambarlah tabel yang sama di buku catatan dan hitung, lalu tekan tombol untuk memeriksa langkah demi langkah.
+Hitung koefisien korelasi r untuk 5 hari ini (sampai 2 angka desimal).
+Hitung 280 ÷ √(160 × 520). √83200 ≈ 288,4.
+r ≈ 0,97. Korelasi positif yang sangat kuat. Lebih kuat daripada r untuk seluruh 141 hari (0,74) karena 5 hari ini kebetulan dekat dengan garis lurus.
 Gunakan diagram pencar untuk melihat hubungan dua besaran.
 Koefisien korelasi r dari −1 sampai 1. Dekat 1 korelasi positif kuat, dekat −1 korelasi negatif kuat.
 Lihat bukan hanya r, tetapi juga bentuk diagram pencar.
@@ -758,6 +770,14 @@ Seret dua lingkaran untuk menggambar garis yang paling cocok dengan titik-titik.
 Garis yang membuat jumlah kuadrat jarak tegak (**residual**) ke titik-titik paling kecil disebut **garis regresi**. Cara ini disebut **metode kuadrat terkecil**.
 y = a + b × x (b: kemiringan, a: intersep)
 Garis regresi limun adalah y = −6,4 + 1,6 × x (x: suhu, y: jumlah terjual). Kemiringan 1,6 berarti “jika suhu naik 1°C, penjualan bertambah rata-rata 1,6 gelas”.
+Kemiringan b dan intersep a garis regresi juga bisa dihitung dengan tangan.
+b ＝ jumlah (x − x̄)(y − ȳ) ÷ jumlah (x − x̄)²　　a ＝ ȳ − b × x̄
+Dengan 5 hari dari Pelajaran 1 (x̄ ＝ 22, ȳ ＝ 32, jumlah hasil kali deviasi 280, jumlah (x − x̄)² 160), hitung kemiringan b.
+Yaitu 280 ÷ 160.
+b ＝ 1,75. Pada 5 hari ini, jika suhu naik 1℃, rata-rata terjual 1,75 gelas lebih banyak.
+Dengan 5 hari yang sama, hitung intersep a.
+Yaitu 32 − 1,75 × 22.
+a ＝ 32 − 38,5 ＝ −6,5. Garis regresinya y ＝ −6,5 ＋ 1,75 × x. Dekat dengan garis untuk seluruh 141 hari (y ＝ −6,4 ＋ 1,6 × x).
 Jika prakiraan 30°C, berapa prediksi jumlah terjual (bilangan bulat)?
 gelas
 Hitung −6,4 + 1,6 × 30.
