@@ -49,3 +49,14 @@ body.L-en .sq{margin-top:12px}
 body.L-en .ttl{font-size:13.5pt}
 .hg .yl{font-size:8px;text-anchor:start;fill:#444}
 body.L-en .hg{font-family:"Noto Sans",sans-serif}
+/* bilingual */
+.en{display:block;font-family:"Noto Sans",sans-serif;color:#333;font-size:9.3pt;line-height:1.45;margin:1px 0 2px}
+.eni{font-family:"Noto Sans",sans-serif;color:#444;font-size:.88em;font-weight:400}
+h2 .eni{font-size:10pt;margin-left:4px}
+.ttl .en{font-size:11pt;font-weight:700;color:#222;margin-top:0}
+.sub .en{font-size:8.5pt}
+.name small,.fill th small{display:block;font-family:"Noto Sans",sans-serif;font-weight:400;font-size:7.5pt;color:#444;line-height:1.2}
+.opts{padding-left:1.2em;margin:2px 0}.opts>div{line-height:1.9}.opts b{display:inline-block;width:1.6em}
+.intro{margin:2px 0 6px}
+.hg .ht2{font-size:9.5px;font-family:"Noto Sans",sans-serif;fill:#333}
+.ans .eni{font-size:7.5pt;color:#777}
