@@ -558,7 +558,7 @@
     const draw = () => {
       const xs = OFF.map(d => d.t), ys = OFF.map(d => d[k]), r = corr(xs, ys);
       el.querySelector('svg').innerHTML = scatterAxes(x, y, 0, 35, 0, 70, 5, 10, svgT('tempC'), svgT('soldN')) + OFF.map(d => `<circle class="dot sm" cx="${x(d.t).toFixed(1)}" cy="${y(d[k]).toFixed(1)}" r="4"/>`).join('');
-      el.querySelector('#sr').innerHTML = `${ui('it_' + k)}：r ＝ <b class="acc">${f1(r, 2)}</b>　${rWord(r)}`;
+      el.querySelector('#sr').innerHTML = `${ui('it_' + k)}${cl()}r ＝ <b class="acc">${f1(r, 2)}</b>　${rWord(r)}`;
       el.querySelectorAll('[data-i]').forEach(b => b.classList.toggle('on', b.dataset.i === k));
       seen.add(k); if (seen.size === 3) done();
     };
@@ -598,7 +598,7 @@
       s += `<line class="fitl" x1="${x(0)}" x2="${x(35)}" y1="${y(a)}" y2="${y(a + b * 35)}"/><circle class="dot drag" data-h="a" cx="${x(XA)}" cy="${y(ya)}" r="11"/><circle class="dot drag" data-h="b" cx="${x(XB)}" cy="${y(yb)}" r="11"/>`;
       svg.innerHTML = s;
       if (!ok && e <= MIN * 1.1) { ok = true; done(); }
-      el.querySelector('#fl').innerHTML = `<span>${ui('sse')} <b class="${ok ? 'ok' : 'acc'}">${Math.round(e).toLocaleString()}</b>${ok ? `　✓ ${ui('closeEnough')}` : ''}</span><span>${ui('yourLine')}：y ＝ ${f1(a)} ＋ ${f1(b, 2)} × x</span>` + (show ? `<span>${ui('lsLine')}：y ＝ ${f1(L.a)} ＋ ${f1(L.b, 2)} × x（${ui('sse')} ${Math.round(MIN).toLocaleString()}）</span>` : '');
+      el.querySelector('#fl').innerHTML = `<span>${ui('sse')} <b class="${ok ? 'ok' : 'acc'}">${Math.round(e).toLocaleString()}</b>${ok ? `　✓ ${ui('closeEnough')}` : ''}</span><span>${ui('yourLine')}${cl()}y ＝ ${f1(a)} ＋ ${f1(b, 2)} × x</span>` + (show ? `<span>${ui('lsLine')}${cl()}y ＝ ${f1(L.a)} ＋ ${f1(L.b, 2)} × x${pl(ui('sse') + ' ' + Math.round(MIN).toLocaleString())}</span>` : '');
     };
     drag(svg, '[data-h]', (t, p) => { const v = Math.max(0, Math.min(72, inv(p.y))); if (t.dataset.h === 'a') ya = v; else yb = v; draw(); });
     el.querySelector('[data-ls]').onclick = e => { show = true; e.target.remove(); draw(); done(); };
