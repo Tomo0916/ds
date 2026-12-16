@@ -1,4 +1,4 @@
-"""確認テスト（紙）の問題用紙と解答・採点基準を PDF で作る（第1章〜第5章）。
+"""確認テスト（紙）の問題用紙と解答・採点基準を PDF で作る（第1章〜第6章）。
 
 使い方:  python3 tools/stats/test/make_test.py A B            → 全章の A版・B版（やさしい日本語と英語の併記）
         python3 tools/stats/test/make_test.py --ch=3 A        → 第3章だけ
@@ -10,10 +10,10 @@
 """
 import sys
 from common import HERE, render
-import ch1, ch2, ch3, ch4, ch5
+import ch1, ch2, ch3, ch4, ch5, ch6
 from playwright.sync_api import sync_playwright
 
-CHAPTERS = {1: ch1, 2: ch2, 3: ch3, 4: ch4, 5: ch5}
+CHAPTERS = {1: ch1, 2: ch2, 3: ch3, 4: ch4, 5: ch5, 6: ch6}
 FILE = {'both': '日英併記', 'easy': 'やさしい日本語', 'en': 'English'}
 
 
