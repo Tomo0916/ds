@@ -905,6 +905,103 @@
        ]
       }
      ]
+    },
+    {
+     "title": "Essayer avec Excel",
+     "sub": "COUNTIFS, IF, NORM.DIST, NORM.INV",
+     "min": 30,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Avec les fonctions d’Excel, on peut aussi calculer d’un coup les probabilités et la loi normale du chapitre 2."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "file": "ch2_kitchencar.xlsx",
+       "task": "Téléchargez le fichier d’exercice et ouvrez-le dans Excel. La colonne E est la météo annoncée, la colonne F la probabilité de pluie annoncée, et la colonne G la météo réelle."
+      },
+      {
+       "t": "key",
+       "x": "**COUNTIFS** compte avec plusieurs conditions. Comptez les jours avec « prévision de soleil » et « pluie », puis calculez la probabilité conditionnelle.",
+       "xl": "=COUNTIFS(E2:E366,\"sun\",G2:G366,\"rain\")"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 5 : combien vaut P(pluie | prévision de soleil), en % (à 1 décimale) ?",
+       "a": 3.2,
+       "tol": 0.05,
+       "u": "%",
+       "h": "Écrivez =M5/M4 en M6. Le format « % » rend la cellule plus lisible.",
+       "e": "5 ÷ 158 ≈ 3,2 %. Beaucoup moins que la probabilité globale P(pluie) = 20,0 %."
+      },
+      {
+       "t": "key",
+       "x": "Dans l’exercice 6, vous faites un tableau pour chaque probabilité de pluie annoncée. Avec $, une seule formule se recopie dans tout le tableau.",
+       "xl": "L10: =COUNTIF($F$2:$F$366,K10)\nM10: =COUNTIFS($F$2:$F$366,K10,$G$2:$G$366,\"rain\")\nN10: =M10/L10"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 6 : les jours annoncés à 70 % de pluie, quelle part des jours a vraiment eu de la pluie, en % (nombre entier) ?",
+       "a": 68,
+       "tol": 0.5,
+       "u": "%",
+       "h": "Regardez la ligne où la colonne K vaut 70 (ligne 16).",
+       "e": "17 ÷ 25 = 68 %. Comme au chapitre 2, leçon 1."
+      },
+      {
+       "t": "key",
+       "x": "Dans la colonne I, gardez seulement le bénéfice des jours de semaine dans le quartier de bureaux. Utilisez **IF** et **AND** : « si les conditions sont remplies, le bénéfice ; sinon, vide ».",
+       "xl": "I2: =IF(AND(D2=\"office\",C2=\"weekday\"),H2,\"\")",
+       "sub": "AVERAGE et STDEV.S ignorent les cellules vides (\"\") dans leurs calculs."
+      },
+      {
+       "t": "num",
+       "q": "Exercice 7 : quel est l’écart-type (STDEV.S) des jours de semaine dans le quartier de bureaux (à 1 décimale) ?",
+       "a": 10.5,
+       "tol": 0.05,
+       "u": "milliers de yens",
+       "h": "Écrivez =STDEV.S(I2:I366) en M22.",
+       "e": "10,5 milliers de yens. La moyenne est de 15,2 milliers de yens, sur 104 jours."
+      },
+      {
+       "t": "key",
+       "x": "**NORM.DIST**(x, moyenne, écart-type, TRUE) donne la probabilité d’être « inférieur à x » dans une loi normale.",
+       "xl": "=NORM.DIST(0,M21,M22,TRUE)"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 8 : selon la loi normale, quelle est la probabilité d’une perte (inférieure à 0), en % (à 1 décimale) ?",
+       "a": 7.3,
+       "tol": 0.05,
+       "u": "%",
+       "h": "Écrivez =NORM.DIST(0,M21,M22,TRUE) en M24.",
+       "e": "7,3 %. La proportion réelle est 5 ÷ 104 ≈ 4,8 %. Comme au chapitre 2, le modèle et la réalité diffèrent un peu."
+      },
+      {
+       "t": "key",
+       "x": "**STANDARDIZE** calcule z. **NORM.INV** fait l’inverse : il trouve x à partir d’une probabilité.",
+       "xl": "=STANDARDIZE(30,M21,M22)\n=NORM.INV(0.05,M21,M22)"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 10 : quel est le bénéfice d’un « mauvais jour qui arrive environ une fois sur 20 » (le point des 5 % les plus bas), en milliers de yens (à 1 décimale) ?",
+       "a": -2.0,
+       "tol": 0.05,
+       "u": "milliers de yens",
+       "h": "Écrivez =NORM.INV(0.05,M21,M22) en M28.",
+       "e": "Environ −2,0 milliers de yens. La même valeur que celle trouvée avec le curseur au chapitre 2, leçon 3."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Compter avec plusieurs conditions grâce à COUNTIFS donne des probabilités conditionnelles.",
+        "Avec IF et AND, on garde seulement les données qui remplissent les conditions.",
+        "Avec NORM.DIST, STANDARDIZE et NORM.INV, on trouve les probabilités et les points d’une loi normale."
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1232,6 +1329,100 @@
         "Intervalle de confiance à 95 % d’une proportion = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).",
         "Avec peu de cas, l’intervalle est large. Regardez non seulement la proportion, mais aussi le nombre de cas.",
         "Pour diviser la largeur par 2, il faut 4 fois plus de données ; pour la diviser par 3, 9 fois plus."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Essayer avec Excel",
+     "sub": "STDEV.S, CONFIDENCE.T, RAND",
+     "min": 30,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Les 16 jours devant la gare sont dans un fichier Excel. Calculons l’intervalle de confiance avec des fonctions."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "file": "ch3_kitchencar.xlsx",
+       "task": "Téléchargez le fichier d’exercice et ouvrez-le. La feuille « trial » contient les 16 jours devant la gare, et la feuille « year » le bénéfice de toute l’année."
+      },
+      {
+       "t": "key",
+       "x": "L’écart-type calculé sur un échantillon est **STDEV.S**. L’erreur type vaut s ÷ √n : utilisez **SQRT** pour la √.",
+       "xl": "F4: =STDEV.S(B2:B17)\nF6: =F4/SQRT(F2)"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 3 : quel est l’écart-type s obtenu avec STDEV.S (à 1 décimale) ?",
+       "a": 8.0,
+       "tol": 0.05,
+       "u": "",
+       "h": "Écrivez =STDEV.S(B2:B17) en F4 dans la feuille « trial ».",
+       "e": "8,0. STDEV.P donne 7,7, un peu moins (comme vu à la leçon 2)."
+      },
+      {
+       "t": "num",
+       "q": "Exercice 5 : quelle est la borne inférieure de l’intervalle de confiance à 95 % (à 1 décimale) ?",
+       "a": 14.0,
+       "tol": 0.05,
+       "u": "milliers de yens",
+       "h": "Écrivez =F3-2*F6 en F7.",
+       "e": "14,0 milliers de yens. La borne supérieure est 22,0 milliers de yens : comme dans votre calcul à la main."
+      },
+      {
+       "t": "key",
+       "x": "**CONFIDENCE.T**(0.05, s, n) donne « la moitié de la largeur de l’intervalle » avec la loi de Student t. Quand n est petit, c’est un peu plus large que 2 × SE.",
+       "xl": "F9: =CONFIDENCE.T(0.05,F4,F2)"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 6 : quelle est la valeur de CONFIDENCE.T (à 2 décimales) ?",
+       "a": 4.26,
+       "tol": 0.005,
+       "u": "milliers de yens",
+       "h": "Écrivez =CONFIDENCE.T(0.05,F4,F2) en F9.",
+       "e": "4,26 milliers de yens. L’intervalle va de 13,7 à 22,3 milliers de yens, un peu plus large qu’avec 2 × SE = 4,0."
+      },
+      {
+       "t": "key",
+       "x": "Dans la feuille « year », on tire au sort avec Excel. **RAND** donne un nombre aléatoire entre 0 et 1, et **RANK** le rang. Les jours de rang 25 ou moins forment l’échantillon.",
+       "xl": "C2: =RAND()\nD2: =RANK(C2,$C$2:$C$366)\nE2: =IF(D2<=25,B2,\"\")",
+       "sub": "À chaque appui sur la touche F9, les nombres aléatoires changent et 25 nouveaux jours sont choisis. Construisez l’intervalle en I2 à I8 et vérifiez s’il contient μ."
+      },
+      {
+       "t": "choice",
+       "q": "Exercice 7 : appuyez 20 fois sur F9 et comptez combien de fois l’intervalle contient μ (○). Combien de fois ?",
+       "o": [
+        "15 fois ou moins",
+        "16 à 17 fois",
+        "18 à 20 fois"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Avec un intervalle de confiance à 95 %, environ 19 sur 20 devraient être ○. En réunissant les résultats de toute la classe, on se rapproche de 95 %."
+      },
+      {
+       "t": "num",
+       "q": "Exercice 8 : pour les jours annoncés à 70 % de pluie (17 jours de pluie sur 25), quelle est la borne inférieure de l’intervalle de confiance à 95 % de la proportion, en % (nombre entier) ?",
+       "a": 49,
+       "tol": 0.6,
+       "u": "%",
+       "h": "Écrivez =F16-2*F17 en F18 et mettez-le au format %.",
+       "e": "Environ 49 %. Comme à la leçon 4."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Avec STDEV.S et SQRT, on obtient l’erreur type, puis un intervalle de confiance à 95 %.",
+        "Quand n est petit, CONFIDENCE.T (loi de Student) est plus précis.",
+        "Avec RAND et RANK, on peut aussi tirer au sort (échantillonnage aléatoire) dans Excel."
        ]
       }
      ]

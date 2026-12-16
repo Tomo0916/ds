@@ -905,6 +905,103 @@
        ]
       }
      ]
+    },
+    {
+     "title": "Coba dengan Excel",
+     "sub": "COUNTIFS, IF, NORM.DIST, NORM.INV",
+     "min": 30,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Peluang dan distribusi normal dari Bab 2 juga bisa dihitung sekaligus dengan fungsi Excel."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "file": "ch2_kitchencar.xlsx",
+       "task": "Unduh file latihan dan buka di Excel. Kolom E adalah cuaca prakiraan, kolom F peluang hujan prakiraan, dan kolom G cuaca sebenarnya."
+      },
+      {
+       "t": "key",
+       "x": "**COUNTIFS** menghitung dengan beberapa syarat. Hitung hari dengan “prakiraan cerah” dan “hujan”, lalu cari peluang bersyarat.",
+       "xl": "=COUNTIFS(E2:E366,\"sun\",G2:G366,\"rain\")"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 5: Berapa % P(hujan | prakiraan cerah) (1 angka desimal)?",
+       "a": 3.2,
+       "tol": 0.05,
+       "u": "%",
+       "h": "Tulis =M5/M4 di M6. Format sel sebagai “%” agar mudah dibaca.",
+       "e": "5 ÷ 158 ≈ 3,2%. Jauh lebih rendah daripada P(hujan) keseluruhan = 20,0%."
+      },
+      {
+       "t": "key",
+       "x": "Di Latihan 6 kamu membuat tabel untuk tiap peluang hujan prakiraan. Dengan $, satu rumus bisa disalin ke seluruh tabel.",
+       "xl": "L10: =COUNTIF($F$2:$F$366,K10)\nM10: =COUNTIFS($F$2:$F$366,K10,$G$2:$G$366,\"rain\")\nN10: =M10/L10"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 6: Pada hari dengan peluang hujan 70%, berapa % hari yang benar-benar hujan (bilangan bulat)?",
+       "a": 68,
+       "tol": 0.5,
+       "u": "%",
+       "h": "Lihat baris yang kolom K-nya 70 (baris 16).",
+       "e": "17 ÷ 25 = 68%. Sama dengan hasil Bab 2, Pelajaran 1."
+      },
+      {
+       "t": "key",
+       "x": "Di kolom I, ambil hanya laba hari kerja di kawasan perkantoran. Gunakan **IF** dan **AND**: “jika syarat cocok, laba; jika tidak, kosong”.",
+       "xl": "I2: =IF(AND(D2=\"office\",C2=\"weekday\"),H2,\"\")",
+       "sub": "AVERAGE dan STDEV.S mengabaikan sel kosong (\"\") saat menghitung."
+      },
+      {
+       "t": "num",
+       "q": "Latihan 7: Berapa simpangan baku (STDEV.S) hari kerja di kawasan perkantoran (1 angka desimal)?",
+       "a": 10.5,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Tulis =STDEV.S(I2:I366) di M22.",
+       "e": "10,5 ribu yen. Rata-ratanya 15,2 ribu yen dan ada 104 hari."
+      },
+      {
+       "t": "key",
+       "x": "**NORM.DIST**(x, rata-rata, simpangan baku, TRUE) memberi peluang “kurang dari x” pada distribusi normal.",
+       "xl": "=NORM.DIST(0,M21,M22,TRUE)"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 8: Menurut distribusi normal, berapa % peluang rugi (kurang dari 0) (1 angka desimal)?",
+       "a": 7.3,
+       "tol": 0.05,
+       "u": "%",
+       "h": "Tulis =NORM.DIST(0,M21,M22,TRUE) di M24.",
+       "e": "7,3%. Proporsi sebenarnya 5 ÷ 104 ≈ 4,8%. Seperti di Bab 2, model dan kenyataan sedikit berbeda."
+      },
+      {
+       "t": "key",
+       "x": "**STANDARDIZE** mencari z. **NORM.INV** kebalikannya: mencari x dari peluang.",
+       "xl": "=STANDARDIZE(30,M21,M22)\n=NORM.INV(0.05,M21,M22)"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 10: Berapa ribu yen laba pada “hari buruk yang datang kira-kira sekali dalam 20 hari” (titik 5% terbawah) (1 angka desimal)?",
+       "a": -2.0,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Tulis =NORM.INV(0.05,M21,M22) di M28.",
+       "e": "Sekitar −2,0 ribu yen. Sama dengan nilai yang kamu temukan dengan penggeser di Bab 2, Pelajaran 3."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Menghitung dengan beberapa syarat memakai COUNTIFS menghasilkan peluang bersyarat.",
+        "Dengan IF dan AND, kamu bisa mengambil hanya data yang memenuhi syarat.",
+        "Dengan NORM.DIST, STANDARDIZE, dan NORM.INV, kamu bisa mencari peluang dan titik distribusi normal."
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1232,6 +1329,100 @@
         "Selang kepercayaan 95% untuk proporsi = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).",
         "Jika datanya sedikit, selangnya lebar. Lihat bukan hanya proporsinya, tetapi juga dari berapa kasus.",
         "Untuk membuat lebar setengah perlu 4 kali data; untuk sepertiga perlu 9 kali."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Coba dengan Excel",
+     "sub": "STDEV.S, CONFIDENCE.T, RAND",
+     "min": 30,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Catatan 16 hari di depan stasiun ada di file Excel. Mari hitung selang kepercayaan dengan fungsi."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "file": "ch3_kitchencar.xlsx",
+       "task": "Unduh file latihan dan buka. Lembar “trial” berisi 16 hari di depan stasiun, dan lembar “year” berisi laba setahun."
+      },
+      {
+       "t": "key",
+       "x": "Simpangan baku yang dihitung dari sampel adalah **STDEV.S**. Galat baku adalah s ÷ √n, jadi gunakan **SQRT** untuk √.",
+       "xl": "F4: =STDEV.S(B2:B17)\nF6: =F4/SQRT(F2)"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 3: Berapa simpangan baku s dari STDEV.S (1 angka desimal)?",
+       "a": 8.0,
+       "tol": 0.05,
+       "u": "",
+       "h": "Tulis =STDEV.S(B2:B17) di F4 pada lembar “trial”.",
+       "e": "8,0. STDEV.P memberi 7,7, sedikit lebih kecil (seperti di Pelajaran 2)."
+      },
+      {
+       "t": "num",
+       "q": "Latihan 5: Berapa ujung bawah selang kepercayaan 95% (1 angka desimal)?",
+       "a": 14.0,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Tulis =F3-2*F6 di F7.",
+       "e": "14,0 ribu yen. Ujung atasnya 22,0 ribu yen. Sama dengan hasil hitungan tangan."
+      },
+      {
+       "t": "key",
+       "x": "**CONFIDENCE.T**(0.05, s, n) memberi “setengah lebar selang” dengan distribusi t. Jika n kecil, sedikit lebih lebar daripada 2 × SE.",
+       "xl": "F9: =CONFIDENCE.T(0.05,F4,F2)"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 6: Berapa nilai CONFIDENCE.T (2 angka desimal)?",
+       "a": 4.26,
+       "tol": 0.005,
+       "u": "ribu yen",
+       "h": "Tulis =CONFIDENCE.T(0.05,F4,F2) di F9.",
+       "e": "4,26 ribu yen. Selangnya menjadi 13,7 sampai 22,3 ribu yen, sedikit lebih lebar daripada dengan 2 × SE = 4,0."
+      },
+      {
+       "t": "key",
+       "x": "Di lembar “year”, kita mengundi dengan Excel. **RAND** adalah bilangan acak 0 sampai 1, dan **RANK** adalah peringkat. Hari dengan peringkat 25 ke bawah menjadi sampel.",
+       "xl": "C2: =RAND()\nD2: =RANK(C2,$C$2:$C$366)\nE2: =IF(D2<=25,B2,\"\")",
+       "sub": "Setiap kali tombol F9 ditekan, bilangan acak berubah dan 25 hari baru terpilih. Buat selang di I2 sampai I8 dan periksa apakah memuat μ."
+      },
+      {
+       "t": "choice",
+       "q": "Latihan 7: Tekan tombol F9 20 kali dan hitung berapa kali selang memuat μ (○). Berapa kali?",
+       "o": [
+        "15 kali atau kurang",
+        "16 sampai 17 kali",
+        "18 sampai 20 kali"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "Dengan selang kepercayaan 95%, sekitar 19 dari 20 seharusnya ○. Jika hasil seluruh kelas digabung, hasilnya mendekati 95%."
+      },
+      {
+       "t": "num",
+       "q": "Latihan 8: Untuk hari dengan peluang hujan 70% (17 hari hujan dari 25), berapa % ujung bawah selang kepercayaan 95% untuk proporsi (bilangan bulat)?",
+       "a": 49,
+       "tol": 0.6,
+       "u": "%",
+       "h": "Tulis =F16-2*F17 di F18 dan format sebagai %.",
+       "e": "Sekitar 49%. Sama dengan hasil Pelajaran 4."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Dengan STDEV.S dan SQRT, didapat galat baku dan selang kepercayaan 95%.",
+        "Jika n kecil, CONFIDENCE.T (distribusi t) lebih tepat.",
+        "Dengan RAND dan RANK, kamu juga bisa mengundi (pengambilan sampel acak) di Excel."
        ]
       }
      ]

@@ -392,6 +392,39 @@ Dữ liệu không sai. Là mô hình lệch một chút.
 Hình dạng phân phối chuẩn chỉ do trung bình và độ lệch chuẩn quyết định.
 Khoảng 68% trong ±1 độ lệch chuẩn, khoảng 95% trong ±2.
 z ＝ (x − trung bình) ÷ độ lệch chuẩn giúp tìm xác suất.
+Thử với Excel
+COUNTIFS, IF, NORM.DIST, NORM.INV
+Xác suất và phân phối chuẩn ở Chương 2 cũng có thể tính một lần bằng các hàm Excel.
+Tải tệp luyện tập và mở bằng Excel. Cột E là thời tiết dự báo, cột F là xác suất mưa dự báo, cột G là thời tiết thực tế.
+**COUNTIFS** đếm với nhiều điều kiện. Hãy đếm số ngày “dự báo nắng” và “mưa”, rồi tính xác suất có điều kiện.
+Bài 5: P(mưa | dự báo nắng) là bao nhiêu % (1 chữ số thập phân)?
+%
+Viết =M5/M4 vào M6. Định dạng ô là “%” sẽ dễ đọc hơn.
+5 ÷ 158 ≈ 3,2%. Thấp hơn nhiều so với P(mưa) chung = 20,0%.
+Ở Bài 6, bạn lập bảng theo từng xác suất mưa dự báo. Có $ thì một công thức sao chép được cho cả bảng.
+Bài 6: Những ngày dự báo xác suất mưa 70%, tỉ lệ ngày thực sự mưa là bao nhiêu % (số nguyên)?
+%
+Xem hàng có cột K là 70 (hàng 16).
+17 ÷ 25 = 68%. Giống kết quả Chương 2, Bài học 1.
+Ở cột I, chỉ lấy lợi nhuận ngày thường ở khu văn phòng. Dùng **IF** và **AND**: “nếu đúng điều kiện thì là lợi nhuận, nếu không thì để trống”.
+AVERAGE và STDEV.S bỏ qua ô trống ("") khi tính.
+Bài 7: Độ lệch chuẩn (STDEV.S) của ngày thường ở khu văn phòng là bao nhiêu (1 chữ số thập phân)?
+nghìn yên
+Viết =STDEV.S(I2:I366) vào M22.
+10,5 nghìn yên. Trung bình là 15,2 nghìn yên, có 104 ngày.
+**NORM.DIST**(x, trung bình, độ lệch chuẩn, TRUE) cho xác suất “nhỏ hơn x” trong phân phối chuẩn.
+Bài 8: Theo phân phối chuẩn, xác suất bị lỗ (nhỏ hơn 0) là bao nhiêu % (1 chữ số thập phân)?
+%
+Viết =NORM.DIST(0,M21,M22,TRUE) vào M24.
+7,3%. Tỉ lệ thực tế là 5 ÷ 104 ≈ 4,8%. Như đã thấy ở Chương 2, mô hình và thực tế hơi khác nhau.
+**STANDARDIZE** tìm z. **NORM.INV** thì ngược lại: tìm x từ xác suất.
+Bài 10: Lợi nhuận của “ngày xấu khoảng 20 ngày có một lần” (điểm 5% thấp nhất) là bao nhiêu nghìn yên (1 chữ số thập phân)?
+nghìn yên
+Viết =NORM.INV(0.05,M21,M22) vào M28.
+Khoảng −2,0 nghìn yên. Giống giá trị bạn tìm bằng thanh trượt ở Chương 2, Bài học 3.
+Đếm với nhiều điều kiện bằng COUNTIFS sẽ ra xác suất có điều kiện.
+Với IF và AND, có thể lấy riêng dữ liệu thỏa điều kiện.
+Với NORM.DIST, STANDARDIZE, NORM.INV, có thể tìm xác suất và các điểm của phân phối chuẩn.
 Ước lượng
 Ước lượng trung bình thực từ ít dữ liệu.
 Từ một phần suy ra toàn thể
@@ -513,6 +546,37 @@ Cũng được, nhưng 900 người là đủ.
 Khoảng tin cậy 95% của tỉ lệ = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).
 Số lượng ít thì khoảng rộng. Không chỉ nhìn tỉ lệ mà còn xem nó tính từ bao nhiêu trường hợp.
 Muốn độ rộng giảm một nửa cần gấp 4 dữ liệu, còn một phần ba cần gấp 9.
+Thử với Excel
+STDEV.S, CONFIDENCE.T, RAND
+Dữ liệu 16 ngày trước ga đã có trong tệp Excel. Hãy tính khoảng tin cậy bằng hàm.
+Tải tệp luyện tập và mở. Trang “trial” có 16 ngày trước ga, trang “year” có lợi nhuận cả năm.
+Độ lệch chuẩn tính từ mẫu là **STDEV.S**. Sai số chuẩn là s ÷ √n, nên dùng **SQRT** cho √.
+Bài 3: Độ lệch chuẩn s tính bằng STDEV.S là bao nhiêu (1 chữ số thập phân)?
+Viết =STDEV.S(B2:B17) vào F4 ở trang “trial”.
+8,0. STDEV.P cho 7,7, hơi nhỏ hơn (như đã thấy ở Bài học 2).
+Bài 5: Đầu dưới của khoảng tin cậy 95% là bao nhiêu (1 chữ số thập phân)?
+nghìn yên
+Viết =F3-2*F6 vào F7.
+14,0 nghìn yên. Đầu trên là 22,0 nghìn yên. Giống kết quả tính tay.
+**CONFIDENCE.T**(0.05, s, n) cho “một nửa độ rộng của khoảng” dùng phân phối t. Khi n nhỏ, nó rộng hơn 2 × SE một chút.
+Bài 6: Giá trị của CONFIDENCE.T là bao nhiêu (2 chữ số thập phân)?
+nghìn yên
+Viết =CONFIDENCE.T(0.05,F4,F2) vào F9.
+4,26 nghìn yên. Khoảng là 13,7 đến 22,3 nghìn yên, rộng hơn một chút so với 2 × SE = 4,0.
+Ở trang “year”, ta bốc thăm bằng Excel. **RAND** là số ngẫu nhiên từ 0 đến 1, **RANK** là thứ hạng. Các ngày có thứ hạng từ 25 trở xuống là mẫu.
+Mỗi lần bấm phím F9, số ngẫu nhiên đổi và 25 ngày mới được chọn. Lập khoảng ở I2 đến I8 rồi kiểm tra xem có chứa μ không.
+Bài 7: Bấm phím F9 20 lần và đếm số lần khoảng chứa μ (○). Được bao nhiêu lần?
+15 lần trở xuống
+16 đến 17 lần
+18 đến 20 lần
+Với khoảng tin cậy 95%, khoảng 19 trên 20 lần sẽ là ○. Gộp kết quả cả lớp lại thì sẽ gần 95%.
+Bài 8: Với những ngày dự báo mưa 70% (17 ngày mưa trong 25 ngày), đầu dưới của khoảng tin cậy 95% của tỉ lệ là bao nhiêu % (số nguyên)?
+%
+Viết =F16-2*F17 vào F18 và định dạng %.
+Khoảng 49%. Giống kết quả Bài học 4.
+Với STDEV.S và SQRT, tính được sai số chuẩn và lập khoảng tin cậy 95%.
+Khi n nhỏ, CONFIDENCE.T (phân phối t) chính xác hơn.
+Với RAND và RANK, cũng có thể bốc thăm (chọn mẫu ngẫu nhiên) trong Excel.
 Kiểm định
 Xác định sự khác biệt là ngẫu nhiên hay thật.
 Tương quan và hồi quy

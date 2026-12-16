@@ -392,6 +392,39 @@ The data is not wrong. It is the model that is a little off.
 A normal distribution's shape is decided by just its mean and standard deviation.
 About 68% within ±1 standard deviation; about 95% within ±2.
 z = (x − mean) ÷ standard deviation lets you find probabilities.
+Try it in Excel
+COUNTIFS, IF, NORM.DIST, NORM.INV
+With Excel functions, you can also calculate the probabilities and the normal distribution from Chapter 2 all at once.
+Download the practice file and open it in Excel. Column E is the forecast weather, column F the forecast chance of rain, and column G the actual weather.
+**COUNTIFS** counts with several conditions. Count the days with a “sunny forecast” and “rain”, and find the conditional probability.
+Task 5: What is P(rain | sunny forecast), in % (to 1 decimal place)?
+%
+Write =M5/M4 in M6. Formatting the cell as “%” makes it easier to read.
+5 ÷ 158 ≈ 3.2%. Much lower than the overall P(rain) = 20.0%.
+In task 6 you make a table for each forecast chance of rain. With $, you can copy one formula to the whole table.
+Task 6: On days with a 70% chance of rain, what share of days actually had rain, in % (a whole number)?
+%
+Look at the row where column K is 70 (row 16).
+17 ÷ 25 = 68%. The same as in Chapter 2, Lesson 1.
+In column I, take out only the profit of weekdays in the office district. Use **IF** and **AND**: “if the conditions match, the profit; if not, blank”.
+AVERAGE and STDEV.S ignore blanks ("") when they calculate.
+Task 7: What is the standard deviation (STDEV.S) for weekdays in the office district (to 1 decimal place)?
+thousand yen
+Write =STDEV.S(I2:I366) in M22.
+10.5 thousand yen. The mean is 15.2 thousand yen and there are 104 days.
+**NORM.DIST**(x, mean, standard deviation, TRUE) gives the chance of being “less than x” in a normal distribution.
+Task 8: Using the normal distribution, what is the chance of a loss (less than 0), in % (to 1 decimal place)?
+%
+Write =NORM.DIST(0,M21,M22,TRUE) in M24.
+7.3%. The actual share is 5 ÷ 104 ≈ 4.8%. As we saw in Chapter 2, the model and reality differ a little.
+**STANDARDIZE** finds z. **NORM.INV** works the other way: it finds x from a probability.
+Task 10: What is the profit on “a bad day that comes about once in 20 days” (the lowest 5% point), in thousand yen (to 1 decimal place)?
+thousand yen
+Write =NORM.INV(0.05,M21,M22) in M28.
+About −2.0 thousand yen. The same value you found with the slider in Chapter 2, Lesson 3.
+Count with several conditions using COUNTIFS to get conditional probabilities.
+With IF and AND, you can take out only the data that meet the conditions.
+With NORM.DIST, STANDARDIZE and NORM.INV, you can find probabilities and points of a normal distribution.
 Estimation
 Estimate the true mean from a small amount of data.
 From a part to the whole
@@ -513,6 +546,37 @@ That works too, but 900 people are enough.
 95% confidence interval for a proportion = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).
 With few cases the interval is wide. Look not only at the rate but also at how many cases it comes from.
 To halve the width you need 4 times the data; to make it a third, 9 times.
+Try it in Excel
+STDEV.S, CONFIDENCE.T, RAND
+The 16 days of records in front of the station are in an Excel file. Let’s calculate the confidence interval with functions.
+Download the practice file and open it. The “trial” sheet has the 16 days at the station, and the “year” sheet has the profit for the whole year.
+The standard deviation calculated from a sample is **STDEV.S**. The standard error is s ÷ √n, so use **SQRT** for √.
+Task 3: What is the standard deviation s from STDEV.S (to 1 decimal place)?
+Write =STDEV.S(B2:B17) in F4 on the “trial” sheet.
+8.0. STDEV.P gives 7.7, a little smaller (as we saw in Lesson 2).
+Task 5: What is the lower end of the 95% confidence interval (to 1 decimal place)?
+thousand yen
+Write =F3-2*F6 in F7.
+14.0 thousand yen. The upper end is 22.0 thousand yen — the same as your hand calculation.
+**CONFIDENCE.T**(0.05, s, n) gives “half the width of the interval” using the t-distribution. When n is small, it is a little wider than 2 × SE.
+Task 6: What is the value of CONFIDENCE.T (to 2 decimal places)?
+thousand yen
+Write =CONFIDENCE.T(0.05,F4,F2) in F9.
+4.26 thousand yen. The interval becomes 13.7 to 22.3 thousand yen, a little wider than with 2 × SE = 4.0.
+On the “year” sheet, we draw lots in Excel. **RAND** gives a random number from 0 to 1, and **RANK** gives the rank. The days ranked 25 or lower become the sample.
+Each time you press the F9 key, the random numbers change and a new set of 25 days is chosen. Make the interval in I2 to I8 and check whether it contains μ.
+Task 7: Press the F9 key 20 times and count how often the interval contained μ (○). How many times was it?
+15 times or fewer
+16 to 17 times
+18 to 20 times
+With a 95% confidence interval, about 19 out of 20 should be ○. If you combine the results of the whole class, it gets close to 95%.
+Task 8: For the days with a 70% chance of rain (17 rainy days out of 25), what is the lower end of the 95% confidence interval for the proportion, in % (a whole number)?
+%
+Write =F16-2*F17 in F18 and format it as %.
+About 49%. The same result as in Lesson 4.
+With STDEV.S and SQRT you get the standard error, and from it a 95% confidence interval.
+When n is small, CONFIDENCE.T (t-distribution) is more accurate.
+With RAND and RANK, you can draw lots (random sampling) in Excel too.
 Hypothesis testing
 Decide whether a difference is chance or real.
 Correlation and regression

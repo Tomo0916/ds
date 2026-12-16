@@ -107,7 +107,7 @@
   };
 
   WID.xlsx = (el, c, done) => {
-    el.innerHTML = `<div class="row"><a class="btn acc" href="excel/ch1_kitchencar.xlsx" download>⬇ ${ui('download')}</a><button class="btn" data-have>${ui('haveFile')}</button></div><p class="hintx">📄 ch1_kitchencar.xlsx　${ui('pcNote')}</p>`;
+    el.innerHTML = `<div class="row"><a class="btn acc" href="excel/${c.file || 'ch1_kitchencar.xlsx'}" download>⬇ ${ui('download')}</a><button class="btn" data-have>${ui('haveFile')}</button></div><p class="hintx">📄 ${c.file || 'ch1_kitchencar.xlsx'}　${ui('pcNote')}</p>`;
     el.querySelector('a').addEventListener('click', () => done());
     el.querySelector('[data-have]').onclick = done;
   };

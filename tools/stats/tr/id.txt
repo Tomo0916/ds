@@ -392,6 +392,39 @@ Datanya tidak salah. Modelnya yang sedikit meleset.
 Bentuk distribusi normal hanya ditentukan oleh rata-rata dan simpangan baku.
 Sekitar 68% dalam ±1 simpangan baku, sekitar 95% dalam ±2.
 z ＝ (x − rata-rata) ÷ simpangan baku membantu mencari peluang.
+Coba dengan Excel
+COUNTIFS, IF, NORM.DIST, NORM.INV
+Peluang dan distribusi normal dari Bab 2 juga bisa dihitung sekaligus dengan fungsi Excel.
+Unduh file latihan dan buka di Excel. Kolom E adalah cuaca prakiraan, kolom F peluang hujan prakiraan, dan kolom G cuaca sebenarnya.
+**COUNTIFS** menghitung dengan beberapa syarat. Hitung hari dengan “prakiraan cerah” dan “hujan”, lalu cari peluang bersyarat.
+Latihan 5: Berapa % P(hujan | prakiraan cerah) (1 angka desimal)?
+%
+Tulis =M5/M4 di M6. Format sel sebagai “%” agar mudah dibaca.
+5 ÷ 158 ≈ 3,2%. Jauh lebih rendah daripada P(hujan) keseluruhan = 20,0%.
+Di Latihan 6 kamu membuat tabel untuk tiap peluang hujan prakiraan. Dengan $, satu rumus bisa disalin ke seluruh tabel.
+Latihan 6: Pada hari dengan peluang hujan 70%, berapa % hari yang benar-benar hujan (bilangan bulat)?
+%
+Lihat baris yang kolom K-nya 70 (baris 16).
+17 ÷ 25 = 68%. Sama dengan hasil Bab 2, Pelajaran 1.
+Di kolom I, ambil hanya laba hari kerja di kawasan perkantoran. Gunakan **IF** dan **AND**: “jika syarat cocok, laba; jika tidak, kosong”.
+AVERAGE dan STDEV.S mengabaikan sel kosong ("") saat menghitung.
+Latihan 7: Berapa simpangan baku (STDEV.S) hari kerja di kawasan perkantoran (1 angka desimal)?
+ribu yen
+Tulis =STDEV.S(I2:I366) di M22.
+10,5 ribu yen. Rata-ratanya 15,2 ribu yen dan ada 104 hari.
+**NORM.DIST**(x, rata-rata, simpangan baku, TRUE) memberi peluang “kurang dari x” pada distribusi normal.
+Latihan 8: Menurut distribusi normal, berapa % peluang rugi (kurang dari 0) (1 angka desimal)?
+%
+Tulis =NORM.DIST(0,M21,M22,TRUE) di M24.
+7,3%. Proporsi sebenarnya 5 ÷ 104 ≈ 4,8%. Seperti di Bab 2, model dan kenyataan sedikit berbeda.
+**STANDARDIZE** mencari z. **NORM.INV** kebalikannya: mencari x dari peluang.
+Latihan 10: Berapa ribu yen laba pada “hari buruk yang datang kira-kira sekali dalam 20 hari” (titik 5% terbawah) (1 angka desimal)?
+ribu yen
+Tulis =NORM.INV(0.05,M21,M22) di M28.
+Sekitar −2,0 ribu yen. Sama dengan nilai yang kamu temukan dengan penggeser di Bab 2, Pelajaran 3.
+Menghitung dengan beberapa syarat memakai COUNTIFS menghasilkan peluang bersyarat.
+Dengan IF dan AND, kamu bisa mengambil hanya data yang memenuhi syarat.
+Dengan NORM.DIST, STANDARDIZE, dan NORM.INV, kamu bisa mencari peluang dan titik distribusi normal.
 Estimasi
 Memperkirakan rata-rata sebenarnya dari sedikit data.
 Dari sebagian ke keseluruhan
@@ -513,6 +546,37 @@ Itu juga bisa, tetapi 900 orang sudah cukup.
 Selang kepercayaan 95% untuk proporsi = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).
 Jika datanya sedikit, selangnya lebar. Lihat bukan hanya proporsinya, tetapi juga dari berapa kasus.
 Untuk membuat lebar setengah perlu 4 kali data; untuk sepertiga perlu 9 kali.
+Coba dengan Excel
+STDEV.S, CONFIDENCE.T, RAND
+Catatan 16 hari di depan stasiun ada di file Excel. Mari hitung selang kepercayaan dengan fungsi.
+Unduh file latihan dan buka. Lembar “trial” berisi 16 hari di depan stasiun, dan lembar “year” berisi laba setahun.
+Simpangan baku yang dihitung dari sampel adalah **STDEV.S**. Galat baku adalah s ÷ √n, jadi gunakan **SQRT** untuk √.
+Latihan 3: Berapa simpangan baku s dari STDEV.S (1 angka desimal)?
+Tulis =STDEV.S(B2:B17) di F4 pada lembar “trial”.
+8,0. STDEV.P memberi 7,7, sedikit lebih kecil (seperti di Pelajaran 2).
+Latihan 5: Berapa ujung bawah selang kepercayaan 95% (1 angka desimal)?
+ribu yen
+Tulis =F3-2*F6 di F7.
+14,0 ribu yen. Ujung atasnya 22,0 ribu yen. Sama dengan hasil hitungan tangan.
+**CONFIDENCE.T**(0.05, s, n) memberi “setengah lebar selang” dengan distribusi t. Jika n kecil, sedikit lebih lebar daripada 2 × SE.
+Latihan 6: Berapa nilai CONFIDENCE.T (2 angka desimal)?
+ribu yen
+Tulis =CONFIDENCE.T(0.05,F4,F2) di F9.
+4,26 ribu yen. Selangnya menjadi 13,7 sampai 22,3 ribu yen, sedikit lebih lebar daripada dengan 2 × SE = 4,0.
+Di lembar “year”, kita mengundi dengan Excel. **RAND** adalah bilangan acak 0 sampai 1, dan **RANK** adalah peringkat. Hari dengan peringkat 25 ke bawah menjadi sampel.
+Setiap kali tombol F9 ditekan, bilangan acak berubah dan 25 hari baru terpilih. Buat selang di I2 sampai I8 dan periksa apakah memuat μ.
+Latihan 7: Tekan tombol F9 20 kali dan hitung berapa kali selang memuat μ (○). Berapa kali?
+15 kali atau kurang
+16 sampai 17 kali
+18 sampai 20 kali
+Dengan selang kepercayaan 95%, sekitar 19 dari 20 seharusnya ○. Jika hasil seluruh kelas digabung, hasilnya mendekati 95%.
+Latihan 8: Untuk hari dengan peluang hujan 70% (17 hari hujan dari 25), berapa % ujung bawah selang kepercayaan 95% untuk proporsi (bilangan bulat)?
+%
+Tulis =F16-2*F17 di F18 dan format sebagai %.
+Sekitar 49%. Sama dengan hasil Pelajaran 4.
+Dengan STDEV.S dan SQRT, didapat galat baku dan selang kepercayaan 95%.
+Jika n kecil, CONFIDENCE.T (distribusi t) lebih tepat.
+Dengan RAND dan RANK, kamu juga bisa mengundi (pengambilan sampel acak) di Excel.
 Uji hipotesis
 Menentukan apakah suatu perbedaan kebetulan atau nyata.
 Korelasi dan regresi

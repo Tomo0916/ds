@@ -392,6 +392,39 @@ Les données ne sont pas fausses. C'est le modèle qui s'écarte un peu.
 La forme d'une loi normale ne dépend que de la moyenne et de l'écart-type.
 Environ 68 % dans ±1 écart-type, environ 95 % dans ±2.
 z ＝ (x − moyenne) ÷ écart-type permet de trouver des probabilités.
+Essayer avec Excel
+COUNTIFS, IF, NORM.DIST, NORM.INV
+Avec les fonctions d’Excel, on peut aussi calculer d’un coup les probabilités et la loi normale du chapitre 2.
+Téléchargez le fichier d’exercice et ouvrez-le dans Excel. La colonne E est la météo annoncée, la colonne F la probabilité de pluie annoncée, et la colonne G la météo réelle.
+**COUNTIFS** compte avec plusieurs conditions. Comptez les jours avec « prévision de soleil » et « pluie », puis calculez la probabilité conditionnelle.
+Exercice 5 : combien vaut P(pluie | prévision de soleil), en % (à 1 décimale) ?
+%
+Écrivez =M5/M4 en M6. Le format « % » rend la cellule plus lisible.
+5 ÷ 158 ≈ 3,2 %. Beaucoup moins que la probabilité globale P(pluie) = 20,0 %.
+Dans l’exercice 6, vous faites un tableau pour chaque probabilité de pluie annoncée. Avec $, une seule formule se recopie dans tout le tableau.
+Exercice 6 : les jours annoncés à 70 % de pluie, quelle part des jours a vraiment eu de la pluie, en % (nombre entier) ?
+%
+Regardez la ligne où la colonne K vaut 70 (ligne 16).
+17 ÷ 25 = 68 %. Comme au chapitre 2, leçon 1.
+Dans la colonne I, gardez seulement le bénéfice des jours de semaine dans le quartier de bureaux. Utilisez **IF** et **AND** : « si les conditions sont remplies, le bénéfice ; sinon, vide ».
+AVERAGE et STDEV.S ignorent les cellules vides ("") dans leurs calculs.
+Exercice 7 : quel est l’écart-type (STDEV.S) des jours de semaine dans le quartier de bureaux (à 1 décimale) ?
+milliers de yens
+Écrivez =STDEV.S(I2:I366) en M22.
+10,5 milliers de yens. La moyenne est de 15,2 milliers de yens, sur 104 jours.
+**NORM.DIST**(x, moyenne, écart-type, TRUE) donne la probabilité d’être « inférieur à x » dans une loi normale.
+Exercice 8 : selon la loi normale, quelle est la probabilité d’une perte (inférieure à 0), en % (à 1 décimale) ?
+%
+Écrivez =NORM.DIST(0,M21,M22,TRUE) en M24.
+7,3 %. La proportion réelle est 5 ÷ 104 ≈ 4,8 %. Comme au chapitre 2, le modèle et la réalité diffèrent un peu.
+**STANDARDIZE** calcule z. **NORM.INV** fait l’inverse : il trouve x à partir d’une probabilité.
+Exercice 10 : quel est le bénéfice d’un « mauvais jour qui arrive environ une fois sur 20 » (le point des 5 % les plus bas), en milliers de yens (à 1 décimale) ?
+milliers de yens
+Écrivez =NORM.INV(0.05,M21,M22) en M28.
+Environ −2,0 milliers de yens. La même valeur que celle trouvée avec le curseur au chapitre 2, leçon 3.
+Compter avec plusieurs conditions grâce à COUNTIFS donne des probabilités conditionnelles.
+Avec IF et AND, on garde seulement les données qui remplissent les conditions.
+Avec NORM.DIST, STANDARDIZE et NORM.INV, on trouve les probabilités et les points d’une loi normale.
 Estimation
 Estimer la vraie moyenne à partir de peu de données.
 D’une partie au tout
@@ -513,6 +546,37 @@ Exact. Pour diviser la largeur par 3, il faut 3 × 3 = 9 fois plus de personnes.
 Intervalle de confiance à 95 % d’une proportion = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).
 Avec peu de cas, l’intervalle est large. Regardez non seulement la proportion, mais aussi le nombre de cas.
 Pour diviser la largeur par 2, il faut 4 fois plus de données ; pour la diviser par 3, 9 fois plus.
+Essayer avec Excel
+STDEV.S, CONFIDENCE.T, RAND
+Les 16 jours devant la gare sont dans un fichier Excel. Calculons l’intervalle de confiance avec des fonctions.
+Téléchargez le fichier d’exercice et ouvrez-le. La feuille « trial » contient les 16 jours devant la gare, et la feuille « year » le bénéfice de toute l’année.
+L’écart-type calculé sur un échantillon est **STDEV.S**. L’erreur type vaut s ÷ √n : utilisez **SQRT** pour la √.
+Exercice 3 : quel est l’écart-type s obtenu avec STDEV.S (à 1 décimale) ?
+Écrivez =STDEV.S(B2:B17) en F4 dans la feuille « trial ».
+8,0. STDEV.P donne 7,7, un peu moins (comme vu à la leçon 2).
+Exercice 5 : quelle est la borne inférieure de l’intervalle de confiance à 95 % (à 1 décimale) ?
+milliers de yens
+Écrivez =F3-2*F6 en F7.
+14,0 milliers de yens. La borne supérieure est 22,0 milliers de yens : comme dans votre calcul à la main.
+**CONFIDENCE.T**(0.05, s, n) donne « la moitié de la largeur de l’intervalle » avec la loi de Student t. Quand n est petit, c’est un peu plus large que 2 × SE.
+Exercice 6 : quelle est la valeur de CONFIDENCE.T (à 2 décimales) ?
+milliers de yens
+Écrivez =CONFIDENCE.T(0.05,F4,F2) en F9.
+4,26 milliers de yens. L’intervalle va de 13,7 à 22,3 milliers de yens, un peu plus large qu’avec 2 × SE = 4,0.
+Dans la feuille « year », on tire au sort avec Excel. **RAND** donne un nombre aléatoire entre 0 et 1, et **RANK** le rang. Les jours de rang 25 ou moins forment l’échantillon.
+À chaque appui sur la touche F9, les nombres aléatoires changent et 25 nouveaux jours sont choisis. Construisez l’intervalle en I2 à I8 et vérifiez s’il contient μ.
+Exercice 7 : appuyez 20 fois sur F9 et comptez combien de fois l’intervalle contient μ (○). Combien de fois ?
+15 fois ou moins
+16 à 17 fois
+18 à 20 fois
+Avec un intervalle de confiance à 95 %, environ 19 sur 20 devraient être ○. En réunissant les résultats de toute la classe, on se rapproche de 95 %.
+Exercice 8 : pour les jours annoncés à 70 % de pluie (17 jours de pluie sur 25), quelle est la borne inférieure de l’intervalle de confiance à 95 % de la proportion, en % (nombre entier) ?
+%
+Écrivez =F16-2*F17 en F18 et mettez-le au format %.
+Environ 49 %. Comme à la leçon 4.
+Avec STDEV.S et SQRT, on obtient l’erreur type, puis un intervalle de confiance à 95 %.
+Quand n est petit, CONFIDENCE.T (loi de Student) est plus précis.
+Avec RAND et RANK, on peut aussi tirer au sort (échantillonnage aléatoire) dans Excel.
 Tests d'hypothèse
 Décider si une différence est due au hasard ou réelle.
 Corrélation et régression
