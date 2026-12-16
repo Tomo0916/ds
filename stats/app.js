@@ -78,21 +78,28 @@
 
   WID.sort = (el, c, done) => {
     const items = [['location','qual'],['temp','quant'],['item','qual'],['sold','quant'],['weather','qual'],['price','quant'],['weekday','qual'],['prepared','quant']];
-    const ex = k => { const t = items.find(i => i[0] === k)[1]; const v = ROWS.map(r => r[k]);
-      return (t === 'qual' ? [...new Set(v)].slice(0, 3) : v.filter((x, i) => i % 7 === 0).slice(0, 4)).map(esc).join(', ') + ' …'; };
-    const place = {}; let k = 0, miss = false;
+    const kind = k => items.find(i => i[0] === k)[1];
+    const strip = k => ROWS.filter((r, i) => i % 13 === 0).slice(0, 6).map(r => r[k]);
+    const avg = k => { const v = ROWS.map(r => r[k]);
+      return kind(k) === 'quant' ? `<span class="ok">✓</span> ${ui('avgOk', { v: f1(mean(v.map(Number))) })}`
+        : `<span class="ng">✗</span> ${ui('avgNg', { v: [...new Set(v)].slice(0, 3).map(esc).join(' ＋ ') })}`; };
+    const place = {}; let k = 0, miss = false, tried = false;
     const draw = () => {
       const cur = items[k];
-      const box = b => `<div class="binbox2"><b>${ui(b)}</b><div>${items.filter(i => place[i[0]] === b).map(i => `<span class="chip done">${i[0]}</span>`).join('') || '<span class="hintx">—</span>'}</div></div>`;
-      el.innerHTML = (cur ? `<div class="colcard ${miss ? 'shake' : ''}"><div class="cc-n">${Object.keys(place).length + 1} / ${items.length}</div>
-          <div class="cc-name mono">${cur[0]}</div><div class="cc-d">${ui('cd_' + cur[0])}</div>
-          <div class="cc-ex"><span>${ui('eg')}</span> <span class="mono">${ex(cur[0])}</span></div></div>
+      const box = b => `<div class="binbox2"><b>${b === 'qual' ? '🏷️' : '📏'} ${ui(b)}</b><div>${items.filter(i => place[i[0]] === b).map(i => `<span class="chip done">${i[0]}</span>`).join('') || '<span class="hintx">—</span>'}</div></div>`;
+      el.innerHTML = (cur ? `<div class="colcard ${miss ? 'shake' : ''}">
+          <div class="cc-main"><div class="cc-n">${Object.keys(place).length + 1} / ${items.length}</div>
+            <div class="cc-name mono">${cur[0]}</div><div class="cc-d">${ui('cd_' + cur[0])}</div>
+            <button class="btn cc-try" data-t="1">🧮 ${ui('tryAvg')}</button></div>
+          <table class="t mono cc-strip"><tr><th>${cur[0]}</th></tr>${strip(cur[0]).map(v => `<tr><td>${esc(v)}</td></tr>`).join('')}<tr><td>⋮</td></tr></table>
+          ${tried || miss ? `<div class="cc-res">${avg(cur[0])}</div>` : ''}</div>
           <p class="hintx">${ui('tapChip')}</p>
-          <div class="pick2"><button class="btn" data-b="qual">${ui('qual')}</button><button class="btn" data-b="quant">${ui('quant')}</button></div>
-          <p class="fb">${miss ? `<span class="ng">${ui('tryAgain')}</span> ${ui('sortHint')}` : ''}</p>` : '')
+          <div class="pick2">${['qual', 'quant'].map(b => `<button class="btn" data-b="${b}"><span class="pk-i">${b === 'qual' ? '🏷️' : '📏'}</span><b>${ui(b)}</b><small>${ui(b + 'Sub')}</small></button>`).join('')}</div>
+          <p class="fb">${miss ? `<span class="ng">${ui('tryAgain')}</span>` : ''}</p>` : '')
         + `<div class="bins2">${box('qual')}${box('quant')}</div>`;
+      const t = el.querySelector('[data-t]'); if (t) t.onclick = () => { tried = true; draw(); };
       el.querySelectorAll('[data-b]').forEach(btn => btn.onclick = () => {
-        if (btn.dataset.b === cur[1]) { place[cur[0]] = cur[1]; k++; miss = false; } else miss = true;
+        if (btn.dataset.b === cur[1]) { place[cur[0]] = cur[1]; k++; miss = false; tried = false; } else miss = true;
         draw(); if (k === items.length) done();
       });
     };

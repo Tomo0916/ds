@@ -31,6 +31,11 @@ Cột này là loại biến nào?
 Ví dụ
 Độ lớn của số có ý nghĩa không? Có thể cộng hoặc tính trung bình không?
 Các cột đã phân loại
+Thử tính trung bình
+Trung bình = {v} → là một con số có ý nghĩa
+{v} = ? → không tính được. Vì đây là tên các loại
+loại / phân loại
+độ lớn của số
 Địa điểm bán
 Nhiệt độ thực tế (°C)
 Tên sản phẩm

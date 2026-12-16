@@ -31,6 +31,11 @@ Which kind of variable is this column?
 e.g.
 Does the size of the number mean something? Can you add or average it?
 Sorted columns
+Try averaging
+Average = {v} → a meaningful number
+{v} = ? → can't calculate. These are names of kinds
+kinds / categories
+size of a number
 Where we set up
 Actual temperature (°C)
 Product name

@@ -31,6 +31,11 @@ Kolom ini termasuk variabel apa?
 Contoh
 Apakah besar angkanya bermakna? Bisakah dijumlahkan atau dirata-ratakan?
 Kolom yang sudah dipilah
+Coba hitung rata-rata
+Rata-rata = {v} → angka yang bermakna
+{v} = ? → tidak bisa dihitung. Karena ini nama jenis
+jenis / kategori
+besar kecilnya angka
 Lokasi berjualan
 Suhu sebenarnya (°C)
 Nama produk

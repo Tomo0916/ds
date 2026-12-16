@@ -31,6 +31,11 @@ Quel type de variable est cette colonne ?
 Ex.
 La taille du nombre a-t-elle un sens ? Peut-on l'additionner ou en faire la moyenne ?
 Colonnes classées
+Essayer la moyenne
+Moyenne = {v} → un nombre qui a du sens
+{v} = ? → impossible à calculer. Ce sont des noms de catégories
+types / catégories
+taille d'un nombre
 Lieu de vente
 Température réelle (°C)
 Nom du produit
