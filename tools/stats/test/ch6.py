@@ -121,7 +121,7 @@ def body(P, V):
     h.append(sq('q12', 5) + box(10, 'work') + A(f'{obs[1][0]} ÷ {rs[1]} ＝ {num(round(p2 / 100, 4))} → {num(round(p2, 1))}%（式2点・答え3点）'))
     et = (f'<table class="fill t2"><tr>{"".join(f"<th>{x}</th>" for x in th[:3])}</tr>'
           + ''.join(f'<tr><th>{rows[i]}</th><td>{A(exp[i][0])}</td><td>{A(exp[i][1])}</td></tr>' for i in range(2)) + '</table>')
-    h.append(sq('q13', 10) + et + f'<p class="sm">{P.T["q13p"]}</p>' + box(9, 'work')
+    h.append(sq('q13', 10) + f'<div class="hrow2">{et}{box(26, "work")}</div>' + f'<p class="sm">{P.T["q13p"]}</p>'
              + A(f'例：雨・カレー ＝ {rs[0]} × {cs[0]} ÷ {t["n"]} ＝ {exp[0][0]}。ほかも同じように計算する。'))
 
     # Q2
