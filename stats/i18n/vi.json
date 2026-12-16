@@ -486,8 +486,8 @@
       {
        "t": "key",
        "x": "Diện tích trung bình của các hình vuông là **phương sai**, cạnh của hình vuông đó là **độ lệch chuẩn**. Độ lệch chuẩn có cùng đơn vị với dữ liệu (nghìn yên) và cho biết \"các giá trị cách trung bình khoảng bao xa\".",
-       "f": "Phương sai ＝ (tổng bình phương độ lệch) ÷ (n − 1)　　Độ lệch chuẩn ＝ √phương sai",
-       "sub": "Khi tính từ mẫu, quy tắc là chia cho n − 1 chứ không phải n."
+       "f": "Phương sai ＝ (tổng bình phương độ lệch) ÷ n　　Độ lệch chuẩn ＝ √phương sai",
+       "sub": "n là số giá trị dữ liệu. Nghĩa là phương sai là \"trung bình của bình phương độ lệch\". Ở Chương 3, bạn sẽ học thêm phương sai chia cho n − 1."
       },
       {
        "t": "sim",
@@ -503,18 +503,18 @@
        ],
        "a": 0,
        "fb": [
-        "Đúng vậy. Ngày thường ở khu văn phòng có độ lệch chuẩn 10,5 nghìn yên, cuối tuần ở trường đại học là 6,6. Cuối tuần ở trường đại học \"lần nào cũng lỗ gần như nhau\".",
-        "Cuối tuần ở trường đại học lần nào cũng lỗ gần như nhau, độ lệch chuẩn là 6,6 nghìn yên. Ngày thường ở khu văn phòng (10,5) dao động nhiều hơn."
+        "Đúng vậy. Ngày thường ở khu văn phòng có độ lệch chuẩn 10,4 nghìn yên, cuối tuần ở trường đại học là 6,5. Cuối tuần ở trường đại học \"lần nào cũng lỗ gần như nhau\".",
+        "Cuối tuần ở trường đại học lần nào cũng lỗ gần như nhau, độ lệch chuẩn là 6,5 nghìn yên. Ngày thường ở khu văn phòng (10,4) dao động nhiều hơn."
        ]
       },
       {
        "t": "num",
        "q": "Lợi nhuận 5 ngày cuối tuần ở trường đại học là −19, −14, −17, −12, −11 nghìn yên (trung bình −14,6). Độ lệch chuẩn là bao nhiêu (lấy 1 chữ số thập phân)?",
-       "a": 3.4,
+       "a": 3.0,
        "tol": 0.05,
        "u": "nghìn yên",
        "h": "Các độ lệch là −4,4; 0,6; −2,4; 2,6; 3,6. Tổng bình phương là 45,2.",
-       "e": "Phương sai 45,2 ÷ 4 ＝ 11,3; độ lệch chuẩn √11,3 ≈ 3,4 nghìn yên."
+       "e": "Phương sai 45,2 ÷ 5 ＝ 9,04; độ lệch chuẩn √9,04 ≈ 3,0 nghìn yên."
       },
       {
        "t": "sum",
@@ -888,7 +888,7 @@
       {
        "t": "talk",
        "w": "senpai",
-       "x": "Khu văn phòng ngày thường: trung bình 15,2 nghìn yên, độ lệch chuẩn 10,5 nghìn yên. Nhưng ngày lỗ có khoảng bao nhiêu?"
+       "x": "Khu văn phòng ngày thường: trung bình 15,2 nghìn yên, độ lệch chuẩn 10,4 nghìn yên. Nhưng ngày lỗ có khoảng bao nhiêu?"
       },
       {
        "t": "sim",
@@ -916,12 +916,12 @@
       },
       {
        "t": "num",
-       "q": "Tìm z khi lợi nhuận một ngày là 30 nghìn yên (lấy 2 chữ số thập phân). Trung bình là 15,2, độ lệch chuẩn là 10,5.",
-       "a": 1.41,
+       "q": "Tìm z khi lợi nhuận một ngày là 30 nghìn yên (lấy 2 chữ số thập phân). Trung bình là 15,2, độ lệch chuẩn là 10,4.",
+       "a": 1.42,
        "tol": 0.005,
        "u": "",
-       "h": "Là (30 − 15,2) ÷ 10,5.",
-       "e": "z ≈ 1,41. Ngày đó cao hơn trung bình 1,41 độ lệch chuẩn. Khoảng 8% số ngày tốt hơn mức này."
+       "h": "Là (30 − 15,2) ÷ 10,4.",
+       "e": "z ≈ 1,42. Ngày đó cao hơn trung bình 1,42 độ lệch chuẩn. Khoảng 8% số ngày tốt hơn mức này."
       },
       {
        "t": "choice",
@@ -996,16 +996,16 @@
        "t": "key",
        "x": "Ở cột I, chỉ lấy lợi nhuận ngày thường ở khu văn phòng. Dùng **IF** và **AND**: “nếu đúng điều kiện thì là lợi nhuận, nếu không thì để trống”.",
        "xl": "I2: =IF(AND(D2=\"office\",C2=\"weekday\"),H2,\"\")",
-       "sub": "AVERAGE và STDEV.S bỏ qua ô trống (\"\") khi tính."
+       "sub": "AVERAGE và STDEV.P bỏ qua ô trống (\"\") khi tính."
       },
       {
        "t": "num",
-       "q": "Bài 7: Độ lệch chuẩn (STDEV.S) của ngày thường ở khu văn phòng là bao nhiêu (1 chữ số thập phân)?",
-       "a": 10.5,
+       "q": "Bài 7: Độ lệch chuẩn (STDEV.P) của ngày thường ở khu văn phòng là bao nhiêu (1 chữ số thập phân)?",
+       "a": 10.4,
        "tol": 0.05,
        "u": "nghìn yên",
-       "h": "Viết =STDEV.S(I2:I366) vào M22.",
-       "e": "10,5 nghìn yên. Trung bình là 15,2 nghìn yên, có 104 ngày."
+       "h": "Viết =STDEV.P(I2:I366) vào M22.",
+       "e": "10,4 nghìn yên. Trung bình là 15,2 nghìn yên, có 104 ngày."
       },
       {
        "t": "key",
@@ -1015,11 +1015,11 @@
       {
        "t": "num",
        "q": "Bài 8: Theo phân phối chuẩn, xác suất bị lỗ (nhỏ hơn 0) là bao nhiêu % (1 chữ số thập phân)?",
-       "a": 7.3,
+       "a": 7.2,
        "tol": 0.05,
        "u": "%",
        "h": "Viết =NORM.DIST(0,M21,M22,TRUE) vào M24.",
-       "e": "7,3%. Tỉ lệ thực tế là 5 ÷ 104 ≈ 4,8%. Như đã thấy ở Chương 2, mô hình và thực tế hơi khác nhau."
+       "e": "7,2%. Tỉ lệ thực tế là 5 ÷ 104 ≈ 4,8%. Như đã thấy ở Chương 2, mô hình và thực tế hơi khác nhau."
       },
       {
        "t": "key",
@@ -1029,11 +1029,11 @@
       {
        "t": "num",
        "q": "Bài 10: Lợi nhuận của “ngày xấu khoảng 20 ngày có một lần” (điểm 5% thấp nhất) là bao nhiêu nghìn yên (1 chữ số thập phân)?",
-       "a": -2.0,
+       "a": -1.9,
        "tol": 0.05,
        "u": "nghìn yên",
        "h": "Viết =NORM.INV(0.05,M21,M22) vào M28.",
-       "e": "Khoảng −2,0 nghìn yên. Giống giá trị bạn tìm bằng thanh trượt ở Chương 2, Bài học 3."
+       "e": "Khoảng −1,9 nghìn yên. Gần giống giá trị bạn tìm được khi kéo thanh trượt ở Chương 2, Bài học 3."
       },
       {
        "t": "sum",
@@ -1163,7 +1163,7 @@
       },
       {
        "t": "key",
-       "x": "Thông thường ta không biết σ (độ lệch chuẩn của tổng thể). Vì vậy ta tính độ lệch chuẩn s từ mẫu và dùng thay cho σ. Khi đó, tổng bình phương độ lệch được chia cho **n − 1**, không phải n.",
+       "x": "Thông thường ta không biết σ (độ lệch chuẩn của tổng thể). Vì vậy ta tính độ lệch chuẩn s từ mẫu và dùng thay cho σ. Khi đó, tổng bình phương độ lệch được chia cho **n − 1**, không phải n (ở Chương 1 ta chia cho n).",
        "f": "s = √(tổng bình phương độ lệch ÷ (n − 1))"
       },
       {

@@ -272,18 +272,18 @@ Nilai di atas dan di bawah rata-rata saling meniadakan. Geser lagi titiknya dan 
 Tidak ada hubungannya dengan banyaknya data. Geser lagi titiknya dan periksa.
 Maka, bayangkan persegi yang sisinya adalah deviasi (nilai minus pun menjadi plus bila dibuat persegi). Geser titik-titik agar sisi persegi (simpangan baku) menjadi 5 atau kurang.
 Rata-rata luas persegi adalah **varians**, dan sisi persegi itu adalah **simpangan baku**. Simpangan baku memakai satuan yang sama dengan data (ribu yen) dan menunjukkan "kira-kira seberapa jauh dari rata-rata".
-Varians ＝ (jumlah deviasi kuadrat) ÷ (n − 1)　　Simpangan baku ＝ √varians
-Saat menghitung dari sampel, aturannya dibagi n − 1, bukan n.
+Varians ＝ (jumlah deviasi kuadrat) ÷ n　　Simpangan baku ＝ √varians
+n adalah banyaknya data. Jadi varians adalah "rata-rata dari deviasi kuadrat". Di Bab 3 kamu juga akan belajar varians yang dibagi n − 1.
 Dengan 18, 8, 18, 13, 38 (rata-rata 19), isi tabel dan hitung simpangan bakunya.
 Kawasan perkantoran di hari kerja dan kampus di akhir pekan. Menurutmu, mana yang simpangan baku laba hariannya lebih besar?
 Kawasan perkantoran di hari kerja
 Kampus di akhir pekan
-Benar. Kawasan perkantoran di hari kerja punya simpangan baku 10,5 ribu yen, kampus di akhir pekan 6,6. Akhir pekan di kampus "selalu rugi kira-kira sama".
-Akhir pekan di kampus selalu rugi kira-kira sama, simpangan bakunya 6,6 ribu yen. Kawasan perkantoran di hari kerja (10,5) lebih bervariasi.
+Benar. Kawasan perkantoran di hari kerja punya simpangan baku 10,4 ribu yen, kampus di akhir pekan 6,5. Akhir pekan di kampus "selalu rugi kira-kira sama".
+Akhir pekan di kampus selalu rugi kira-kira sama, simpangan bakunya 6,5 ribu yen. Kawasan perkantoran di hari kerja (10,4) lebih bervariasi.
 Laba 5 akhir pekan di kampus adalah −19, −14, −17, −12, −11 ribu yen (rata-rata −14,6). Berapa simpangan bakunya (1 angka desimal)?
 ribu yen
 Deviasinya −4,4; 0,6; −2,4; 2,6; 3,6. Jumlah kuadratnya 45,2.
-Varians 45,2 ÷ 4 ＝ 11,3; simpangan baku √11,3 ≈ 3,4 ribu yen.
+Varians 45,2 ÷ 5 ＝ 9,04; simpangan baku √9,04 ≈ 3,0 ribu yen.
 Meski rata-ratanya sama, sebarannya bisa berbeda.
 Jumlah deviasi selalu 0, jadi kita kuadratkan.
 Simpangan baku adalah "kira-kira seberapa jauh dari rata-rata".
@@ -414,16 +414,16 @@ Informasi yang tidak saling bebas menjadi petunjuk untuk mengambil keputusan.
 Akhir pekan dengan prakiraan cerah ke taman; hari dengan prakiraan hujan ke kawasan perkantoran atau kampus.
 Distribusi normal
 Distribusi berbentuk lonceng, standardisasi
-Kawasan perkantoran di hari kerja: rata-rata 15,2 ribu yen, simpangan baku 10,5 ribu yen. Tapi seberapa sering terjadi rugi?
+Kawasan perkantoran di hari kerja: rata-rata 15,2 ribu yen, simpangan baku 10,4 ribu yen. Tapi seberapa sering terjadi rugi?
 Letakkan kurva berbentuk lonceng di atas histogram. Geser dua slider agar kurva pas dengan histogram.
 Distribusi simetris berbentuk lonceng, dengan banyak nilai berkumpul di sekitar rata-rata, disebut **distribusi normal**. Bentuknya hanya ditentukan oleh dua angka: rata-rata dan simpangan baku.
 Pada distribusi normal, sekitar 68% berada dalam rata-rata ± 1 simpangan baku, dan sekitar 95% dalam rata-rata ± 2 simpangan baku. Bandingkan dengan data sebenarnya.
 Angka yang menunjukkan berapa simpangan baku suatu nilai jauhnya dari rata-rata disebut **z**. Mencari z disebut **standardisasi**. Jika z diketahui, peluang bisa dicari dengan distribusi normal.
 z ＝ (x − rata-rata) ÷ simpangan baku
 Geser x dengan slider dan cari x yang membuat "peluang lebih kecil dari x" sekitar 5%. Itulah laba pada "hari buruk yang terjadi sekitar 1 dari 20 hari".
-Cari z untuk laba harian 30 ribu yen (2 angka desimal). Rata-ratanya 15,2 dan simpangan bakunya 10,5.
-Yaitu (30 − 15,2) ÷ 10,5.
-z ≈ 1,41. Hari itu 1,41 simpangan baku di atas rata-rata. Sekitar 8% hari lebih baik dari ini.
+Cari z untuk laba harian 30 ribu yen (2 angka desimal). Rata-ratanya 15,2 dan simpangan bakunya 10,4.
+Yaitu (30 − 15,2) ÷ 10,4.
+z ≈ 1,42. Hari itu 1,42 simpangan baku di atas rata-rata. Sekitar 8% hari lebih baik dari ini.
 "Peluang rugi" dari distribusi normal sekitar 7%, sedangkan data sebenarnya sekitar 5%. Bagaimana sebaiknya kita memandangnya?
 Perhitungannya salah
 Distribusi normal adalah pendekatan yang praktis; periksa juga dengan data nyata
@@ -449,21 +449,21 @@ Latihan 6: Pada hari dengan peluang hujan 70%, berapa % hari yang benar-benar hu
 Lihat baris yang kolom K-nya 70 (baris 16).
 17 ÷ 25 = 68%. Sama dengan hasil Bab 2, Pelajaran 1.
 Di kolom I, ambil hanya laba hari kerja di kawasan perkantoran. Gunakan **IF** dan **AND**: “jika syarat cocok, laba; jika tidak, kosong”.
-AVERAGE dan STDEV.S mengabaikan sel kosong ("") saat menghitung.
-Latihan 7: Berapa simpangan baku (STDEV.S) hari kerja di kawasan perkantoran (1 angka desimal)?
+AVERAGE dan STDEV.P mengabaikan sel kosong ("") saat menghitung.
+Latihan 7: Berapa simpangan baku (STDEV.P) hari kerja di kawasan perkantoran (1 angka desimal)?
 ribu yen
-Tulis =STDEV.S(I2:I366) di M22.
-10,5 ribu yen. Rata-ratanya 15,2 ribu yen dan ada 104 hari.
+Tulis =STDEV.P(I2:I366) di M22.
+10,4 ribu yen. Rata-ratanya 15,2 ribu yen dan ada 104 hari.
 **NORM.DIST**(x, rata-rata, simpangan baku, TRUE) memberi peluang “kurang dari x” pada distribusi normal.
 Latihan 8: Menurut distribusi normal, berapa % peluang rugi (kurang dari 0) (1 angka desimal)?
 %
 Tulis =NORM.DIST(0,M21,M22,TRUE) di M24.
-7,3%. Proporsi sebenarnya 5 ÷ 104 ≈ 4,8%. Seperti di Bab 2, model dan kenyataan sedikit berbeda.
+7,2%. Proporsi sebenarnya 5 ÷ 104 ≈ 4,8%. Seperti di Bab 2, model dan kenyataan sedikit berbeda.
 **STANDARDIZE** mencari z. **NORM.INV** kebalikannya: mencari x dari peluang.
 Latihan 10: Berapa ribu yen laba pada “hari buruk yang datang kira-kira sekali dalam 20 hari” (titik 5% terbawah) (1 angka desimal)?
 ribu yen
 Tulis =NORM.INV(0.05,M21,M22) di M28.
-Sekitar −2,0 ribu yen. Sama dengan nilai yang kamu temukan dengan penggeser di Bab 2, Pelajaran 3.
+Sekitar −1,9 ribu yen. Hampir sama dengan nilai yang kamu temukan dengan menggeser penggeser di Bab 2, Pelajaran 3.
 Menghitung dengan beberapa syarat memakai COUNTIFS menghasilkan peluang bersyarat.
 Dengan IF dan AND, kamu bisa mengambil hanya data yang memenuhi syarat.
 Dengan NORM.DIST, STANDARDIZE, dan NORM.INV, kamu bisa mencari peluang dan titik distribusi normal.
@@ -507,7 +507,7 @@ kali
 √n harus menjadi 2 kali. n dikali berapa agar √n menjadi 2 kali?
 4 kali, karena √4 = 2. Agar 2 kali lebih tepat, dibutuhkan 4 kali usaha.
 Walaupun distribusi aslinya tidak berbentuk lonceng, jika n besar, distribusi x̄ mendekati bentuk lonceng (distribusi normal). Ini disebut **teorema limit pusat**. Karena itu, untuk x̄ kita bisa memakai “sekitar 95% berada dalam ±2 simpangan baku” dari Bab 2.
-Biasanya σ (simpangan baku populasi) tidak diketahui. Jadi kita menghitung simpangan baku s dari sampel dan memakainya sebagai pengganti σ. Di sini jumlah kuadrat deviasi dibagi **n − 1**, bukan n.
+Biasanya σ (simpangan baku populasi) tidak diketahui. Jadi kita menghitung simpangan baku s dari sampel dan memakainya sebagai pengganti σ. Di sini jumlah kuadrat deviasi dibagi **n − 1**, bukan n (di Bab 1 kita membagi dengan n).
 s = √(jumlah kuadrat deviasi ÷ (n − 1))
 Kita pilih 5 hari setiap kali lalu menghitung varians. Ulangi 2000 kali untuk melihat mana yang lebih dekat ke varians sebenarnya σ²: dibagi n atau dibagi n − 1.
 Mengapa jika dibagi n, varians menjadi sedikit terlalu kecil?

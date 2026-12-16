@@ -486,8 +486,8 @@
       {
        "t": "key",
        "x": "Rata-rata luas persegi adalah **varians**, dan sisi persegi itu adalah **simpangan baku**. Simpangan baku memakai satuan yang sama dengan data (ribu yen) dan menunjukkan \"kira-kira seberapa jauh dari rata-rata\".",
-       "f": "Varians ＝ (jumlah deviasi kuadrat) ÷ (n − 1)　　Simpangan baku ＝ √varians",
-       "sub": "Saat menghitung dari sampel, aturannya dibagi n − 1, bukan n."
+       "f": "Varians ＝ (jumlah deviasi kuadrat) ÷ n　　Simpangan baku ＝ √varians",
+       "sub": "n adalah banyaknya data. Jadi varians adalah \"rata-rata dari deviasi kuadrat\". Di Bab 3 kamu juga akan belajar varians yang dibagi n − 1."
       },
       {
        "t": "sim",
@@ -503,18 +503,18 @@
        ],
        "a": 0,
        "fb": [
-        "Benar. Kawasan perkantoran di hari kerja punya simpangan baku 10,5 ribu yen, kampus di akhir pekan 6,6. Akhir pekan di kampus \"selalu rugi kira-kira sama\".",
-        "Akhir pekan di kampus selalu rugi kira-kira sama, simpangan bakunya 6,6 ribu yen. Kawasan perkantoran di hari kerja (10,5) lebih bervariasi."
+        "Benar. Kawasan perkantoran di hari kerja punya simpangan baku 10,4 ribu yen, kampus di akhir pekan 6,5. Akhir pekan di kampus \"selalu rugi kira-kira sama\".",
+        "Akhir pekan di kampus selalu rugi kira-kira sama, simpangan bakunya 6,5 ribu yen. Kawasan perkantoran di hari kerja (10,4) lebih bervariasi."
        ]
       },
       {
        "t": "num",
        "q": "Laba 5 akhir pekan di kampus adalah −19, −14, −17, −12, −11 ribu yen (rata-rata −14,6). Berapa simpangan bakunya (1 angka desimal)?",
-       "a": 3.4,
+       "a": 3.0,
        "tol": 0.05,
        "u": "ribu yen",
        "h": "Deviasinya −4,4; 0,6; −2,4; 2,6; 3,6. Jumlah kuadratnya 45,2.",
-       "e": "Varians 45,2 ÷ 4 ＝ 11,3; simpangan baku √11,3 ≈ 3,4 ribu yen."
+       "e": "Varians 45,2 ÷ 5 ＝ 9,04; simpangan baku √9,04 ≈ 3,0 ribu yen."
       },
       {
        "t": "sum",
@@ -888,7 +888,7 @@
       {
        "t": "talk",
        "w": "senpai",
-       "x": "Kawasan perkantoran di hari kerja: rata-rata 15,2 ribu yen, simpangan baku 10,5 ribu yen. Tapi seberapa sering terjadi rugi?"
+       "x": "Kawasan perkantoran di hari kerja: rata-rata 15,2 ribu yen, simpangan baku 10,4 ribu yen. Tapi seberapa sering terjadi rugi?"
       },
       {
        "t": "sim",
@@ -916,12 +916,12 @@
       },
       {
        "t": "num",
-       "q": "Cari z untuk laba harian 30 ribu yen (2 angka desimal). Rata-ratanya 15,2 dan simpangan bakunya 10,5.",
-       "a": 1.41,
+       "q": "Cari z untuk laba harian 30 ribu yen (2 angka desimal). Rata-ratanya 15,2 dan simpangan bakunya 10,4.",
+       "a": 1.42,
        "tol": 0.005,
        "u": "",
-       "h": "Yaitu (30 − 15,2) ÷ 10,5.",
-       "e": "z ≈ 1,41. Hari itu 1,41 simpangan baku di atas rata-rata. Sekitar 8% hari lebih baik dari ini."
+       "h": "Yaitu (30 − 15,2) ÷ 10,4.",
+       "e": "z ≈ 1,42. Hari itu 1,42 simpangan baku di atas rata-rata. Sekitar 8% hari lebih baik dari ini."
       },
       {
        "t": "choice",
@@ -996,16 +996,16 @@
        "t": "key",
        "x": "Di kolom I, ambil hanya laba hari kerja di kawasan perkantoran. Gunakan **IF** dan **AND**: “jika syarat cocok, laba; jika tidak, kosong”.",
        "xl": "I2: =IF(AND(D2=\"office\",C2=\"weekday\"),H2,\"\")",
-       "sub": "AVERAGE dan STDEV.S mengabaikan sel kosong (\"\") saat menghitung."
+       "sub": "AVERAGE dan STDEV.P mengabaikan sel kosong (\"\") saat menghitung."
       },
       {
        "t": "num",
-       "q": "Latihan 7: Berapa simpangan baku (STDEV.S) hari kerja di kawasan perkantoran (1 angka desimal)?",
-       "a": 10.5,
+       "q": "Latihan 7: Berapa simpangan baku (STDEV.P) hari kerja di kawasan perkantoran (1 angka desimal)?",
+       "a": 10.4,
        "tol": 0.05,
        "u": "ribu yen",
-       "h": "Tulis =STDEV.S(I2:I366) di M22.",
-       "e": "10,5 ribu yen. Rata-ratanya 15,2 ribu yen dan ada 104 hari."
+       "h": "Tulis =STDEV.P(I2:I366) di M22.",
+       "e": "10,4 ribu yen. Rata-ratanya 15,2 ribu yen dan ada 104 hari."
       },
       {
        "t": "key",
@@ -1015,11 +1015,11 @@
       {
        "t": "num",
        "q": "Latihan 8: Menurut distribusi normal, berapa % peluang rugi (kurang dari 0) (1 angka desimal)?",
-       "a": 7.3,
+       "a": 7.2,
        "tol": 0.05,
        "u": "%",
        "h": "Tulis =NORM.DIST(0,M21,M22,TRUE) di M24.",
-       "e": "7,3%. Proporsi sebenarnya 5 ÷ 104 ≈ 4,8%. Seperti di Bab 2, model dan kenyataan sedikit berbeda."
+       "e": "7,2%. Proporsi sebenarnya 5 ÷ 104 ≈ 4,8%. Seperti di Bab 2, model dan kenyataan sedikit berbeda."
       },
       {
        "t": "key",
@@ -1029,11 +1029,11 @@
       {
        "t": "num",
        "q": "Latihan 10: Berapa ribu yen laba pada “hari buruk yang datang kira-kira sekali dalam 20 hari” (titik 5% terbawah) (1 angka desimal)?",
-       "a": -2.0,
+       "a": -1.9,
        "tol": 0.05,
        "u": "ribu yen",
        "h": "Tulis =NORM.INV(0.05,M21,M22) di M28.",
-       "e": "Sekitar −2,0 ribu yen. Sama dengan nilai yang kamu temukan dengan penggeser di Bab 2, Pelajaran 3."
+       "e": "Sekitar −1,9 ribu yen. Hampir sama dengan nilai yang kamu temukan dengan menggeser penggeser di Bab 2, Pelajaran 3."
       },
       {
        "t": "sum",
@@ -1163,7 +1163,7 @@
       },
       {
        "t": "key",
-       "x": "Biasanya σ (simpangan baku populasi) tidak diketahui. Jadi kita menghitung simpangan baku s dari sampel dan memakainya sebagai pengganti σ. Di sini jumlah kuadrat deviasi dibagi **n − 1**, bukan n.",
+       "x": "Biasanya σ (simpangan baku populasi) tidak diketahui. Jadi kita menghitung simpangan baku s dari sampel dan memakainya sebagai pengganti σ. Di sini jumlah kuadrat deviasi dibagi **n − 1**, bukan n (di Bab 1 kita membagi dengan n).",
        "f": "s = √(jumlah kuadrat deviasi ÷ (n − 1))"
       },
       {

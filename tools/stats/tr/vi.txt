@@ -272,18 +272,18 @@ Các giá trị lớn hơn và nhỏ hơn trung bình triệt tiêu nhau. Hãy d
 Không liên quan đến số lượng dữ liệu. Hãy di chuyển điểm và kiểm tra lại.
 Vì vậy, hãy nghĩ đến hình vuông có cạnh bằng độ lệch (số âm khi thành hình vuông cũng thành số dương). Di chuyển các điểm để cạnh hình vuông (độ lệch chuẩn) từ 5 trở xuống.
 Diện tích trung bình của các hình vuông là **phương sai**, cạnh của hình vuông đó là **độ lệch chuẩn**. Độ lệch chuẩn có cùng đơn vị với dữ liệu (nghìn yên) và cho biết "các giá trị cách trung bình khoảng bao xa".
-Phương sai ＝ (tổng bình phương độ lệch) ÷ (n − 1)　　Độ lệch chuẩn ＝ √phương sai
-Khi tính từ mẫu, quy tắc là chia cho n − 1 chứ không phải n.
+Phương sai ＝ (tổng bình phương độ lệch) ÷ n　　Độ lệch chuẩn ＝ √phương sai
+n là số giá trị dữ liệu. Nghĩa là phương sai là "trung bình của bình phương độ lệch". Ở Chương 3, bạn sẽ học thêm phương sai chia cho n − 1.
 Với 18, 8, 18, 13, 38 (trung bình 19), hãy điền bảng và tính độ lệch chuẩn.
 Ngày thường ở khu văn phòng và cuối tuần ở trường đại học. Bạn nghĩ cái nào có độ lệch chuẩn lợi nhuận mỗi ngày lớn hơn?
 Ngày thường ở khu văn phòng
 Cuối tuần ở trường đại học
-Đúng vậy. Ngày thường ở khu văn phòng có độ lệch chuẩn 10,5 nghìn yên, cuối tuần ở trường đại học là 6,6. Cuối tuần ở trường đại học "lần nào cũng lỗ gần như nhau".
-Cuối tuần ở trường đại học lần nào cũng lỗ gần như nhau, độ lệch chuẩn là 6,6 nghìn yên. Ngày thường ở khu văn phòng (10,5) dao động nhiều hơn.
+Đúng vậy. Ngày thường ở khu văn phòng có độ lệch chuẩn 10,4 nghìn yên, cuối tuần ở trường đại học là 6,5. Cuối tuần ở trường đại học "lần nào cũng lỗ gần như nhau".
+Cuối tuần ở trường đại học lần nào cũng lỗ gần như nhau, độ lệch chuẩn là 6,5 nghìn yên. Ngày thường ở khu văn phòng (10,4) dao động nhiều hơn.
 Lợi nhuận 5 ngày cuối tuần ở trường đại học là −19, −14, −17, −12, −11 nghìn yên (trung bình −14,6). Độ lệch chuẩn là bao nhiêu (lấy 1 chữ số thập phân)?
 nghìn yên
 Các độ lệch là −4,4; 0,6; −2,4; 2,6; 3,6. Tổng bình phương là 45,2.
-Phương sai 45,2 ÷ 4 ＝ 11,3; độ lệch chuẩn √11,3 ≈ 3,4 nghìn yên.
+Phương sai 45,2 ÷ 5 ＝ 9,04; độ lệch chuẩn √9,04 ≈ 3,0 nghìn yên.
 Dù trung bình giống nhau, độ dao động có thể khác.
 Tổng độ lệch luôn bằng 0, nên ta bình phương lên.
 Độ lệch chuẩn là "cách trung bình khoảng bao xa".
@@ -414,16 +414,16 @@ Thông tin không độc lập là manh mối cho việc quyết định.
 Cuối tuần dự báo nắng thì đến công viên, ngày dự báo mưa thì đến khu văn phòng hoặc trường đại học.
 Phân phối chuẩn
 Phân phối hình chuông, chuẩn hóa
-Khu văn phòng ngày thường: trung bình 15,2 nghìn yên, độ lệch chuẩn 10,5 nghìn yên. Nhưng ngày lỗ có khoảng bao nhiêu?
+Khu văn phòng ngày thường: trung bình 15,2 nghìn yên, độ lệch chuẩn 10,4 nghìn yên. Nhưng ngày lỗ có khoảng bao nhiêu?
 Đặt một đường cong hình chuông lên biểu đồ tần suất. Di chuyển hai thanh trượt để đường cong khớp với biểu đồ.
 Phân phối hình chuông đối xứng, với nhiều giá trị tập trung quanh trung bình, gọi là **phân phối chuẩn**. Hình dạng của nó chỉ do hai số quyết định: trung bình và độ lệch chuẩn.
 Trong phân phối chuẩn, khoảng 68% nằm trong trung bình ± 1 độ lệch chuẩn, khoảng 95% nằm trong trung bình ± 2 độ lệch chuẩn. Hãy so sánh với dữ liệu thực tế.
 Con số cho biết một giá trị cách trung bình bao nhiêu độ lệch chuẩn gọi là **z**. Tìm z gọi là **chuẩn hóa**. Biết z thì có thể tìm xác suất bằng phân phối chuẩn.
 z ＝ (x − trung bình) ÷ độ lệch chuẩn
 Di chuyển x bằng thanh trượt và tìm x sao cho "xác suất nhỏ hơn x" khoảng 5%. Đó là lợi nhuận của "ngày tệ khoảng 20 ngày có 1 lần".
-Tìm z khi lợi nhuận một ngày là 30 nghìn yên (lấy 2 chữ số thập phân). Trung bình là 15,2, độ lệch chuẩn là 10,5.
-Là (30 − 15,2) ÷ 10,5.
-z ≈ 1,41. Ngày đó cao hơn trung bình 1,41 độ lệch chuẩn. Khoảng 8% số ngày tốt hơn mức này.
+Tìm z khi lợi nhuận một ngày là 30 nghìn yên (lấy 2 chữ số thập phân). Trung bình là 15,2, độ lệch chuẩn là 10,4.
+Là (30 − 15,2) ÷ 10,4.
+z ≈ 1,42. Ngày đó cao hơn trung bình 1,42 độ lệch chuẩn. Khoảng 8% số ngày tốt hơn mức này.
 "Xác suất lỗ" tính bằng phân phối chuẩn là khoảng 7%, còn dữ liệu thực tế là khoảng 5%. Nên nghĩ thế nào?
 Tính sai rồi
 Phân phối chuẩn là phép xấp xỉ tiện lợi; hãy kiểm tra cả bằng dữ liệu thực
@@ -449,21 +449,21 @@ Bài 6: Những ngày dự báo xác suất mưa 70%, tỉ lệ ngày thực s�
 Xem hàng có cột K là 70 (hàng 16).
 17 ÷ 25 = 68%. Giống kết quả Chương 2, Bài học 1.
 Ở cột I, chỉ lấy lợi nhuận ngày thường ở khu văn phòng. Dùng **IF** và **AND**: “nếu đúng điều kiện thì là lợi nhuận, nếu không thì để trống”.
-AVERAGE và STDEV.S bỏ qua ô trống ("") khi tính.
-Bài 7: Độ lệch chuẩn (STDEV.S) của ngày thường ở khu văn phòng là bao nhiêu (1 chữ số thập phân)?
+AVERAGE và STDEV.P bỏ qua ô trống ("") khi tính.
+Bài 7: Độ lệch chuẩn (STDEV.P) của ngày thường ở khu văn phòng là bao nhiêu (1 chữ số thập phân)?
 nghìn yên
-Viết =STDEV.S(I2:I366) vào M22.
-10,5 nghìn yên. Trung bình là 15,2 nghìn yên, có 104 ngày.
+Viết =STDEV.P(I2:I366) vào M22.
+10,4 nghìn yên. Trung bình là 15,2 nghìn yên, có 104 ngày.
 **NORM.DIST**(x, trung bình, độ lệch chuẩn, TRUE) cho xác suất “nhỏ hơn x” trong phân phối chuẩn.
 Bài 8: Theo phân phối chuẩn, xác suất bị lỗ (nhỏ hơn 0) là bao nhiêu % (1 chữ số thập phân)?
 %
 Viết =NORM.DIST(0,M21,M22,TRUE) vào M24.
-7,3%. Tỉ lệ thực tế là 5 ÷ 104 ≈ 4,8%. Như đã thấy ở Chương 2, mô hình và thực tế hơi khác nhau.
+7,2%. Tỉ lệ thực tế là 5 ÷ 104 ≈ 4,8%. Như đã thấy ở Chương 2, mô hình và thực tế hơi khác nhau.
 **STANDARDIZE** tìm z. **NORM.INV** thì ngược lại: tìm x từ xác suất.
 Bài 10: Lợi nhuận của “ngày xấu khoảng 20 ngày có một lần” (điểm 5% thấp nhất) là bao nhiêu nghìn yên (1 chữ số thập phân)?
 nghìn yên
 Viết =NORM.INV(0.05,M21,M22) vào M28.
-Khoảng −2,0 nghìn yên. Giống giá trị bạn tìm bằng thanh trượt ở Chương 2, Bài học 3.
+Khoảng −1,9 nghìn yên. Gần giống giá trị bạn tìm được khi kéo thanh trượt ở Chương 2, Bài học 3.
 Đếm với nhiều điều kiện bằng COUNTIFS sẽ ra xác suất có điều kiện.
 Với IF và AND, có thể lấy riêng dữ liệu thỏa điều kiện.
 Với NORM.DIST, STANDARDIZE, NORM.INV, có thể tìm xác suất và các điểm của phân phối chuẩn.
@@ -507,7 +507,7 @@ lần
 √n cần gấp đôi. n gấp mấy lần thì √n gấp đôi?
 Gấp 4 lần, vì √4 = 2. Muốn chính xác gấp đôi thì phải tốn công gấp 4.
 Dù phân phối ban đầu không có dạng hình chuông, khi n lớn thì phân phối của x̄ gần với dạng hình chuông (phân phối chuẩn). Đây là **định lý giới hạn trung tâm**. Vì vậy với x̄ có thể dùng “khoảng 95% nằm trong ±2 độ lệch chuẩn” ở Chương 2.
-Thông thường ta không biết σ (độ lệch chuẩn của tổng thể). Vì vậy ta tính độ lệch chuẩn s từ mẫu và dùng thay cho σ. Khi đó, tổng bình phương độ lệch được chia cho **n − 1**, không phải n.
+Thông thường ta không biết σ (độ lệch chuẩn của tổng thể). Vì vậy ta tính độ lệch chuẩn s từ mẫu và dùng thay cho σ. Khi đó, tổng bình phương độ lệch được chia cho **n − 1**, không phải n (ở Chương 1 ta chia cho n).
 s = √(tổng bình phương độ lệch ÷ (n − 1))
 Mỗi lần chọn 5 ngày rồi tính phương sai. Lặp lại 2000 lần để xem chia cho n hay chia cho n − 1 thì gần phương sai thật σ² hơn.
 Vì sao chia cho n thì phương sai ra hơi nhỏ?

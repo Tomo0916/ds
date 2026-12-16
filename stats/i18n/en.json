@@ -486,8 +486,8 @@
       {
        "t": "key",
        "x": "The mean area of the squares is the **variance**, and the side of that square is the **standard deviation**. The standard deviation uses the same unit as the data (thousand yen) and shows \"roughly how far from the mean\" values are.",
-       "f": "Variance = (sum of squared deviations) ÷ (n − 1)　　Standard deviation = √variance",
-       "sub": "When calculating from a sample, the rule is to divide by n − 1, not n."
+       "f": "Variance = (sum of squared deviations) ÷ n　　Standard deviation = √variance",
+       "sub": "n is the number of data values. So the variance is \"the mean of the squared deviations\". In Chapter 3 you will also learn a variance that divides by n − 1."
       },
       {
        "t": "sim",
@@ -503,18 +503,18 @@
        ],
        "a": 0,
        "fb": [
-        "That's right. The office district on weekdays has a standard deviation of 10.5 thousand yen; the university on weekends, 6.6. University weekends are \"about the same loss every time\".",
-        "University weekends lose about the same amount each time, with a standard deviation of 6.6 thousand yen. The office district on weekdays (10.5) varies more."
+        "That's right. The office district on weekdays has a standard deviation of 10.4 thousand yen; the university on weekends, 6.5. University weekends are \"about the same loss every time\".",
+        "University weekends lose about the same amount each time, with a standard deviation of 6.5 thousand yen. The office district on weekdays (10.4) varies more."
        ]
       },
       {
        "t": "num",
        "q": "The profits on 5 weekends at the university were −19, −14, −17, −12 and −11 thousand yen (mean −14.6). What is the standard deviation (to 1 decimal place)?",
-       "a": 3.4,
+       "a": 3.0,
        "tol": 0.05,
        "u": "thousand yen",
        "h": "The deviations are −4.4, 0.6, −2.4, 2.6, 3.6. The sum of their squares is 45.2.",
-       "e": "Variance 45.2 ÷ 4 = 11.3; standard deviation √11.3 ≈ 3.4 thousand yen."
+       "e": "Variance 45.2 ÷ 5 = 9.04; standard deviation √9.04 ≈ 3.0 thousand yen."
       },
       {
        "t": "sum",
@@ -888,7 +888,7 @@
       {
        "t": "talk",
        "w": "senpai",
-       "x": "Office district weekdays: mean 15.2 thousand yen, standard deviation 10.5 thousand yen. But how often is it a loss?"
+       "x": "Office district weekdays: mean 15.2 thousand yen, standard deviation 10.4 thousand yen. But how often is it a loss?"
       },
       {
        "t": "sim",
@@ -916,12 +916,12 @@
       },
       {
        "t": "num",
-       "q": "Find z for a daily profit of 30 thousand yen (to 2 decimal places). The mean is 15.2 and the standard deviation is 10.5.",
-       "a": 1.41,
+       "q": "Find z for a daily profit of 30 thousand yen (to 2 decimal places). The mean is 15.2 and the standard deviation is 10.4.",
+       "a": 1.42,
        "tol": 0.005,
        "u": "",
-       "h": "It is (30 − 15.2) ÷ 10.5.",
-       "e": "z ≈ 1.41. The day is 1.41 standard deviations above the mean. About 8% of days are better than this."
+       "h": "It is (30 − 15.2) ÷ 10.4.",
+       "e": "z ≈ 1.42. The day is 1.42 standard deviations above the mean. About 8% of days are better than this."
       },
       {
        "t": "choice",
@@ -996,16 +996,16 @@
        "t": "key",
        "x": "In column I, take out only the profit of weekdays in the office district. Use **IF** and **AND**: “if the conditions match, the profit; if not, blank”.",
        "xl": "I2: =IF(AND(D2=\"office\",C2=\"weekday\"),H2,\"\")",
-       "sub": "AVERAGE and STDEV.S ignore blanks (\"\") when they calculate."
+       "sub": "AVERAGE and STDEV.P ignore blanks (\"\") when they calculate."
       },
       {
        "t": "num",
-       "q": "Task 7: What is the standard deviation (STDEV.S) for weekdays in the office district (to 1 decimal place)?",
-       "a": 10.5,
+       "q": "Task 7: What is the standard deviation (STDEV.P) for weekdays in the office district (to 1 decimal place)?",
+       "a": 10.4,
        "tol": 0.05,
        "u": "thousand yen",
-       "h": "Write =STDEV.S(I2:I366) in M22.",
-       "e": "10.5 thousand yen. The mean is 15.2 thousand yen and there are 104 days."
+       "h": "Write =STDEV.P(I2:I366) in M22.",
+       "e": "10.4 thousand yen. The mean is 15.2 thousand yen and there are 104 days."
       },
       {
        "t": "key",
@@ -1015,11 +1015,11 @@
       {
        "t": "num",
        "q": "Task 8: Using the normal distribution, what is the chance of a loss (less than 0), in % (to 1 decimal place)?",
-       "a": 7.3,
+       "a": 7.2,
        "tol": 0.05,
        "u": "%",
        "h": "Write =NORM.DIST(0,M21,M22,TRUE) in M24.",
-       "e": "7.3%. The actual share is 5 ÷ 104 ≈ 4.8%. As we saw in Chapter 2, the model and reality differ a little."
+       "e": "7.2%. The actual share is 5 ÷ 104 ≈ 4.8%. As we saw in Chapter 2, the model and reality differ a little."
       },
       {
        "t": "key",
@@ -1029,11 +1029,11 @@
       {
        "t": "num",
        "q": "Task 10: What is the profit on “a bad day that comes about once in 20 days” (the lowest 5% point), in thousand yen (to 1 decimal place)?",
-       "a": -2.0,
+       "a": -1.9,
        "tol": 0.05,
        "u": "thousand yen",
        "h": "Write =NORM.INV(0.05,M21,M22) in M28.",
-       "e": "About −2.0 thousand yen. The same value you found with the slider in Chapter 2, Lesson 3."
+       "e": "About −1.9 thousand yen. Almost the same as the value you found by moving the slider in Chapter 2, Lesson 3."
       },
       {
        "t": "sum",
@@ -1163,7 +1163,7 @@
       },
       {
        "t": "key",
-       "x": "Usually we do not know σ (the standard deviation of the population). So we calculate the standard deviation s from the sample and use it instead of σ. Here we divide the sum of squared deviations by **n − 1**, not by n.",
+       "x": "Usually we do not know σ (the standard deviation of the population). So we calculate the standard deviation s from the sample and use it instead of σ. Here we divide the sum of squared deviations by **n − 1**, not by n (in Chapter 1 we divided by n).",
        "f": "s = √(sum of squared deviations ÷ (n − 1))"
       },
       {

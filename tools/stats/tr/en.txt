@@ -272,18 +272,18 @@ Values above and below the mean cancel each other out. Move the points again and
 It has nothing to do with the number of values. Move the points again and check.
 So, think of a square whose side is the deviation (a minus becomes a plus when you make it a square). Move the points and make the side of the square (the standard deviation) 5 or less.
 The mean area of the squares is the **variance**, and the side of that square is the **standard deviation**. The standard deviation uses the same unit as the data (thousand yen) and shows "roughly how far from the mean" values are.
-Variance = (sum of squared deviations) ÷ (n − 1)　　Standard deviation = √variance
-When calculating from a sample, the rule is to divide by n − 1, not n.
+Variance = (sum of squared deviations) ÷ n　　Standard deviation = √variance
+n is the number of data values. So the variance is "the mean of the squared deviations". In Chapter 3 you will also learn a variance that divides by n − 1.
 Using 18, 8, 18, 13, 38 (mean 19), fill in the table and calculate the standard deviation.
 Office district on weekdays, or university on weekends: which do you think has the larger standard deviation of daily profit?
 Office district on weekdays
 University on weekends
-That's right. The office district on weekdays has a standard deviation of 10.5 thousand yen; the university on weekends, 6.6. University weekends are "about the same loss every time".
-University weekends lose about the same amount each time, with a standard deviation of 6.6 thousand yen. The office district on weekdays (10.5) varies more.
+That's right. The office district on weekdays has a standard deviation of 10.4 thousand yen; the university on weekends, 6.5. University weekends are "about the same loss every time".
+University weekends lose about the same amount each time, with a standard deviation of 6.5 thousand yen. The office district on weekdays (10.4) varies more.
 The profits on 5 weekends at the university were −19, −14, −17, −12 and −11 thousand yen (mean −14.6). What is the standard deviation (to 1 decimal place)?
 thousand yen
 The deviations are −4.4, 0.6, −2.4, 2.6, 3.6. The sum of their squares is 45.2.
-Variance 45.2 ÷ 4 = 11.3; standard deviation √11.3 ≈ 3.4 thousand yen.
+Variance 45.2 ÷ 5 = 9.04; standard deviation √9.04 ≈ 3.0 thousand yen.
 Even with the same mean, the spread can differ.
 The sum of deviations is always 0, so we square them.
 The standard deviation is "roughly how far from the mean".
@@ -414,16 +414,16 @@ Information that is not independent is a useful clue for decisions.
 Sunny-forecast weekends at the park; rain-forecast days at the office district or university.
 The normal distribution
 Bell-shaped distributions, standardization
-Office district weekdays: mean 15.2 thousand yen, standard deviation 10.5 thousand yen. But how often is it a loss?
+Office district weekdays: mean 15.2 thousand yen, standard deviation 10.4 thousand yen. But how often is it a loss?
 Lay a bell-shaped curve over the histogram. Move the two sliders to fit the curve to the histogram.
 A symmetric, bell-shaped distribution with many values gathered around the mean is called a **normal distribution**. Its shape is decided by just two numbers: the mean and the standard deviation.
 In a normal distribution, about 68% falls within mean ± 1 standard deviation, and about 95% within mean ± 2 standard deviations. Compare with the actual data.
 The number that tells how many standard deviations a value is from the mean is called **z**. Finding z is called **standardization**. Once you know z, you can find probabilities using the normal distribution.
 z = (x − mean) ÷ standard deviation
 Move x with the slider and find the x where "the probability of being less than x" is about 5%. That is the profit on a "bad day that happens about 1 day in 20".
-Find z for a daily profit of 30 thousand yen (to 2 decimal places). The mean is 15.2 and the standard deviation is 10.5.
-It is (30 − 15.2) ÷ 10.5.
-z ≈ 1.41. The day is 1.41 standard deviations above the mean. About 8% of days are better than this.
+Find z for a daily profit of 30 thousand yen (to 2 decimal places). The mean is 15.2 and the standard deviation is 10.4.
+It is (30 − 15.2) ÷ 10.4.
+z ≈ 1.42. The day is 1.42 standard deviations above the mean. About 8% of days are better than this.
 The "chance of a loss" from the normal distribution was about 7%; in the actual data it was about 5%. How should we think about this?
 The calculation is wrong
 The normal distribution is a useful approximation; check with real data too
@@ -449,21 +449,21 @@ Task 6: On days with a 70% chance of rain, what share of days actually had rain,
 Look at the row where column K is 70 (row 16).
 17 ÷ 25 = 68%. The same as in Chapter 2, Lesson 1.
 In column I, take out only the profit of weekdays in the office district. Use **IF** and **AND**: “if the conditions match, the profit; if not, blank”.
-AVERAGE and STDEV.S ignore blanks ("") when they calculate.
-Task 7: What is the standard deviation (STDEV.S) for weekdays in the office district (to 1 decimal place)?
+AVERAGE and STDEV.P ignore blanks ("") when they calculate.
+Task 7: What is the standard deviation (STDEV.P) for weekdays in the office district (to 1 decimal place)?
 thousand yen
-Write =STDEV.S(I2:I366) in M22.
-10.5 thousand yen. The mean is 15.2 thousand yen and there are 104 days.
+Write =STDEV.P(I2:I366) in M22.
+10.4 thousand yen. The mean is 15.2 thousand yen and there are 104 days.
 **NORM.DIST**(x, mean, standard deviation, TRUE) gives the chance of being “less than x” in a normal distribution.
 Task 8: Using the normal distribution, what is the chance of a loss (less than 0), in % (to 1 decimal place)?
 %
 Write =NORM.DIST(0,M21,M22,TRUE) in M24.
-7.3%. The actual share is 5 ÷ 104 ≈ 4.8%. As we saw in Chapter 2, the model and reality differ a little.
+7.2%. The actual share is 5 ÷ 104 ≈ 4.8%. As we saw in Chapter 2, the model and reality differ a little.
 **STANDARDIZE** finds z. **NORM.INV** works the other way: it finds x from a probability.
 Task 10: What is the profit on “a bad day that comes about once in 20 days” (the lowest 5% point), in thousand yen (to 1 decimal place)?
 thousand yen
 Write =NORM.INV(0.05,M21,M22) in M28.
-About −2.0 thousand yen. The same value you found with the slider in Chapter 2, Lesson 3.
+About −1.9 thousand yen. Almost the same as the value you found by moving the slider in Chapter 2, Lesson 3.
 Count with several conditions using COUNTIFS to get conditional probabilities.
 With IF and AND, you can take out only the data that meet the conditions.
 With NORM.DIST, STANDARDIZE and NORM.INV, you can find probabilities and points of a normal distribution.
@@ -507,7 +507,7 @@ times
 √n needs to double. For what n does √n become twice as large?
 4 times, because √4 = 2. To be twice as precise, you need four times the effort.
 Even if the original distribution is not bell-shaped, the distribution of x̄ gets close to a bell shape (normal distribution) when n is large. This is the **central limit theorem**. That is why we can use “about 95% within ±2 standard deviations” from Chapter 2 for x̄.
-Usually we do not know σ (the standard deviation of the population). So we calculate the standard deviation s from the sample and use it instead of σ. Here we divide the sum of squared deviations by **n − 1**, not by n.
+Usually we do not know σ (the standard deviation of the population). So we calculate the standard deviation s from the sample and use it instead of σ. Here we divide the sum of squared deviations by **n − 1**, not by n (in Chapter 1 we divided by n).
 s = √(sum of squared deviations ÷ (n − 1))
 We choose 5 days at a time and calculate the variance. Repeat 2000 times to see which is closer to the true variance σ²: dividing by n or by n − 1.
 Why does dividing by n make the variance come out a little too small?

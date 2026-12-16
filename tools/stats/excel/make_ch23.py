@@ -102,7 +102,7 @@ def ch2(answer):
     ws.cell(19, K, '7-10  オフィス街・平日（I列）と正規分布 / Office district on weekdays (column I) and the normal distribution').font = f_b
     task(ws, 20, K, '7', '日数 n（I列）\nNumber of days n (column I)', '=COUNT(I2:I366)', answer, '0')
     task(ws, 21, K, '7', '平均\nMean', '=AVERAGE(I2:I366)', answer, '0.0')
-    task(ws, 22, K, '7', '標準偏差（STDEV.S）\nStandard deviation (STDEV.S)', '=_xlfn.STDEV.S(I2:I366)', answer, '0.0')
+    task(ws, 22, K, '7', '標準偏差（STDEV.P）\nStandard deviation (STDEV.P)', '=_xlfn.STDEV.P(I2:I366)', answer, '0.0')
     task(ws, 24, K, '8', '赤字の確率（正規分布）\nChance of a loss (normal distribution)', '=_xlfn.NORM.DIST(0,M21,M22,TRUE)', answer, '0.0%')
     task(ws, 25, K, '8', '赤字の割合（実際のデータ）\nShare of loss days (actual data)', '=COUNTIF(I2:I366,"<0")/M20', answer, '0.0%')
     task(ws, 26, K, '9', '利益30千円の z\nz for a profit of 30', '=STANDARDIZE(30,M21,M22)', answer, '0.00')

@@ -272,18 +272,18 @@ Les valeurs au-dessus et au-dessous de la moyenne s'annulent. Déplacez à nouve
 Cela n'a rien à voir avec le nombre de valeurs. Déplacez à nouveau les points pour vérifier.
 Pensons alors à un carré dont le côté est l'écart (un écart négatif devient positif dans un carré). Déplacez les points pour que le côté du carré (l'écart-type) soit de 5 ou moins.
 L'aire moyenne des carrés est la **variance**, et le côté de ce carré est l'**écart-type**. L'écart-type a la même unité que les données (milliers de yens) et indique « à peu près à quelle distance de la moyenne » se trouvent les valeurs.
-Variance ＝ (somme des écarts au carré) ÷ (n − 1)　　Écart-type ＝ √variance
-Quand on calcule à partir d'un échantillon, la règle est de diviser par n − 1 et non par n.
+Variance ＝ (somme des écarts au carré) ÷ n　　Écart-type ＝ √variance
+n est le nombre de données. La variance est donc « la moyenne des écarts au carré ». Au chapitre 3, vous apprendrez aussi une variance où l’on divise par n − 1.
 Avec 18, 8, 18, 13, 38 (moyenne 19), remplissez le tableau et calculez l'écart-type.
 Le quartier de bureaux en semaine ou l'université le week-end : lequel a, selon vous, le plus grand écart-type du bénéfice journalier ?
 Quartier de bureaux en semaine
 Université le week-end
-Exactement. Le quartier de bureaux en semaine a un écart-type de 10,5 milliers de yens, l'université le week-end 6,6. Le week-end à l'université, c'est « à peu près la même perte à chaque fois ».
-Le week-end à l'université, la perte est à peu près la même à chaque fois, avec un écart-type de 6,6 milliers de yens. Le quartier de bureaux en semaine (10,5) varie davantage.
+Exactement. Le quartier de bureaux en semaine a un écart-type de 10,4 milliers de yens, l'université le week-end 6,5. Le week-end à l'université, c'est « à peu près la même perte à chaque fois ».
+Le week-end à l'université, la perte est à peu près la même à chaque fois, avec un écart-type de 6,5 milliers de yens. Le quartier de bureaux en semaine (10,4) varie davantage.
 Le bénéfice de 5 week-ends à l'université était de −19, −14, −17, −12 et −11 milliers de yens (moyenne −14,6). Quel est l'écart-type (1 décimale) ?
 milliers de yens
 Les écarts sont −4,4 ; 0,6 ; −2,4 ; 2,6 ; 3,6. La somme de leurs carrés est 45,2.
-Variance 45,2 ÷ 4 ＝ 11,3 ; écart-type √11,3 ≈ 3,4 milliers de yens.
+Variance 45,2 ÷ 5 ＝ 9,04 ; écart-type √9,04 ≈ 3,0 milliers de yens.
 Même avec la même moyenne, la dispersion peut différer.
 La somme des écarts vaut toujours 0 : on les met donc au carré.
 L'écart-type, c'est « à peu près à quelle distance de la moyenne ».
@@ -414,16 +414,16 @@ Une information non indépendante est un indice utile pour décider.
 Week-end prévu ensoleillé : le parc ; jour prévu pluvieux : les bureaux ou l'université.
 La loi normale
 Distribution en cloche, centrage-réduction
-Bureaux en semaine : moyenne 15,2 milliers de yens, écart-type 10,5. Mais combien de jours sont en perte ?
+Bureaux en semaine : moyenne 15,2 milliers de yens, écart-type 10,4. Mais combien de jours sont en perte ?
 Superposez une courbe en cloche à l'histogramme. Déplacez les deux curseurs pour ajuster la courbe à l'histogramme.
 Une distribution symétrique en forme de cloche, avec beaucoup de valeurs autour de la moyenne, s'appelle une **loi normale**. Sa forme ne dépend que de deux nombres : la moyenne et l'écart-type.
 Pour une loi normale, environ 68 % des valeurs sont dans moyenne ± 1 écart-type, et environ 95 % dans moyenne ± 2 écarts-types. Comparez avec les données réelles.
 Le nombre qui indique à combien d'écarts-types une valeur se trouve de la moyenne s'appelle **z**. Calculer z s'appelle le **centrage-réduction**. Connaissant z, on peut trouver des probabilités avec la loi normale.
 z ＝ (x − moyenne) ÷ écart-type
 Déplacez x avec le curseur et trouvez le x pour lequel « la probabilité d'être inférieur à x » vaut environ 5 %. C'est le bénéfice d'un « mauvais jour, qui arrive environ 1 jour sur 20 ».
-Trouvez z pour un bénéfice journalier de 30 milliers de yens (2 décimales). La moyenne est 15,2 et l'écart-type 10,5.
-C'est (30 − 15,2) ÷ 10,5.
-z ≈ 1,41. Ce jour est 1,41 écart-type au-dessus de la moyenne. Environ 8 % des jours font mieux.
+Trouvez z pour un bénéfice journalier de 30 milliers de yens (2 décimales). La moyenne est 15,2 et l'écart-type 10,4.
+C'est (30 − 15,2) ÷ 10,4.
+z ≈ 1,42. Ce jour est 1,42 écart-type au-dessus de la moyenne. Environ 8 % des jours font mieux.
 La « probabilité de perte » calculée avec la loi normale était d'environ 7 %, et d'environ 5 % dans les données réelles. Comment l'interpréter ?
 Le calcul est faux
 La loi normale est une approximation pratique ; vérifiez aussi avec les vraies données
@@ -449,21 +449,21 @@ Exercice 6 : les jours annoncés à 70 % de pluie, quelle part des jours a vraim
 Regardez la ligne où la colonne K vaut 70 (ligne 16).
 17 ÷ 25 = 68 %. Comme au chapitre 2, leçon 1.
 Dans la colonne I, gardez seulement le bénéfice des jours de semaine dans le quartier de bureaux. Utilisez **IF** et **AND** : « si les conditions sont remplies, le bénéfice ; sinon, vide ».
-AVERAGE et STDEV.S ignorent les cellules vides ("") dans leurs calculs.
-Exercice 7 : quel est l’écart-type (STDEV.S) des jours de semaine dans le quartier de bureaux (à 1 décimale) ?
+AVERAGE et STDEV.P ignorent les cellules vides ("") dans leurs calculs.
+Exercice 7 : quel est l’écart-type (STDEV.P) des jours de semaine dans le quartier de bureaux (à 1 décimale) ?
 milliers de yens
-Écrivez =STDEV.S(I2:I366) en M22.
-10,5 milliers de yens. La moyenne est de 15,2 milliers de yens, sur 104 jours.
+Écrivez =STDEV.P(I2:I366) en M22.
+10,4 milliers de yens. La moyenne est de 15,2 milliers de yens, sur 104 jours.
 **NORM.DIST**(x, moyenne, écart-type, TRUE) donne la probabilité d’être « inférieur à x » dans une loi normale.
 Exercice 8 : selon la loi normale, quelle est la probabilité d’une perte (inférieure à 0), en % (à 1 décimale) ?
 %
 Écrivez =NORM.DIST(0,M21,M22,TRUE) en M24.
-7,3 %. La proportion réelle est 5 ÷ 104 ≈ 4,8 %. Comme au chapitre 2, le modèle et la réalité diffèrent un peu.
+7,2 %. La proportion réelle est 5 ÷ 104 ≈ 4,8 %. Comme au chapitre 2, le modèle et la réalité diffèrent un peu.
 **STANDARDIZE** calcule z. **NORM.INV** fait l’inverse : il trouve x à partir d’une probabilité.
 Exercice 10 : quel est le bénéfice d’un « mauvais jour qui arrive environ une fois sur 20 » (le point des 5 % les plus bas), en milliers de yens (à 1 décimale) ?
 milliers de yens
 Écrivez =NORM.INV(0.05,M21,M22) en M28.
-Environ −2,0 milliers de yens. La même valeur que celle trouvée avec le curseur au chapitre 2, leçon 3.
+Environ −1,9 millier de yens. Presque la même valeur que celle trouvée en déplaçant le curseur au chapitre 2, leçon 3.
 Compter avec plusieurs conditions grâce à COUNTIFS donne des probabilités conditionnelles.
 Avec IF et AND, on garde seulement les données qui remplissent les conditions.
 Avec NORM.DIST, STANDARDIZE et NORM.INV, on trouve les probabilités et les points d’une loi normale.
@@ -507,7 +507,7 @@ fois
 Il faut que √n double. Pour quel n √n devient-il deux fois plus grand ?
 Par 4, car √4 = 2. Pour être deux fois plus précis, il faut quatre fois plus d’efforts.
 Même si la distribution d’origine n’est pas en cloche, la distribution de x̄ se rapproche d’une cloche (loi normale) quand n est grand. C’est le **théorème central limite**. C’est pourquoi on peut utiliser pour x̄ la règle du chapitre 2 : « environ 95 % à ±2 écarts-types ».
-En général, on ne connaît pas σ (l’écart-type de la population). On calcule donc l’écart-type s de l’échantillon et on l’utilise à la place de σ. On divise alors la somme des carrés des écarts par **n − 1**, et non par n.
+En général, on ne connaît pas σ (l’écart-type de la population). On calcule donc l’écart-type s de l’échantillon et on l’utilise à la place de σ. On divise alors la somme des carrés des écarts par **n − 1**, et non par n (au chapitre 1, on divisait par n).
 s = √(somme des carrés des écarts ÷ (n − 1))
 On choisit 5 jours à chaque fois et on calcule la variance. Répétez 2000 fois pour voir ce qui est le plus proche de la vraie variance σ² : diviser par n ou par n − 1.
 Pourquoi la variance sort-elle un peu trop petite quand on divise par n ?

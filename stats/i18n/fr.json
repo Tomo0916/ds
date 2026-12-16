@@ -486,8 +486,8 @@
       {
        "t": "key",
        "x": "L'aire moyenne des carrés est la **variance**, et le côté de ce carré est l'**écart-type**. L'écart-type a la même unité que les données (milliers de yens) et indique « à peu près à quelle distance de la moyenne » se trouvent les valeurs.",
-       "f": "Variance ＝ (somme des écarts au carré) ÷ (n − 1)　　Écart-type ＝ √variance",
-       "sub": "Quand on calcule à partir d'un échantillon, la règle est de diviser par n − 1 et non par n."
+       "f": "Variance ＝ (somme des écarts au carré) ÷ n　　Écart-type ＝ √variance",
+       "sub": "n est le nombre de données. La variance est donc « la moyenne des écarts au carré ». Au chapitre 3, vous apprendrez aussi une variance où l’on divise par n − 1."
       },
       {
        "t": "sim",
@@ -503,18 +503,18 @@
        ],
        "a": 0,
        "fb": [
-        "Exactement. Le quartier de bureaux en semaine a un écart-type de 10,5 milliers de yens, l'université le week-end 6,6. Le week-end à l'université, c'est « à peu près la même perte à chaque fois ».",
-        "Le week-end à l'université, la perte est à peu près la même à chaque fois, avec un écart-type de 6,6 milliers de yens. Le quartier de bureaux en semaine (10,5) varie davantage."
+        "Exactement. Le quartier de bureaux en semaine a un écart-type de 10,4 milliers de yens, l'université le week-end 6,5. Le week-end à l'université, c'est « à peu près la même perte à chaque fois ».",
+        "Le week-end à l'université, la perte est à peu près la même à chaque fois, avec un écart-type de 6,5 milliers de yens. Le quartier de bureaux en semaine (10,4) varie davantage."
        ]
       },
       {
        "t": "num",
        "q": "Le bénéfice de 5 week-ends à l'université était de −19, −14, −17, −12 et −11 milliers de yens (moyenne −14,6). Quel est l'écart-type (1 décimale) ?",
-       "a": 3.4,
+       "a": 3.0,
        "tol": 0.05,
        "u": "milliers de yens",
        "h": "Les écarts sont −4,4 ; 0,6 ; −2,4 ; 2,6 ; 3,6. La somme de leurs carrés est 45,2.",
-       "e": "Variance 45,2 ÷ 4 ＝ 11,3 ; écart-type √11,3 ≈ 3,4 milliers de yens."
+       "e": "Variance 45,2 ÷ 5 ＝ 9,04 ; écart-type √9,04 ≈ 3,0 milliers de yens."
       },
       {
        "t": "sum",
@@ -888,7 +888,7 @@
       {
        "t": "talk",
        "w": "senpai",
-       "x": "Bureaux en semaine : moyenne 15,2 milliers de yens, écart-type 10,5. Mais combien de jours sont en perte ?"
+       "x": "Bureaux en semaine : moyenne 15,2 milliers de yens, écart-type 10,4. Mais combien de jours sont en perte ?"
       },
       {
        "t": "sim",
@@ -916,12 +916,12 @@
       },
       {
        "t": "num",
-       "q": "Trouvez z pour un bénéfice journalier de 30 milliers de yens (2 décimales). La moyenne est 15,2 et l'écart-type 10,5.",
-       "a": 1.41,
+       "q": "Trouvez z pour un bénéfice journalier de 30 milliers de yens (2 décimales). La moyenne est 15,2 et l'écart-type 10,4.",
+       "a": 1.42,
        "tol": 0.005,
        "u": "",
-       "h": "C'est (30 − 15,2) ÷ 10,5.",
-       "e": "z ≈ 1,41. Ce jour est 1,41 écart-type au-dessus de la moyenne. Environ 8 % des jours font mieux."
+       "h": "C'est (30 − 15,2) ÷ 10,4.",
+       "e": "z ≈ 1,42. Ce jour est 1,42 écart-type au-dessus de la moyenne. Environ 8 % des jours font mieux."
       },
       {
        "t": "choice",
@@ -996,16 +996,16 @@
        "t": "key",
        "x": "Dans la colonne I, gardez seulement le bénéfice des jours de semaine dans le quartier de bureaux. Utilisez **IF** et **AND** : « si les conditions sont remplies, le bénéfice ; sinon, vide ».",
        "xl": "I2: =IF(AND(D2=\"office\",C2=\"weekday\"),H2,\"\")",
-       "sub": "AVERAGE et STDEV.S ignorent les cellules vides (\"\") dans leurs calculs."
+       "sub": "AVERAGE et STDEV.P ignorent les cellules vides (\"\") dans leurs calculs."
       },
       {
        "t": "num",
-       "q": "Exercice 7 : quel est l’écart-type (STDEV.S) des jours de semaine dans le quartier de bureaux (à 1 décimale) ?",
-       "a": 10.5,
+       "q": "Exercice 7 : quel est l’écart-type (STDEV.P) des jours de semaine dans le quartier de bureaux (à 1 décimale) ?",
+       "a": 10.4,
        "tol": 0.05,
        "u": "milliers de yens",
-       "h": "Écrivez =STDEV.S(I2:I366) en M22.",
-       "e": "10,5 milliers de yens. La moyenne est de 15,2 milliers de yens, sur 104 jours."
+       "h": "Écrivez =STDEV.P(I2:I366) en M22.",
+       "e": "10,4 milliers de yens. La moyenne est de 15,2 milliers de yens, sur 104 jours."
       },
       {
        "t": "key",
@@ -1015,11 +1015,11 @@
       {
        "t": "num",
        "q": "Exercice 8 : selon la loi normale, quelle est la probabilité d’une perte (inférieure à 0), en % (à 1 décimale) ?",
-       "a": 7.3,
+       "a": 7.2,
        "tol": 0.05,
        "u": "%",
        "h": "Écrivez =NORM.DIST(0,M21,M22,TRUE) en M24.",
-       "e": "7,3 %. La proportion réelle est 5 ÷ 104 ≈ 4,8 %. Comme au chapitre 2, le modèle et la réalité diffèrent un peu."
+       "e": "7,2 %. La proportion réelle est 5 ÷ 104 ≈ 4,8 %. Comme au chapitre 2, le modèle et la réalité diffèrent un peu."
       },
       {
        "t": "key",
@@ -1029,11 +1029,11 @@
       {
        "t": "num",
        "q": "Exercice 10 : quel est le bénéfice d’un « mauvais jour qui arrive environ une fois sur 20 » (le point des 5 % les plus bas), en milliers de yens (à 1 décimale) ?",
-       "a": -2.0,
+       "a": -1.9,
        "tol": 0.05,
        "u": "milliers de yens",
        "h": "Écrivez =NORM.INV(0.05,M21,M22) en M28.",
-       "e": "Environ −2,0 milliers de yens. La même valeur que celle trouvée avec le curseur au chapitre 2, leçon 3."
+       "e": "Environ −1,9 millier de yens. Presque la même valeur que celle trouvée en déplaçant le curseur au chapitre 2, leçon 3."
       },
       {
        "t": "sum",
@@ -1163,7 +1163,7 @@
       },
       {
        "t": "key",
-       "x": "En général, on ne connaît pas σ (l’écart-type de la population). On calcule donc l’écart-type s de l’échantillon et on l’utilise à la place de σ. On divise alors la somme des carrés des écarts par **n − 1**, et non par n.",
+       "x": "En général, on ne connaît pas σ (l’écart-type de la population). On calcule donc l’écart-type s de l’échantillon et on l’utilise à la place de σ. On divise alors la somme des carrés des écarts par **n − 1**, et non par n (au chapitre 1, on divisait par n).",
        "f": "s = √(somme des carrés des écarts ÷ (n − 1))"
       },
       {
