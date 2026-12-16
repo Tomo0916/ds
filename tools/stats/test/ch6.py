@@ -117,11 +117,11 @@ def body(P, V):
           + f'<tr><th>{lab("total")}</th><td>{cs[0]}</td><td>{cs[1]}</td><td>{t["n"]}</td></tr></table>')
     h.append(q(1, 20, 'q1t') + intro('q1i', n=t['n']) + tb)
     p1, p2 = obs[0][0] / rs[0] * 100, obs[1][0] / rs[1] * 100
-    h.append(sq('q11', 5) + box(12, 'work') + A(f'{obs[0][0]} ÷ {rs[0]} ＝ {num(round(p1 / 100, 4))} → {num(round(p1, 1))}%（式2点・答え3点）'))
-    h.append(sq('q12', 5) + box(12, 'work') + A(f'{obs[1][0]} ÷ {rs[1]} ＝ {num(round(p2 / 100, 4))} → {num(round(p2, 1))}%（式2点・答え3点）'))
+    h.append(sq('q11', 5) + box(10, 'work') + A(f'{obs[0][0]} ÷ {rs[0]} ＝ {num(round(p1 / 100, 4))} → {num(round(p1, 1))}%（式2点・答え3点）'))
+    h.append(sq('q12', 5) + box(10, 'work') + A(f'{obs[1][0]} ÷ {rs[1]} ＝ {num(round(p2 / 100, 4))} → {num(round(p2, 1))}%（式2点・答え3点）'))
     et = (f'<table class="fill t2"><tr>{"".join(f"<th>{x}</th>" for x in th[:3])}</tr>'
           + ''.join(f'<tr><th>{rows[i]}</th><td>{A(exp[i][0])}</td><td>{A(exp[i][1])}</td></tr>' for i in range(2)) + '</table>')
-    h.append(sq('q13', 10) + et + f'<p class="sm">{P.T["q13p"]}</p>' + box(12, 'work')
+    h.append(sq('q13', 10) + et + f'<p class="sm">{P.T["q13p"]}</p>' + box(9, 'work')
              + A(f'例：雨・カレー ＝ {rs[0]} × {cs[0]} ÷ {t["n"]} ＝ {exp[0][0]}。ほかも同じように計算する。'))
 
     # Q2
