@@ -184,8 +184,8 @@
   };
 
   WID.twoShops = (el, c, done) => {
-    const x = sc(-15, 45), rows = [['A：13, 16, 15, 14, 17', [13, 16, 15, 14, 17]], ['B：−10, 35, 5, 40, 5', [-10, 35, 5, 40, 5]]];
-    el.innerHTML = `<svg viewBox="0 0 ${W} 195">${rows.map((r, k) => { const y = 55 + k * 70; return `<text class="lab" x="${x(-15)}" y="${y - 22}">${r[0]}</text>` + r[1].map(v => `<circle class="dot" cx="${x(v)}" cy="${y}" r="8"/>`).join('') + `<line class="ml" x1="${x(15)}" x2="${x(15)}" y1="${y - 18}" y2="${y + 18}"/>`; }).join('')}${axis(x, -15, 45, 165, 5)}</svg><p class="hintx">${ui('mean')} = 15 (A${sep()}B)</p>`;
+    const x = sc(-15, 45), rows = [['A: 13, 16, 15, 14, 17', [13, 16, 15, 14, 17]], ['B: −10, 35, 5, 40, 5', [-10, 35, 5, 40, 5]]];
+    el.innerHTML = `<svg viewBox="0 0 ${W} 250">${rows.map((r, k) => { const y = 55 + k * 115; return `<text class="lab" x="${x(-15)}" y="${y - 24}">${r[0]}</text>` + `<line class="ml" x1="${x(15)}" x2="${x(15)}" y1="${y - 16}" y2="${y + 22}"/>` + r[1].map(v => `<circle class="dot" cx="${x(v)}" cy="${y}" r="8"/>`).join('') + axis(x, -15, 45, y + 22, 5); }).join('')}</svg><p class="hintx">${ui('mean')} = 15 (A${sep()}B)</p>`;
     done();
   };
 
