@@ -6,7 +6,11 @@ from playwright.sync_api import sync_playwright
 lang = sys.argv[1] if len(sys.argv) > 1 else 'ja'; width = int(sys.argv[2]) if len(sys.argv) > 2 else 390
 ids = sys.argv[3].split(',') if len(sys.argv) > 3 else ['3-1','3-2','3-3','3-4']
 J = json.load(open(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'stats/i18n/ja.json')))
-ACT = {'sample1': [('[data-s]',3,300)], 'sampdist': [('[data-k="1000"]',1,1800)], 'nsize': [('[data-n="4"]',1,200),('[data-n="25"]',1,200),('[data-n="100"]',1,300)],
+ACT = {'cross': [('[data-m="1"]',1,200)], 'expect': [('[data-m="e"]',1,150),('[data-m="g"]',1,150)], 'chishuffle': [('[data-k="1000"]',1,2600)],
+       'chicurve': [('[data-k="w3i3"]',1,150),('[data-k="locso"]',1,150)], 'anova': [('[data-m="b"]',1,150),('[data-m="w"]',1,150)],
+       'fplay': [('js:e=>{const r=e.querySelectorAll("input[type=range]");const set=(i,v)=>{r[i].value=v;r[i].dispatchEvent(new Event("input"))};set(1,2);set(0,10);set(0,0)}',1,200)],
+       'fshuffle': [('[data-k="1000"]',1,2600),('[data-p="office"]',1,200),('[data-k="1000"]',1,2600)],
+       'sample1': [('[data-s]',3,300)], 'sampdist': [('[data-k="1000"]',1,1800)], 'nsize': [('[data-n="4"]',1,200),('[data-n="25"]',1,200),('[data-n="100"]',1,300)],
        'nminus1': [('[data-k="1"]',1,200),('[data-k="2000"]',1,300)], 'ci20': [('[data-k="20"]',1,1500)], 'propci': [('[data-ci]',1,300)],
        'xlsx': [('[data-have]',1,100)], 'perm': [('[data-k="1"]',1,200),('[data-k="1000"]',1,1600)], 'scatter3': [('[data-i="curry"]',1,200),('[data-i="crepe"]',1,200)], 'guessr': [('[data-o]',1,200),('[data-n]',1,200),('[data-o]',1,200),('[data-n]',1,200),('[data-o]',1,300)], 'fitline': [('[data-ls]',1,300)], 'confound': [('[data-c]',1,300)], 'falsepos': [('[data-k="20"]',1,200),('[data-k="100"]',1,200)], 'rhand': [('[data-n]',4,250)]}
 import os; os.makedirs('/tmp/c3', exist_ok=True)
@@ -23,7 +27,10 @@ with sync_playwright() as p:
             if c['t'] == 'sim':
                 if c['id'] not in ACT: print('no ACT for', c['id'], '(add it to ACT)', lid); break
                 for sel, times, wait in ACT[c['id']]:
-                    for _ in range(times): card.locator(sel).first.click(); pg.wait_for_timeout(wait)
+                    for _ in range(times):
+                        if sel.startswith('js:'): card.evaluate(sel[3:])
+                        else: card.locator(sel).first.click()
+                        pg.wait_for_timeout(wait)
                 card.scroll_into_view_if_needed(); pg.wait_for_timeout(200)
                 card.screenshot(path=f'/tmp/c3/{lang}_{width}_{lid}_{i}_{c["id"]}.png')
             elif c['t'] == 'choice':

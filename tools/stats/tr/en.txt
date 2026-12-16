@@ -173,6 +173,38 @@ Curry sold
 ④ Find the totals and r
 Positive product (upper right, lower left)
 Negative product (upper left, lower right)
+Not sunny
+Top: lemonade
+Top: other items
+Sold out
+Not sold out
+Counts
+Percentages
+Observed count
+Expected count
+Gap (observed − expected)
+Real χ²
+χ² after shuffling
+Distribution of χ² after shuffling
+At least the real χ²
+Sunny × lemonade
+Weather × top item
+Place × sold out
+χ² distribution (df {k})
+Degrees of freedom
+5% boundary
+Between groups
+Within groups
+Overall mean
+Between-group sum of squares
+Within-group sum of squares
+Difference between group means
+Spread within groups
+Make F larger than 10
+Make F smaller than 1
+Park, weekdays
+Distribution of F after shuffling
+At least the real F
 Please answer with a number (e.g. 12.5)
 Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle.
 Looking at data
@@ -849,3 +881,126 @@ Write =RSQ(C2:C142,B2:B142) in I9.
 CORREL gives the correlation coefficient; SLOPE and INTERCEPT give the regression line.
 FORECAST gives a prediction; RSQ gives the coefficient of determination R².
 Adding a trendline to a scatter plot shows the equation and R² on the chart.
+Tests for tables and groups
+The chi-square test checks a relationship in a cross table, and ANOVA compares three or more means.
+Cross tables
+Cross tabulation · row percentages · expected counts
+Lemonade seems to sell well on sunny days. So does the best-selling item of the day (the “top” item) change with the weather?
+This table counts the top item on sunny days and on other days (21 days with a tie for first place are left out). Press “Percentages” and compare.
+A table that counts by two ways of grouping like this is called a **cross table**. Each row has a different number of days, so we compare **row percentages**.
+Of the sunny days (167 days), on what percentage of days was lemonade the top item? (whole number)
+%
+Calculate 61 ÷ 167.
+61 ÷ 167 ≈ 0.365 → about 37%. On other days it is 33 ÷ 177 ≈ 19%, so sunny days have about twice as many.
+If the weather and the top item had no relationship (**independent**), lemonade would be the top item with the same share as overall (94 ÷ 344 ≈ 27%) on sunny days and on other days. The number we would then expect is the **expected count**, and the real number is the **observed count**.
+Expected count = row total × column total ÷ grand total
+Press “Expected count” and “Gap” to compare the numbers we would expect with no relationship and the real numbers. Tap a cell to see the calculation.
+What is the expected count for the cell “sunny, lemonade top”? (to 1 decimal place)
+days
+Calculate 167 × 94 ÷ 344.
+167 × 94 ÷ 344 ≈ 45.6 days. The real number was 61 days, so about 15 days more than expected.
+On days that were not sunny, lemonade was the top item on 33 days; the expected count was 48.4 days. What does this tell us?
+On days that are not sunny, lemonade is the top item less often than expected
+On days that are not sunny, lemonade is the top item more often than expected
+It is about the same as the expected count, so there is no relationship
+Right. On sunny days it is more than expected, and on other days less than expected. The weather and the top item seem to be related.
+The real number (33 days) is smaller than expected (48.4 days), so it happens less often.
+There is a gap of about 15 days between 33 and 48.4 days.
+A table that counts by two ways of grouping is a cross table. To compare, look at row percentages.
+The number expected when there is no relationship (independent) is the expected count. Expected count = row total × column total ÷ grand total.
+The larger the gap between observed and expected counts, the more likely there is a relationship.
+The chi-square test
+χ² · degrees of freedom · χ² distribution
+The real numbers were different from the expected counts. But gaps like this can also happen by chance. Let’s put the gaps into one number and test it.
+We put the size of the gaps into the **chi-square value (χ²)**. For each cell, calculate (observed − expected)² ÷ expected, and add up all the cells.
+χ² = total of (observed − expected)² ÷ expected
+For the cell “sunny, lemonade top”, what is (observed − expected)² ÷ expected? (to 1 decimal place) The observed count is 61 and the expected count is 45.6.
+Calculate (61 − 45.6)² ÷ 45.6.
+15.4² ÷ 45.6 ≈ 5.2. Adding up the 4 cells gives χ² ≈ 13.8.
+Assume the null hypothesis “the weather and the top item are not related” is true, and shuffle the weather labels. After shuffling, how large is χ²?
+Even after shuffling, χ² is almost never 13.8 or more (p < 0.001). So we can say “the weather and the top item are related”. This method is called the **chi-square test** (test of independence).
+χ² after shuffling follows a fixed shape called the **χ² distribution**. The shape depends on the **degrees of freedom**. If χ² is larger than the “5% boundary”, it is significant at the 5% level.
+Degrees of freedom = (number of rows − 1) × (number of columns − 1)
+5% boundary: 3.84 for df 1, 5.99 for df 2, 9.49 for df 4
+For three tables, compare χ² with the “5% boundary”.
+What are the degrees of freedom of the table weather (sunny, cloudy, rain) × top item (curry, lemonade, crepe)?
+It is (3 − 1) × (3 − 1).
+The degrees of freedom are 4. The 5% boundary is 9.49, and χ² = 15.9 is larger, so it is significant.
+For the table place (3 places) × sold out (yes / no), χ² = 3.75 and the 5% boundary was 5.99. Which is correct?
+The place and selling out are related
+We cannot say that the place and selling out are related
+It was proved that the place and selling out are not related
+3.75 is smaller than 5.99, so it is not significant.
+Right. It is not significant, so “we cannot say they are related”.
+Not being significant does not prove “no relationship” (Chapter 4).
+Note: if some cells have an expected count smaller than 5, the gap from the χ² distribution becomes large, so this method is hard to use. Also, the chi-square test only tells us “whether there is a relationship”. It does not tell us which one is the cause.
+χ² = (observed − expected)² ÷ expected, added up over all cells. The bigger the gaps, the bigger χ².
+Degrees of freedom = (rows − 1) × (columns − 1). The 5% boundary is 3.84 for df 1, 5.99 for df 2 and 9.49 for df 4.
+It only tells us “whether there is a relationship”, not cause and effect.
+Comparing three or more means
+ANOVA · F-value · multiple comparisons
+I feel the park does not make money on rainy days. I want to compare weekday profit in three groups: sunny, cloudy and rain. Should I just do a t-test three times?
+What happens if you repeat a t-test three times (sunny vs cloudy, sunny vs rain, cloudy vs rain)?
+It becomes easier to get a “significant” result by chance in one of them
+Even with three tests, the chance of a mistake stays at 5%
+Right. Even with no real difference, the chance of a “significant” result by chance in one of the three is about 14% (Chapter 4, Lesson 2).
+Each test has 5%, so with three tests the chance of a “significant” result by chance in one of them rises to about 14% (1 − 0.95³).
+The method that compares the means of three or more groups at once is **analysis of variance (ANOVA)**. It compares the spread **between** the groups with the spread **within** the groups.
+We split the weekday profit in the park into three groups by weather. Press “Between groups” and “Within groups” to see the two kinds of spread.
+The spread between groups is the **between-group sum of squares**, and the spread within groups is the **within-group sum of squares**. Divide each by its degrees of freedom; their ratio is the **F-value**.
+F = (between-group sum of squares ÷ (k − 1)) ÷ (within-group sum of squares ÷ (N − k))
+k: number of groups, N: total number. Between-group sum of squares = total of days × (group mean − overall mean)². Within-group sum of squares = total of (value − group mean)².
+Move the sliders to make F larger than 10 and smaller than 1.
+For weekdays in the park (k = 3, N = 81), the between-group sum of squares was 2007 and the within-group sum of squares was 6312. What is the F-value? (to 1 decimal place)
+Calculate (2007 ÷ 2) ÷ (6312 ÷ 78).
+1003.5 ÷ 80.9 ≈ 12.4. The spread between groups is more than 12 times the spread within groups.
+Shuffle the weather labels and see how large F can be by chance. Shuffle 1000 times each for the park and the office district.
+For weekdays in the office district, F = 0.70 (the 5% boundary is 3.09). Which is correct?
+In the office district, we cannot say that profit differs with the weather
+In the office district, rainy days make the most money
+In the office district too, rainy days lose a lot, just like in the park
+Right. Customers in the office district seem to come even when it rains. That is different from the park.
+The mean on rainy days (12.9 thousand yen) is not the highest. Also, the difference is not significant.
+F = 0.70 is smaller than the 5% boundary, so there is no significant difference.
+If ANOVA is significant, we know that “the mean of some group is different”. Which groups differ is checked further with **multiple comparisons**. In the park, the difference comes from the mean on rainy days (−16.0 thousand yen), which is much lower than on sunny (−2.7) and cloudy (−3.1) days.
+For three or more means, do not repeat t-tests; compare them at once with ANOVA.
+F = spread between groups ÷ spread within groups. The bigger the difference and the smaller the spread within groups, the bigger F.
+Weekdays in the park: a significant difference by weather (F = 12.4). Weekdays in the office district: no significant difference (F = 0.70).
+Try it in Excel
+COUNTIFS · CHISQ.TEST · AVERAGEIF · F.DIST.RT
+Cross tables, the chi-square test and ANOVA can all be done in Excel.
+Download and open the practice file. The “top” sheet has the weather (column B) and the top item (column C) on the 344 days with a single top item.
+Make the cross table with **COUNTIFS**. Write two pairs of conditions. "<>sun" means “not sun”.
+Task 1: On days that were not sunny, on how many days was an item other than lemonade the top item (H4)?
+days
+Write =COUNTIFS($B$2:$B$345,"<>sun",$C$2:$C$345,"<>lemonade") in H4.
+144 days. The same as the table in Lesson 1.
+Expected count = row total × column total ÷ grand total. If you put $ on only the row or only the column, you can copy one formula to all 4 cells.
+Task 3: What is the expected count in G9 (sunny, lemonade)? (to 1 decimal place)
+days
+Write =$I3*G$5/$I$5 in G9 and copy it to H10.
+45.6 days.
+**SUMPRODUCT** adds up (observed − expected)² ÷ expected for the 4 cells at once. For the p-value, use **CHISQ.DIST.RT** with χ² and the degrees of freedom, or get it directly from the two tables with **CHISQ.TEST**.
+Task 4: What is χ² (G13)? (to 1 decimal place)
+Write =SUMPRODUCT((G3:H4-G9:H10)^2/G9:H10) in G13.
+13.8. The same as in Lesson 2.
+Task 5: What was the p-value from CHISQ.TEST (G15)?
+Larger than 0.05
+Much smaller than 0.05
+Check the formula again. Write =CHISQ.TEST(G3:H4,G9:H10) in G15.
+Right. About 0.0002, which is very small. The weather and the top item are related.
+The “park” sheet has the weather (column A) and the profit (column B) on 81 weekdays in the park. Use **AVERAGEIF** and **COUNTIF** to get the mean and the number of days for each kind of weather.
+In column C, put the mean of that day’s group. In column D put (value − group mean)², and in column E put (group mean − overall mean)². Their totals are the within-group and the between-group sums of squares.
+Task 7: What is the F-value (H10)? (to 1 decimal place)
+Write =(H8/2)/(H9/78) in H10.
+12.4. The same as in Lesson 3.
+**F.DIST.RT** (F-value, between-group df, within-group df) gives the p-value.
+Task 9: Do the same calculation on the “office” sheet (104 weekdays in the office district). What was the p-value?
+Larger than 0.05
+Much smaller than 0.05
+Right. About 0.50, so there is no significant difference by weather.
+Check again. The F-value should be about 0.70 and the p-value about 0.50. The degrees of freedom are 2 and 101.
+With “データ分析” (Data Analysis) on the “データ” (Data) tab, “分散分析: 一元配置” (Anova: Single Factor) makes the same table at once. If it is not in the menu, turn on “分析ツール” (Analysis ToolPak) in “ファイル” (File) → “オプション” (Options) → “アドイン” (Add-ins).
+Make the cross table with COUNTIFS, and get the expected counts using $.
+χ² with SUMPRODUCT; p-values with CHISQ.TEST or CHISQ.DIST.RT.
+Group means with AVERAGEIF and COUNTIF; the ANOVA p-value with F.DIST.RT.

@@ -532,7 +532,7 @@
       h += `<text class="lab" x="${x2(Math.min(S.R, Math.abs(obs))) - 4}" y="30" style="text-anchor:end">${f1(Math.abs(obs))}</text>` + axis(x2, -S.R, S.R, 140, 5);
       el.querySelector('.pb').innerHTML = h;
       const k = diffs.filter(v => Math.abs(v) >= Math.abs(obs) - 1e-9).length;
-      el.querySelector('#pp').innerHTML = diffs.length ? `${ui('beyond')}${cl()}<b>${k}</b> / ${diffs.length}　→　${ui('pval')} ${k === 0 && diffs.length >= 1000 ? '＜ <b class="acc">0.001</b>' : '≒ <b class="acc">' + (k / diffs.length).toFixed(3) + '</b>'}` : '';
+      el.querySelector('#pp').innerHTML = diffs.length ? `${ui('beyond')}${cl()}<b>${k}</b> / ${diffs.length}　→　${ui('pval')} ${k === 0 && diffs.length >= 1000 ? (JP() ? '＜' : '<') + ' <b class="acc">0.001</b>' : '≒ <b class="acc">' + (k / diffs.length).toFixed(3) + '</b>'}` : '';
     };
     const once = () => { shuffle(idx); diffs.push(mean(idx.slice(0, nA).map(i => all[i])) - mean(idx.slice(nA).map(i => all[i]))); };
     let busy = false;
@@ -653,6 +653,179 @@
       el.querySelector('#cf').innerHTML = `<tr><th></th><th>${ui('days')}</th><th>r</th></tr>` + rows.map(([k, ds]) => `<tr><th>${k === 'overall' ? '' : `<i class="lg dotl ${k}"></i>`}${ui(k)}</th><td>${ds.length}</td><td><b>${f1(corr(ds.map(d => d.lemonade), ds.map(d => d.curry)), 2)}</b></td></tr>`).join('');
     };
     el.querySelector('[data-c]').onclick = e => { col = !col; e.target.classList.toggle('on', col); draw(); if (col) done(); };
+    draw();
+  };
+
+  /* ---------- chapter 6: cross tables (chi-square) and three or more groups (ANOVA) ---------- */
+  const ITEMS = ['curry', 'lemonade', 'crepe'];
+  const D6 = DAYS.map(d => { const rs = ROWS.slice((d.day - 1) * 3, d.day * 3), it = {}; rs.forEach(r => { it[r.item] = +r.sold; });
+    const m = Math.max(...ITEMS.map(k => it[k])), w = ITEMS.filter(k => it[k] === m);
+    return { ...d, top: w.length === 1 ? w[0] : '', so: rs.some(r => +r.sold_out > 0) }; });
+  const TOPD = D6.filter(d => d.top);   // the 21 days with a tie for first place are left out (344 days)
+  const marg = t => ({ rs: t.map(r => r.reduce((a, b) => a + b, 0)), cs: t[0].map((_, j) => t.reduce((a, r) => a + r[j], 0)), n: t.flat().reduce((a, b) => a + b, 0) });
+  const expOf = t => { const { rs, cs, n } = marg(t); return t.map((r, i) => r.map((_, j) => rs[i] * cs[j] / n)); };
+  const chi2 = t => { const e = expOf(t); return t.reduce((s, r, i) => s + r.reduce((a, o, j) => a + (o - e[i][j]) ** 2 / e[i][j], 0), 0); };
+  const CT = {
+    sunlem: { rows: ['sun', 'notSun'], cols: ['topLem', 'topOther'], rf: d => (d.weather === 'sun' ? 'sun' : 'notSun'), cf: d => (d.top === 'lemonade' ? 'topLem' : 'topOther'), days: TOPD, df: 1, crit: 3.84, name: 'tabSunLem' },
+    w3i3: { rows: ['sun', 'cloud', 'rain'], cols: ['it_curry', 'it_lemonade', 'it_crepe'], rf: d => d.weather, cf: d => 'it_' + d.top, days: TOPD, df: 4, crit: 9.49, name: 'tabW3' },
+    locso: { rows: ['office', 'park', 'campus'], cols: ['soY', 'soN'], rf: d => d.loc, cf: d => (d.so ? 'soY' : 'soN'), days: D6, df: 2, crit: 5.99, name: 'tabLocSo' },
+  };
+  Object.values(CT).forEach(S => { S.t = S.rows.map(a => S.cols.map(b => S.days.filter(d => S.rf(d) === a && S.cf(d) === b).length)); S.x2 = chi2(S.t); });
+  const ctHTML = (S, cell, tot = true) => { const { rs, cs, n } = marg(S.t);
+    let h = `<table class="t ct"><tr><th></th>${S.cols.map(k => `<th>${ui(k)}</th>`).join('')}${tot ? `<th>${ui('total')}</th>` : ''}</tr>`;
+    S.t.forEach((r, i) => { h += `<tr><th>${ui(S.rows[i])}</th>${r.map((v, j) => cell(i, j, v)).join('')}${tot ? `<td>${rs[i]}</td>` : ''}</tr>`; });
+    return h + (tot ? `<tr class="sub"><th>${ui('total')}</th>${cs.map(v => `<td>${v}</td>`).join('')}<td>${n}</td></tr>` : '') + '</table>'; };
+
+  WID.cross = (el, c, done) => {
+    const S = CT.sunlem, { rs, cs, n } = marg(S.t); let pct = false;
+    el.innerHTML = `<div class="row"><button class="btn" data-m="0">${ui('byCount')}</button><button class="btn acc" data-m="1">${ui('byPct')}</button></div><div class="scroll" id="ct"></div><svg viewBox="0 0 ${W} 112"></svg>`;
+    const draw = () => {
+      let h = `<table class="t ct"><tr><th></th>${S.cols.map(k => `<th>${ui(k)}</th>`).join('')}<th>${ui('total')}</th></tr>`;
+      S.t.forEach((r, i) => { h += `<tr><th>${ui(S.rows[i])}</th>${r.map((v, j) => `<td class="${j === 0 ? 'hl' : ''}">${pct ? f1(v / rs[i] * 100) + '%' : v}</td>`).join('')}<td>${pct ? '100%' : rs[i]}</td></tr>`; });
+      h += `<tr class="sub"><th>${ui('total')}</th>${cs.map((v, j) => `<td class="${j === 0 ? 'hl' : ''}">${pct ? f1(v / n * 100) + '%' : v}</td>`).join('')}<td>${pct ? '100%' : n}</td></tr></table>`;
+      el.querySelector('#ct').innerHTML = h;
+      const x = sc(0, 100, 120, W - 16); let g = '';
+      [...S.t, cs].forEach((r, i) => { const p = r[0] / (r[0] + r[1]) * 100, yy = 6 + i * 35;
+        g += `<text class="lab ink" x="112" y="${yy + 17}" style="text-anchor:end">${svgT(i < 2 ? S.rows[i] : 'total')}</text><rect class="bar acc" x="${x(0)}" y="${yy}" width="${(x(p) - x(0)).toFixed(1)}" height="24"/><rect class="bar" x="${x(p).toFixed(1)}" y="${yy}" width="${(x(100) - x(p)).toFixed(1)}" height="24"/><text class="lab ink" x="${x(p) - 5}" y="${yy + 17}" style="text-anchor:end">${f1(p)}%</text>`; });
+      const sv = el.querySelector('svg'); sv.innerHTML = g; sv.style.display = pct ? '' : 'none';
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', +b.dataset.m === +pct));
+    };
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { pct = b.dataset.m === '1'; draw(); if (pct) done(); });
+    draw();
+  };
+
+  WID.expect = (el, c, done) => {
+    const S = CT.sunlem, E = expOf(S.t), { rs, cs, n } = marg(S.t), seen = new Set(['o']); let m = 'o', sel = [0, 0];
+    const lab = { o: 'obsN', e: 'expN', g: 'gapN' };
+    el.innerHTML = `<div class="row">${['o', 'e', 'g'].map(k => `<button class="btn" data-m="${k}">${ui(lab[k])}</button>`).join('')}</div><div class="scroll" id="et"></div><p class="big" id="ef"></p>`;
+    const draw = () => {
+      el.querySelector('#et').innerHTML = ctHTML(S, (i, j, o) => { const g = o - E[i][j], v = m === 'o' ? o : m === 'e' ? f1(E[i][j]) : (g > 0 ? '+' : '') + f1(g);
+        return `<td class="cell ${sel[0] === i && sel[1] === j ? 'sel' : ''} ${m === 'g' ? (g > 0 ? 'pos' : 'negv') : ''}" data-ij="${i},${j}">${v}</td>`; });
+      const [i, j] = sel;
+      el.querySelector('#ef').innerHTML = `${ui(S.rows[i])} × ${ui(S.cols[j])}<br>${ui('expN')}${cl()}${rs[i]} × ${cs[j]} ÷ ${n} ${ap()} <b>${f1(E[i][j])}</b>${cm()}${ui('obsN')}${cl()}<b>${S.t[i][j]}</b>`;
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+      el.querySelectorAll('[data-ij]').forEach(td => td.onclick = () => { sel = td.dataset.ij.split(',').map(Number); draw(); });
+    };
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { m = b.dataset.m; seen.add(m); draw(); if (seen.has('e') && seen.has('g')) done(); });
+    draw();
+  };
+
+  WID.chishuffle = (el, c, done) => {
+    const S = CT.sunlem, lab = S.days.map(S.rf), col = S.days.map(S.cf), obs = S.x2, res = []; let last = null;
+    el.innerHTML = `<div class="stat" id="cs"></div><div class="row">${[1, 100, 1000].map(k => `<button class="btn ${k === 1000 ? 'acc' : ''}" data-k="${k}">${ui('shuffleN', { n: k })}</button>`).join('')}</div><svg viewBox="0 0 ${W} 190"></svg><p class="big" id="cp"></p>`;
+    const once = () => { shuffle(lab); const t = S.rows.map(() => S.cols.map(() => 0)); lab.forEach((a, i) => { t[S.rows.indexOf(a)][S.cols.indexOf(col[i])]++; }); last = t; res.push(chi2(t)); };
+    const draw = () => {
+      el.querySelector('#cs').innerHTML = `<span>${ui('chiReal')} <b class="acc">${f1(obs)}</b>${pl(S.t.map(r => r.join(' / ')).join(cm()))}</span>` + (last ? `<span>${ui('chiShuf')} <b>${f1(chi2(last))}</b>${pl(last.map(r => r.join(' / ')).join(cm()))}</span>` : '');
+      const lo = 0, hi = 16, bw = .5, x = sc(lo, hi), cnt = counts(res, lo, hi, bw), mx = Math.max(5, ...cnt), y = k => 160 - k / mx * 132;
+      let g = `<text class="tk" x="${x(8)}" y="14">${svgT('chiDist')}</text>` + cnt.map((k, i) => k ? `<rect class="${lo + i * bw >= obs - 1e-9 ? 'barn' : 'bar'}" x="${(x(lo + i * bw) + .5).toFixed(1)}" y="${y(k).toFixed(1)}" width="${Math.max(1, x(lo + bw) - x(lo) - 1).toFixed(1)}" height="${(160 - y(k)).toFixed(1)}"/>` : '').join('');
+      g += `<line class="ml dash" x1="${x(obs)}" x2="${x(obs)}" y1="22" y2="160"/><text class="lab" x="${x(obs) - 5}" y="36" style="text-anchor:end">χ² ${f1(obs)}</text>` + axis(x, lo, hi, 160, 2);
+      el.querySelector('svg').innerHTML = g;
+      const k = res.filter(v => v >= obs - 1e-9).length;
+      el.querySelector('#cp').innerHTML = res.length ? `${ui('chiBeyond')}${cl()}<b>${k}</b> / ${res.length}　→　${ui('pval')} ${k === 0 && res.length >= 1000 ? (JP() ? '＜' : '<') + ' <b class="acc">0.001</b>' : ap() + ' <b class="acc">' + (k / res.length).toFixed(3) + '</b>'}` : '';
+    };
+    let busy = false;
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (busy) return; busy = true; const k = +b.dataset.k;
+      runner(once, k, Math.max(1, Math.ceil(k / 20)), () => { draw(); if (res.length >= 1000) done(); }); setTimeout(() => { busy = false; }, k > 1 ? 700 : 0); });
+    draw();
+  };
+
+  const chiPdf = (x, k) => (k === 1 ? Math.exp(-x / 2) / Math.sqrt(2 * Math.PI * x) : k === 2 ? Math.exp(-x / 2) / 2 : x * Math.exp(-x / 2) / 4);
+  WID.chicurve = (el, c, done) => {
+    const keys = ['sunlem', 'w3i3', 'locso'], seen = new Set(); let cur = 'sunlem';
+    el.innerHTML = `<div class="row">${keys.map(k => `<button class="btn" data-k="${k}">${ui(CT[k].name)}</button>`).join('')}</div><div class="scroll" id="cc"></div><svg viewBox="0 0 ${W} 200"></svg><p class="big" id="cv"></p>`;
+    const draw = () => {
+      const S = CT[cur], lo = 0, hi = 20, x = sc(lo, hi), ym = S.df === 1 ? .6 : S.df === 2 ? .5 : .2, y = v => 165 - Math.min(v, ym) / ym * 135;
+      el.querySelector('#cc').innerHTML = ctHTML(S, (i, j, v) => `<td>${v}</td>`);
+      let path = '', tail = `M${x(S.crit).toFixed(1)} 165`;
+      for (let i = 0; i <= 200; i++) { const v = lo + (hi - lo) * i / 200 + (i === 0 ? .05 : 0), yy = y(chiPdf(v, S.df)).toFixed(1); path += `${i ? 'L' : 'M'}${x(v).toFixed(1)} ${yy}`; if (v >= S.crit) tail += `L${x(v).toFixed(1)} ${yy}`; }
+      tail += `L${x(hi)} 165Z`;
+      const xo = x(Math.min(S.x2, hi)), right = S.x2 > 15;
+      const g = `<path d="${tail}" class="tail"/><path d="${path}" class="bell"/><text class="tk" x="${x(13)}" y="14">${svgT('chiCurve', { k: S.df })}</text>`
+        + `<line class="ml" x1="${x(S.crit)}" x2="${x(S.crit)}" y1="40" y2="165" style="stroke:var(--ng)"/><text class="tk" x="${x(S.crit) + 4}" y="54" style="text-anchor:start;fill:var(--ng)">${svgT('crit5')} ${f1(S.crit, 2)}</text>`
+        + `<line class="ml dash" x1="${xo}" x2="${xo}" y1="74" y2="165"/><text class="lab" x="${xo + (right ? -5 : 5)}" y="88" style="text-anchor:${right ? 'end' : 'start'}">χ² ${f1(S.x2)}</text>` + axis(x, lo, hi, 165, 2);
+      el.querySelector('svg').innerHTML = g;
+      const sig = S.x2 > S.crit;
+      el.querySelector('#cv').innerHTML = `${ui('df')} <b>${S.df}</b>${cm()}χ² ${f1(S.x2)} ${sig ? (JP() ? '＞' : '>') : (JP() ? '＜' : '<')} ${f1(S.crit, 2)}　→　<b class="${sig ? 'acc' : ''}">${ui(sig ? 'sig' : 'notSig')}</b>`;
+      el.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === cur));
+    };
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { cur = b.dataset.k; seen.add(cur); draw(); if (seen.size >= 3) done(); });
+    seen.add(cur); draw();
+  };
+
+  const WK = ['sun', 'cloud', 'rain'];
+  const AG = loc => WK.map(w => D6.filter(d => d.loc === loc && !d.we && d.weather === w).map(d => d.p));
+  const anovaOf = g => { const all = g.flat(), N = all.length, k = g.length, gm = mean(all), ms = g.map(mean);
+    const ssb = g.reduce((s, v, i) => s + v.length * (ms[i] - gm) ** 2, 0), ssw = g.reduce((s, v, i) => s + v.reduce((a, t) => a + (t - ms[i]) ** 2, 0), 0);
+    return { N, k, gm, ms, ssb, ssw, F: (ssb / (k - 1)) / (ssw / (N - k)) }; };
+  const strips = (g, x, top, rowH, cls, r = 4) => g.map((v, gi) => { const st = {}; return v.map(t => { const k = Math.round(x(t) / (2 * r + 1)); st[k] = (st[k] || 0) + 1;
+    return `<circle class="${cls(gi)}" cx="${x(t).toFixed(1)}" cy="${(top + gi * rowH + rowH - 12 - (st[k] - 1) * (r * 1.6)).toFixed(1)}" r="${r}"/>`; }).join(''); }).join('');
+
+  WID.anova = (el, c, done) => {
+    const g = AG('park'), A = anovaOf(g), seen = new Set(); let m = '';
+    const lo = -35, hi = 25, x = sc(lo, hi, 70, W - 14), rowH = 64, top = 8, H = top + 3 * rowH + 44;
+    el.innerHTML = `<div class="row"><button class="btn" data-m="b">${ui('between')}</button><button class="btn" data-m="w">${ui('within')}</button></div><svg viewBox="0 0 ${W} ${H}"></svg><div class="stat" id="as"></div>`;
+    const draw = () => {
+      let s = '';
+      g.forEach((v, i) => { const yb = top + i * rowH + rowH - 4; s += `<line class="grid" x1="${x(lo)}" x2="${x(hi)}" y1="${yb}" y2="${yb}"/><text class="lab ink" x="4" y="${yb - 24}">${svgT(WK[i])}</text><text class="tk" x="4" y="${yb - 8}" style="text-anchor:start">n ＝ ${v.length}</text>`; });
+      if (m === 'w') g.forEach((v, i) => { const yy = top + i * rowH + rowH - 12; s += v.map(t => `<line class="resid" x1="${x(t).toFixed(1)}" x2="${x(A.ms[i]).toFixed(1)}" y1="${yy}" y2="${yy}"/>`).join(''); });
+      s += strips(g, x, top, rowH, () => (m === 'w' ? 'dot sm' : 'dot'));
+      g.forEach((v, i) => { const y0 = top + i * rowH + 6, y1 = top + i * rowH + rowH - 4;
+        s += `<line class="ml" x1="${x(A.ms[i])}" x2="${x(A.ms[i])}" y1="${y0}" y2="${y1}"/><text class="lab" x="${x(A.ms[i]) + 5}" y="${y0 + 10}" style="text-anchor:start">${f1(A.ms[i])}</text>`;
+        if (m === 'b') s += `<line class="btw" x1="${x(A.gm)}" x2="${x(A.ms[i])}" y1="${y0 + 22}" y2="${y0 + 22}"/>`; });
+      s += `<line class="mu" x1="${x(A.gm)}" x2="${x(A.gm)}" y1="${top}" y2="${top + 3 * rowH}"/><text class="tk" x="${x(A.gm)}" y="${H - 2}">${svgT('grandMean')} ${f1(A.gm)}</text>` + axis(x, lo, hi, top + 3 * rowH, 10);
+      el.querySelector('svg').innerHTML = s;
+      el.querySelector('#as').innerHTML = (seen.has('b') ? `<span>${ui('ssb')} <b>${f1(A.ssb, 0)}</b></span>` : '') + (seen.has('w') ? `<span>${ui('ssw')} <b>${f1(A.ssw, 0)}</b></span>` : '')
+        + (seen.size >= 2 ? `<span>F${eq()}(${f1(A.ssb, 0)} ÷ 2) ÷ (${f1(A.ssw, 0)} ÷ ${A.N - 3}) ${ap()} <b class="acc">${f1(A.F)}</b></span>` : '');
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    };
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { m = b.dataset.m; seen.add(m); draw(); if (seen.size >= 2) done(); });
+    draw();
+  };
+
+  WID.fplay = (el, c, done) => {
+    // three groups of 10 with fixed noise (each group: mean 0, SD 1) → F = 10 × d² ÷ s²
+    const Z = [[-1.42, -0.9, -0.55, -0.31, -0.05, 0.12, 0.38, 0.71, 0.84, 1.18], [-1.6, -0.78, -0.47, -0.2, 0.02, 0.15, 0.33, 0.6, 0.85, 1.1], [-1.25, -1.0, -0.6, -0.12, 0.05, 0.22, 0.4, 0.55, 0.75, 1.0]]
+      .map(v => { const m = mean(v), s = sdv(v); return v.map(t => (t - m) / s); });
+    let d = 4, sd = 6; const got = { big: false, small: false };
+    const lo = -30, hi = 30, x = sc(lo, hi, 40, W - 14), rowH = 50, top = 6, H = top + 3 * rowH + 28;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}"></svg><div class="sl2"><label>${ui('diffMeans')} <input type="range" min="0" max="10" step=".5" value="4" data-k="d"> <b id="vd"></b></label><label>${ui('spreadIn')} <input type="range" min="1" max="12" step=".5" value="6" data-k="s"> <b id="vs"></b></label></div><p class="big" id="fv"></p><div class="chips" id="fg"></div>`;
+    const draw = () => {
+      const g = Z.map((v, i) => v.map(t => (i - 1) * d + sd * t)), A = anovaOf(g);
+      let s = '';
+      g.forEach((v, i) => { const yb = top + i * rowH + rowH - 4; s += `<line class="grid" x1="${x(lo)}" x2="${x(hi)}" y1="${yb}" y2="${yb}"/><text class="lab ink" x="6" y="${yb - 12}">${'ABC'[i]}</text>`; });
+      s += strips(g, x, top, rowH, () => 'dot', 4) + g.map((v, i) => `<line class="ml" x1="${x(A.ms[i])}" x2="${x(A.ms[i])}" y1="${top + i * rowH + 6}" y2="${top + i * rowH + rowH - 4}"/>`).join('') + axis(x, lo, hi, top + 3 * rowH, 10);
+      el.querySelector('svg').innerHTML = s;
+      el.querySelector('#vd').textContent = f1(d); el.querySelector('#vs').textContent = f1(sd);
+      if (A.F > 10) got.big = true; if (A.F < 1) got.small = true;
+      el.querySelector('#fv').innerHTML = `F ${ap()} <b class="acc">${A.F >= 100 ? f1(A.F, 0) : f1(A.F)}</b>`;
+      el.querySelector('#fg').innerHTML = [['big', 'fBig'], ['small', 'fSmall']].map(([k, t]) => `<span class="chip ${got[k] ? 'done' : ''}">${got[k] ? '✓ ' : ''}${ui(t)}</span>`).join('');
+      if (got.big && got.small) done();
+    };
+    el.querySelectorAll('input').forEach(r => r.oninput = () => { if (r.dataset.k === 'd') d = +r.value; else sd = +r.value; draw(); });
+    draw();
+  };
+
+  WID.fshuffle = (el, c, done) => {
+    const P6 = { park: { g: AG('park'), crit: 3.11, res: [] }, office: { g: AG('office'), crit: 3.09, res: [] } };
+    Object.values(P6).forEach(o => { o.A = anovaOf(o.g); o.all = o.g.flat(); o.n = o.g.map(v => v.length); });
+    let cur = 'park';
+    el.innerHTML = `<div class="row"><button class="btn" data-p="park">${ui('parkWd')}</button><button class="btn" data-p="office">${ui('officeWd')}</button></div><div class="stat" id="fs"></div><div class="row">${[100, 1000].map(k => `<button class="btn ${k === 1000 ? 'acc' : ''}" data-k="${k}">${ui('shuffleN', { n: k })}</button>`).join('')}</div><svg viewBox="0 0 ${W} 190"></svg><p class="big" id="fp"></p>`;
+    const once = () => { const o = P6[cur], v = shuffle([...o.all]); let i = 0; const g = o.n.map(k => { const s = v.slice(i, i + k); i += k; return s; }); o.res.push(anovaOf(g).F); };
+    const draw = () => {
+      const o = P6[cur], lo = 0, hi = 14, bw = .25, x = sc(lo, hi), cnt = counts(o.res, lo, hi, bw), mx = Math.max(5, ...cnt), y = k => 160 - k / mx * 132, F = o.A.F;
+      el.querySelector('#fs').innerHTML = WK.map((w, i) => `<span>${ui(w)} <b>${f1(o.A.ms[i])}</b>${pl(ui('nDays', { n: o.n[i] }))}</span>`).join('') + `<span>F${eq()}<b class="acc">${f1(F, 2)}</b></span>`;
+      let g = `<text class="tk" x="${x(7)}" y="14">${svgT('fDist')}</text>` + cnt.map((k, i) => k ? `<rect class="${lo + i * bw >= F - 1e-9 ? 'barn' : 'bar'}" x="${(x(lo + i * bw) + .5).toFixed(1)}" y="${y(k).toFixed(1)}" width="${Math.max(1, x(lo + bw) - x(lo) - 1).toFixed(1)}" height="${(160 - y(k)).toFixed(1)}"/>` : '').join('');
+      g += `<line class="ml" x1="${x(o.crit)}" x2="${x(o.crit)}" y1="44" y2="160" style="stroke:var(--ng)"/><text class="tk" x="${x(o.crit) + 4}" y="56" style="text-anchor:start;fill:var(--ng)">${svgT('crit5')} ${f1(o.crit, 2)}</text>`;
+      g += `<line class="ml dash" x1="${x(F)}" x2="${x(F)}" y1="66" y2="160"/><text class="lab" x="${x(F) + (F > 7 ? -5 : 5)}" y="80" style="text-anchor:${F > 7 ? 'end' : 'start'}">F ${f1(F, 2)}</text>` + axis(x, lo, hi, 160, 2);
+      el.querySelector('svg').innerHTML = g;
+      const k = o.res.filter(v => v >= F - 1e-9).length, r = o.res.length;
+      el.querySelector('#fp').innerHTML = r ? `${ui('fBeyond')}${cl()}<b>${k}</b> / ${r}　→　${ui('pval')} ${k === 0 && r >= 1000 ? (JP() ? '＜' : '<') + ' <b class="acc">0.001</b>' : ap() + ' <b class="acc">' + (k / r).toFixed(3) + '</b>'}` : '';
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === cur));
+    };
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { cur = b.dataset.p; draw(); });
+    let busy = false;
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (busy) return; busy = true; const k = +b.dataset.k;
+      runner(once, k, Math.max(1, Math.ceil(k / 20)), () => { draw(); if (P6.park.res.length >= 1000 && P6.office.res.length >= 1000) done(); }); setTimeout(() => { busy = false; }, 700); });
     draw();
   };
 

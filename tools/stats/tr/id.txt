@@ -173,6 +173,38 @@ Kari terjual
 ④ Hitung jumlah dan r
 Hasil kali positif (kanan atas, kiri bawah)
 Hasil kali negatif (kiri atas, kanan bawah)
+Tidak cerah
+Juara 1: limun
+Juara 1: menu lain
+Habis terjual
+Tidak habis
+Lihat jumlah
+Lihat persentase
+Frekuensi observasi
+Frekuensi harapan
+Selisih (observasi − harapan)
+χ² sebenarnya
+χ² setelah diacak
+Distribusi χ² saat diacak
+Sama atau lebih dari χ² sebenarnya
+Cerah × limun
+Cuaca × menu juara 1
+Tempat × habis terjual
+Distribusi χ² (derajat bebas {k})
+Derajat bebas
+Batas 5%
+Antarkelompok
+Dalam kelompok
+Rata-rata keseluruhan
+Jumlah kuadrat antarkelompok
+Jumlah kuadrat dalam kelompok
+Selisih rata-rata kelompok
+Sebaran dalam kelompok
+Buat F lebih dari 10
+Buat F kurang dari 1
+Taman, hari kerja
+Distribusi F saat diacak
+Sama atau lebih dari F sebenarnya
 Jawab dengan angka (contoh: 12,5)
 Data: data masa lalu (365 hari) dari Simulasi Bisnis Kitchen Car. Referensi: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), siklus penyelidikan statistik PPDAC.
 Melihat data
@@ -849,3 +881,126 @@ Tulis =RSQ(C2:C142,B2:B142) di I9.
 CORREL memberi koefisien korelasi; SLOPE dan INTERCEPT memberi garis regresi.
 FORECAST memberi prediksi; RSQ memberi koefisien determinasi R².
 Menambahkan garis tren pada diagram pencar menampilkan persamaan dan R² pada grafik.
+Uji untuk tabel dan kelompok
+Uji chi-kuadrat untuk melihat hubungan dalam tabel silang, dan analisis varians untuk membandingkan tiga rata-rata atau lebih.
+Tabel silang
+Tabulasi silang · persentase baris · frekuensi harapan
+Sepertinya limun laku keras saat cerah. Lalu, apakah menu yang paling laku hari itu (juara 1) berubah menurut cuaca?
+Ini tabel yang menghitung menu juara 1 pada hari cerah dan hari lainnya (21 hari dengan juara 1 seri tidak dihitung). Tekan “Lihat persentase” untuk membandingkan.
+Tabel yang menghitung menurut dua cara pengelompokan seperti ini disebut **tabel silang**. Jumlah hari tiap baris berbeda, jadi saat membandingkan kita melihat **persentase baris**.
+Dari hari cerah (167 hari), berapa persen hari ketika limun menjadi juara 1? (bilangan bulat)
+%
+Hitung 61 ÷ 167.
+61 ÷ 167 ≈ 0,365 → sekitar 37%. Pada hari tidak cerah 33 ÷ 177 ≈ 19%, jadi hari cerah sekitar 2 kali lebih banyak.
+Jika cuaca dan menu juara 1 tidak berhubungan (**saling bebas**), persentase limun menjadi juara 1 seharusnya sama dengan keseluruhan (94 ÷ 344 ≈ 27%), baik saat cerah maupun tidak. Jumlah yang diperkirakan saat itu disebut **frekuensi harapan**, dan jumlah sebenarnya disebut **frekuensi observasi**.
+Frekuensi harapan ＝ total baris × total kolom ÷ total keseluruhan
+Tekan “Frekuensi harapan” dan “Selisih” untuk membandingkan jumlah yang diperkirakan jika tidak berhubungan dengan jumlah sebenarnya. Tekan sebuah sel untuk melihat perhitungannya.
+Berapa frekuensi harapan untuk sel “cerah, limun juara 1”? (sampai 1 angka desimal)
+hari
+Hitung 167 × 94 ÷ 344.
+167 × 94 ÷ 344 ≈ 45,6 hari. Kenyataannya 61 hari, jadi sekitar 15 hari lebih banyak dari harapan.
+Pada hari tidak cerah, limun menjadi juara 1 sebenarnya 33 hari, dan frekuensi harapannya 48,4 hari. Apa yang bisa diketahui?
+Pada hari tidak cerah, limun lebih jarang menjadi juara 1 daripada harapan
+Pada hari tidak cerah, limun lebih sering menjadi juara 1 daripada harapan
+Hampir sama dengan frekuensi harapan, jadi tidak berhubungan
+Benar. Hari cerah lebih banyak dari harapan, hari tidak cerah lebih sedikit. Cuaca dan menu juara 1 tampaknya berhubungan.
+Kenyataannya (33 hari) lebih sedikit dari harapan (48,4 hari), jadi bisa dikatakan lebih jarang.
+Antara 33 hari dan 48,4 hari ada selisih sekitar 15 hari.
+Tabel yang menghitung menurut dua cara pengelompokan adalah tabel silang. Saat membandingkan, lihat persentase baris.
+Jumlah yang diperkirakan jika tidak berhubungan (saling bebas) adalah frekuensi harapan. Frekuensi harapan ＝ total baris × total kolom ÷ total keseluruhan.
+Makin besar selisih antara frekuensi observasi dan harapan, makin mungkin ada hubungan.
+Uji chi-kuadrat
+χ² · derajat bebas · distribusi χ²
+Jumlah sebenarnya berbeda dari frekuensi harapan. Tapi selisih sebesar ini juga bisa terjadi karena kebetulan. Mari ringkas selisihnya menjadi satu angka lalu diuji.
+Besarnya selisih diringkas menjadi **nilai chi-kuadrat (χ²)**. Untuk setiap sel, hitung (frekuensi observasi − frekuensi harapan)² ÷ frekuensi harapan, lalu jumlahkan semua sel.
+χ² ＝ jumlah (frekuensi observasi − frekuensi harapan)² ÷ frekuensi harapan
+Untuk sel “cerah, limun juara 1”, berapa (frekuensi observasi − frekuensi harapan)² ÷ frekuensi harapan? (sampai 1 angka desimal) Frekuensi observasinya 61 dan frekuensi harapannya 45,6.
+Hitung (61 − 45,6)² ÷ 45,6.
+15,4² ÷ 45,6 ≈ 5,2. Jika 4 sel dijumlahkan, χ² ≈ 13,8.
+Anggap hipotesis nol “cuaca dan menu juara 1 tidak berhubungan” benar, lalu acak label cuaca. Saat diacak, seberapa besar χ²?
+Walau diacak, χ² hampir tidak pernah mencapai 13,8 atau lebih (p ＜ 0,001). Jadi bisa dikatakan “cuaca dan menu juara 1 berhubungan”. Cara ini disebut **uji chi-kuadrat** (uji independensi).
+χ² saat diacak membentuk bentuk tertentu yang disebut **distribusi χ²**. Bentuknya ditentukan oleh **derajat bebas**. Jika χ² lebih besar dari “batas 5%”, hasilnya signifikan pada taraf 5%.
+Derajat bebas ＝ (jumlah baris − 1) × (jumlah kolom − 1)
+Batas 5%: derajat bebas 1 adalah 3,84; derajat bebas 2 adalah 5,99; derajat bebas 4 adalah 9,49
+Pada 3 tabel, bandingkan χ² dengan “batas 5%”.
+Berapa derajat bebas tabel cuaca (cerah, berawan, hujan) × menu juara 1 (kari, limun, crepe)?
+Yaitu (3 − 1) × (3 − 1).
+Derajat bebasnya 4. Batas 5% adalah 9,49, dan χ² ＝ 15,9 lebih besar, jadi signifikan.
+Tabel tempat (3 tempat) × habis terjual (ya / tidak) memiliki χ² ＝ 3,75, dan batas 5% adalah 5,99. Mana yang benar?
+Tempat dan habis terjual berhubungan
+Tidak bisa dikatakan tempat dan habis terjual berhubungan
+Terbukti bahwa tempat dan habis terjual tidak berhubungan
+3,75 lebih kecil dari 5,99, jadi tidak signifikan.
+Benar. Tidak signifikan, jadi “tidak bisa dikatakan berhubungan”.
+Tidak signifikan bukan bukti “tidak berhubungan” (Bab 4).
+Catatan: jika ada sel dengan frekuensi harapan kurang dari 5, selisih dengan distribusi χ² menjadi besar, sehingga cara ini sulit dipakai. Selain itu, uji chi-kuadrat hanya memberi tahu “ada hubungan atau tidak”. Tidak diketahui mana yang menjadi penyebab.
+χ² ＝ (frekuensi observasi − frekuensi harapan)² ÷ frekuensi harapan, dijumlahkan untuk semua sel. Makin besar selisih, makin besar χ².
+Derajat bebas ＝ (jumlah baris − 1) × (jumlah kolom − 1). Batas 5%: derajat bebas 1 adalah 3,84; 2 adalah 5,99; 4 adalah 9,49.
+Yang diketahui hanya “ada hubungan atau tidak”. Sebab dan akibat tidak diketahui.
+Membandingkan tiga rata-rata atau lebih
+Analisis varians · nilai F · perbandingan ganda
+Sepertinya di taman tidak untung saat hujan. Aku ingin membandingkan laba hari kerja dalam 3 kelompok: cerah, berawan, dan hujan. Cukup lakukan uji t 3 kali?
+Apa yang terjadi jika uji t diulang 3 kali (cerah dan berawan, cerah dan hujan, berawan dan hujan)?
+Lebih mudah muncul hasil “signifikan” secara kebetulan di salah satunya
+Walau 3 kali, peluang salah tetap 5%
+Benar. Walaupun sebenarnya tidak ada perbedaan, peluang muncul “signifikan” secara kebetulan di salah satu dari 3 uji adalah sekitar 14% (Bab 4, Pelajaran 2).
+Setiap uji 5%, jadi jika diulang 3 kali, peluang muncul “signifikan” secara kebetulan di salah satunya naik menjadi sekitar 14% (1 − 0,95³).
+Cara membandingkan rata-rata tiga kelompok atau lebih sekaligus disebut **analisis varians**. Cara ini membandingkan sebaran **antar**kelompok dengan sebaran **dalam** kelompok.
+Laba hari kerja di taman dibagi menjadi 3 kelompok menurut cuaca. Tekan “Antarkelompok” dan “Dalam kelompok” untuk melihat dua jenis sebaran.
+Sebaran antarkelompok disebut **jumlah kuadrat antarkelompok**, dan sebaran dalam kelompok disebut **jumlah kuadrat dalam kelompok**. Masing-masing dibagi derajat bebasnya; perbandingan keduanya disebut **nilai F**.
+F ＝ (jumlah kuadrat antarkelompok ÷ (k − 1)) ÷ (jumlah kuadrat dalam kelompok ÷ (N − k))
+k: banyaknya kelompok, N: banyaknya data seluruhnya. Jumlah kuadrat antarkelompok ＝ jumlah dari banyak hari × (rata-rata kelompok − rata-rata keseluruhan)². Jumlah kuadrat dalam kelompok ＝ jumlah dari (nilai − rata-rata kelompok)².
+Geser penggeser untuk membuat F lebih dari 10, atau kurang dari 1.
+Hari kerja di taman (k ＝ 3, N ＝ 81) memiliki jumlah kuadrat antarkelompok 2007 dan dalam kelompok 6312. Berapa nilai F? (sampai 1 angka desimal)
+Hitung (2007 ÷ 2) ÷ (6312 ÷ 78).
+1003,5 ÷ 80,9 ≈ 12,4. Sebaran antarkelompok lebih dari 12 kali sebaran dalam kelompok.
+Acak label cuaca dan lihat seberapa besar F bisa terjadi karena kebetulan. Acak masing-masing 1000 kali untuk taman dan kawasan perkantoran.
+Hari kerja di kawasan perkantoran memiliki F ＝ 0,70 (batas 5% adalah 3,09). Mana yang benar?
+Di kawasan perkantoran, tidak bisa dikatakan laba berbeda menurut cuaca
+Di kawasan perkantoran, hari hujan paling menguntungkan
+Di kawasan perkantoran juga, seperti di taman, hari hujan rugi besar
+Benar. Pelanggan di kawasan perkantoran sepertinya tetap datang walau hujan. Berbeda dengan taman, ya.
+Rata-rata hari hujan (12,9 ribu yen) bukan yang tertinggi. Lagi pula, perbedaannya tidak signifikan.
+F ＝ 0,70 lebih kecil dari batas 5%, jadi tidak ada perbedaan yang signifikan.
+Jika analisis varians signifikan, kita tahu bahwa “rata-rata salah satu kelompok berbeda”. Kelompok mana yang berbeda diperiksa lebih lanjut dengan **perbandingan ganda**. Di taman, penyebab perbedaannya adalah rata-rata hari hujan (−16,0 ribu yen) jauh lebih rendah daripada hari cerah (−2,7 ribu yen) dan berawan (−3,1 ribu yen).
+Untuk tiga rata-rata atau lebih, jangan mengulang uji t; bandingkan sekaligus dengan analisis varians.
+F ＝ sebaran antarkelompok ÷ sebaran dalam kelompok. Makin besar perbedaan dan makin kecil sebaran dalam kelompok, makin besar F.
+Hari kerja di taman: ada perbedaan signifikan menurut cuaca (F ＝ 12,4). Hari kerja di kawasan perkantoran: tidak ada perbedaan signifikan (F ＝ 0,70).
+Coba dengan Excel
+COUNTIFS · CHISQ.TEST · AVERAGEIF · F.DIST.RT
+Tabel silang, uji chi-kuadrat, dan analisis varians semuanya bisa dikerjakan dengan Excel.
+Unduh dan buka file latihan. Lembar “top” berisi cuaca (kolom B) dan menu juara 1 (kolom C) pada 344 hari yang juara 1-nya hanya satu.
+Buat tabel silang dengan **COUNTIFS**. Tulis 2 pasang syarat. "<>sun" berarti “selain sun”.
+Latihan 1: Pada hari tidak cerah, berapa hari menu selain limun menjadi juara 1 (H4)?
+hari
+Tulis =COUNTIFS($B$2:$B$345,"<>sun",$C$2:$C$345,"<>lemonade") di H4.
+144 hari. Sama dengan tabel di Pelajaran 1.
+Frekuensi harapan adalah “total baris × total kolom ÷ total keseluruhan”. Jika $ hanya dipasang pada baris atau kolom saja, satu rumus bisa disalin ke 4 sel.
+Latihan 3: Berapa frekuensi harapan di G9 (cerah, limun)? (sampai 1 angka desimal)
+hari
+Tulis =$I3*G$5/$I$5 di G9, lalu salin sampai H10.
+45,6 hari.
+**SUMPRODUCT** menjumlahkan (observasi − harapan)² ÷ harapan untuk 4 sel sekaligus. Nilai p bisa dihitung dari χ² dan derajat bebas dengan **CHISQ.DIST.RT**, atau langsung dari dua tabel dengan **CHISQ.TEST**.
+Latihan 4: Berapa χ² (G13)? (sampai 1 angka desimal)
+Tulis =SUMPRODUCT((G3:H4-G9:H10)^2/G9:H10) di G13.
+13,8. Sama dengan Pelajaran 2.
+Latihan 5: Bagaimana nilai p dari CHISQ.TEST (G15)?
+Lebih besar dari 0,05
+Jauh lebih kecil dari 0,05
+Periksa lagi rumusnya. Tulis =CHISQ.TEST(G3:H4,G9:H10) di G15.
+Benar. Sekitar 0,0002, sangat kecil. Cuaca dan menu juara 1 berhubungan.
+Lembar “park” berisi cuaca (kolom A) dan laba (kolom B) pada 81 hari kerja di taman. Gunakan **AVERAGEIF** dan **COUNTIF** untuk menghitung rata-rata dan banyak hari setiap cuaca.
+Di kolom C, hitung rata-rata kelompok hari itu. Di kolom D hitung (nilai − rata-rata kelompok)², dan di kolom E hitung (rata-rata kelompok − rata-rata keseluruhan)². Jika masing-masing dijumlahkan, diperoleh jumlah kuadrat dalam kelompok dan antarkelompok.
+Latihan 7: Berapa nilai F (H10)? (sampai 1 angka desimal)
+Tulis =(H8/2)/(H9/78) di H10.
+12,4. Sama dengan Pelajaran 3.
+Nilai p diperoleh dengan **F.DIST.RT** (nilai F, derajat bebas antarkelompok, derajat bebas dalam kelompok).
+Latihan 9: Hitung dengan cara yang sama di lembar “office” (104 hari kerja di kawasan perkantoran). Bagaimana nilai p-nya?
+Lebih besar dari 0,05
+Jauh lebih kecil dari 0,05
+Benar. Sekitar 0,50, tidak ada perbedaan signifikan menurut cuaca.
+Periksa lagi. Nilai F seharusnya sekitar 0,70 dan nilai p sekitar 0,50. Derajat bebasnya 2 dan 101.
+Dengan “データ分析” (Data Analysis) di tab “データ” (Data), “分散分析: 一元配置” (Anova: Single Factor) membuat tabel yang sama sekaligus. Jika tidak ada di menu, aktifkan “分析ツール” (Analysis ToolPak) di “ファイル” (File) → “オプション” (Options) → “アドイン” (Add-ins).
+Buat tabel silang dengan COUNTIFS, dan hitung frekuensi harapan dengan bantuan $.
+χ² dengan SUMPRODUCT; nilai p dengan CHISQ.TEST atau CHISQ.DIST.RT.
+Rata-rata kelompok dengan AVERAGEIF dan COUNTIF; nilai p analisis varians dengan F.DIST.RT.

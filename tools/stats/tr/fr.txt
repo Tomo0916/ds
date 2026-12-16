@@ -173,6 +173,38 @@ Currys vendus
 ④ Calculer les totaux et r
 Produit positif (en haut à droite, en bas à gauche)
 Produit négatif (en haut à gauche, en bas à droite)
+Pas ensoleillé
+1er : limonade
+1er : autre produit
+Épuisé
+Pas épuisé
+En nombres
+En pourcentages
+Effectif observé
+Effectif théorique
+Écart (observé − théorique)
+χ² réel
+χ² après mélange
+Distribution de χ² après mélange
+Au moins le χ² réel
+Soleil × limonade
+Météo × produit en tête
+Lieu × épuisé
+Loi du χ² ({k} degrés de liberté)
+Degrés de liberté
+Seuil de 5 %
+Entre les groupes
+Dans les groupes
+Moyenne générale
+Somme des carrés intergroupes
+Somme des carrés intragroupe
+Écart entre les moyennes des groupes
+Dispersion dans les groupes
+Rendre F supérieur à 10
+Rendre F inférieur à 1
+Parc, semaine
+Distribution de F après mélange
+Au moins le F réel
 Répondez par un nombre (ex. : 12,5)
 Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC.
 Regarder les données
@@ -849,3 +881,126 @@ Exercice 5 : quel est le coefficient de détermination R² (RSQ) (à 2 décimale
 CORREL donne le coefficient de corrélation ; SLOPE et INTERCEPT donnent la droite de régression.
 FORECAST donne une prévision ; RSQ donne le coefficient de détermination R².
 En ajoutant une courbe de tendance au nuage de points, on affiche l’équation et le R² sur le graphique.
+Tests pour tableaux et groupes
+Le test du khi-deux étudie la relation dans un tableau croisé, et l’analyse de la variance compare trois moyennes ou plus.
+Tableaux croisés
+Tableau croisé · pourcentages par ligne · effectifs théoriques
+Les jours de soleil, la limonade a l’air de bien se vendre. Alors, le produit le plus vendu du jour (le « 1er ») change-t-il selon la météo ?
+Ce tableau compte le produit en tête les jours de soleil et les autres jours (les 21 jours avec une égalité pour la 1re place sont retirés). Appuyez sur « En pourcentages » pour comparer.
+Un tableau qui compte selon deux façons de regrouper, comme celui-ci, s’appelle un **tableau croisé**. Chaque ligne a un nombre de jours différent : pour comparer, on regarde les **pourcentages par ligne**.
+Parmi les jours de soleil (167 jours), quel pourcentage de jours la limonade était-elle en tête ? (nombre entier)
+%
+Calculez 61 ÷ 167.
+61 ÷ 167 ≈ 0,365 → environ 37 %. Les autres jours, c’est 33 ÷ 177 ≈ 19 % : les jours de soleil, c’est environ 2 fois plus.
+Si la météo et le produit en tête n’avaient aucun lien (**indépendants**), la part de jours où la limonade est en tête serait la même que sur l’ensemble (94 ÷ 344 ≈ 27 %), qu’il fasse soleil ou non. Le nombre attendu dans ce cas s’appelle l’**effectif théorique**, et le nombre réel l’**effectif observé**.
+Effectif théorique ＝ total de la ligne × total de la colonne ÷ total général
+Appuyez sur « Effectif théorique » et « Écart » pour comparer les nombres attendus sans lien et les nombres réels. Touchez une case pour voir le calcul.
+Quel est l’effectif théorique de la case « soleil, limonade en tête » ? (à 1 décimale)
+jours
+Calculez 167 × 94 ÷ 344.
+167 × 94 ÷ 344 ≈ 45,6 jours. En réalité, c’était 61 jours : environ 15 jours de plus que prévu.
+Les jours sans soleil, la limonade était en tête 33 jours en réalité, et l’effectif théorique était de 48,4 jours. Qu’en déduit-on ?
+Les jours sans soleil, la limonade est moins souvent en tête que prévu
+Les jours sans soleil, la limonade est plus souvent en tête que prévu
+C’est presque égal à l’effectif théorique, donc il n’y a pas de lien
+Exact. Les jours de soleil, c’est plus que prévu ; les autres jours, moins que prévu. La météo et le produit en tête semblent liés.
+Le réel (33 jours) est plus petit que l’attendu (48,4 jours) : cela arrive moins souvent.
+Entre 33 et 48,4 jours, il y a un écart d’environ 15 jours.
+Un tableau qui compte selon deux façons de regrouper est un tableau croisé. Pour comparer, on regarde les pourcentages par ligne.
+Le nombre attendu s’il n’y a pas de lien (indépendance) est l’effectif théorique. Effectif théorique ＝ total de la ligne × total de la colonne ÷ total général.
+Plus l’écart entre effectifs observés et théoriques est grand, plus il est probable qu’il y ait un lien.
+Le test du khi-deux
+χ² · degrés de liberté · loi du χ²
+Les nombres réels s’écartaient des effectifs théoriques. Mais un tel écart peut aussi arriver par hasard. Résumons les écarts en un seul nombre et testons-le.
+On résume la taille des écarts par la **valeur du khi-deux (χ²)**. Pour chaque case, on calcule (effectif observé − effectif théorique)² ÷ effectif théorique, puis on additionne toutes les cases.
+χ² ＝ somme des (effectif observé − effectif théorique)² ÷ effectif théorique
+Pour la case « soleil, limonade en tête », combien vaut (effectif observé − effectif théorique)² ÷ effectif théorique ? (à 1 décimale) L’effectif observé est 61 et l’effectif théorique 45,6.
+Calculez (61 − 45,6)² ÷ 45,6.
+15,4² ÷ 45,6 ≈ 5,2. En additionnant les 4 cases, on obtient χ² ≈ 13,8.
+Supposons vraie l’hypothèse nulle « la météo et le produit en tête ne sont pas liés », et mélangeons les étiquettes de météo. Après mélange, quelle est la taille de χ² ?
+Même après mélange, χ² n’atteint presque jamais 13,8 ou plus (p ＜ 0,001). On peut donc dire que « la météo et le produit en tête sont liés ». Cette méthode s’appelle le **test du khi-deux** (test d’indépendance).
+Le χ² après mélange suit une forme fixe appelée **loi du χ²**. Sa forme dépend des **degrés de liberté**. Si χ² est plus grand que le « seuil de 5 % », le résultat est significatif au seuil de 5 %.
+Degrés de liberté ＝ (nombre de lignes − 1) × (nombre de colonnes − 1)
+Seuil de 5 % : 3,84 pour 1 degré de liberté, 5,99 pour 2, 9,49 pour 4
+Pour trois tableaux, comparez χ² au « seuil de 5 % ».
+Combien de degrés de liberté a le tableau météo (soleil, nuages, pluie) × produit en tête (curry, limonade, crêpe) ?
+C’est (3 − 1) × (3 − 1).
+4 degrés de liberté. Le seuil de 5 % est 9,49, et χ² ＝ 15,9 est plus grand : c’est significatif.
+Pour le tableau lieu (3 lieux) × épuisé (oui / non), χ² ＝ 3,75 et le seuil de 5 % était 5,99. Quelle phrase est correcte ?
+Le lieu et le fait d’être épuisé sont liés
+On ne peut pas dire que le lieu et le fait d’être épuisé soient liés
+On a prouvé que le lieu et le fait d’être épuisé ne sont pas liés
+3,75 est plus petit que 5,99 : ce n’est pas significatif.
+Exact. Ce n’est pas significatif, donc « on ne peut pas dire qu’ils sont liés ».
+Ne pas être significatif ne prouve pas « l’absence de lien » (chapitre 4).
+Attention : si certaines cases ont un effectif théorique inférieur à 5, l’écart avec la loi du χ² devient grand et la méthode est difficile à utiliser. De plus, le test du khi-deux indique seulement « s’il y a un lien ». Il ne dit pas lequel est la cause.
+χ² ＝ (effectif observé − effectif théorique)² ÷ effectif théorique, additionné sur toutes les cases. Plus les écarts sont grands, plus χ² est grand.
+Degrés de liberté ＝ (lignes − 1) × (colonnes − 1). Seuil de 5 % : 3,84 pour 1, 5,99 pour 2, 9,49 pour 4.
+On sait seulement « s’il y a un lien », pas la cause ni l’effet.
+Comparer trois moyennes ou plus
+Analyse de la variance · valeur F · comparaisons multiples
+J’ai l’impression que le parc ne rapporte rien les jours de pluie. Je veux comparer le bénéfice en semaine en 3 groupes : soleil, nuages et pluie. Il suffit de faire 3 tests t ?
+Que se passe-t-il si on répète le test t 3 fois (soleil et nuages, soleil et pluie, nuages et pluie) ?
+Il devient plus facile d’obtenir par hasard un résultat « significatif » dans l’un d’eux
+Même avec 3 tests, le risque d’erreur reste de 5 %
+Exact. Même sans vraie différence, la probabilité d’obtenir par hasard un résultat « significatif » dans l’un des 3 tests est d’environ 14 % (chapitre 4, leçon 2).
+Chaque test a 5 % : en le répétant 3 fois, la probabilité d’obtenir par hasard un « significatif » dans l’un d’eux monte à environ 14 % (1 − 0,95³).
+La méthode qui compare d’un coup les moyennes de trois groupes ou plus s’appelle l’**analyse de la variance** (ANOVA). Elle compare la dispersion **entre** les groupes et la dispersion **dans** les groupes.
+Le bénéfice en semaine au parc a été séparé en 3 groupes selon la météo. Appuyez sur « Entre les groupes » et « Dans les groupes » pour voir les deux dispersions.
+La dispersion entre les groupes s’appelle la **somme des carrés intergroupes**, et celle dans les groupes la **somme des carrés intragroupe**. On divise chacune par ses degrés de liberté ; leur rapport est la **valeur F**.
+F ＝ (somme des carrés intergroupes ÷ (k − 1)) ÷ (somme des carrés intragroupe ÷ (N − k))
+k : nombre de groupes, N : nombre total. Somme des carrés intergroupes ＝ somme de nombre de jours × (moyenne du groupe − moyenne générale)². Somme des carrés intragroupe ＝ somme de (valeur − moyenne du groupe)².
+Déplacez les curseurs pour rendre F supérieur à 10, puis inférieur à 1.
+En semaine au parc (k ＝ 3, N ＝ 81), la somme des carrés intergroupes était 2007 et la somme intragroupe 6312. Quelle est la valeur F ? (à 1 décimale)
+Calculez (2007 ÷ 2) ÷ (6312 ÷ 78).
+1003,5 ÷ 80,9 ≈ 12,4. La dispersion entre les groupes est plus de 12 fois celle dans les groupes.
+Mélangez les étiquettes de météo pour voir quelle taille F peut atteindre par hasard. Mélangez 1000 fois pour le parc et pour les bureaux.
+En semaine dans le quartier de bureaux, F ＝ 0,70 (le seuil de 5 % est 3,09). Quelle phrase est correcte ?
+Dans le quartier de bureaux, on ne peut pas dire que le bénéfice diffère selon la météo
+Dans le quartier de bureaux, ce sont les jours de pluie qui rapportent le plus
+Dans le quartier de bureaux aussi, comme au parc, on perd beaucoup les jours de pluie
+Exact. Les clients du quartier de bureaux semblent venir même sous la pluie. C’est différent du parc.
+La moyenne des jours de pluie (12,9 milliers de yens) n’est pas la plus haute. Et la différence n’est pas significative.
+F ＝ 0,70 est plus petit que le seuil de 5 % : pas de différence significative.
+Quand l’analyse de la variance est significative, on sait que « la moyenne d’un des groupes est différente ». Pour savoir lesquels, on fait ensuite des **comparaisons multiples**. Au parc, la différence vient de la moyenne des jours de pluie (−16,0 milliers de yens), bien plus basse que celle des jours de soleil (−2,7) et de nuages (−3,1).
+Pour trois moyennes ou plus, ne répétez pas le test t : comparez-les d’un coup par analyse de la variance.
+F ＝ dispersion entre les groupes ÷ dispersion dans les groupes. Plus la différence est grande et la dispersion interne petite, plus F est grand.
+En semaine au parc : différence significative selon la météo (F ＝ 12,4). En semaine dans les bureaux : pas de différence significative (F ＝ 0,70).
+Essayer avec Excel
+COUNTIFS · CHISQ.TEST · AVERAGEIF · F.DIST.RT
+Tableau croisé, test du khi-deux et analyse de la variance : tout se fait avec Excel.
+Téléchargez et ouvrez le fichier d’exercice. La feuille « top » contient la météo (colonne B) et le produit en tête (colonne C) des 344 jours où il n’y a qu’un seul 1er.
+On fait le tableau croisé avec **COUNTIFS**. On écrit 2 paires de conditions. "<>sun" signifie « autre que sun ».
+Exercice 1 : les jours sans soleil, combien de jours un produit autre que la limonade était-il en tête (H4) ?
+jours
+Écrivez =COUNTIFS($B$2:$B$345,"<>sun",$C$2:$C$345,"<>lemonade") en H4.
+144 jours. Comme dans le tableau de la leçon 1.
+L’effectif théorique est « total de la ligne × total de la colonne ÷ total général ». En mettant $ seulement sur la ligne ou seulement sur la colonne, on peut copier une seule formule dans les 4 cases.
+Exercice 3 : quel est l’effectif théorique en G9 (soleil, limonade) ? (à 1 décimale)
+jours
+Écrivez =$I3*G$5/$I$5 en G9 et copiez jusqu’en H10.
+45,6 jours.
+**SUMPRODUCT** additionne d’un coup (observé − théorique)² ÷ théorique pour les 4 cases. La valeur p s’obtient avec **CHISQ.DIST.RT** à partir de χ² et des degrés de liberté, ou directement avec **CHISQ.TEST** à partir des deux tableaux.
+Exercice 4 : combien vaut χ² (G13) ? (à 1 décimale)
+Écrivez =SUMPRODUCT((G3:H4-G9:H10)^2/G9:H10) en G13.
+13,8. Comme dans la leçon 2.
+Exercice 5 : quelle valeur p avez-vous obtenue avec CHISQ.TEST (G15) ?
+Plus grande que 0,05
+Beaucoup plus petite que 0,05
+Vérifiez la formule. Écrivez =CHISQ.TEST(G3:H4,G9:H10) en G15.
+Exact. Environ 0,0002 : c’est très petit. La météo et le produit en tête sont liés.
+La feuille « park » contient la météo (colonne A) et le bénéfice (colonne B) des 81 jours de semaine au parc. Avec **AVERAGEIF** et **COUNTIF**, on obtient la moyenne et le nombre de jours pour chaque météo.
+En colonne C, on met la moyenne du groupe du jour. En colonne D, (valeur − moyenne du groupe)², et en colonne E, (moyenne du groupe − moyenne générale)². Leurs sommes donnent la somme des carrés intragroupe et intergroupes.
+Exercice 7 : quelle est la valeur F (H10) ? (à 1 décimale)
+Écrivez =(H8/2)/(H9/78) en H10.
+12,4. Comme dans la leçon 3.
+**F.DIST.RT** (valeur F, degrés de liberté intergroupes, degrés de liberté intragroupe) donne la valeur p.
+Exercice 9 : faites le même calcul sur la feuille « office » (104 jours de semaine dans les bureaux). Quelle valeur p obtenez-vous ?
+Plus grande que 0,05
+Beaucoup plus petite que 0,05
+Exact. Environ 0,50 : pas de différence significative selon la météo.
+Vérifiez encore. La valeur F devrait être d’environ 0,70 et la valeur p d’environ 0,50. Les degrés de liberté sont 2 et 101.
+Avec « データ分析 » (Analyse de données) dans l’onglet « データ » (Données), « 分散分析: 一元配置 » (Analyse de variance : un facteur) donne le même tableau d’un coup. Si ce n’est pas dans le menu, activez « 分析ツール » (Analysis ToolPak) dans « ファイル » (Fichier) → « オプション » (Options) → « アドイン » (Compléments).
+Faire le tableau croisé avec COUNTIFS, et les effectifs théoriques en utilisant $.
+χ² avec SUMPRODUCT ; valeurs p avec CHISQ.TEST ou CHISQ.DIST.RT.
+Moyennes des groupes avec AVERAGEIF et COUNTIF ; valeur p de l’analyse de la variance avec F.DIST.RT.

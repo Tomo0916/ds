@@ -173,6 +173,38 @@ Số cà ri bán được
 ④ Tính tổng và r
 Tích dương (trên phải, dưới trái)
 Tích âm (trên trái, dưới phải)
+Không nắng
+Hạng 1: nước chanh
+Hạng 1: món khác
+Có bán hết
+Không bán hết
+Xem theo số
+Xem theo tỉ lệ
+Tần số quan sát
+Tần số kỳ vọng
+Chênh lệch (quan sát − kỳ vọng)
+χ² thực tế
+χ² sau khi xáo
+Phân phối χ² khi xáo trộn
+Bằng hoặc lớn hơn χ² thực tế
+Nắng × nước chanh
+Thời tiết × món hạng 1
+Địa điểm × bán hết
+Phân phối χ² (bậc tự do {k})
+Bậc tự do
+Ngưỡng 5%
+Giữa các nhóm
+Trong nhóm
+Trung bình chung
+Tổng bình phương giữa các nhóm
+Tổng bình phương trong nhóm
+Chênh lệch trung bình giữa các nhóm
+Độ phân tán trong nhóm
+Làm F lớn hơn 10
+Làm F nhỏ hơn 1
+Công viên, ngày thường
+Phân phối F khi xáo trộn
+Bằng hoặc lớn hơn F thực tế
 Hãy trả lời bằng số (ví dụ: 12,5)
 Dữ liệu: dữ liệu quá khứ (365 ngày) của trò chơi mô phỏng kinh doanh xe bán đồ ăn. Tham khảo: Brilliant, Seeing Theory (Đại học Brown), GAISE (Hiệp hội Thống kê Hoa Kỳ), quy trình khám phá thống kê PPDAC.
 Nhìn dữ liệu
@@ -849,3 +881,126 @@ Viết =RSQ(C2:C142,B2:B142) vào I9.
 CORREL cho hệ số tương quan, SLOPE và INTERCEPT cho đường hồi quy.
 FORECAST cho dự đoán, RSQ cho hệ số xác định R².
 Thêm đường xu hướng vào biểu đồ phân tán thì hiển thị được công thức và R² trên biểu đồ.
+Kiểm định cho bảng và nhóm
+Kiểm định chi bình phương xem xét mối liên hệ trong bảng chéo, còn phân tích phương sai so sánh từ 3 giá trị trung bình trở lên.
+Bảng chéo
+Bảng chéo · tỉ lệ theo hàng · tần số kỳ vọng
+Hình như ngày nắng nước chanh bán rất chạy. Vậy món bán chạy nhất trong ngày (hạng 1) có thay đổi theo thời tiết không nhỉ?
+Đây là bảng đếm món hạng 1 vào ngày nắng và các ngày khác (đã bỏ 21 ngày có hai món bằng nhau ở hạng 1). Hãy bấm “Xem theo tỉ lệ” để so sánh.
+Bảng đếm theo hai cách chia như thế này gọi là **bảng chéo**. Mỗi hàng có số ngày khác nhau, nên khi so sánh ta xem **tỉ lệ theo hàng**.
+Trong các ngày nắng (167 ngày), tỉ lệ ngày nước chanh đứng hạng 1 là bao nhiêu %? (số nguyên)
+%
+Tính 61 ÷ 167.
+61 ÷ 167 ≈ 0,365 → khoảng 37%. Các ngày không nắng là 33 ÷ 177 ≈ 19%, nên ngày nắng nhiều gấp khoảng 2 lần.
+Nếu thời tiết và món hạng 1 không liên quan (**độc lập**), thì dù trời nắng hay không, tỉ lệ nước chanh đứng hạng 1 cũng phải giống toàn bộ (94 ÷ 344 ≈ 27%). Số dự kiến khi đó gọi là **tần số kỳ vọng**, còn số thực tế gọi là **tần số quan sát**.
+Tần số kỳ vọng ＝ tổng hàng × tổng cột ÷ tổng chung
+Hãy bấm “Tần số kỳ vọng” và “Chênh lệch” để so sánh số dự kiến khi không liên quan với số thực tế. Bấm vào một ô để xem cách tính.
+Tần số kỳ vọng của ô “nắng, nước chanh hạng 1” là bao nhiêu? (đến 1 chữ số thập phân)
+ngày
+Tính 167 × 94 ÷ 344.
+167 × 94 ÷ 344 ≈ 45,6 ngày. Thực tế là 61 ngày, nhiều hơn kỳ vọng khoảng 15 ngày.
+Vào các ngày không nắng, nước chanh đứng hạng 1 thực tế là 33 ngày, tần số kỳ vọng là 48,4 ngày. Điều này cho biết gì?
+Ngày không nắng, nước chanh ít đứng hạng 1 hơn kỳ vọng
+Ngày không nắng, nước chanh dễ đứng hạng 1 hơn kỳ vọng
+Gần bằng tần số kỳ vọng, nên không có liên quan
+Đúng vậy. Ngày nắng nhiều hơn kỳ vọng, ngày không nắng ít hơn kỳ vọng. Thời tiết và món hạng 1 có vẻ có liên quan.
+Thực tế (33 ngày) ít hơn kỳ vọng (48,4 ngày), nên có thể nói là khó đứng hạng 1 hơn.
+Giữa 33 ngày và 48,4 ngày có chênh lệch khoảng 15 ngày.
+Bảng đếm theo hai cách chia là bảng chéo. Khi so sánh, hãy xem tỉ lệ theo hàng.
+Số dự kiến khi không có liên quan (độc lập) là tần số kỳ vọng. Tần số kỳ vọng ＝ tổng hàng × tổng cột ÷ tổng chung.
+Chênh lệch giữa tần số quan sát và tần số kỳ vọng càng lớn thì càng có khả năng có liên quan.
+Kiểm định chi bình phương
+χ² · bậc tự do · phân phối χ²
+Số thực tế đã lệch so với tần số kỳ vọng. Nhưng do ngẫu nhiên cũng có thể lệch cỡ này. Hãy gộp chênh lệch thành một con số rồi kiểm định.
+Độ lớn của chênh lệch được gộp lại thành **giá trị chi bình phương (χ²)**. Với mỗi ô, tính (tần số quan sát − tần số kỳ vọng)² ÷ tần số kỳ vọng, rồi cộng tất cả các ô.
+χ² ＝ tổng của (tần số quan sát − tần số kỳ vọng)² ÷ tần số kỳ vọng
+Với ô “nắng, nước chanh hạng 1”, (tần số quan sát − tần số kỳ vọng)² ÷ tần số kỳ vọng là bao nhiêu? (đến 1 chữ số thập phân) Tần số quan sát là 61, tần số kỳ vọng là 45,6.
+Tính (61 − 45,6)² ÷ 45,6.
+15,4² ÷ 45,6 ≈ 5,2. Cộng 4 ô lại được χ² ≈ 13,8.
+Giả sử giả thuyết không “thời tiết và món hạng 1 không liên quan” là đúng, hãy xáo trộn nhãn thời tiết. Khi xáo, χ² lớn cỡ nào?
+Dù xáo trộn, χ² hầu như không bao giờ đạt 13,8 trở lên (p ＜ 0,001). Vì vậy có thể nói “thời tiết và món hạng 1 có liên quan”. Cách này gọi là **kiểm định chi bình phương** (kiểm định tính độc lập).
+χ² khi xáo trộn có một hình dạng cố định gọi là **phân phối χ²**. Hình dạng do **bậc tự do** quyết định. Nếu χ² lớn hơn “ngưỡng 5%” thì có ý nghĩa ở mức 5%.
+Bậc tự do ＝ (số hàng − 1) × (số cột − 1)
+Ngưỡng 5%: bậc tự do 1 là 3,84; bậc tự do 2 là 5,99; bậc tự do 4 là 9,49
+Với 3 bảng, hãy so sánh χ² với “ngưỡng 5%”.
+Bảng thời tiết (nắng, nhiều mây, mưa) × món hạng 1 (cà ri, nước chanh, bánh crepe) có bậc tự do là bao nhiêu?
+Là (3 − 1) × (3 − 1).
+Bậc tự do là 4. Ngưỡng 5% là 9,49, χ² ＝ 15,9 lớn hơn, nên có ý nghĩa.
+Bảng địa điểm (3 nơi) × bán hết (có / không) có χ² ＝ 3,75, ngưỡng 5% là 5,99. Câu nào đúng?
+Địa điểm và việc bán hết có liên quan
+Không thể nói địa điểm và việc bán hết có liên quan
+Đã chứng minh được địa điểm và việc bán hết không liên quan
+3,75 nhỏ hơn 5,99 nên không có ý nghĩa.
+Đúng vậy. Không có ý nghĩa nên “không thể nói là có liên quan”.
+Không có ý nghĩa không chứng minh được “không liên quan” (Chương 4).
+Lưu ý: nếu có ô có tần số kỳ vọng nhỏ hơn 5, sai lệch so với phân phối χ² sẽ lớn, nên khó dùng cách này. Ngoài ra, kiểm định chi bình phương chỉ cho biết “có liên quan hay không”. Nó không cho biết bên nào là nguyên nhân.
+χ² ＝ (tần số quan sát − tần số kỳ vọng)² ÷ tần số kỳ vọng, cộng trên tất cả các ô. Chênh lệch càng lớn thì χ² càng lớn.
+Bậc tự do ＝ (số hàng − 1) × (số cột − 1). Ngưỡng 5%: bậc tự do 1 là 3,84; 2 là 5,99; 4 là 9,49.
+Chỉ biết được “có liên quan hay không”, không biết được nguyên nhân và kết quả.
+So sánh từ 3 giá trị trung bình trở lên
+Phân tích phương sai · giá trị F · so sánh bội
+Hình như công viên không có lãi vào ngày mưa. Mình muốn so sánh lợi nhuận ngày thường theo 3 nhóm: nắng, nhiều mây, mưa. Làm kiểm định t 3 lần là được nhỉ?
+Nếu lặp lại kiểm định t 3 lần (nắng và nhiều mây, nắng và mưa, nhiều mây và mưa) thì sẽ ra sao?
+Dễ có một lần ra “có ý nghĩa” do ngẫu nhiên hơn
+Dù làm 3 lần, xác suất sai vẫn là 5%
+Đúng vậy. Dù thực ra không có chênh lệch, xác suất ngẫu nhiên ra “có ý nghĩa” ở một trong 3 lần là khoảng 14% (Chương 4, Bài học 2).
+Mỗi lần là 5%, nên lặp lại 3 lần thì xác suất ngẫu nhiên ra “có ý nghĩa” ở một lần nào đó tăng lên khoảng 14% (1 − 0,95³).
+Phương pháp so sánh trung bình của từ 3 nhóm trở lên trong một lần là **phân tích phương sai**. Nó so sánh độ phân tán **giữa** các nhóm với độ phân tán **trong** nhóm.
+Lợi nhuận ngày thường ở công viên được chia thành 3 nhóm theo thời tiết. Hãy bấm “Giữa các nhóm” và “Trong nhóm” để xem hai loại phân tán.
+Độ phân tán giữa các nhóm gọi là **tổng bình phương giữa các nhóm**, độ phân tán trong nhóm gọi là **tổng bình phương trong nhóm**. Chia mỗi cái cho bậc tự do của nó; tỉ số của chúng là **giá trị F**.
+F ＝ (tổng bình phương giữa các nhóm ÷ (k − 1)) ÷ (tổng bình phương trong nhóm ÷ (N − k))
+k: số nhóm, N: tổng số. Tổng bình phương giữa các nhóm ＝ tổng của số ngày × (trung bình nhóm − trung bình chung)². Tổng bình phương trong nhóm ＝ tổng của (giá trị − trung bình nhóm)².
+Hãy kéo thanh trượt để làm F lớn hơn 10, hoặc nhỏ hơn 1.
+Ngày thường ở công viên (k ＝ 3, N ＝ 81) có tổng bình phương giữa các nhóm là 2007, trong nhóm là 6312. Giá trị F là bao nhiêu? (đến 1 chữ số thập phân)
+Tính (2007 ÷ 2) ÷ (6312 ÷ 78).
+1003,5 ÷ 80,9 ≈ 12,4. Độ phân tán giữa các nhóm lớn hơn 12 lần độ phân tán trong nhóm.
+Hãy xáo trộn nhãn thời tiết để xem do ngẫu nhiên F có thể lớn cỡ nào. Hãy xáo 1000 lần cho cả công viên và khu văn phòng.
+Ngày thường ở khu văn phòng có F ＝ 0,70 (ngưỡng 5% là 3,09). Câu nào đúng?
+Ở khu văn phòng, không thể nói lợi nhuận khác nhau theo thời tiết
+Ở khu văn phòng, ngày mưa có lãi nhất
+Khu văn phòng cũng giống công viên, ngày mưa lỗ nhiều
+Đúng vậy. Khách ở khu văn phòng có vẻ vẫn đến dù trời mưa. Khác với công viên nhỉ.
+Trung bình ngày mưa (12,9 nghìn yên) không phải cao nhất. Hơn nữa, chênh lệch không có ý nghĩa.
+F ＝ 0,70 nhỏ hơn ngưỡng 5%, nên không có chênh lệch có ý nghĩa.
+Khi phân tích phương sai có ý nghĩa, ta biết “trung bình của nhóm nào đó khác”. Nhóm nào khác thì phải xem tiếp bằng **so sánh bội**. Ở công viên, nguyên nhân của chênh lệch là trung bình ngày mưa (−16,0 nghìn yên) thấp hơn nhiều so với ngày nắng (−2,7 nghìn yên) và nhiều mây (−3,1 nghìn yên).
+Với từ 3 giá trị trung bình trở lên, đừng lặp lại kiểm định t mà hãy so sánh một lần bằng phân tích phương sai.
+F ＝ phân tán giữa các nhóm ÷ phân tán trong nhóm. Chênh lệch càng lớn và phân tán trong nhóm càng nhỏ thì F càng lớn.
+Ngày thường ở công viên có chênh lệch có ý nghĩa theo thời tiết (F ＝ 12,4). Ngày thường ở khu văn phòng không có chênh lệch có ý nghĩa (F ＝ 0,70).
+Thử với Excel
+COUNTIFS · CHISQ.TEST · AVERAGEIF · F.DIST.RT
+Bảng chéo, kiểm định chi bình phương và phân tích phương sai đều làm được bằng Excel đấy.
+Hãy tải tệp luyện tập về và mở ra. Trang “top” có thời tiết (cột B) và món hạng 1 (cột C) của 344 ngày có đúng một món hạng 1.
+Lập bảng chéo bằng **COUNTIFS**. Viết 2 cặp điều kiện. "<>sun" nghĩa là “không phải sun”.
+Luyện tập 1: Trong các ngày không nắng, số ngày món khác nước chanh đứng hạng 1 (H4) là bao nhiêu?
+ngày
+Viết =COUNTIFS($B$2:$B$345,"<>sun",$C$2:$C$345,"<>lemonade") vào H4.
+144 ngày. Giống bảng ở Bài học 1.
+Tần số kỳ vọng là “tổng hàng × tổng cột ÷ tổng chung”. Nếu chỉ gắn $ vào hàng hoặc cột, bạn có thể sao chép một công thức cho cả 4 ô.
+Luyện tập 3: Tần số kỳ vọng ở G9 (nắng, nước chanh) là bao nhiêu? (đến 1 chữ số thập phân)
+ngày
+Viết =$I3*G$5/$I$5 vào G9 rồi sao chép đến H10.
+45,6 ngày.
+**SUMPRODUCT** cộng (quan sát − kỳ vọng)² ÷ kỳ vọng của 4 ô cùng một lúc. Giá trị p có thể tính từ χ² và bậc tự do bằng **CHISQ.DIST.RT**, hoặc tính trực tiếp từ hai bảng bằng **CHISQ.TEST**.
+Luyện tập 4: χ² (G13) là bao nhiêu? (đến 1 chữ số thập phân)
+Viết =SUMPRODUCT((G3:H4-G9:H10)^2/G9:H10) vào G13.
+13,8. Giống Bài học 2.
+Luyện tập 5: Giá trị p tính bằng CHISQ.TEST (G15) ra sao?
+Lớn hơn 0,05
+Nhỏ hơn 0,05 rất nhiều
+Hãy kiểm tra lại công thức. Viết =CHISQ.TEST(G3:H4,G9:H10) vào G15.
+Đúng vậy. Khoảng 0,0002, rất nhỏ. Thời tiết và món hạng 1 có liên quan.
+Trang “park” có thời tiết (cột A) và lợi nhuận (cột B) của 81 ngày thường ở công viên. Dùng **AVERAGEIF** và **COUNTIF** để tính trung bình và số ngày theo từng loại thời tiết.
+Ở cột C, tính trung bình của nhóm ngày đó. Ở cột D tính (giá trị − trung bình nhóm)², ở cột E tính (trung bình nhóm − trung bình chung)², rồi cộng từng cột lại sẽ được tổng bình phương trong nhóm và giữa các nhóm.
+Luyện tập 7: Giá trị F (H10) là bao nhiêu? (đến 1 chữ số thập phân)
+Viết =(H8/2)/(H9/78) vào H10.
+12,4. Giống Bài học 3.
+Dùng **F.DIST.RT** (giá trị F, bậc tự do giữa các nhóm, bậc tự do trong nhóm) để ra giá trị p.
+Luyện tập 9: Hãy tính tương tự ở trang “office” (104 ngày thường ở khu văn phòng). Giá trị p ra sao?
+Lớn hơn 0,05
+Nhỏ hơn 0,05 rất nhiều
+Đúng vậy. Khoảng 0,50, không có chênh lệch có ý nghĩa theo thời tiết.
+Hãy kiểm tra lại. Giá trị F khoảng 0,70 và giá trị p khoảng 0,50. Bậc tự do là 2 và 101.
+Dùng “データ分析” (Data Analysis) ở thẻ “データ” (Data), mục “分散分析: 一元配置” (Anova: Single Factor) sẽ cho ra cùng bảng ngay một lần. Nếu không có trong menu, hãy bật “分析ツール” (Analysis ToolPak) ở “ファイル” (File) → “オプション” (Options) → “アドイン” (Add-ins).
+Lập bảng chéo bằng COUNTIFS, dùng $ để tính tần số kỳ vọng.
+Tính χ² bằng SUMPRODUCT, giá trị p bằng CHISQ.TEST hoặc CHISQ.DIST.RT.
+Tính trung bình nhóm bằng AVERAGEIF và COUNTIF, giá trị p của phân tích phương sai bằng F.DIST.RT.
