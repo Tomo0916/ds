@@ -169,6 +169,7 @@
   "overall": "Overall",
   "lemonSold": "Lemonade sold",
   "currySold": "Curry sold",
+  "numOnly": "Please answer with a number (e.g. 12.5)",
   "footer": "Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle."
  },
  "chapters": [
@@ -1724,6 +1725,73 @@
        ]
       }
      ]
+    },
+    {
+     "title": "Try it in Excel",
+     "sub": "STDEV.S, SQRT, T.TEST",
+     "min": 25,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "You can do the calculations for tests with Excel functions too. Let’s check with the Monday and Friday data."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "file": "ch4_kitchencar.xlsx",
+       "task": "Download the practice file and open it. On the “monfri” sheet, column A is Monday’s profit and column B is Friday’s."
+      },
+      {
+       "t": "key",
+       "x": "Use AVERAGE, STDEV.S and COUNT to get each group’s mean, standard deviation and number of days. Calculate the standard error of the difference with SQRT; the t-value is “difference ÷ standard error”.",
+       "xl": "F9: =SQRT(F4^2/F2+F7^2/F5)\nF10: =F8/F9"
+      },
+      {
+       "t": "num",
+       "q": "Task 5: What is the t-value (to 2 decimal places)?",
+       "a": 1.7,
+       "tol": 0.005,
+       "u": "",
+       "h": "Write =F8/F9 in F10.",
+       "e": "1.70. |t| is smaller than 2, so it is not significant at the 5% level."
+      },
+      {
+       "t": "key",
+       "x": "**T.TEST** gives the p-value directly. The last two numbers mean “two-tailed test (2)” and “the two groups may have different variances (3)”.",
+       "xl": "F11: =T.TEST(A2:A24,B2:B27,2,3)"
+      },
+      {
+       "t": "num",
+       "q": "Task 6: What is the p-value from T.TEST (to 3 decimal places)?",
+       "a": 0.097,
+       "tol": 0.0015,
+       "u": "",
+       "h": "Write =T.TEST(A2:A24,B2:B27,2,3) in F11.",
+       "e": "About 0.097. Almost the same as the permutation test in Lesson 1 (about 0.1)."
+      },
+      {
+       "t": "choice",
+       "q": "Task 8: On the “event” sheet, compare open-campus days and ordinary days with T.TEST. What was the p-value?",
+       "o": [
+        "Larger than 0.05",
+        "Much smaller than 0.05"
+       ],
+       "a": 1,
+       "fb": [
+        "Check your formula again. Write =T.TEST(A2:A5,B2:B64,2,3) in F5.",
+        "Right. The p-value is 0.0000… (E-20 means “19 zeros after the decimal point”), very small, so there is a significant difference."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "With AVERAGE, STDEV.S and SQRT you get the standard error of the difference and the t-value.",
+        "T.TEST(range 1, range 2, 2, 3) gives the p-value.",
+        "If the p-value is smaller than 0.05, there is a significant difference."
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1936,6 +2004,73 @@
         "To check a cause, compare under the same conditions."
        ],
        "memo": "Check the forecast temperature: more lemonade on hot days, more curry on cold days."
+      }
+     ]
+    },
+    {
+     "title": "Try it in Excel",
+     "sub": "CORREL, SLOPE, FORECAST, scatter plot",
+     "min": 25,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "With Excel, a single function gives the correlation coefficient or the regression line. You can also draw the line on a scatter plot."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "file": "ch5_kitchencar.xlsx",
+       "task": "Download the practice file and open it. The “office” sheet has the temperature (column B) and the number sold (columns C–E) for 141 days in the office district."
+      },
+      {
+       "t": "key",
+       "x": "**CORREL** gives the correlation coefficient r.",
+       "xl": "I3: =CORREL(B2:B142,C2:C142)"
+      },
+      {
+       "t": "num",
+       "q": "Task 2: What is the correlation coefficient between temperature and curry (to 2 decimal places)?",
+       "a": -0.46,
+       "tol": 0.005,
+       "u": "",
+       "h": "Write =CORREL(B2:B142,D2:D142) in I4.",
+       "e": "−0.46. The same as in Lesson 1."
+      },
+      {
+       "t": "key",
+       "x": "**SLOPE** gives the slope b and **INTERCEPT** the intercept a. Note that you write the y range first. **FORECAST** predicts y from a value of x.",
+       "xl": "I6: =SLOPE(C2:C142,B2:B142)\nI7: =INTERCEPT(C2:C142,B2:B142)\nI8: =FORECAST(30,C2:C142,B2:B142)"
+      },
+      {
+       "t": "num",
+       "q": "Task 4: What is the prediction for lemonade at 30°C (FORECAST) (to 1 decimal place)?",
+       "a": 41.5,
+       "tol": 0.05,
+       "u": "cups",
+       "h": "Write =FORECAST(30,C2:C142,B2:B142) in I8.",
+       "e": "41.5 cups. Almost the same as the about 42 cups calculated in Lesson 2 (the hand calculation rounded the slope and intercept, so it is a little different)."
+      },
+      {
+       "t": "key",
+       "x": "Select columns B and C and click 「挿入」(Insert) → 「散布図」(Scatter). Right-click a point → 「近似曲線の追加」(Add Trendline) → 「線形近似」(Linear), then tick 「グラフに数式を表示する」(Display Equation on chart) and 「グラフに R-2 乗値を表示する」(Display R-squared value on chart)."
+      },
+      {
+       "t": "num",
+       "q": "Task 5: What is the coefficient of determination R² (RSQ) (to 2 decimal places)?",
+       "a": 0.54,
+       "tol": 0.005,
+       "u": "",
+       "h": "Write =RSQ(C2:C142,B2:B142) in I9.",
+       "e": "0.54. The same as r squared (0.74² ≈ 0.54). It means temperature explains about 54% of the variation in the number sold."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "CORREL gives the correlation coefficient; SLOPE and INTERCEPT give the regression line.",
+        "FORECAST gives a prediction; RSQ gives the coefficient of determination R².",
+        "Adding a trendline to a scatter plot shows the equation and R² on the chart."
+       ]
       }
      ]
     }

@@ -14,7 +14,18 @@
   const f1 = (x, d = 1) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace('-', '−');
   const neg = v => String(v).replace('-', '−');
   // student input: accept native digits (Devanagari, Bengali, Myanmar, full-width) and comma decimals
-  const nd = v => String(v).replace(/[\u0966-\u096F\u09E6-\u09EF\u1040-\u1049\uFF10-\uFF19]/g, c => { const k = c.charCodeAt(0); return String(k - (k >= 0xFF10 ? 0xFF10 : k >= 0x1040 ? 0x1040 : k >= 0x09E6 ? 0x09E6 : 0x0966)); });
+  const nd = v => String(v ?? '').normalize('NFKC').replace(/[\u0966-\u096F\u09E6-\u09EF\u1040-\u1049]/g, c => { const k = c.charCodeAt(0); return String(k - (k >= 0x1040 ? 0x1040 : k >= 0x09E6 ? 0x09E6 : 0x0966)); });
+  // 全角（５．２）、マイナス記号の種類（− ー ‐ –）、小数点のカンマ（3,2）、「約」「杯」などの文字がまじっても数として読む
+  const toNum = v => { let t = nd(v).replace(/[−‐‑‒–—―ーｰ]/g, '-').replace(/(\d)[。｡](\d)/g, '$1.$2').replace(/\s+/g, '');
+    if (t.includes(',') && !t.includes('.')) t = /^[-+]?[1-9]\d{0,2}(,\d{3})+$/.test(t) ? t.replace(/,/g, '') : t.replace(',', '.');
+    const m = t.replace(/,/g, '').match(/[-+]?(\d+\.?\d*|\.\d+)/); return m ? parseFloat(m[0]) : NaN; };
+  // スマホの数字キーボード（とくに iPhone）には「−」がないので、± ボタンで符号を切りかえる
+  const pmBtn = () => `<button type="button" class="pm" data-pm tabindex="-1" aria-label="±">±</button>`;
+  const pmBind = root => root.querySelectorAll('[data-pm]').forEach(b => {
+    b.addEventListener('pointerdown', e => e.preventDefault());
+    b.onclick = () => { const inp = b.parentElement.querySelector('input'); const t = inp.value.trim(); inp.value = /^[-−ー－]/.test(t) ? t.replace(/^[-−ー－]\s*/, '') : '-' + t; inp.dispatchEvent(new Event('input')); inp.focus(); };
+  });
+  const enterKey = (inp, fn) => { inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) fn(); }; };
 
   /* ---------- data ---------- */
   const COLS = ['day','month','weekday','location','forecast_weather','forecast_temp','weather','temp','event','item','price','prepared','sold','sold_out','waste','revenue','food_cost','rent','reputation','memo','forecast_pop'];
@@ -60,8 +71,8 @@
     const cs = ['day','weekday','location','weather','temp','item','price','prepared','sold'];
     el.innerHTML = `<div class="scroll"><table class="t mono"><tr>${cs.map(k => `<th>${k}</th>`).join('')}</tr>` + ROWS.slice(0, 9).map(r => `<tr>${cs.map(k => `<td>${esc(r[k])}</td>`).join('')}</tr>`).join('') + `<tr><td colspan="${cs.length}">… ${ui('rows', { n: ROWS.length })}</td></tr></table></div>
       <div class="row"><input class="in" inputmode="numeric"> <button class="btn acc">${ui('check')}</button><span class="fb"></span></div>`;
-    const go = () => { const ok = parseFloat(nd(el.querySelector('input').value).replace(/[^\d.\-]/g, '')) === c.ans; el.querySelector('.fb').innerHTML = ok ? `<span class="ok">✓ ${ui('correct')}</span>` : `<span class="ng">${ui('tryAgain')}</span>`; if (ok) done(); };
-    el.querySelector('button').onclick = go; el.querySelector('input').onkeydown = e => e.key === 'Enter' && go();
+    const go = () => { const ok = toNum(el.querySelector('input').value) === c.ans; el.querySelector('.fb').innerHTML = ok ? `<span class="ok">✓ ${ui('correct')}</span>` : `<span class="ng">${ui('tryAgain')}</span>`; if (ok) done(); };
+    el.querySelector('button').onclick = go; enterKey(el.querySelector('input'), go);
   };
 
   WID.grain = (el, c, done) => {
@@ -230,8 +241,8 @@
 
   WID.devtable = (el, c, done) => {
     const v = FIVE, m = 19;
-    el.innerHTML = `<div class="scroll"><table class="t devt"><tr><th>${ui('value')}</th><th>${ui('dev')}（x − 19）</th><th>${ui('dev2')}</th></tr>` + v.map((t, i) => `<tr><td>${t}</td><td><input class="in" inputmode="decimal" data-i="${i}" data-k="d"></td><td><input class="in" inputmode="decimal" data-i="${i}" data-k="s"></td></tr>`).join('') + `<tr><th>${ui('total')}</th><td id="t1"></td><td id="t2"></td></tr></table></div><p class="big" id="dr"></p>`;
-    const num = s => parseFloat(nd(s).replace(/[−ー－]/g, '-').replace(/,(?=\d)/, '.'));
+    el.innerHTML = `<div class="scroll"><table class="t devt"><tr><th>${ui('value')}</th><th>${ui('dev')}（x − 19）</th><th>${ui('dev2')}</th></tr>` + v.map((t, i) => `<tr><td>${t}</td><td><span class="pmw">${pmBtn()}<input class="in" inputmode="decimal" data-i="${i}" data-k="d"></span></td><td><input class="in" inputmode="decimal" data-i="${i}" data-k="s"></td></tr>`).join('') + `<tr><th>${ui('total')}</th><td id="t1"></td><td id="t2"></td></tr></table></div><p class="big" id="dr"></p>`;
+    const num = toNum; pmBind(el);
     el.querySelectorAll('input').forEach(inp => inp.oninput = () => {
       let all = true;
       el.querySelectorAll('input').forEach(q => { const i = +q.dataset.i, want = q.dataset.k === 'd' ? v[i] - m : (v[i] - m) ** 2, ok = num(q.value) === want; q.classList.toggle('good', ok); q.classList.toggle('bad', q.value !== '' && !ok); if (!ok) all = false; });
@@ -662,13 +673,13 @@
         });
       } else if (c.t === 'num') {
         let tries = 0;
-        el.innerHTML = `<p class="q">${md(c.q)}</p>${c.fig ? FIG[c.fig]() : ''}<div class="row"><input class="in" inputmode="decimal"> ${md(c.u || '')} <button class="btn acc" data-c>${ui('check')}</button><button class="btn" data-h>${ui('hint')}</button></div><div class="fb"></div>`;
+        el.innerHTML = `<p class="q">${md(c.q)}</p>${c.fig ? FIG[c.fig]() : ''}<div class="row"><span class="pmw">${pmBtn()}<input class="in" inputmode="decimal" autocomplete="off"></span> ${md(c.u || '')} <button class="btn acc" data-c>${ui('check')}</button><button class="btn" data-h>${ui('hint')}</button></div><div class="fb"></div>`;
         const inp = el.querySelector('input'), fb = el.querySelector('.fb');
-        const go = () => { const v = parseFloat(nd(inp.value).replace(/[−ー－]/g, '-').replace(/,(?=\d)/, '.').replace(/[^\d.\-]/g, '')); tries++;
-          if (!isNaN(v) && Math.abs(v - c.a) <= c.tol + 1e-9) { fb.innerHTML = `<span class="ok">✓ ${ui('correct')}</span> ${md(c.e)}`; done(); return; }
+        const go = () => { const v = toNum(inp.value); if (isNaN(v)) { fb.innerHTML = `<span class="ng">${ui('numOnly')}</span>`; return; } tries++;
+          if (Math.abs(v - c.a) <= c.tol + 1e-9 || (c.u === '%' && Math.abs(v) <= 1 && Math.abs(v * 100 - c.a) <= c.tol + 1e-9)) { fb.innerHTML = `<span class="ok">✓ ${ui('correct')}</span> ${md(c.e)}`; done(); return; }
           fb.innerHTML = `<span class="ng">${ui('tryAgain')}</span>` + (tries >= 2 ? ` <button class="btn" data-s>${ui('showAns')}</button>` : '');
           const sa = fb.querySelector('[data-s]'); if (sa) sa.onclick = () => { fb.innerHTML = `<b>${neg(c.a)} ${md(c.u || '')}</b>　${md(c.e)}`; done(); }; };
-        el.querySelector('[data-c]').onclick = go; inp.onkeydown = e => e.key === 'Enter' && go();
+        el.querySelector('[data-c]').onclick = go; enterKey(inp, go); pmBind(el);
         el.querySelector('[data-h]').onclick = () => { fb.innerHTML = `💡 ${md(c.h)}`; };
       }
       el.appendChild(btn);

@@ -167,6 +167,7 @@ Panas (24°C ke atas)
 Keseluruhan
 Limun terjual
 Kari terjual
+Jawab dengan angka (contoh: 12,5)
 Data: data masa lalu (365 hari) dari Simulasi Bisnis Kitchen Car. Referensi: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), siklus penyelidikan statistik PPDAC.
 Melihat data
 Membaca "keadaan biasa" dan "variasi" toko dari tabel dan grafik.
@@ -710,6 +711,26 @@ Walau signifikan, jika selisihnya kecil, laba hampir tidak berubah.
 t = (selisih rata-rata) ÷ (galat baku selisih). Jika |t| lebih besar dari sekitar 2, signifikan.
 Jika selang kepercayaan 95% selisih tidak memuat 0, signifikan.
 “Tidak signifikan” bukan “tidak ada perbedaan”. Walau “signifikan”, lihat besar selisihnya.
+Coba dengan Excel
+STDEV.S, SQRT, T.TEST
+Perhitungan uji juga bisa dilakukan dengan fungsi Excel. Mari periksa dengan data Senin dan Jumat.
+Unduh file latihan dan buka. Di lembar “monfri”, kolom A adalah laba Senin dan kolom B laba Jumat.
+Gunakan AVERAGE, STDEV.S, dan COUNT untuk mencari rata-rata, simpangan baku, dan jumlah hari tiap kelompok. Galat baku selisih dihitung dengan SQRT; nilai t adalah “selisih ÷ galat baku”.
+Latihan 5: Berapa nilai t (2 angka desimal)?
+Tulis =F8/F9 di F10.
+1,70. |t| lebih kecil dari 2, jadi tidak signifikan pada taraf 5%.
+**T.TEST** langsung memberi nilai p. Dua angka terakhir berarti “uji dua sisi (2)” dan “varians kedua kelompok boleh berbeda (3)”.
+Latihan 6: Berapa nilai p dari T.TEST (3 angka desimal)?
+Tulis =T.TEST(A2:A24,B2:B27,2,3) di F11.
+Sekitar 0,097. Hampir sama dengan uji permutasi di Pelajaran 1 (sekitar 0,1).
+Latihan 8: Di lembar “event”, bandingkan hari open campus dan hari biasa dengan T.TEST. Bagaimana nilai p-nya?
+Lebih besar dari 0,05
+Jauh lebih kecil dari 0,05
+Periksa lagi rumusnya. Tulis =T.TEST(A2:A5,B2:B64,2,3) di F5.
+Benar. Nilai p adalah 0,0000… (E-20 berarti “19 angka nol setelah koma”), sangat kecil, jadi ada perbedaan yang signifikan.
+Dengan AVERAGE, STDEV.S, dan SQRT, didapat galat baku selisih dan nilai t.
+T.TEST(rentang 1, rentang 2, 2, 3) memberi nilai p.
+Jika nilai p lebih kecil dari 0,05, ada perbedaan yang signifikan.
 Korelasi dan regresi
 Meneliti hubungan dua besaran dan memakainya untuk memprediksi.
 Hubungan dua besaran
@@ -788,3 +809,23 @@ Korelasi belum tentu sebab (korelasi bukan sebab-akibat).
 Waspadai variabel ketiga yang memengaruhi keduanya.
 Untuk memastikan sebab, bandingkan dalam kondisi yang sama.
 Lihat suhu prakiraan: lebih banyak limun di hari panas, lebih banyak kari di hari dingin.
+Coba dengan Excel
+CORREL, SLOPE, FORECAST, diagram pencar
+Dengan Excel, satu fungsi saja sudah memberi koefisien korelasi atau garis regresi. Garis juga bisa digambar pada diagram pencar.
+Unduh file latihan dan buka. Lembar “office” berisi suhu (kolom B) dan jumlah terjual (kolom C–E) selama 141 hari di kawasan perkantoran.
+**CORREL** memberi koefisien korelasi r.
+Latihan 2: Berapa koefisien korelasi suhu dan kari (2 angka desimal)?
+Tulis =CORREL(B2:B142,D2:D142) di I4.
+−0,46. Sama dengan Pelajaran 1.
+**SLOPE** memberi kemiringan b dan **INTERCEPT** memberi intersep a. Perhatikan bahwa “rentang y” ditulis lebih dulu. **FORECAST** memprediksi y dari nilai x.
+Latihan 4: Berapa prediksi limun pada 30°C (FORECAST) (1 angka desimal)?
+gelas
+Tulis =FORECAST(30,C2:C142,B2:B142) di I8.
+41,5 gelas. Hampir sama dengan sekitar 42 gelas di Pelajaran 2 (hitungan tangan membulatkan kemiringan dan intersep, jadi sedikit berbeda).
+Pilih kolom B dan C lalu klik 「挿入」(Insert) → 「散布図」(Scatter). Klik kanan sebuah titik → 「近似曲線の追加」(Add Trendline) → 「線形近似」(Linear), lalu centang 「グラフに数式を表示する」(Display Equation on chart) dan 「グラフに R-2 乗値を表示する」(Display R-squared value on chart).
+Latihan 5: Berapa koefisien determinasi R² (RSQ) (2 angka desimal)?
+Tulis =RSQ(C2:C142,B2:B142) di I9.
+0,54. Sama dengan kuadrat r (0,74² ≈ 0,54). Artinya sekitar 54% variasi jumlah terjual dapat dijelaskan oleh suhu.
+CORREL memberi koefisien korelasi; SLOPE dan INTERCEPT memberi garis regresi.
+FORECAST memberi prediksi; RSQ memberi koefisien determinasi R².
+Menambahkan garis tren pada diagram pencar menampilkan persamaan dan R² pada grafik.

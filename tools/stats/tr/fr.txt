@@ -167,6 +167,7 @@ Chaud (24 °C et plus)
 Ensemble
 Limonades vendues
 Currys vendus
+Répondez par un nombre (ex. : 12,5)
 Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC.
 Regarder les données
 Lire le « normal » et la « variation » d'une boutique dans des tableaux et des graphiques.
@@ -710,6 +711,26 @@ Même significatif, un petit écart change à peine le bénéfice.
 t = (différence des moyennes) ÷ (erreur type de la différence). Si |t| dépasse environ 2, c’est significatif.
 Si l’intervalle de confiance à 95 % de la différence ne contient pas 0, c’est significatif.
 « Non significatif » n’est pas « pas de différence ». Même « significatif », regardez la taille de l’écart.
+Essayer avec Excel
+STDEV.S, SQRT, T.TEST
+Les calculs des tests se font aussi avec les fonctions d’Excel. Vérifions avec les données du lundi et du vendredi.
+Téléchargez le fichier d’exercice et ouvrez-le. Dans la feuille « monfri », la colonne A est le bénéfice du lundi et la colonne B celui du vendredi.
+Avec AVERAGE, STDEV.S et COUNT, obtenez la moyenne, l’écart-type et le nombre de jours de chaque groupe. L’erreur type de la différence se calcule avec SQRT ; la valeur t vaut « différence ÷ erreur type ».
+Exercice 5 : quelle est la valeur t (à 2 décimales) ?
+Écrivez =F8/F9 en F10.
+1,70. |t| est inférieur à 2 : ce n’est pas significatif au seuil de 5 %.
+**T.TEST** donne directement la valeur p. Les deux derniers nombres veulent dire « test bilatéral (2) » et « les variances des deux groupes peuvent différer (3) ».
+Exercice 6 : quelle est la valeur p obtenue avec T.TEST (à 3 décimales) ?
+Écrivez =T.TEST(A2:A24,B2:B27,2,3) en F11.
+Environ 0,097. Presque le même résultat que le test de permutation de la leçon 1 (environ 0,1).
+Exercice 8 : dans la feuille « event », comparez les jours portes ouvertes et les jours ordinaires avec T.TEST. Quelle est la valeur p ?
+Plus grande que 0,05
+Beaucoup plus petite que 0,05
+Vérifiez à nouveau votre formule. Écrivez =T.TEST(A2:A5,B2:B64,2,3) en F5.
+Exact. La valeur p vaut 0,0000… (E-20 veut dire « 19 zéros après la virgule ») : très petite, la différence est significative.
+Avec AVERAGE, STDEV.S et SQRT, on obtient l’erreur type de la différence et la valeur t.
+T.TEST(plage 1, plage 2, 2, 3) donne la valeur p.
+Si la valeur p est inférieure à 0,05, la différence est significative.
 Corrélation et régression
 Étudier la relation entre deux grandeurs et l'utiliser pour prévoir.
 Le lien entre deux grandeurs
@@ -788,3 +809,23 @@ Une corrélation n’est pas forcément une cause (corrélation n’est pas caus
 Attention aux troisièmes variables qui influencent les deux.
 Pour vérifier une cause, comparer à conditions égales.
 Regarder la température prévue : plus de limonade les jours chauds, plus de curry les jours froids.
+Essayer avec Excel
+CORREL, SLOPE, FORECAST, nuage de points
+Avec Excel, une seule fonction donne le coefficient de corrélation ou la droite de régression. On peut aussi tracer la droite sur un nuage de points.
+Téléchargez le fichier d’exercice et ouvrez-le. La feuille « office » contient la température (colonne B) et le nombre vendu (colonnes C à E) des 141 jours du quartier de bureaux.
+**CORREL** donne le coefficient de corrélation r.
+Exercice 2 : quel est le coefficient de corrélation entre la température et le curry (à 2 décimales) ?
+Écrivez =CORREL(B2:B142,D2:D142) en I4.
+−0,46. Comme à la leçon 1.
+**SLOPE** donne la pente b et **INTERCEPT** l’ordonnée à l’origine a. Attention : on écrit d’abord la plage des y. **FORECAST** prévoit y à partir d’une valeur de x.
+Exercice 4 : quelle est la prévision de limonade à 30 °C (FORECAST) (à 1 décimale) ?
+verres
+Écrivez =FORECAST(30,C2:C142,B2:B142) en I8.
+41,5 verres. Presque comme les 42 verres environ calculés à la leçon 2 (le calcul à la main arrondissait la pente et l’ordonnée à l’origine, d’où un petit écart).
+Sélectionnez les colonnes B et C et cliquez sur 「挿入」(Insert) → 「散布図」(Scatter). Clic droit sur un point → 「近似曲線の追加」(Add Trendline) → 「線形近似」(Linear), puis cochez 「グラフに数式を表示する」(Display Equation on chart) et 「グラフに R-2 乗値を表示する」(Display R-squared value on chart).
+Exercice 5 : quel est le coefficient de détermination R² (RSQ) (à 2 décimales) ?
+Écrivez =RSQ(C2:C142,B2:B142) en I9.
+0,54. C’est le carré de r (0,74² ≈ 0,54). Cela veut dire que la température explique environ 54 % de la variation du nombre vendu.
+CORREL donne le coefficient de corrélation ; SLOPE et INTERCEPT donnent la droite de régression.
+FORECAST donne une prévision ; RSQ donne le coefficient de détermination R².
+En ajoutant une courbe de tendance au nuage de points, on affiche l’équation et le R² sur le graphique.

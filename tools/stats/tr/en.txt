@@ -167,6 +167,7 @@ Hot (24°C or above)
 Overall
 Lemonade sold
 Curry sold
+Please answer with a number (e.g. 12.5)
 Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle.
 Looking at data
 Read a shop's "usual" and its "variation" from tables and graphs.
@@ -710,6 +711,26 @@ Even if significant, a small difference hardly changes the profit.
 t = (difference of means) ÷ (standard error of the difference). If |t| is bigger than about 2, it is significant.
 If the 95% confidence interval of the difference does not include 0, it is significant.
 “Not significant” is not “no difference”. Even when “significant”, look at the size of the difference.
+Try it in Excel
+STDEV.S, SQRT, T.TEST
+You can do the calculations for tests with Excel functions too. Let’s check with the Monday and Friday data.
+Download the practice file and open it. On the “monfri” sheet, column A is Monday’s profit and column B is Friday’s.
+Use AVERAGE, STDEV.S and COUNT to get each group’s mean, standard deviation and number of days. Calculate the standard error of the difference with SQRT; the t-value is “difference ÷ standard error”.
+Task 5: What is the t-value (to 2 decimal places)?
+Write =F8/F9 in F10.
+1.70. |t| is smaller than 2, so it is not significant at the 5% level.
+**T.TEST** gives the p-value directly. The last two numbers mean “two-tailed test (2)” and “the two groups may have different variances (3)”.
+Task 6: What is the p-value from T.TEST (to 3 decimal places)?
+Write =T.TEST(A2:A24,B2:B27,2,3) in F11.
+About 0.097. Almost the same as the permutation test in Lesson 1 (about 0.1).
+Task 8: On the “event” sheet, compare open-campus days and ordinary days with T.TEST. What was the p-value?
+Larger than 0.05
+Much smaller than 0.05
+Check your formula again. Write =T.TEST(A2:A5,B2:B64,2,3) in F5.
+Right. The p-value is 0.0000… (E-20 means “19 zeros after the decimal point”), very small, so there is a significant difference.
+With AVERAGE, STDEV.S and SQRT you get the standard error of the difference and the t-value.
+T.TEST(range 1, range 2, 2, 3) gives the p-value.
+If the p-value is smaller than 0.05, there is a significant difference.
 Correlation and regression
 Study the relationship between two quantities and use it to predict.
 How two quantities relate
@@ -788,3 +809,23 @@ A correlation does not always mean cause (correlation is not causation).
 Watch out for third variables that affect both.
 To check a cause, compare under the same conditions.
 Check the forecast temperature: more lemonade on hot days, more curry on cold days.
+Try it in Excel
+CORREL, SLOPE, FORECAST, scatter plot
+With Excel, a single function gives the correlation coefficient or the regression line. You can also draw the line on a scatter plot.
+Download the practice file and open it. The “office” sheet has the temperature (column B) and the number sold (columns C–E) for 141 days in the office district.
+**CORREL** gives the correlation coefficient r.
+Task 2: What is the correlation coefficient between temperature and curry (to 2 decimal places)?
+Write =CORREL(B2:B142,D2:D142) in I4.
+−0.46. The same as in Lesson 1.
+**SLOPE** gives the slope b and **INTERCEPT** the intercept a. Note that you write the y range first. **FORECAST** predicts y from a value of x.
+Task 4: What is the prediction for lemonade at 30°C (FORECAST) (to 1 decimal place)?
+cups
+Write =FORECAST(30,C2:C142,B2:B142) in I8.
+41.5 cups. Almost the same as the about 42 cups calculated in Lesson 2 (the hand calculation rounded the slope and intercept, so it is a little different).
+Select columns B and C and click 「挿入」(Insert) → 「散布図」(Scatter). Right-click a point → 「近似曲線の追加」(Add Trendline) → 「線形近似」(Linear), then tick 「グラフに数式を表示する」(Display Equation on chart) and 「グラフに R-2 乗値を表示する」(Display R-squared value on chart).
+Task 5: What is the coefficient of determination R² (RSQ) (to 2 decimal places)?
+Write =RSQ(C2:C142,B2:B142) in I9.
+0.54. The same as r squared (0.74² ≈ 0.54). It means temperature explains about 54% of the variation in the number sold.
+CORREL gives the correlation coefficient; SLOPE and INTERCEPT give the regression line.
+FORECAST gives a prediction; RSQ gives the coefficient of determination R².
+Adding a trendline to a scatter plot shows the equation and R² on the chart.

@@ -169,6 +169,7 @@
   "overall": "Ensemble",
   "lemonSold": "Limonades vendues",
   "currySold": "Currys vendus",
+  "numOnly": "Répondez par un nombre (ex. : 12,5)",
   "footer": "Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC."
  },
  "chapters": [
@@ -1724,6 +1725,73 @@
        ]
       }
      ]
+    },
+    {
+     "title": "Essayer avec Excel",
+     "sub": "STDEV.S, SQRT, T.TEST",
+     "min": 25,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Les calculs des tests se font aussi avec les fonctions d’Excel. Vérifions avec les données du lundi et du vendredi."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "file": "ch4_kitchencar.xlsx",
+       "task": "Téléchargez le fichier d’exercice et ouvrez-le. Dans la feuille « monfri », la colonne A est le bénéfice du lundi et la colonne B celui du vendredi."
+      },
+      {
+       "t": "key",
+       "x": "Avec AVERAGE, STDEV.S et COUNT, obtenez la moyenne, l’écart-type et le nombre de jours de chaque groupe. L’erreur type de la différence se calcule avec SQRT ; la valeur t vaut « différence ÷ erreur type ».",
+       "xl": "F9: =SQRT(F4^2/F2+F7^2/F5)\nF10: =F8/F9"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 5 : quelle est la valeur t (à 2 décimales) ?",
+       "a": 1.7,
+       "tol": 0.005,
+       "u": "",
+       "h": "Écrivez =F8/F9 en F10.",
+       "e": "1,70. |t| est inférieur à 2 : ce n’est pas significatif au seuil de 5 %."
+      },
+      {
+       "t": "key",
+       "x": "**T.TEST** donne directement la valeur p. Les deux derniers nombres veulent dire « test bilatéral (2) » et « les variances des deux groupes peuvent différer (3) ».",
+       "xl": "F11: =T.TEST(A2:A24,B2:B27,2,3)"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 6 : quelle est la valeur p obtenue avec T.TEST (à 3 décimales) ?",
+       "a": 0.097,
+       "tol": 0.0015,
+       "u": "",
+       "h": "Écrivez =T.TEST(A2:A24,B2:B27,2,3) en F11.",
+       "e": "Environ 0,097. Presque le même résultat que le test de permutation de la leçon 1 (environ 0,1)."
+      },
+      {
+       "t": "choice",
+       "q": "Exercice 8 : dans la feuille « event », comparez les jours portes ouvertes et les jours ordinaires avec T.TEST. Quelle est la valeur p ?",
+       "o": [
+        "Plus grande que 0,05",
+        "Beaucoup plus petite que 0,05"
+       ],
+       "a": 1,
+       "fb": [
+        "Vérifiez à nouveau votre formule. Écrivez =T.TEST(A2:A5,B2:B64,2,3) en F5.",
+        "Exact. La valeur p vaut 0,0000… (E-20 veut dire « 19 zéros après la virgule ») : très petite, la différence est significative."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Avec AVERAGE, STDEV.S et SQRT, on obtient l’erreur type de la différence et la valeur t.",
+        "T.TEST(plage 1, plage 2, 2, 3) donne la valeur p.",
+        "Si la valeur p est inférieure à 0,05, la différence est significative."
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1936,6 +2004,73 @@
         "Pour vérifier une cause, comparer à conditions égales."
        ],
        "memo": "Regarder la température prévue : plus de limonade les jours chauds, plus de curry les jours froids."
+      }
+     ]
+    },
+    {
+     "title": "Essayer avec Excel",
+     "sub": "CORREL, SLOPE, FORECAST, nuage de points",
+     "min": 25,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Avec Excel, une seule fonction donne le coefficient de corrélation ou la droite de régression. On peut aussi tracer la droite sur un nuage de points."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "file": "ch5_kitchencar.xlsx",
+       "task": "Téléchargez le fichier d’exercice et ouvrez-le. La feuille « office » contient la température (colonne B) et le nombre vendu (colonnes C à E) des 141 jours du quartier de bureaux."
+      },
+      {
+       "t": "key",
+       "x": "**CORREL** donne le coefficient de corrélation r.",
+       "xl": "I3: =CORREL(B2:B142,C2:C142)"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 2 : quel est le coefficient de corrélation entre la température et le curry (à 2 décimales) ?",
+       "a": -0.46,
+       "tol": 0.005,
+       "u": "",
+       "h": "Écrivez =CORREL(B2:B142,D2:D142) en I4.",
+       "e": "−0,46. Comme à la leçon 1."
+      },
+      {
+       "t": "key",
+       "x": "**SLOPE** donne la pente b et **INTERCEPT** l’ordonnée à l’origine a. Attention : on écrit d’abord la plage des y. **FORECAST** prévoit y à partir d’une valeur de x.",
+       "xl": "I6: =SLOPE(C2:C142,B2:B142)\nI7: =INTERCEPT(C2:C142,B2:B142)\nI8: =FORECAST(30,C2:C142,B2:B142)"
+      },
+      {
+       "t": "num",
+       "q": "Exercice 4 : quelle est la prévision de limonade à 30 °C (FORECAST) (à 1 décimale) ?",
+       "a": 41.5,
+       "tol": 0.05,
+       "u": "verres",
+       "h": "Écrivez =FORECAST(30,C2:C142,B2:B142) en I8.",
+       "e": "41,5 verres. Presque comme les 42 verres environ calculés à la leçon 2 (le calcul à la main arrondissait la pente et l’ordonnée à l’origine, d’où un petit écart)."
+      },
+      {
+       "t": "key",
+       "x": "Sélectionnez les colonnes B et C et cliquez sur 「挿入」(Insert) → 「散布図」(Scatter). Clic droit sur un point → 「近似曲線の追加」(Add Trendline) → 「線形近似」(Linear), puis cochez 「グラフに数式を表示する」(Display Equation on chart) et 「グラフに R-2 乗値を表示する」(Display R-squared value on chart)."
+      },
+      {
+       "t": "num",
+       "q": "Exercice 5 : quel est le coefficient de détermination R² (RSQ) (à 2 décimales) ?",
+       "a": 0.54,
+       "tol": 0.005,
+       "u": "",
+       "h": "Écrivez =RSQ(C2:C142,B2:B142) en I9.",
+       "e": "0,54. C’est le carré de r (0,74² ≈ 0,54). Cela veut dire que la température explique environ 54 % de la variation du nombre vendu."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "CORREL donne le coefficient de corrélation ; SLOPE et INTERCEPT donnent la droite de régression.",
+        "FORECAST donne une prévision ; RSQ donne le coefficient de détermination R².",
+        "En ajoutant une courbe de tendance au nuage de points, on affiche l’équation et le R² sur le graphique."
+       ]
       }
      ]
     }

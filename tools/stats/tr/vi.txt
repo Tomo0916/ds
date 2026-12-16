@@ -167,6 +167,7 @@ Nóng (từ 24°C)
 Tổng thể
 Số nước chanh bán được
 Số cà ri bán được
+Hãy trả lời bằng số (ví dụ: 12,5)
 Dữ liệu: dữ liệu quá khứ (365 ngày) của trò chơi mô phỏng kinh doanh xe bán đồ ăn. Tham khảo: Brilliant, Seeing Theory (Đại học Brown), GAISE (Hiệp hội Thống kê Hoa Kỳ), quy trình khám phá thống kê PPDAC.
 Nhìn dữ liệu
 Đọc "mức bình thường" và "độ dao động" của cửa hàng từ bảng và biểu đồ.
@@ -710,6 +711,26 @@ Dù có ý nghĩa, chênh lệch nhỏ thì lợi nhuận hầu như không đ�
 t = (chênh lệch trung bình) ÷ (sai số chuẩn của chênh lệch). |t| lớn hơn khoảng 2 thì có ý nghĩa.
 Khoảng tin cậy 95% của chênh lệch không chứa 0 thì có ý nghĩa.
 “Không có ý nghĩa” không phải “không có khác biệt”. Dù “có ý nghĩa”, vẫn phải xem độ lớn của chênh lệch.
+Thử với Excel
+STDEV.S, SQRT, T.TEST
+Phép tính kiểm định cũng làm được bằng hàm Excel. Hãy kiểm tra bằng dữ liệu thứ Hai và thứ Sáu.
+Tải tệp luyện tập và mở. Ở trang “monfri”, cột A là lợi nhuận thứ Hai, cột B là thứ Sáu.
+Dùng AVERAGE, STDEV.S, COUNT để tính trung bình, độ lệch chuẩn và số ngày của mỗi nhóm. Sai số chuẩn của chênh lệch tính bằng SQRT; giá trị t là “chênh lệch ÷ sai số chuẩn”.
+Bài 5: Giá trị t là bao nhiêu (2 chữ số thập phân)?
+Viết =F8/F9 vào F10.
+1,70. |t| nhỏ hơn 2 nên không có ý nghĩa ở mức 5%.
+**T.TEST** cho giá trị p trực tiếp. Hai số cuối nghĩa là “kiểm định hai phía (2)” và “phương sai hai nhóm có thể khác nhau (3)”.
+Bài 6: Giá trị p từ T.TEST là bao nhiêu (3 chữ số thập phân)?
+Viết =T.TEST(A2:A24,B2:B27,2,3) vào F11.
+Khoảng 0,097. Gần giống kết quả kiểm định hoán vị ở Bài học 1 (khoảng 0,1).
+Bài 8: Ở trang “event”, so sánh ngày tham quan trường và ngày bình thường bằng T.TEST. Giá trị p thế nào?
+Lớn hơn 0,05
+Nhỏ hơn 0,05 rất nhiều
+Hãy kiểm tra lại công thức. Viết =T.TEST(A2:A5,B2:B64,2,3) vào F5.
+Đúng vậy. Giá trị p là 0,0000… (E-20 nghĩa là “19 số 0 sau dấu thập phân”), rất nhỏ, nên có khác biệt có ý nghĩa.
+Với AVERAGE, STDEV.S, SQRT, tính được sai số chuẩn của chênh lệch và giá trị t.
+T.TEST(phạm vi 1, phạm vi 2, 2, 3) cho giá trị p.
+Giá trị p nhỏ hơn 0,05 thì có khác biệt có ý nghĩa.
 Tương quan và hồi quy
 Tìm hiểu quan hệ giữa hai đại lượng và dùng để dự đoán.
 Mối quan hệ giữa hai đại lượng
@@ -788,3 +809,23 @@ Có tương quan chưa chắc là nguyên nhân (tương quan không phải nhâ
 Chú ý biến thứ ba ảnh hưởng đến cả hai.
 Để xác nhận nguyên nhân, so sánh trong cùng điều kiện.
 Xem nhiệt độ dự báo: ngày nóng chuẩn bị nhiều nước chanh, ngày lạnh nhiều cà ri.
+Thử với Excel
+CORREL, SLOPE, FORECAST, biểu đồ phân tán
+Với Excel, chỉ một hàm là ra hệ số tương quan hay đường hồi quy. Cũng có thể vẽ đường thẳng trên biểu đồ phân tán.
+Tải tệp luyện tập và mở. Trang “office” có nhiệt độ (cột B) và số lượng bán (cột C–E) của 141 ngày ở khu văn phòng.
+**CORREL** cho hệ số tương quan r.
+Bài 2: Hệ số tương quan giữa nhiệt độ và cà ri là bao nhiêu (2 chữ số thập phân)?
+Viết =CORREL(B2:B142,D2:D142) vào I4.
+−0,46. Giống Bài học 1.
+**SLOPE** cho độ dốc b, **INTERCEPT** cho tung độ gốc a. Chú ý viết “phạm vi y” trước. **FORECAST** dự đoán y từ giá trị x.
+Bài 4: Dự đoán nước chanh ở 30°C (FORECAST) là bao nhiêu (1 chữ số thập phân)?
+ly
+Viết =FORECAST(30,C2:C142,B2:B142) vào I8.
+41,5 ly. Gần giống khoảng 42 ly tính ở Bài học 2 (khi tính tay đã làm tròn độ dốc và tung độ gốc nên hơi khác).
+Chọn cột B và C rồi bấm 「挿入」(Insert) → 「散布図」(Scatter). Nhấp chuột phải vào một điểm → 「近似曲線の追加」(Add Trendline) → 「線形近似」(Linear), rồi đánh dấu 「グラフに数式を表示する」(Display Equation on chart) và 「グラフに R-2 乗値を表示する」(Display R-squared value on chart).
+Bài 5: Hệ số xác định R² (RSQ) là bao nhiêu (2 chữ số thập phân)?
+Viết =RSQ(C2:C142,B2:B142) vào I9.
+0,54. Bằng bình phương của r (0,74² ≈ 0,54). Nghĩa là khoảng 54% độ dao động của số lượng bán có thể giải thích bằng nhiệt độ.
+CORREL cho hệ số tương quan, SLOPE và INTERCEPT cho đường hồi quy.
+FORECAST cho dự đoán, RSQ cho hệ số xác định R².
+Thêm đường xu hướng vào biểu đồ phân tán thì hiển thị được công thức và R² trên biểu đồ.
