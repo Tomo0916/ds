@@ -31,6 +31,9 @@ Quel type de variable est cette colonne ?
 Ex.
 La taille du nombre a-t-elle un sens ? Peut-on l'additionner ou en faire la moyenne ?
 Colonnes classées
+Télécharger le fichier d’exercice (Excel)
+Il est conseillé de l’ouvrir avec Excel sur un ordinateur.
+J’ai déjà le fichier
 Essayer la moyenne
 Moyenne = {v} → un nombre qui a du sens
 {v} = ? → impossible à calculer. Ce sont des noms de catégories
@@ -99,7 +102,7 @@ Moyenne
 Parfait !
 Moyenne ± 1 écart-type
 Moyenne ± 2 écarts-types
-Loi normale
+La loi normale
 Données réelles
 Probabilité d'être inférieur à x
 Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC.
@@ -248,6 +251,47 @@ Une moyenne trop globale peut cacher des caractéristiques importantes.
 En séparant en groupes, regardez le nombre de jours avec la moyenne.
 Un effet qui change selon une autre variable s'appelle une interaction.
 En semaine aux bureaux ou à l'université, le week-end au parc. Vérifiez dans le jeu !
+Essayer avec Excel
+Fonctions, $, tableau d’effectifs, moyennes par groupe
+Tout ce que nous avons calculé à la main, Excel le fait en un instant — même pour 365 jours. Essayons avec une année de données de la boutique.
+Téléchargez le fichier d’exercice et ouvrez-le dans Excel. Dans la feuille « data », une ligne = un jour. La colonne H, **profit**, est le bénéfice du jour (en milliers de yens).
+Dans Excel, si vous écrivez dans une cellule une formule qui commence par **=**, Excel la calcule. **H2:H366** veut dire « de H2 à H366 », c’est-à-dire le bénéfice des 365 jours. Écrivez les formules dans les cellules jaunes. L’exercice 1 (cellule grise) est un exemple.
+Exercice 2 : écrivez en N3 une formule pour la moyenne. Quelle est la moyenne des bénéfices des 365 jours, en milliers de yens (à 1 décimale) ?
+milliers de yens
+La moyenne, c’est AVERAGE.　=AVERAGE(H2:H366)
+=AVERAGE(H2:H366) donne 5.154…, donc 5,2 milliers de yens.
+Exercice 3 : écrivez en N4 une formule pour la médiane. Quelle est la médiane, en milliers de yens ?
+milliers de yens
+La médiane, c’est MEDIAN.　=MEDIAN(H2:H366)
+=MEDIAN(H2:H366) donne 5,9 milliers de yens. C’est un peu différent de la moyenne.
+Pour compter les jours qui remplissent une condition, utilisez **COUNTIF**. Mettez la condition entre " ".
+Exercice 4 : combien de jours ont été en perte (bénéfice inférieur à 0) ?
+jours
+Écrivez =COUNTIF(H2:H366,"<0") en N5.
+140 jours. Environ 38 % de l’année a été en perte.
+Calculons les écarts de la leçon 4 pour les 365 jours. En I2, écrivez la formule « bénéfice du jour − moyenne », puis recopiez-la vers le bas. Écrivez la cellule de la moyenne avec des $, comme **$N$3**. Avec $, la référence ne bouge pas quand on recopie (**référence absolue**). En J2, écrivez le carré de l’écart.
+Sélectionnez I2 et J2, puis double-cliquez sur le petit carré en bas à droite : tout est recopié jusqu’à la ligne 366 d’un coup.
+Exercice 5 : calculez la somme des écarts en N6, la variance (moyenne de la colonne J) en N7 et l’écart-type (√variance) en N8. Quel est l’écart-type, en milliers de yens (à 1 décimale) ?
+milliers de yens
+N6: =SUM(I2:I366)　N7: =AVERAGE(J2:J366)　N8: =SQRT(N7)
+16,4 milliers de yens. La somme des écarts (N6) vaut-elle 0 ? Comme dans la leçon 4.
+On peut aussi obtenir l’écart-type avec une seule fonction. Écrivez-la dans l’exercice 6 (N9) et vérifiez que le nombre est le même qu’à l’exercice 5.
+Il existe aussi la fonction **STDEV.S**, qui donne un nombre un peu différent. Vous verrez la différence au chapitre 3.
+Le tableau d’effectifs se fait avec **COUNTIFS**. On compte avec deux conditions : « à partir de … » et « moins de … ». Écrivez la formule en N13 et recopiez-la jusqu’à N31. Attention à la place des $.
+Quand le tableau est prêt, sélectionnez N12:N31 et cliquez sur 「挿入」(Insert) → 「縦棒グラフ」(Column chart). Clic droit sur une barre → 「データ系列の書式設定」(Format Data Series), puis mettez 「要素の間隔」(Gap Width) à 0 %. Vous obtenez un histogramme.
+Exercice 7 : combien de jours ont eu un bénéfice de 15 à moins de 20 ?
+jours
+Regardez la ligne où la colonne L vaut 15 (ligne 23).
+40 jours. Écrivez =SUM(N13:N31) en N32. Si vous obtenez 365, votre tableau est juste.
+La moyenne de chaque groupe se calcule avec **AVERAGEIFS**, avec deux conditions (lieu et type de jour). Si vous mettez $ seulement devant la colonne ($L35) ou seulement devant la ligne (M$34), une seule formule peut être recopiée dans tout le tableau (**référence mixte**).
+Exercice 8 : parmi les 6 groupes, quelle est la moyenne du groupe au bénéfice moyen le plus élevé, en milliers de yens (à 1 décimale) ?
+milliers de yens
+Écrivez la formule en M35 et recopiez-la dans M35:N37.
+Parc, week-end : 22,9 milliers de yens. Avez-vous le même résultat qu’à la leçon 5 ?
+Défi : sélectionnez les colonnes E et H et cliquez sur 「挿入」(Insert) → 「統計グラフ」(Statistic chart) → 「箱ひげ図」(Box and Whisker). Arrivez-vous à faire un graphique comme celui de la leçon 5 ?
+On calcule en écrivant dans une cellule une formule qui commence par =. Une plage s’écrit comme H2:H366.
+Avec $, la référence ne bouge pas quand on recopie (références absolue et mixte).
+Avec COUNTIF, COUNTIFS et AVERAGEIFS, on peut compter et faire des moyennes selon des conditions.
 Probabilités et lois
 Chiffrer la probabilité de chaque résultat.
 Vérifier une probabilité avec des données

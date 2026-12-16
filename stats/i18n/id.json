@@ -33,6 +33,9 @@
   "eg": "Contoh",
   "sortHint": "Apakah besar angkanya bermakna? Bisakah dijumlahkan atau dirata-ratakan?",
   "sorted": "Kolom yang sudah dipilah",
+  "download": "Unduh file latihan (Excel)",
+  "pcNote": "Sebaiknya dibuka dengan Excel di komputer.",
+  "haveFile": "Saya sudah punya filenya",
   "tryAvg": "Coba hitung rata-rata",
   "avgOk": "Rata-rata = {v} → angka yang bermakna",
   "avgNg": "{v} = ? → tidak bisa dihitung. Karena ini nama jenis",
@@ -539,6 +542,122 @@
         "Pengaruh yang berubah menurut variabel lain disebut interaksi."
        ],
        "memo": "Hari kerja di kawasan perkantoran atau kampus, akhir pekan di taman. Coba buktikan di game!"
+      }
+     ]
+    },
+    {
+     "title": "Coba dengan Excel",
+     "sub": "Fungsi, $, tabel frekuensi, rata-rata per kelompok",
+     "min": 30,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Semua yang kita hitung dengan tangan sejauh ini bisa dilakukan Excel dalam sekejap — bahkan untuk 365 hari. Mari coba dengan catatan satu tahun toko ini."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "task": "Unduh file latihan dan buka di Excel. Di lembar “data”, satu baris adalah satu hari. Kolom H, **profit**, adalah laba hari itu (ribu yen)."
+      },
+      {
+       "t": "key",
+       "x": "Di Excel, jika Anda menulis rumus yang diawali **=** di sel, Excel akan menghitungnya. **H2:H366** berarti “dari H2 sampai H366”, yaitu laba 365 hari. Tulis rumus di sel kuning. Latihan 1 (sel abu-abu) adalah contohnya.",
+       "xl": "=COUNT(H2:H366)   → 365"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 2: Tulis rumus rata-rata di N3. Berapa ribu yen rata-rata laba 365 hari (1 angka desimal)?",
+       "a": 5.2,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Rata-rata adalah AVERAGE.　=AVERAGE(H2:H366)",
+       "e": "=AVERAGE(H2:H366) menghasilkan 5.154…, jadi 5.2 ribu yen."
+      },
+      {
+       "t": "num",
+       "q": "Latihan 3: Tulis rumus median di N4. Berapa ribu yen mediannya?",
+       "a": 5.9,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Median adalah MEDIAN.　=MEDIAN(H2:H366)",
+       "e": "=MEDIAN(H2:H366) menghasilkan 5.9 ribu yen. Sedikit berbeda dari rata-rata."
+      },
+      {
+       "t": "key",
+       "x": "Untuk menghitung hari yang memenuhi syarat, gunakan **COUNTIF**. Tulis syaratnya di dalam \" \".",
+       "xl": "=COUNTIF(H2:H366,\"<0\")"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 4: Berapa hari yang rugi (laba kurang dari 0)?",
+       "a": 140,
+       "tol": 0,
+       "u": "hari",
+       "h": "Tulis =COUNTIF(H2:H366,\"<0\") di N5.",
+       "e": "140 hari. Sekitar 38% dari setahun rugi."
+      },
+      {
+       "t": "key",
+       "x": "Mari buat deviasi dari Pelajaran 4 untuk 365 hari. Di I2, tulis rumus “laba hari itu − rata-rata”, lalu salin ke bawah. Sel rata-rata ditulis dengan $, seperti **$N$3**. Dengan $, rujukan tidak bergeser saat disalin (**referensi absolut**). Di J2, tulis kuadrat deviasi.",
+       "xl": "I2:  =H2-$N$3\nJ2:  =I2^2",
+       "sub": "Pilih I2 dan J2, lalu klik dua kali kotak kecil di kanan bawah. Rumus akan tersalin sampai baris 366 sekaligus."
+      },
+      {
+       "t": "num",
+       "q": "Latihan 5: Hitung jumlah deviasi di N6, varians (rata-rata kolom J) di N7, dan simpangan baku (√varians) di N8. Berapa ribu yen simpangan bakunya (1 angka desimal)?",
+       "a": 16.4,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "N6: =SUM(I2:I366)　N7: =AVERAGE(J2:J366)　N8: =SQRT(N7)",
+       "e": "16.4 ribu yen. Apakah jumlah deviasi (N6) menjadi 0? Sama seperti Pelajaran 4."
+      },
+      {
+       "t": "key",
+       "x": "Simpangan baku juga bisa didapat dengan satu fungsi. Tulis di Latihan 6 (N9) dan periksa apakah angkanya sama dengan Latihan 5.",
+       "xl": "=STDEV.P(H2:H366)",
+       "sub": "Ada juga fungsi **STDEV.S** yang memberi angka sedikit berbeda. Perbedaannya dipelajari di Bab 3."
+      },
+      {
+       "t": "key",
+       "x": "Tabel frekuensi dibuat dengan **COUNTIFS**. Hitung dengan dua syarat: “mulai …” dan “kurang dari …”. Tulis rumus di N13 lalu salin sampai N31. Perhatikan letak $.",
+       "xl": "=COUNTIFS($H$2:$H$366,\">=\"&L13,$H$2:$H$366,\"<\"&M13)",
+       "sub": "Setelah tabel selesai, pilih N12:N31 lalu klik 「挿入」(Insert) → 「縦棒グラフ」(Column chart). Klik kanan batang → 「データ系列の書式設定」(Format Data Series), atur 「要素の間隔」(Gap Width) menjadi 0%. Jadilah histogram."
+      },
+      {
+       "t": "num",
+       "q": "Latihan 7: Berapa hari labanya mulai 15 sampai kurang dari 20?",
+       "a": 40,
+       "tol": 0,
+       "u": "hari",
+       "h": "Lihat baris yang kolom L-nya 15 (baris 23).",
+       "e": "40 hari. Tulis =SUM(N13:N31) di N32. Jika hasilnya 365, tabel Anda benar."
+      },
+      {
+       "t": "key",
+       "x": "Rata-rata tiap kelompok dihitung dengan **AVERAGEIFS**. Gunakan dua syarat (tempat dan jenis hari). Jika $ hanya di kolom ($L35) atau hanya di baris (M$34), satu rumus bisa disalin ke seluruh tabel (**referensi campuran**).",
+       "xl": "=AVERAGEIFS($H$2:$H$366,$E$2:$E$366,$L35,$D$2:$D$366,M$34)"
+      },
+      {
+       "t": "num",
+       "q": "Latihan 8: Dari 6 kelompok, berapa ribu yen rata-rata kelompok dengan rata-rata laba tertinggi (1 angka desimal)?",
+       "a": 22.9,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "Tulis rumus di M35 lalu salin ke M35:N37.",
+       "e": "Taman, akhir pekan: 22.9 ribu yen. Apakah hasilnya sama dengan Pelajaran 5?"
+      },
+      {
+       "t": "key",
+       "x": "Tantangan: pilih kolom E dan H lalu klik 「挿入」(Insert) → 「統計グラフ」(Statistic chart) → 「箱ひげ図」(Box and Whisker). Bisakah Anda membuat grafik seperti di Pelajaran 5?"
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Tulis rumus yang diawali = di sel untuk menghitung. Tulis rentang seperti H2:H366.",
+        "Dengan $, rujukan tidak bergeser saat disalin (referensi absolut dan campuran).",
+        "Dengan COUNTIF, COUNTIFS, dan AVERAGEIFS, Anda bisa menghitung jumlah dan rata-rata menurut syarat."
+       ]
       }
      ]
     }

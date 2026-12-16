@@ -33,6 +33,9 @@
   "eg": "e.g.",
   "sortHint": "Does the size of the number mean something? Can you add or average it?",
   "sorted": "Sorted columns",
+  "download": "Download the practice file (Excel)",
+  "pcNote": "We recommend opening it in Excel on a computer.",
+  "haveFile": "I already have the file",
   "tryAvg": "Try averaging",
   "avgOk": "Average = {v} → a meaningful number",
   "avgNg": "{v} = ? → can't calculate. These are names of kinds",
@@ -101,7 +104,7 @@
   "fit": "Perfect fit!",
   "within1": "Mean ± 1 standard deviation",
   "within2": "Mean ± 2 standard deviations",
-  "theory": "Normal distribution",
+  "theory": "The normal distribution",
   "actual": "Actual data",
   "below": "Probability of being less than x",
   "footer": "Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle."
@@ -539,6 +542,122 @@
         "When an effect changes with another variable, it is called an interaction."
        ],
        "memo": "Weekdays at the office district or university, weekends at the park. Check it in the game!"
+      }
+     ]
+    },
+    {
+     "title": "Try it in Excel",
+     "sub": "Functions, $, frequency tables, means by group",
+     "min": 30,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Everything we calculated by hand so far, Excel can do in a moment — even for 365 days. Let’s try it with one year of the shop’s records."
+      },
+      {
+       "t": "sim",
+       "id": "xlsx",
+       "task": "Download the practice file and open it in Excel. On the “data” sheet, one row is one day. Column H, **profit**, is the profit of the day (thousand yen)."
+      },
+      {
+       "t": "key",
+       "x": "In Excel, if you write a formula starting with **=** in a cell, Excel calculates it. **H2:H366** means “from H2 to H366”, so the profit of all 365 days. Write formulas in the yellow cells. Task 1 (the grey cell) is an example.",
+       "xl": "=COUNT(H2:H366)   → 365"
+      },
+      {
+       "t": "num",
+       "q": "Task 2: Write a formula for the mean in N3. What is the mean profit of the 365 days, in thousand yen (to 1 decimal place)?",
+       "a": 5.2,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "The mean is AVERAGE.　=AVERAGE(H2:H366)",
+       "e": "=AVERAGE(H2:H366) gives 5.154…, so 5.2 thousand yen."
+      },
+      {
+       "t": "num",
+       "q": "Task 3: Write a formula for the median in N4. What is the median, in thousand yen?",
+       "a": 5.9,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "The median is MEDIAN.　=MEDIAN(H2:H366)",
+       "e": "=MEDIAN(H2:H366) gives 5.9 thousand yen. It is a little different from the mean."
+      },
+      {
+       "t": "key",
+       "x": "To count the days that meet a condition, use **COUNTIF**. Put the condition in \" \".",
+       "xl": "=COUNTIF(H2:H366,\"<0\")"
+      },
+      {
+       "t": "num",
+       "q": "Task 4: How many days had a loss (profit less than 0)?",
+       "a": 140,
+       "tol": 0,
+       "u": "days",
+       "h": "Write =COUNTIF(H2:H366,\"<0\") in N5.",
+       "e": "140 days. About 38% of the year was a loss."
+      },
+      {
+       "t": "key",
+       "x": "Let’s make the deviations from Lesson 4 for all 365 days. In I2, write a formula for “that day’s profit − the mean”, then copy it down. Write the mean cell with $, like **$N$3**. With $, the reference does not move when you copy (**absolute reference**). In J2, write the squared deviation.",
+       "xl": "I2:  =H2-$N$3\nJ2:  =I2^2",
+       "sub": "Select I2 and J2 and double-click the small square at the bottom right. This copies them down to row 366 at once."
+      },
+      {
+       "t": "num",
+       "q": "Task 5: Find the sum of deviations in N6, the variance (mean of column J) in N7, and the standard deviation (√variance) in N8. What is the standard deviation, in thousand yen (to 1 decimal place)?",
+       "a": 16.4,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "N6: =SUM(I2:I366)　N7: =AVERAGE(J2:J366)　N8: =SQRT(N7)",
+       "e": "16.4 thousand yen. Did the sum of deviations (N6) become 0? Just like Lesson 4."
+      },
+      {
+       "t": "key",
+       "x": "You can also get the standard deviation with a single function. Write it in task 6 (N9) and check that you get the same number as task 5.",
+       "xl": "=STDEV.P(H2:H366)",
+       "sub": "There is also a function called **STDEV.S**. It gives a slightly different number. You will learn the difference in Chapter 3."
+      },
+      {
+       "t": "key",
+       "x": "Make the frequency table with **COUNTIFS**. Count with two conditions: “from …” and “less than …”. Write the formula in N13 and copy it down to N31. Be careful where you put $.",
+       "xl": "=COUNTIFS($H$2:$H$366,\">=\"&L13,$H$2:$H$366,\"<\"&M13)",
+       "sub": "When the table is ready, select N12:N31 and click 「挿入」(Insert) → 「縦棒グラフ」(Column chart). Right-click a bar → 「データ系列の書式設定」(Format Data Series) and set 「要素の間隔」(Gap Width) to 0%. Now it is a histogram."
+      },
+      {
+       "t": "num",
+       "q": "Task 7: How many days had a profit from 15 to less than 20?",
+       "a": 40,
+       "tol": 0,
+       "u": "days",
+       "h": "Look at the row where column L is 15 (row 23).",
+       "e": "40 days. Write =SUM(N13:N31) in N32. If it is 365, your table is correct."
+      },
+      {
+       "t": "key",
+       "x": "Get the mean of each group with **AVERAGEIFS**. Use two conditions (place and day type). If you put $ only on the column ($L35) or only on the row (M$34), you can copy one formula to the whole table (**mixed reference**).",
+       "xl": "=AVERAGEIFS($H$2:$H$366,$E$2:$E$366,$L35,$D$2:$D$366,M$34)"
+      },
+      {
+       "t": "num",
+       "q": "Task 8: Of the 6 groups, what is the mean profit of the group with the highest mean, in thousand yen (to 1 decimal place)?",
+       "a": 22.9,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "Write the formula in M35 and copy it to M35:N37.",
+       "e": "Park, weekends: 22.9 thousand yen. Did you get the same result as in Lesson 5?"
+      },
+      {
+       "t": "key",
+       "x": "Challenge: select columns E and H and click 「挿入」(Insert) → 「統計グラフ」(Statistic chart) → 「箱ひげ図」(Box and Whisker). Can you make a chart like the one in Lesson 5?"
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Write a formula starting with = in a cell to calculate. Write a range like H2:H366.",
+        "With $, the reference does not move when you copy (absolute and mixed references).",
+        "With COUNTIF, COUNTIFS and AVERAGEIFS, you can count and average by condition."
+       ]
       }
      ]
     }

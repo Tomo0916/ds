@@ -2,7 +2,7 @@
 `python3 i18n_tool.py build <lang> <file>` reads translated lines (same order) and writes stats/i18n/<lang>.json."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '..', 'stats', 'i18n')
-KEEP = {'t', 'id', 'w', 'a', 'tol', 'min', 'fig', 'ans'}
+KEEP = {'t', 'id', 'w', 'a', 'tol', 'min', 'fig', 'ans', 'xl'}
 def walk(o, f, path=()):
     if isinstance(o, dict): return {k: (v if k in KEEP and not (k == 'min' and isinstance(v, str)) else walk(v, f, path + (k,))) for k, v in o.items()}
     if isinstance(o, list): return [walk(x, f, path + (i,)) for i, x in enumerate(o)]

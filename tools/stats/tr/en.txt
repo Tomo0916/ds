@@ -31,6 +31,9 @@ Which kind of variable is this column?
 e.g.
 Does the size of the number mean something? Can you add or average it?
 Sorted columns
+Download the practice file (Excel)
+We recommend opening it in Excel on a computer.
+I already have the file
 Try averaging
 Average = {v} → a meaningful number
 {v} = ? → can't calculate. These are names of kinds
@@ -99,7 +102,7 @@ Standard deviation
 Perfect fit!
 Mean ± 1 standard deviation
 Mean ± 2 standard deviations
-Normal distribution
+The normal distribution
 Actual data
 Probability of being less than x
 Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle.
@@ -248,6 +251,47 @@ Averages that combine too much can hide important features.
 When splitting into groups, look at the number of days together with the mean.
 When an effect changes with another variable, it is called an interaction.
 Weekdays at the office district or university, weekends at the park. Check it in the game!
+Try it in Excel
+Functions, $, frequency tables, means by group
+Everything we calculated by hand so far, Excel can do in a moment — even for 365 days. Let’s try it with one year of the shop’s records.
+Download the practice file and open it in Excel. On the “data” sheet, one row is one day. Column H, **profit**, is the profit of the day (thousand yen).
+In Excel, if you write a formula starting with **=** in a cell, Excel calculates it. **H2:H366** means “from H2 to H366”, so the profit of all 365 days. Write formulas in the yellow cells. Task 1 (the grey cell) is an example.
+Task 2: Write a formula for the mean in N3. What is the mean profit of the 365 days, in thousand yen (to 1 decimal place)?
+thousand yen
+The mean is AVERAGE.　=AVERAGE(H2:H366)
+=AVERAGE(H2:H366) gives 5.154…, so 5.2 thousand yen.
+Task 3: Write a formula for the median in N4. What is the median, in thousand yen?
+thousand yen
+The median is MEDIAN.　=MEDIAN(H2:H366)
+=MEDIAN(H2:H366) gives 5.9 thousand yen. It is a little different from the mean.
+To count the days that meet a condition, use **COUNTIF**. Put the condition in " ".
+Task 4: How many days had a loss (profit less than 0)?
+days
+Write =COUNTIF(H2:H366,"<0") in N5.
+140 days. About 38% of the year was a loss.
+Let’s make the deviations from Lesson 4 for all 365 days. In I2, write a formula for “that day’s profit − the mean”, then copy it down. Write the mean cell with $, like **$N$3**. With $, the reference does not move when you copy (**absolute reference**). In J2, write the squared deviation.
+Select I2 and J2 and double-click the small square at the bottom right. This copies them down to row 366 at once.
+Task 5: Find the sum of deviations in N6, the variance (mean of column J) in N7, and the standard deviation (√variance) in N8. What is the standard deviation, in thousand yen (to 1 decimal place)?
+thousand yen
+N6: =SUM(I2:I366)　N7: =AVERAGE(J2:J366)　N8: =SQRT(N7)
+16.4 thousand yen. Did the sum of deviations (N6) become 0? Just like Lesson 4.
+You can also get the standard deviation with a single function. Write it in task 6 (N9) and check that you get the same number as task 5.
+There is also a function called **STDEV.S**. It gives a slightly different number. You will learn the difference in Chapter 3.
+Make the frequency table with **COUNTIFS**. Count with two conditions: “from …” and “less than …”. Write the formula in N13 and copy it down to N31. Be careful where you put $.
+When the table is ready, select N12:N31 and click 「挿入」(Insert) → 「縦棒グラフ」(Column chart). Right-click a bar → 「データ系列の書式設定」(Format Data Series) and set 「要素の間隔」(Gap Width) to 0%. Now it is a histogram.
+Task 7: How many days had a profit from 15 to less than 20?
+days
+Look at the row where column L is 15 (row 23).
+40 days. Write =SUM(N13:N31) in N32. If it is 365, your table is correct.
+Get the mean of each group with **AVERAGEIFS**. Use two conditions (place and day type). If you put $ only on the column ($L35) or only on the row (M$34), you can copy one formula to the whole table (**mixed reference**).
+Task 8: Of the 6 groups, what is the mean profit of the group with the highest mean, in thousand yen (to 1 decimal place)?
+thousand yen
+Write the formula in M35 and copy it to M35:N37.
+Park, weekends: 22.9 thousand yen. Did you get the same result as in Lesson 5?
+Challenge: select columns E and H and click 「挿入」(Insert) → 「統計グラフ」(Statistic chart) → 「箱ひげ図」(Box and Whisker). Can you make a chart like the one in Lesson 5?
+Write a formula starting with = in a cell to calculate. Write a range like H2:H366.
+With $, the reference does not move when you copy (absolute and mixed references).
+With COUNTIF, COUNTIFS and AVERAGEIFS, you can count and average by condition.
 Probability and distributions
 Put numbers on how likely each outcome is.
 Checking probability with data

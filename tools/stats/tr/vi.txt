@@ -31,6 +31,9 @@ Cột này là loại biến nào?
 Ví dụ
 Độ lớn của số có ý nghĩa không? Có thể cộng hoặc tính trung bình không?
 Các cột đã phân loại
+Tải tệp luyện tập (Excel)
+Nên mở bằng Excel trên máy tính.
+Tôi đã có tệp rồi
 Thử tính trung bình
 Trung bình = {v} → là một con số có ý nghĩa
 {v} = ? → không tính được. Vì đây là tên các loại
@@ -248,6 +251,47 @@ Trung bình gộp quá nhiều sẽ che giấu đặc điểm quan trọng.
 Khi chia nhóm, hãy xem số ngày cùng với trung bình.
 Tác động thay đổi theo một biến khác gọi là tương tác.
 Ngày thường đến khu văn phòng hoặc trường đại học, cuối tuần đến công viên. Hãy thử trong trò chơi!
+Thử với Excel
+Hàm, dấu $, bảng tần số, trung bình theo nhóm
+Những gì chúng ta đã tính bằng tay, Excel có thể làm ngay lập tức — kể cả 365 ngày. Hãy thử với dữ liệu một năm của cửa hàng.
+Tải tệp luyện tập và mở bằng Excel. Ở trang “data”, một hàng là một ngày. Cột H, **profit**, là lợi nhuận của ngày đó (nghìn yên).
+Trong Excel, nếu bạn viết công thức bắt đầu bằng **=** vào ô, Excel sẽ tính. **H2:H366** nghĩa là “từ H2 đến H366”, tức là lợi nhuận của 365 ngày. Hãy viết công thức vào các ô màu vàng. Bài 1 (ô màu xám) là ví dụ.
+Bài 2: Viết công thức tính trung bình vào N3. Lợi nhuận trung bình của 365 ngày là bao nhiêu nghìn yên (lấy 1 chữ số thập phân)?
+nghìn yên
+Trung bình là AVERAGE.　=AVERAGE(H2:H366)
+=AVERAGE(H2:H366) cho 5.154…, nên là 5.2 nghìn yên.
+Bài 3: Viết công thức tính trung vị vào N4. Trung vị là bao nhiêu nghìn yên?
+nghìn yên
+Trung vị là MEDIAN.　=MEDIAN(H2:H366)
+=MEDIAN(H2:H366) cho 5.9 nghìn yên. Hơi khác với trung bình.
+Để đếm số ngày thỏa điều kiện, dùng **COUNTIF**. Đặt điều kiện trong dấu " ".
+Bài 4: Có bao nhiêu ngày bị lỗ (lợi nhuận nhỏ hơn 0)?
+ngày
+Viết =COUNTIF(H2:H366,"<0") vào N5.
+140 ngày. Khoảng 38% số ngày trong năm bị lỗ.
+Hãy làm độ lệch của Bài học 4 cho cả 365 ngày. Ở I2, viết công thức “lợi nhuận ngày đó − trung bình”, rồi sao chép xuống. Ô trung bình phải có $, như **$N$3**. Có $ thì khi sao chép, ô được tham chiếu không bị dịch chuyển (**tham chiếu tuyệt đối**). Ở J2, viết bình phương độ lệch.
+Chọn I2 và J2, nhấp đúp vào ô vuông nhỏ ở góc dưới bên phải. Công thức sẽ được sao chép xuống đến hàng 366 một lần.
+Bài 5: Tính tổng độ lệch ở N6, phương sai (trung bình cột J) ở N7, độ lệch chuẩn (√phương sai) ở N8. Độ lệch chuẩn là bao nhiêu nghìn yên (lấy 1 chữ số thập phân)?
+nghìn yên
+N6: =SUM(I2:I366)　N7: =AVERAGE(J2:J366)　N8: =SQRT(N7)
+16.4 nghìn yên. Tổng độ lệch (N6) có bằng 0 không? Giống Bài học 4.
+Độ lệch chuẩn cũng có thể tính bằng một hàm. Viết vào Bài 6 (N9) và kiểm tra xem có giống số ở Bài 5 không.
+Còn có hàm **STDEV.S**, cho số hơi khác. Sự khác nhau sẽ học ở Chương 3.
+Bảng tần số được làm bằng **COUNTIFS**. Đếm với hai điều kiện: “từ …” và “nhỏ hơn …”. Viết công thức ở N13 rồi sao chép xuống N31. Chú ý chỗ đặt $.
+Khi bảng xong, chọn N12:N31 và bấm 「挿入」(Insert) → 「縦棒グラフ」(Column chart). Nhấp chuột phải vào cột → 「データ系列の書式設定」(Format Data Series), đặt 「要素の間隔」(Gap Width) là 0%. Thế là thành biểu đồ tần suất.
+Bài 7: Có bao nhiêu ngày lợi nhuận từ 15 đến nhỏ hơn 20?
+ngày
+Xem hàng có cột L là 15 (hàng 23).
+40 ngày. Viết =SUM(N13:N31) vào N32. Nếu được 365 thì bảng đã đúng.
+Trung bình của từng nhóm được tính bằng **AVERAGEIFS**. Dùng hai điều kiện (địa điểm và loại ngày). Nếu chỉ đặt $ trước cột ($L35) hoặc chỉ trước hàng (M$34), bạn có thể sao chép một công thức cho cả bảng (**tham chiếu hỗn hợp**).
+Bài 8: Trong 6 nhóm, nhóm có lợi nhuận trung bình cao nhất có trung bình là bao nhiêu nghìn yên (lấy 1 chữ số thập phân)?
+nghìn yên
+Viết công thức ở M35 rồi sao chép sang M35:N37.
+Công viên, cuối tuần: 22.9 nghìn yên. Kết quả có giống Bài học 5 không?
+Thử thách: chọn cột E và H, bấm 「挿入」(Insert) → 「統計グラフ」(Statistic chart) → 「箱ひげ図」(Box and Whisker). Bạn có làm được biểu đồ giống Bài học 5 không?
+Viết công thức bắt đầu bằng = vào ô để tính. Viết phạm vi như H2:H366.
+Có $ thì khi sao chép, tham chiếu không bị dịch chuyển (tham chiếu tuyệt đối, hỗn hợp).
+Với COUNTIF, COUNTIFS, AVERAGEIFS, có thể đếm và tính trung bình theo điều kiện.
 Xác suất và phân phối
 Biểu diễn bằng con số khả năng xảy ra của mỗi kết quả.
 Kiểm tra xác suất bằng dữ liệu

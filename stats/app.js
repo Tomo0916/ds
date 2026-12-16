@@ -106,6 +106,12 @@
     draw();
   };
 
+  WID.xlsx = (el, c, done) => {
+    el.innerHTML = `<div class="row"><a class="btn acc" href="excel/ch1_kitchencar.xlsx" download>⬇ ${ui('download')}</a><button class="btn" data-have>${ui('haveFile')}</button></div><p class="hintx">📄 ch1_kitchencar.xlsx　${ui('pcNote')}</p>`;
+    el.querySelector('a').addEventListener('click', () => done());
+    el.querySelector('[data-have]').onclick = done;
+  };
+
   const OW = pick('office', 'weekday');
   WID.numbers = (el, c, done) => { el.innerHTML = `<div class="numlist mono">${OW.map(v => `<span>${f1(v)}</span>`).join('')}</div>`; setTimeout(done, 800); };
 
@@ -401,7 +407,7 @@
       const done = () => { if (complete) return; complete = true; btn.disabled = false; el.classList.add('ok-card'); };
       btn.onclick = () => { btn.remove(); if (i + 1 < L.cards.length) { save(i + 1); bar(i + 1); add(i + 1); } else finish(); };
       if (c.t === 'talk') { el.innerHTML = `<div class="talk"><span class="av">🚚</span><div><b>${ui(c.w)}</b><p>${md(c.x)}</p></div></div>`; done(); }
-      else if (c.t === 'key') { el.innerHTML = `<div class="keyb"><b>💡 ${ui('key')}</b><p>${md(c.x)}</p>${c.f ? `<div class="form">${md(c.f)}</div>` : ''}${c.sub ? `<p class="hintx">${md(c.sub)}</p>` : ''}</div>`; done(); }
+      else if (c.t === 'key') { el.innerHTML = `<div class="keyb"><b>💡 ${ui('key')}</b><p>${md(c.x)}</p>${c.f ? `<div class="form">${md(c.f)}</div>` : ''}${c.xl ? `<div class="form xl">${esc(c.xl)}</div>` : ''}${c.sub ? `<p class="hintx">${md(c.sub)}</p>` : ''}</div>`; done(); }
       else if (c.t === 'sum') { el.innerHTML = `<b>📌 ${ui('memo')}</b><ul>${c.x.map(s => `<li>${md(s)}</li>`).join('')}</ul>${c.memo ? `<p class="memo">🚚 ${md(c.memo)} <a href="../sim/kitchencar/index.html?lang=${lang}">${ui('game')} →</a></p>` : ''}`; done(); }
       else if (c.t === 'sim') { el.innerHTML = `<p class="task">${md(c.task)}</p><div class="w"></div>`; WID[c.id](el.querySelector('.w'), c, done); }
       else if (c.t === 'choice') {
