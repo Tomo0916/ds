@@ -140,6 +140,33 @@ Tests run: {n}
 Times it was significant
 Significant
 Not significant
+Lemonade
+Curry
+Crepe
+Temperature (°C)
+Number sold
+{s} positive correlation
+{s} negative correlation
+Almost no correlation
+strong
+moderate
+weak
+Next question
+How big is r?
+r of this scatter plot
+Question {n}
+Sum of squared residuals
+Show the best-fitting line
+Your line
+Regression line
+Very close!
+Color by temperature
+Cold (below 12°C)
+Mild (12–24°C)
+Hot (24°C or above)
+Overall
+Lemonade sold
+Curry sold
 Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle.
 Looking at data
 Read a shop's "usual" and its "variation" from tables and graphs.
@@ -685,3 +712,79 @@ If the 95% confidence interval of the difference does not include 0, it is signi
 “Not significant” is not “no difference”. Even when “significant”, look at the size of the difference.
 Correlation and regression
 Study the relationship between two quantities and use it to predict.
+How two quantities relate
+Scatter plot, correlation coefficient
+I feel like lemonade sells well on hot days. Is it true? Let’s look at how temperature and the number sold are related.
+For the 141 days in the office district, temperature and number sold are shown as points. Switch between the 3 products and compare how the points line up.
+A graph that shows the relationship between two quantities as points is a **scatter plot**. If the points go up to the right, it is a **positive correlation**; down to the right, a **negative correlation**; with no clear slope, **no correlation**.
+The **correlation coefficient** r shows the strength of the relationship as a number from −1 to 1. The closer to 1, the stronger the positive correlation; the closer to −1, the stronger the negative correlation; close to 0 means no correlation.
+Look at the scatter plot and guess the correlation coefficient r. Try 3 questions.
+The correlation coefficient between curry sold and temperature was −0.46. Which statement is right?
+On hotter days, curry tends to sell less
+When the temperature rises, curry sales always fall
+Curry and temperature are not related
+Right. It is a “tendency”. Even on hot days, curry sometimes sells well.
+Not “always”. The points are scattered.
+r = −0.46 is a moderate negative correlation.
+r only shows the strength of a straight-line relationship. With a curved relationship, there can be a relation even when r is close to 0. Always look at the scatter plot, not only at r.
+Use a scatter plot to see how two quantities relate.
+The correlation coefficient r is from −1 to 1: near 1 is a strong positive correlation, near −1 a strong negative one.
+Look not only at r but also at the shape of the scatter plot.
+Predicting with a regression line
+Regression line, least squares, prediction
+Tomorrow’s forecast is 30°C. How many cups of lemonade should I prepare? If we draw a line on the scatter plot, we can probably predict it.
+Drag the two circles to draw the line that fits the points best. Make the sum of the squared vertical gaps (red lines) between the points and the line as small as possible.
+The line that makes the sum of squared vertical gaps (**residuals**) to the points as small as possible is the **regression line**. This method is called **least squares**.
+y = a + b × x (b: slope, a: intercept)
+The regression line for lemonade was y = −6.4 + 1.6 × x (x: temperature, y: number sold). The slope 1.6 means “when the temperature rises by 1°C, sales increase by 1.6 cups on average”.
+When the forecast is 30°C, what is the predicted number sold (a whole number)?
+cups
+Calculate −6.4 + 1.6 × 30.
+−6.4 + 48 = 41.6, about 42 cups. Predictions vary, so preparing a few extra is safer.
+When the forecast is 20°C, what is the predicted number sold (a whole number)?
+cups
+−6.4 + 1.6 × 20.
+−6.4 + 32 = 25.6, about 26 cups.
+The forecast is a scorching 40°C. Can you use this line to predict?
+Yes. Just extend the line
+Be careful. The data only covers 2 to 31°C
+Nothing sells at 40°C, so predict 0 cups
+If you extend the line to where there is no data, the prediction can be far off.
+Right. Predicting outside the range of the data (extrapolation) is not reliable.
+There is no data, so we can’t say it is 0 cups either.
+A regression line only shows the average relationship. Even at the same temperature, sales vary. When you predict, also think about how far off it might be.
+The regression line y = a + b × x makes the sum of squared residuals smallest (least squares).
+The slope b is “how much y increases when x increases by 1”.
+Predictions outside the range of the data (extrapolation) are not reliable.
+Use “forecast temperature × 1.6 − 6 cups” as a guide and prepare a little extra lemonade.
+Correlation and causation
+Third variables, comparing under the same conditions
+On days when lemonade sells well, curry doesn’t seem to sell much. Are lemonade and curry competing for customers?
+For the 141 days in the office district, lemonade sold (across) and curry sold (up) are shown. Press “Color by temperature”.
+The overall correlation is −0.09 (almost none). But among days with similar temperatures, the correlation was positive. What do you think?
+Lemonade and curry are competing
+Temperature pushes lemonade up and curry down. At the same temperature, both sell well on busy days
+Coloring means nothing
+Among days with similar temperatures, both actually sell well together.
+Right. Another quantity, temperature, was hiding the relationship.
+Coloring revealed a relationship that was invisible overall.
+Another quantity that affects both of two quantities (here, temperature) is called a **third variable** (confounder). A third variable can make a correlation appear or hide it.
+“On days when ice cream sells well, there are also more water accidents.” Is ice cream the cause of the accidents?
+Eating ice cream causes accidents
+Hot weather increases both ice cream sales and swimming
+It is just chance; there is no relation
+It is hard to believe eating ice cream causes accidents.
+Right. Heat is the third variable. A correlation does not mean cause (correlation is not causation).
+There is a correlation, but the cause is somewhere else.
+To check a cause, it is important to compare with the other conditions the same (compare days with the same temperature, split by lottery and experiment, and so on).
+Which is the best decision for the shop?
+Stop selling lemonade, and curry will sell
+Prepare more lemonade on hot days and more curry on cold days
+Don’t sell curry and lemonade on the same day
+Lemonade and curry are not competing. Stopping lemonade probably won’t increase curry sales.
+Right. Changing how much you prepare according to the cause (temperature) is the answer.
+Selling them on the same day causes no competition.
+A correlation does not always mean cause (correlation is not causation).
+Watch out for third variables that affect both.
+To check a cause, compare under the same conditions.
+Check the forecast temperature: more lemonade on hot days, more curry on cold days.

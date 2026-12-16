@@ -140,6 +140,33 @@ Tests effectués : {n}
 Fois où c’était significatif
 Significatif
 Non significatif
+Limonade
+Curry
+Crêpe
+Température (°C)
+Nombre vendu
+corrélation positive {s}
+corrélation négative {s}
+Presque pas de corrélation
+forte
+moyenne
+faible
+Question suivante
+Quelle est la valeur de r ?
+r de ce nuage de points
+Question {n}
+Somme des carrés des résidus
+Afficher la meilleure droite
+Votre droite
+Droite de régression
+Très proche !
+Colorer selon la température
+Froid (moins de 12 °C)
+Doux (12–24 °C)
+Chaud (24 °C et plus)
+Ensemble
+Limonades vendues
+Currys vendus
 Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC.
 Regarder les données
 Lire le « normal » et la « variation » d'une boutique dans des tableaux et des graphiques.
@@ -685,3 +712,79 @@ Si l’intervalle de confiance à 95 % de la différence ne contient pas 0, c’
 « Non significatif » n’est pas « pas de différence ». Même « significatif », regardez la taille de l’écart.
 Corrélation et régression
 Étudier la relation entre deux grandeurs et l'utiliser pour prévoir.
+Le lien entre deux grandeurs
+Nuage de points, coefficient de corrélation
+J’ai l’impression que la limonade se vend bien quand il fait chaud. Est-ce vrai ? Étudions le lien entre la température et le nombre vendu.
+Pour les 141 jours du quartier de bureaux, la température et le nombre vendu sont représentés par des points. Changez de produit (3 produits) et comparez l’alignement des points.
+Un graphique qui représente le lien entre deux grandeurs par des points s’appelle un **nuage de points**. S’il monte vers la droite, c’est une **corrélation positive** ; s’il descend, une **corrélation négative** ; sans pente nette, **pas de corrélation**.
+Le **coefficient de corrélation** r mesure la force du lien par un nombre entre −1 et 1. Plus il est proche de 1, plus la corrélation positive est forte ; proche de −1, plus la corrélation négative est forte ; proche de 0, pas de corrélation.
+Regardez le nuage de points et devinez le coefficient de corrélation r. Faites 3 questions.
+Le coefficient de corrélation entre les currys vendus et la température vaut −0,46. Quelle phrase est juste ?
+Plus il fait chaud, moins le curry a tendance à se vendre
+Quand la température monte, les ventes de curry baissent toujours
+Le curry et la température n’ont pas de lien
+Exact. C’est une « tendance ». Même par temps chaud, le curry se vend bien certains jours.
+Pas « toujours ». Les points sont dispersés.
+r = −0,46 est une corrélation négative moyenne.
+r ne mesure que la force d’un lien « en ligne droite ». Pour un lien en forme de colline, il peut y avoir un lien même si r est proche de 0. Regardez toujours le nuage de points, pas seulement r.
+Le nuage de points montre le lien entre deux grandeurs.
+Le coefficient de corrélation r va de −1 à 1 : près de 1, forte corrélation positive ; près de −1, forte corrélation négative.
+Regardez non seulement r mais aussi la forme du nuage.
+Prévoir avec une droite de régression
+Droite de régression, moindres carrés, prévision
+La prévision de demain est de 30 °C. Combien de limonades dois-je préparer ? En traçant une droite sur le nuage de points, on devrait pouvoir prévoir.
+Faites glisser les deux cercles pour tracer la droite qui colle le mieux aux points. Rendez la somme des carrés des écarts verticaux (traits rouges) entre les points et la droite aussi petite que possible.
+La droite qui rend la plus petite possible la somme des carrés des écarts verticaux (**résidus**) aux points s’appelle la **droite de régression**. Cette méthode s’appelle les **moindres carrés**.
+y = a + b × x (b : pente, a : ordonnée à l’origine)
+La droite de régression de la limonade est y = −6,4 + 1,6 × x (x : température, y : nombre vendu). La pente 1,6 veut dire : « quand la température monte de 1 °C, on vend en moyenne 1,6 verre de plus ».
+Si la prévision est de 30 °C, quelle est la vente prévue (nombre entier) ?
+verres
+Calculez −6,4 + 1,6 × 30.
+−6,4 + 48 = 41,6, soit environ 42 verres. Les prévisions varient : en préparer un peu plus est plus sûr.
+Si la prévision est de 20 °C, quelle est la vente prévue (nombre entier) ?
+verres
+−6,4 + 1,6 × 20.
+−6,4 + 32 = 25,6, soit environ 26 verres.
+La prévision annonce une canicule à 40 °C. Peut-on prévoir avec cette droite ?
+Oui, il suffit de prolonger la droite
+Attention : les données ne vont que de 2 à 31 °C
+À 40 °C rien ne se vend, donc on prévoit 0 verre
+En prolongeant la droite là où il n’y a pas de données, la prévision peut être très fausse.
+Exact. Prévoir hors de l’étendue des données (extrapolation) n’est pas fiable.
+Il n’y a pas de données, on ne peut pas dire non plus que ce sera 0 verre.
+La droite de régression ne montre que le lien moyen. Même à température égale, les ventes varient. Quand vous prévoyez, pensez aussi à l’erreur possible.
+La droite de régression y = a + b × x rend minimale la somme des carrés des résidus (moindres carrés).
+La pente b, c’est « de combien y augmente quand x augmente de 1 ».
+Les prévisions hors de l’étendue des données (extrapolation) ne sont pas fiables.
+Prendre « température prévue × 1,6 − 6 verres » comme repère et préparer un peu plus de limonade.
+Corrélation et causalité
+Troisième variable, comparer à conditions égales
+Les jours où la limonade se vend bien, le curry semble peu se vendre. La limonade et le curry se disputent-ils les clients ?
+Pour les 141 jours du quartier de bureaux, on représente les limonades vendues (horizontal) et les currys vendus (vertical). Appuyez sur « Colorer selon la température ».
+La corrélation globale vaut −0,09 (presque aucune). Mais entre jours de température semblable, la corrélation est positive. Qu’en pensez-vous ?
+La limonade et le curry se disputent les clients
+La température fait monter la limonade et baisser le curry. À température égale, les jours d’affluence, les deux se vendent bien
+La couleur ne sert à rien
+Entre jours de température semblable, les deux se vendent au contraire bien ensemble.
+Exact. Une autre grandeur, la température, cachait le lien entre les deux.
+La couleur a révélé un lien invisible dans l’ensemble.
+Une autre grandeur qui influence les deux (ici la température) s’appelle une **troisième variable** (facteur de confusion). Elle peut créer une corrélation de façade ou en cacher une.
+« Les jours où la glace se vend bien, il y a aussi plus d’accidents de baignade. » La glace est-elle la cause des accidents ?
+Manger de la glace provoque des accidents
+La chaleur augmente à la fois les ventes de glace et la baignade
+C’est un hasard, il n’y a pas de lien
+Il est difficile de croire que manger de la glace provoque des accidents.
+Exact. La chaleur est la troisième variable. Une corrélation n’est pas forcément une cause (corrélation n’est pas causalité).
+Il y a une corrélation, mais la cause est ailleurs.
+Pour vérifier une cause, il est important de comparer à autres conditions égales (comparer des jours de même température, répartir au sort et faire une expérience, etc.).
+Quelle est la meilleure décision pour la boutique ?
+Arrêter la limonade pour vendre plus de curry
+Préparer plus de limonade les jours chauds et plus de curry les jours froids
+Ne pas vendre curry et limonade le même jour
+La limonade et le curry ne se disputent pas les clients. Arrêter la limonade n’augmentera sans doute pas le curry.
+Exact. Adapter les quantités à la cause (la température) est la bonne réponse.
+Les vendre le même jour ne crée pas de concurrence.
+Une corrélation n’est pas forcément une cause (corrélation n’est pas causalité).
+Attention aux troisièmes variables qui influencent les deux.
+Pour vérifier une cause, comparer à conditions égales.
+Regarder la température prévue : plus de limonade les jours chauds, plus de curry les jours froids.

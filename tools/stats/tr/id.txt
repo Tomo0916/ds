@@ -140,6 +140,33 @@ Jumlah pengujian: {n}
 Jumlah yang signifikan
 Signifikan
 Tidak signifikan
+Limun
+Kari
+Krep
+Suhu (°C)
+Jumlah terjual
+korelasi positif {s}
+korelasi negatif {s}
+Hampir tidak ada korelasi
+kuat
+sedang
+lemah
+Soal berikutnya
+Kira-kira berapa r?
+r diagram pencar ini
+Soal {n}
+Jumlah kuadrat residual
+Tampilkan garis paling cocok
+Garismu
+Garis regresi
+Hampir tepat!
+Warnai menurut suhu
+Dingin (di bawah 12°C)
+Sedang (12–24°C)
+Panas (24°C ke atas)
+Keseluruhan
+Limun terjual
+Kari terjual
 Data: data masa lalu (365 hari) dari Simulasi Bisnis Kitchen Car. Referensi: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), siklus penyelidikan statistik PPDAC.
 Melihat data
 Membaca "keadaan biasa" dan "variasi" toko dari tabel dan grafik.
@@ -685,3 +712,79 @@ Jika selang kepercayaan 95% selisih tidak memuat 0, signifikan.
 “Tidak signifikan” bukan “tidak ada perbedaan”. Walau “signifikan”, lihat besar selisihnya.
 Korelasi dan regresi
 Meneliti hubungan dua besaran dan memakainya untuk memprediksi.
+Hubungan dua besaran
+Diagram pencar, koefisien korelasi
+Rasanya limun laris saat hari panas. Benarkah? Mari selidiki hubungan suhu dan jumlah terjual.
+Untuk 141 hari di kawasan perkantoran, suhu dan jumlah terjual ditampilkan sebagai titik. Ganti-ganti 3 produk dan bandingkan susunan titiknya.
+Grafik yang menunjukkan hubungan dua besaran dengan titik disebut **diagram pencar**. Jika naik ke kanan, **korelasi positif**; turun ke kanan, **korelasi negatif**; tanpa kemiringan jelas, **tidak ada korelasi**.
+**Koefisien korelasi** r menyatakan kekuatan hubungan dengan angka −1 sampai 1. Makin dekat ke 1, makin kuat korelasi positif; makin dekat ke −1, makin kuat korelasi negatif; dekat 0 berarti tidak ada korelasi.
+Lihat diagram pencar dan tebak koefisien korelasi r. Coba 3 soal.
+Koefisien korelasi jumlah kari terjual dan suhu adalah −0,46. Pernyataan mana yang benar?
+Makin panas harinya, kari cenderung kurang laku
+Jika suhu naik, penjualan kari pasti turun
+Kari dan suhu tidak berhubungan
+Benar. Itu “kecenderungan”. Pada hari panas pun, kadang kari laku.
+Bukan “pasti”. Titik-titiknya menyebar.
+r = −0,46 adalah korelasi negatif sedang.
+r hanya menunjukkan kekuatan hubungan “garis lurus”. Untuk hubungan berbentuk gunung, bisa ada hubungan walau r dekat 0. Selalu lihat diagram pencarnya, bukan hanya r.
+Gunakan diagram pencar untuk melihat hubungan dua besaran.
+Koefisien korelasi r dari −1 sampai 1. Dekat 1 korelasi positif kuat, dekat −1 korelasi negatif kuat.
+Lihat bukan hanya r, tetapi juga bentuk diagram pencar.
+Memprediksi dengan garis regresi
+Garis regresi, kuadrat terkecil, prediksi
+Prakiraan besok 30°C. Berapa gelas limun yang harus disiapkan? Kalau kita menarik garis di diagram pencar, sepertinya bisa diprediksi.
+Seret dua lingkaran untuk menggambar garis yang paling cocok dengan titik-titik. Buat jumlah kuadrat jarak tegak (garis merah) antara titik dan garis sekecil mungkin.
+Garis yang membuat jumlah kuadrat jarak tegak (**residual**) ke titik-titik paling kecil disebut **garis regresi**. Cara ini disebut **metode kuadrat terkecil**.
+y = a + b × x (b: kemiringan, a: intersep)
+Garis regresi limun adalah y = −6,4 + 1,6 × x (x: suhu, y: jumlah terjual). Kemiringan 1,6 berarti “jika suhu naik 1°C, penjualan bertambah rata-rata 1,6 gelas”.
+Jika prakiraan 30°C, berapa prediksi jumlah terjual (bilangan bulat)?
+gelas
+Hitung −6,4 + 1,6 × 30.
+−6,4 + 48 = 41,6, sekitar 42 gelas. Prediksi bervariasi, jadi menyiapkan sedikit lebih banyak lebih aman.
+Jika prakiraan 20°C, berapa prediksi jumlah terjual (bilangan bulat)?
+gelas
+−6,4 + 1,6 × 20.
+−6,4 + 32 = 25,6, sekitar 26 gelas.
+Prakiraannya hari sangat panas 40°C. Bolehkah memprediksi dengan garis ini?
+Boleh. Tinggal perpanjang garisnya
+Harus hati-hati. Datanya hanya mencakup 2 sampai 31°C
+Pada 40°C tidak laku, jadi prediksinya 0 gelas
+Jika garis diperpanjang ke daerah tanpa data, prediksi bisa meleset jauh.
+Benar. Memprediksi di luar rentang data (ekstrapolasi) tidak dapat diandalkan.
+Karena tidak ada data, tidak bisa dikatakan 0 gelas juga.
+Garis regresi hanya menunjukkan hubungan rata-rata. Pada suhu yang sama pun penjualan bervariasi. Saat memprediksi, pikirkan juga seberapa jauh bisa meleset.
+Garis regresi y = a + b × x membuat jumlah kuadrat residual paling kecil (kuadrat terkecil).
+Kemiringan b adalah “berapa y bertambah jika x bertambah 1”.
+Prediksi di luar rentang data (ekstrapolasi) tidak dapat diandalkan.
+Pakai “suhu prakiraan × 1,6 − 6 gelas” sebagai patokan dan siapkan limun sedikit lebih banyak.
+Korelasi dan sebab-akibat
+Variabel ketiga, membandingkan dalam kondisi yang sama
+Pada hari limun laris, kari sepertinya kurang laku. Apakah limun dan kari berebut pelanggan?
+Untuk 141 hari di kawasan perkantoran, jumlah limun (mendatar) dan kari (tegak) yang terjual ditampilkan. Tekan “Warnai menurut suhu”.
+Korelasi keseluruhan −0,09 (hampir tidak ada). Tetapi di antara hari-hari dengan suhu serupa, korelasinya positif. Bagaimana menurutmu?
+Limun dan kari berebut pelanggan
+Suhu menaikkan limun dan menurunkan kari. Pada suhu yang sama, di hari ramai keduanya laris
+Pewarnaan tidak ada artinya
+Di antara hari dengan suhu serupa, justru keduanya laris bersama.
+Benar. Besaran lain, yaitu suhu, menyembunyikan hubungan keduanya.
+Dengan pewarnaan, terlihat hubungan yang tidak tampak secara keseluruhan.
+Besaran lain yang memengaruhi kedua besaran (di sini suhu) disebut **variabel ketiga** (perancu). Variabel ketiga bisa membuat korelasi hanya tampak di permukaan atau menyembunyikannya.
+“Pada hari es krim laris, kecelakaan di air juga banyak.” Apakah es krim penyebab kecelakaan?
+Makan es krim menyebabkan kecelakaan
+Cuaca panas menambah penjualan es krim dan kegiatan berenang
+Hanya kebetulan, tidak berhubungan
+Sulit dipercaya bahwa makan es krim menyebabkan kecelakaan.
+Benar. Panas adalah variabel ketiga. Korelasi belum tentu sebab (korelasi bukan sebab-akibat).
+Ada korelasi. Tetapi penyebabnya di tempat lain.
+Untuk memastikan sebab, penting membandingkan dengan kondisi lain yang sama (membandingkan hari bersuhu sama, membagi dengan undian lalu bereksperimen, dan sebagainya).
+Keputusan mana yang paling baik untuk toko?
+Berhenti menjual limun, maka kari akan laku
+Siapkan lebih banyak limun di hari panas dan lebih banyak kari di hari dingin
+Jangan menjual kari dan limun di hari yang sama
+Limun dan kari tidak berebut pelanggan. Berhenti menjual limun mungkin tidak menambah penjualan kari.
+Benar. Mengubah jumlah persiapan sesuai penyebabnya (suhu) adalah jawabannya.
+Menjual di hari yang sama pun tidak menimbulkan perebutan.
+Korelasi belum tentu sebab (korelasi bukan sebab-akibat).
+Waspadai variabel ketiga yang memengaruhi keduanya.
+Untuk memastikan sebab, bandingkan dalam kondisi yang sama.
+Lihat suhu prakiraan: lebih banyak limun di hari panas, lebih banyak kari di hari dingin.

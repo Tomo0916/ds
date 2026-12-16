@@ -543,6 +543,81 @@
     draw();
   };
 
+  /* ---------- chapter 5: correlation & regression ---------- */
+  const OFF = DAYS.filter(d => d.loc === 'office').map(d => { const it = {}; ROWS.slice((d.day - 1) * 3, d.day * 3).forEach(r => { it[r.item] = +r.sold; }); return { t: d.temp, lemonade: it.lemonade, curry: it.curry, crepe: it.crepe }; });
+  const corr = (a, b) => { const ma = mean(a), mb = mean(b); let sab = 0, saa = 0, sbb = 0; a.forEach((v, i) => { sab += (v - ma) * (b[i] - mb); saa += (v - ma) ** 2; sbb += (b[i] - mb) ** 2; }); return sab / Math.sqrt(saa * sbb); };
+  const lsq = (xs, ys) => { const mx = mean(xs), my = mean(ys); let sxy = 0, sxx = 0; xs.forEach((v, i) => { sxy += (v - mx) * (ys[i] - my); sxx += (v - mx) ** 2; }); const b = sxy / sxx; return { a: my - b * mx, b }; };
+  const rWord = r => { const a = Math.abs(r); if (a < .2) return ui('corrNone'); const s = plain(T.ui[a >= .7 ? 'corrStrong' : a >= .4 ? 'corrMid' : 'corrWeak']); return ui(r > 0 ? 'corrPos' : 'corrNeg', { s }); };
+  const scatterAxes = (x, y, x0, x1, y0, y1, xs, ys, xl, yl) => { let s = axis(x, x0, x1, y(y0), xs); for (let v = y0; v <= y1; v += ys) s += `<line class="grid" x1="${x(x0)}" x2="${x(x1)}" y1="${y(v)}" y2="${y(v)}"/><text class="tk" x="${x(x0) - 8}" y="${y(v) + 4}" style="text-anchor:end">${v}</text>`;
+    return s + `<text class="tk" x="${x(x1)}" y="${y(y0) + 34}" style="text-anchor:end">${xl}</text><text class="tk" x="${x(x0) - 8}" y="${y(y1) - 10}" style="text-anchor:start">${yl}</text>`; };
+
+  WID.scatter3 = (el, c, done) => {
+    const items = ['lemonade', 'curry', 'crepe'], seen = new Set(); let k = 'lemonade';
+    const x = sc(0, 35, 50, W - 20), y = v => 230 - v / 70 * 210;
+    el.innerHTML = `<div class="row">${items.map(i => `<button class="btn" data-i="${i}">${ui('it_' + i)}</button>`).join('')}</div><svg viewBox="0 0 ${W} 275"></svg><p class="big" id="sr"></p>`;
+    const draw = () => {
+      const xs = OFF.map(d => d.t), ys = OFF.map(d => d[k]), r = corr(xs, ys);
+      el.querySelector('svg').innerHTML = scatterAxes(x, y, 0, 35, 0, 70, 5, 10, svgT('tempC'), svgT('soldN')) + OFF.map(d => `<circle class="dot sm" cx="${x(d.t).toFixed(1)}" cy="${y(d[k]).toFixed(1)}" r="4"/>`).join('');
+      el.querySelector('#sr').innerHTML = `${ui('it_' + k)}：r ＝ <b class="acc">${f1(r, 2)}</b>　${rWord(r)}`;
+      el.querySelectorAll('[data-i]').forEach(b => b.classList.toggle('on', b.dataset.i === k));
+      seen.add(k); if (seen.size === 3) done();
+    };
+    el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { k = b.dataset.i; draw(); });
+    draw();
+  };
+
+  WID.guessr = (el, c, done) => {
+    const SET = [-.9, -.6, -.3, 0, .3, .6, .9]; let q = 0, ok = 0, cur = null;
+    const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const make = () => { const tr = SET[Math.floor(Math.random() * SET.length)], pts = Array.from({ length: 50 }, () => { const a = gauss(); return [a, tr * a + Math.sqrt(1 - tr * tr) * gauss()]; });
+      const r = corr(pts.map(p => p[0]), pts.map(p => p[1])), best = SET.reduce((m, o) => Math.abs(o - r) < Math.abs(m - r) ? o : m, SET[0]);
+      const opts = [best]; while (opts.length < 4) { const o = SET[Math.floor(Math.random() * SET.length)]; if (!opts.includes(o) && Math.abs(o - best) > .25) opts.push(o); } opts.sort((p, q2) => p - q2);
+      return { pts, opts, tr: best, r }; };
+    const draw = (ans) => {
+      const x = sc(-3, 3, 40, W - 40), y = v => 205 - (v + 3) / 6 * 190;
+      el.innerHTML = `<p class="hintx">${ui('scoreN', { n: q + 1 })} / 3　${ui('whichR')}</p><svg viewBox="0 0 ${W} 215"><rect x="40" y="15" width="${W - 80}" height="190" class="frame"/>${cur.pts.map(p => `<circle class="dot" cx="${x(Math.max(-3, Math.min(3, p[0]))).toFixed(1)}" cy="${y(Math.max(-3, Math.min(3, p[1]))).toFixed(1)}" r="4.5"/>`).join('')}</svg>
+        <div class="row">${cur.opts.map(o => `<button class="btn ${ans === undefined ? '' : o === cur.tr ? 'good' : o === ans ? 'bad' : ''}" data-o="${o}">r ＝ ${f1(o, 1)}</button>`).join('')}</div><p class="fb">${ans === undefined ? '' : (ans === cur.tr ? `<span class="ok">✓ ${ui('correct')}</span>` : `<span class="ng">${ui('tryAgain')}</span>`) + `　${ui('thisR')} ＝ <b>${f1(cur.r, 2)}</b>`}</p>${ans !== undefined && q < 2 ? `<div class="row"><button class="btn acc" data-n>${ui('nextQ')} →</button></div>` : ''}`;
+      if (ans === undefined) el.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const a = +b.dataset.o; if (a === cur.tr) ok++; draw(a); if (q >= 2) done(); });
+      const nx = el.querySelector('[data-n]'); if (nx) nx.onclick = () => { q++; cur = make(); draw(); };
+    };
+    cur = make(); draw();
+  };
+
+  WID.fitline = (el, c, done) => {
+    const xs = OFF.map(d => d.t), ys = OFF.map(d => d.lemonade), L = lsq(xs, ys), x = sc(0, 35, 50, W - 20), y = v => 240 - v / 75 * 220, inv = py => (240 - py) / 220 * 75;
+    const XA = 5, XB = 30; let ya = 30, yb = 30, show = false, ok = false;
+    const sse = (a, b) => xs.reduce((s, v, i) => s + (ys[i] - (a + b * v)) ** 2, 0), MIN = sse(L.a, L.b);
+    el.innerHTML = `<svg viewBox="0 0 ${W} 285" class="touch"></svg><div class="stat" id="fl"></div><div class="row"><button class="btn" data-ls>${ui('showLS')}</button></div>`;
+    const svg = el.querySelector('svg');
+    const draw = () => {
+      const b = (yb - ya) / (XB - XA), a = ya - b * XA, e = sse(a, b);
+      let s = scatterAxes(x, y, 0, 35, 0, 70, 5, 10, svgT('tempC'), svgT('soldN'));
+      s += xs.map((v, i) => `<line class="resid" x1="${x(v).toFixed(1)}" x2="${x(v).toFixed(1)}" y1="${y(ys[i]).toFixed(1)}" y2="${y(Math.max(-5, Math.min(75, a + b * v))).toFixed(1)}"/>`).join('');
+      s += xs.map((v, i) => `<circle class="dot sm" cx="${x(v).toFixed(1)}" cy="${y(ys[i]).toFixed(1)}" r="3.6"/>`).join('');
+      if (show) s += `<line class="lsline" x1="${x(0)}" x2="${x(35)}" y1="${y(L.a)}" y2="${y(L.a + L.b * 35)}"/>`;
+      s += `<line class="fitl" x1="${x(0)}" x2="${x(35)}" y1="${y(a)}" y2="${y(a + b * 35)}"/><circle class="dot drag" data-h="a" cx="${x(XA)}" cy="${y(ya)}" r="11"/><circle class="dot drag" data-h="b" cx="${x(XB)}" cy="${y(yb)}" r="11"/>`;
+      svg.innerHTML = s;
+      if (!ok && e <= MIN * 1.1) { ok = true; done(); }
+      el.querySelector('#fl').innerHTML = `<span>${ui('sse')} <b class="${ok ? 'ok' : 'acc'}">${Math.round(e).toLocaleString()}</b>${ok ? `　✓ ${ui('closeEnough')}` : ''}</span><span>${ui('yourLine')}：y ＝ ${f1(a)} ＋ ${f1(b, 2)} × x</span>` + (show ? `<span>${ui('lsLine')}：y ＝ ${f1(L.a)} ＋ ${f1(L.b, 2)} × x（${ui('sse')} ${Math.round(MIN).toLocaleString()}）</span>` : '');
+    };
+    drag(svg, '[data-h]', (t, p) => { const v = Math.max(0, Math.min(72, inv(p.y))); if (t.dataset.h === 'a') ya = v; else yb = v; draw(); });
+    el.querySelector('[data-ls]').onclick = e => { show = true; e.target.remove(); draw(); done(); };
+    draw();
+  };
+
+  WID.confound = (el, c, done) => {
+    const xs = OFF.map(d => d.lemonade), ys = OFF.map(d => d.curry), band = t => t < 12 ? 'cold' : t < 24 ? 'mild' : 'hot'; let col = false;
+    const x = sc(0, 70, 50, W - 20), y = v => 230 - v / 70 * 210;
+    el.innerHTML = `<div class="row"><button class="btn acc" data-c>${ui('colorTemp')}</button></div><svg viewBox="0 0 ${W} 275"></svg><div class="scroll"><table class="t sm" id="cf"></table></div>`;
+    const draw = () => {
+      el.querySelector('svg').innerHTML = scatterAxes(x, y, 0, 70, 0, 70, 10, 10, svgT('lemonSold'), svgT('currySold')) + OFF.map(d => `<circle class="dot ${col ? band(d.t) : 'sm'}" cx="${x(d.lemonade).toFixed(1)}" cy="${y(d.curry).toFixed(1)}" r="4.2"/>`).join('');
+      const rows = [['overall', OFF]].concat(col ? ['cold', 'mild', 'hot'].map(b => [b, OFF.filter(d => band(d.t) === b)]) : []);
+      el.querySelector('#cf').innerHTML = `<tr><th></th><th>${ui('days')}</th><th>r</th></tr>` + rows.map(([k, ds]) => `<tr><th>${k === 'overall' ? '' : `<i class="lg dotl ${k}"></i>`}${ui(k)}</th><td>${ds.length}</td><td><b>${f1(corr(ds.map(d => d.lemonade), ds.map(d => d.curry)), 2)}</b></td></tr>`).join('');
+    };
+    el.querySelector('[data-c]').onclick = e => { col = !col; e.target.classList.toggle('on', col); draw(); if (col) done(); };
+    draw();
+  };
+
   /* ---------- course & cards ---------- */
   const lessons = () => T.chapters.flatMap((ch, ci) => ch.lessons.map((l, li) => ({ ch: ci + 1, n: li + 1, id: `${ci + 1}-${li + 1}`, l })));
 

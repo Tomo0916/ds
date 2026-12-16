@@ -142,6 +142,33 @@
   "sigN": "Times it was significant",
   "sig": "Significant",
   "notSig": "Not significant",
+  "it_lemonade": "Lemonade",
+  "it_curry": "Curry",
+  "it_crepe": "Crepe",
+  "tempC": "Temperature (°C)",
+  "soldN": "Number sold",
+  "corrPos": "{s} positive correlation",
+  "corrNeg": "{s} negative correlation",
+  "corrNone": "Almost no correlation",
+  "corrStrong": "strong",
+  "corrMid": "moderate",
+  "corrWeak": "weak",
+  "nextQ": "Next question",
+  "whichR": "How big is r?",
+  "thisR": "r of this scatter plot",
+  "scoreN": "Question {n}",
+  "sse": "Sum of squared residuals",
+  "showLS": "Show the best-fitting line",
+  "yourLine": "Your line",
+  "lsLine": "Regression line",
+  "closeEnough": "Very close!",
+  "colorTemp": "Color by temperature",
+  "cold": "Cold (below 12°C)",
+  "mild": "Mild (12–24°C)",
+  "hot": "Hot (24°C or above)",
+  "overall": "Overall",
+  "lemonSold": "Lemonade sold",
+  "currySold": "Curry sold",
   "footer": "Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle."
  },
  "chapters": [
@@ -1703,7 +1730,216 @@
   {
    "title": "Correlation and regression",
    "lead": "Study the relationship between two quantities and use it to predict.",
-   "lessons": []
+   "lessons": [
+    {
+     "title": "How two quantities relate",
+     "sub": "Scatter plot, correlation coefficient",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "I feel like lemonade sells well on hot days. Is it true? Let’s look at how temperature and the number sold are related."
+      },
+      {
+       "t": "sim",
+       "id": "scatter3",
+       "task": "For the 141 days in the office district, temperature and number sold are shown as points. Switch between the 3 products and compare how the points line up."
+      },
+      {
+       "t": "key",
+       "x": "A graph that shows the relationship between two quantities as points is a **scatter plot**. If the points go up to the right, it is a **positive correlation**; down to the right, a **negative correlation**; with no clear slope, **no correlation**."
+      },
+      {
+       "t": "key",
+       "x": "The **correlation coefficient** r shows the strength of the relationship as a number from −1 to 1. The closer to 1, the stronger the positive correlation; the closer to −1, the stronger the negative correlation; close to 0 means no correlation."
+      },
+      {
+       "t": "sim",
+       "id": "guessr",
+       "task": "Look at the scatter plot and guess the correlation coefficient r. Try 3 questions."
+      },
+      {
+       "t": "choice",
+       "q": "The correlation coefficient between curry sold and temperature was −0.46. Which statement is right?",
+       "o": [
+        "On hotter days, curry tends to sell less",
+        "When the temperature rises, curry sales always fall",
+        "Curry and temperature are not related"
+       ],
+       "a": 0,
+       "fb": [
+        "Right. It is a “tendency”. Even on hot days, curry sometimes sells well.",
+        "Not “always”. The points are scattered.",
+        "r = −0.46 is a moderate negative correlation."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "r only shows the strength of a straight-line relationship. With a curved relationship, there can be a relation even when r is close to 0. Always look at the scatter plot, not only at r."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Use a scatter plot to see how two quantities relate.",
+        "The correlation coefficient r is from −1 to 1: near 1 is a strong positive correlation, near −1 a strong negative one.",
+        "Look not only at r but also at the shape of the scatter plot."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Predicting with a regression line",
+     "sub": "Regression line, least squares, prediction",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Tomorrow’s forecast is 30°C. How many cups of lemonade should I prepare? If we draw a line on the scatter plot, we can probably predict it."
+      },
+      {
+       "t": "sim",
+       "id": "fitline",
+       "task": "Drag the two circles to draw the line that fits the points best. Make the sum of the squared vertical gaps (red lines) between the points and the line as small as possible."
+      },
+      {
+       "t": "key",
+       "x": "The line that makes the sum of squared vertical gaps (**residuals**) to the points as small as possible is the **regression line**. This method is called **least squares**.",
+       "f": "y = a + b × x (b: slope, a: intercept)"
+      },
+      {
+       "t": "key",
+       "x": "The regression line for lemonade was y = −6.4 + 1.6 × x (x: temperature, y: number sold). The slope 1.6 means “when the temperature rises by 1°C, sales increase by 1.6 cups on average”."
+      },
+      {
+       "t": "num",
+       "q": "When the forecast is 30°C, what is the predicted number sold (a whole number)?",
+       "a": 42,
+       "tol": 0.6,
+       "u": "cups",
+       "h": "Calculate −6.4 + 1.6 × 30.",
+       "e": "−6.4 + 48 = 41.6, about 42 cups. Predictions vary, so preparing a few extra is safer."
+      },
+      {
+       "t": "num",
+       "q": "When the forecast is 20°C, what is the predicted number sold (a whole number)?",
+       "a": 26,
+       "tol": 0.6,
+       "u": "cups",
+       "h": "−6.4 + 1.6 × 20.",
+       "e": "−6.4 + 32 = 25.6, about 26 cups."
+      },
+      {
+       "t": "choice",
+       "q": "The forecast is a scorching 40°C. Can you use this line to predict?",
+       "o": [
+        "Yes. Just extend the line",
+        "Be careful. The data only covers 2 to 31°C",
+        "Nothing sells at 40°C, so predict 0 cups"
+       ],
+       "a": 1,
+       "fb": [
+        "If you extend the line to where there is no data, the prediction can be far off.",
+        "Right. Predicting outside the range of the data (extrapolation) is not reliable.",
+        "There is no data, so we can’t say it is 0 cups either."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "A regression line only shows the average relationship. Even at the same temperature, sales vary. When you predict, also think about how far off it might be."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "The regression line y = a + b × x makes the sum of squared residuals smallest (least squares).",
+        "The slope b is “how much y increases when x increases by 1”.",
+        "Predictions outside the range of the data (extrapolation) are not reliable."
+       ],
+       "memo": "Use “forecast temperature × 1.6 − 6 cups” as a guide and prepare a little extra lemonade."
+      }
+     ]
+    },
+    {
+     "title": "Correlation and causation",
+     "sub": "Third variables, comparing under the same conditions",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "On days when lemonade sells well, curry doesn’t seem to sell much. Are lemonade and curry competing for customers?"
+      },
+      {
+       "t": "sim",
+       "id": "confound",
+       "task": "For the 141 days in the office district, lemonade sold (across) and curry sold (up) are shown. Press “Color by temperature”."
+      },
+      {
+       "t": "choice",
+       "q": "The overall correlation is −0.09 (almost none). But among days with similar temperatures, the correlation was positive. What do you think?",
+       "o": [
+        "Lemonade and curry are competing",
+        "Temperature pushes lemonade up and curry down. At the same temperature, both sell well on busy days",
+        "Coloring means nothing"
+       ],
+       "a": 1,
+       "fb": [
+        "Among days with similar temperatures, both actually sell well together.",
+        "Right. Another quantity, temperature, was hiding the relationship.",
+        "Coloring revealed a relationship that was invisible overall."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Another quantity that affects both of two quantities (here, temperature) is called a **third variable** (confounder). A third variable can make a correlation appear or hide it."
+      },
+      {
+       "t": "choice",
+       "q": "“On days when ice cream sells well, there are also more water accidents.” Is ice cream the cause of the accidents?",
+       "o": [
+        "Eating ice cream causes accidents",
+        "Hot weather increases both ice cream sales and swimming",
+        "It is just chance; there is no relation"
+       ],
+       "a": 1,
+       "fb": [
+        "It is hard to believe eating ice cream causes accidents.",
+        "Right. Heat is the third variable. A correlation does not mean cause (correlation is not causation).",
+        "There is a correlation, but the cause is somewhere else."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "To check a cause, it is important to compare with the other conditions the same (compare days with the same temperature, split by lottery and experiment, and so on)."
+      },
+      {
+       "t": "choice",
+       "q": "Which is the best decision for the shop?",
+       "o": [
+        "Stop selling lemonade, and curry will sell",
+        "Prepare more lemonade on hot days and more curry on cold days",
+        "Don’t sell curry and lemonade on the same day"
+       ],
+       "a": 1,
+       "fb": [
+        "Lemonade and curry are not competing. Stopping lemonade probably won’t increase curry sales.",
+        "Right. Changing how much you prepare according to the cause (temperature) is the answer.",
+        "Selling them on the same day causes no competition."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "A correlation does not always mean cause (correlation is not causation).",
+        "Watch out for third variables that affect both.",
+        "To check a cause, compare under the same conditions."
+       ],
+       "memo": "Check the forecast temperature: more lemonade on hot days, more curry on cold days."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

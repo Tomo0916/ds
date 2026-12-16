@@ -140,6 +140,33 @@ Số lần kiểm định: {n}
 Số lần có ý nghĩa
 Có ý nghĩa
 Không có ý nghĩa
+Nước chanh
+Cà ri
+Bánh crepe
+Nhiệt độ (°C)
+Số lượng bán
+tương quan dương {s}
+tương quan âm {s}
+Hầu như không tương quan
+mạnh
+vừa
+yếu
+Câu tiếp theo
+r khoảng bao nhiêu?
+r của biểu đồ này
+Câu {n}
+Tổng bình phương phần dư
+Hiện đường thẳng phù hợp nhất
+Đường của bạn
+Đường hồi quy
+Rất gần rồi!
+Tô màu theo nhiệt độ
+Lạnh (dưới 12°C)
+Vừa (12–24°C)
+Nóng (từ 24°C)
+Tổng thể
+Số nước chanh bán được
+Số cà ri bán được
 Dữ liệu: dữ liệu quá khứ (365 ngày) của trò chơi mô phỏng kinh doanh xe bán đồ ăn. Tham khảo: Brilliant, Seeing Theory (Đại học Brown), GAISE (Hiệp hội Thống kê Hoa Kỳ), quy trình khám phá thống kê PPDAC.
 Nhìn dữ liệu
 Đọc "mức bình thường" và "độ dao động" của cửa hàng từ bảng và biểu đồ.
@@ -685,3 +712,79 @@ Khoảng tin cậy 95% của chênh lệch không chứa 0 thì có ý nghĩa.
 “Không có ý nghĩa” không phải “không có khác biệt”. Dù “có ý nghĩa”, vẫn phải xem độ lớn của chênh lệch.
 Tương quan và hồi quy
 Tìm hiểu quan hệ giữa hai đại lượng và dùng để dự đoán.
+Mối quan hệ giữa hai đại lượng
+Biểu đồ phân tán, hệ số tương quan
+Anh thấy ngày nóng nước chanh bán chạy. Có đúng không nhỉ? Hãy tìm hiểu mối quan hệ giữa nhiệt độ và số lượng bán.
+Với 141 ngày ở khu văn phòng, nhiệt độ và số lượng bán được biểu thị bằng các điểm. Hãy chuyển qua 3 sản phẩm và so sánh cách các điểm sắp xếp.
+Biểu đồ biểu thị mối quan hệ giữa hai đại lượng bằng các điểm gọi là **biểu đồ phân tán**. Đi lên bên phải là **tương quan dương**, đi xuống bên phải là **tương quan âm**, không có độ dốc rõ ràng là **không tương quan**.
+**Hệ số tương quan** r biểu thị độ mạnh của mối quan hệ bằng một số từ −1 đến 1. Càng gần 1 thì tương quan dương càng mạnh, càng gần −1 thì tương quan âm càng mạnh, gần 0 là không tương quan.
+Nhìn biểu đồ phân tán và đoán hệ số tương quan r. Thử 3 câu.
+Hệ số tương quan giữa số cà ri bán được và nhiệt độ là −0,46. Câu nào đúng?
+Ngày càng nóng, cà ri có xu hướng bán chậm hơn
+Nhiệt độ tăng thì doanh thu cà ri chắc chắn giảm
+Cà ri và nhiệt độ không liên quan
+Đúng vậy. Đó là “xu hướng”. Ngày nóng vẫn có hôm cà ri bán chạy.
+Không phải “chắc chắn”. Các điểm phân tán.
+r = −0,46 là tương quan âm mức vừa.
+r chỉ biểu thị độ mạnh của mối quan hệ “đường thẳng”. Với quan hệ dạng hình núi, dù r gần 0 vẫn có thể có quan hệ. Không chỉ xem r, hãy luôn xem cả biểu đồ phân tán.
+Dùng biểu đồ phân tán để xem mối quan hệ giữa hai đại lượng.
+Hệ số tương quan r từ −1 đến 1. Gần 1 là tương quan dương mạnh, gần −1 là tương quan âm mạnh.
+Không chỉ xem r mà còn xem hình dạng của biểu đồ phân tán.
+Dự đoán bằng đường hồi quy
+Đường hồi quy, bình phương nhỏ nhất, dự đoán
+Dự báo ngày mai là 30°C. Nên chuẩn bị bao nhiêu ly nước chanh nhỉ? Vẽ một đường thẳng trên biểu đồ phân tán thì có lẽ dự đoán được.
+Kéo hai vòng tròn để vẽ đường thẳng phù hợp nhất với các điểm. Làm cho tổng bình phương khoảng lệch theo chiều dọc (đường đỏ) giữa các điểm và đường thẳng nhỏ nhất có thể.
+Đường thẳng làm cho tổng bình phương khoảng lệch dọc (**phần dư**) với các điểm nhỏ nhất gọi là **đường hồi quy**. Cách tìm này gọi là **phương pháp bình phương nhỏ nhất**.
+y = a + b × x (b: độ dốc, a: tung độ gốc)
+Đường hồi quy của nước chanh là y = −6,4 + 1,6 × x (x: nhiệt độ, y: số lượng bán). Độ dốc 1,6 nghĩa là “nhiệt độ tăng 1°C thì số bán được tăng trung bình 1,6 ly”.
+Khi dự báo là 30°C, dự đoán số lượng bán là bao nhiêu (số nguyên)?
+ly
+Tính −6,4 + 1,6 × 30.
+−6,4 + 48 = 41,6, khoảng 42 ly. Dự đoán có dao động nên chuẩn bị dư một chút sẽ yên tâm hơn.
+Khi dự báo là 20°C, dự đoán số lượng bán là bao nhiêu (số nguyên)?
+ly
+−6,4 + 1,6 × 20.
+−6,4 + 32 = 25,6, khoảng 26 ly.
+Dự báo là ngày nắng nóng 40°C. Có thể dùng đường thẳng này để dự đoán không?
+Được. Chỉ cần kéo dài đường thẳng
+Cần cẩn thận. Dữ liệu chỉ có trong khoảng 2 đến 31°C
+40°C thì không bán được nên dự đoán 0 ly
+Kéo dài đường thẳng tới vùng không có dữ liệu thì có thể sai lệch nhiều.
+Đúng vậy. Dự đoán ngoài phạm vi dữ liệu (ngoại suy) không đáng tin.
+Không có dữ liệu nên cũng không biết là 0 ly.
+Đường hồi quy chỉ biểu thị mối quan hệ trung bình. Dù cùng nhiệt độ, số lượng bán vẫn dao động. Khi dự đoán, hãy nghĩ cả xem có thể lệch bao nhiêu.
+Đường hồi quy y = a + b × x là đường có tổng bình phương phần dư nhỏ nhất (bình phương nhỏ nhất).
+Độ dốc b là “x tăng 1 thì y tăng bao nhiêu”.
+Dự đoán ngoài phạm vi dữ liệu (ngoại suy) không đáng tin.
+Lấy “nhiệt độ dự báo × 1,6 − 6 ly” làm mốc và chuẩn bị nước chanh dư một chút.
+Tương quan và nhân quả
+Biến thứ ba, so sánh trong cùng điều kiện
+Ngày nước chanh bán chạy thì cà ri có vẻ không bán được mấy. Nước chanh và cà ri đang giành khách của nhau sao?
+Với 141 ngày ở khu văn phòng, số nước chanh (ngang) và cà ri (dọc) bán được được biểu thị. Hãy bấm “Tô màu theo nhiệt độ”.
+Tương quan tổng thể là −0,09 (gần như không liên quan). Nhưng giữa các ngày cùng nhiệt độ, lại là tương quan dương. Bạn nghĩ sao?
+Nước chanh và cà ri đang giành khách
+Nhiệt độ làm nước chanh tăng và cà ri giảm. Cùng nhiệt độ thì ngày đông khách cả hai đều bán chạy
+Tô màu không có ý nghĩa
+Giữa các ngày cùng nhiệt độ, ngược lại cả hai đều bán chạy.
+Đúng vậy. Một đại lượng khác là nhiệt độ đã che giấu mối quan hệ giữa hai bên.
+Tô màu thì thấy được mối quan hệ mà nhìn tổng thể không thấy.
+Một đại lượng khác ảnh hưởng đến cả hai đại lượng (ở đây là nhiệt độ) gọi là **biến thứ ba** (yếu tố gây nhiễu). Khi có biến thứ ba, tương quan có thể chỉ là bề ngoài hoặc bị che giấu.
+“Ngày kem bán chạy thì tai nạn dưới nước cũng nhiều.” Kem có phải nguyên nhân gây tai nạn không?
+Ăn kem gây ra tai nạn
+Trời nóng làm tăng cả doanh số kem lẫn việc tắm nước
+Chỉ là tình cờ, không liên quan
+Khó mà cho rằng ăn kem là nguyên nhân gây tai nạn.
+Đúng vậy. Trời nóng là biến thứ ba. Có tương quan chưa chắc là nguyên nhân (tương quan không phải nhân quả).
+Có tương quan. Nhưng nguyên nhân nằm ở chỗ khác.
+Để xác nhận nguyên nhân, điều quan trọng là so sánh khi các điều kiện khác giống nhau (so sánh các ngày cùng nhiệt độ, bốc thăm chia nhóm để thí nghiệm, v.v.).
+Quyết định nào tốt nhất cho cửa hàng?
+Bỏ nước chanh thì cà ri sẽ bán chạy
+Ngày nóng chuẩn bị nhiều nước chanh, ngày lạnh chuẩn bị nhiều cà ri
+Không bán cà ri và nước chanh cùng ngày
+Nước chanh và cà ri không giành khách. Bỏ nước chanh thì cà ri có lẽ cũng không tăng.
+Đúng vậy. Thay đổi lượng chuẩn bị theo nguyên nhân (nhiệt độ) là đáp án đúng.
+Bán cùng ngày cũng không xảy ra giành khách.
+Có tương quan chưa chắc là nguyên nhân (tương quan không phải nhân quả).
+Chú ý biến thứ ba ảnh hưởng đến cả hai.
+Để xác nhận nguyên nhân, so sánh trong cùng điều kiện.
+Xem nhiệt độ dự báo: ngày nóng chuẩn bị nhiều nước chanh, ngày lạnh nhiều cà ri.

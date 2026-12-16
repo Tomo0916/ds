@@ -142,6 +142,33 @@
   "sigN": "Jumlah yang signifikan",
   "sig": "Signifikan",
   "notSig": "Tidak signifikan",
+  "it_lemonade": "Limun",
+  "it_curry": "Kari",
+  "it_crepe": "Krep",
+  "tempC": "Suhu (°C)",
+  "soldN": "Jumlah terjual",
+  "corrPos": "korelasi positif {s}",
+  "corrNeg": "korelasi negatif {s}",
+  "corrNone": "Hampir tidak ada korelasi",
+  "corrStrong": "kuat",
+  "corrMid": "sedang",
+  "corrWeak": "lemah",
+  "nextQ": "Soal berikutnya",
+  "whichR": "Kira-kira berapa r?",
+  "thisR": "r diagram pencar ini",
+  "scoreN": "Soal {n}",
+  "sse": "Jumlah kuadrat residual",
+  "showLS": "Tampilkan garis paling cocok",
+  "yourLine": "Garismu",
+  "lsLine": "Garis regresi",
+  "closeEnough": "Hampir tepat!",
+  "colorTemp": "Warnai menurut suhu",
+  "cold": "Dingin (di bawah 12°C)",
+  "mild": "Sedang (12–24°C)",
+  "hot": "Panas (24°C ke atas)",
+  "overall": "Keseluruhan",
+  "lemonSold": "Limun terjual",
+  "currySold": "Kari terjual",
   "footer": "Data: data masa lalu (365 hari) dari Simulasi Bisnis Kitchen Car. Referensi: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), siklus penyelidikan statistik PPDAC."
  },
  "chapters": [
@@ -1703,7 +1730,216 @@
   {
    "title": "Korelasi dan regresi",
    "lead": "Meneliti hubungan dua besaran dan memakainya untuk memprediksi.",
-   "lessons": []
+   "lessons": [
+    {
+     "title": "Hubungan dua besaran",
+     "sub": "Diagram pencar, koefisien korelasi",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Rasanya limun laris saat hari panas. Benarkah? Mari selidiki hubungan suhu dan jumlah terjual."
+      },
+      {
+       "t": "sim",
+       "id": "scatter3",
+       "task": "Untuk 141 hari di kawasan perkantoran, suhu dan jumlah terjual ditampilkan sebagai titik. Ganti-ganti 3 produk dan bandingkan susunan titiknya."
+      },
+      {
+       "t": "key",
+       "x": "Grafik yang menunjukkan hubungan dua besaran dengan titik disebut **diagram pencar**. Jika naik ke kanan, **korelasi positif**; turun ke kanan, **korelasi negatif**; tanpa kemiringan jelas, **tidak ada korelasi**."
+      },
+      {
+       "t": "key",
+       "x": "**Koefisien korelasi** r menyatakan kekuatan hubungan dengan angka −1 sampai 1. Makin dekat ke 1, makin kuat korelasi positif; makin dekat ke −1, makin kuat korelasi negatif; dekat 0 berarti tidak ada korelasi."
+      },
+      {
+       "t": "sim",
+       "id": "guessr",
+       "task": "Lihat diagram pencar dan tebak koefisien korelasi r. Coba 3 soal."
+      },
+      {
+       "t": "choice",
+       "q": "Koefisien korelasi jumlah kari terjual dan suhu adalah −0,46. Pernyataan mana yang benar?",
+       "o": [
+        "Makin panas harinya, kari cenderung kurang laku",
+        "Jika suhu naik, penjualan kari pasti turun",
+        "Kari dan suhu tidak berhubungan"
+       ],
+       "a": 0,
+       "fb": [
+        "Benar. Itu “kecenderungan”. Pada hari panas pun, kadang kari laku.",
+        "Bukan “pasti”. Titik-titiknya menyebar.",
+        "r = −0,46 adalah korelasi negatif sedang."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "r hanya menunjukkan kekuatan hubungan “garis lurus”. Untuk hubungan berbentuk gunung, bisa ada hubungan walau r dekat 0. Selalu lihat diagram pencarnya, bukan hanya r."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Gunakan diagram pencar untuk melihat hubungan dua besaran.",
+        "Koefisien korelasi r dari −1 sampai 1. Dekat 1 korelasi positif kuat, dekat −1 korelasi negatif kuat.",
+        "Lihat bukan hanya r, tetapi juga bentuk diagram pencar."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Memprediksi dengan garis regresi",
+     "sub": "Garis regresi, kuadrat terkecil, prediksi",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Prakiraan besok 30°C. Berapa gelas limun yang harus disiapkan? Kalau kita menarik garis di diagram pencar, sepertinya bisa diprediksi."
+      },
+      {
+       "t": "sim",
+       "id": "fitline",
+       "task": "Seret dua lingkaran untuk menggambar garis yang paling cocok dengan titik-titik. Buat jumlah kuadrat jarak tegak (garis merah) antara titik dan garis sekecil mungkin."
+      },
+      {
+       "t": "key",
+       "x": "Garis yang membuat jumlah kuadrat jarak tegak (**residual**) ke titik-titik paling kecil disebut **garis regresi**. Cara ini disebut **metode kuadrat terkecil**.",
+       "f": "y = a + b × x (b: kemiringan, a: intersep)"
+      },
+      {
+       "t": "key",
+       "x": "Garis regresi limun adalah y = −6,4 + 1,6 × x (x: suhu, y: jumlah terjual). Kemiringan 1,6 berarti “jika suhu naik 1°C, penjualan bertambah rata-rata 1,6 gelas”."
+      },
+      {
+       "t": "num",
+       "q": "Jika prakiraan 30°C, berapa prediksi jumlah terjual (bilangan bulat)?",
+       "a": 42,
+       "tol": 0.6,
+       "u": "gelas",
+       "h": "Hitung −6,4 + 1,6 × 30.",
+       "e": "−6,4 + 48 = 41,6, sekitar 42 gelas. Prediksi bervariasi, jadi menyiapkan sedikit lebih banyak lebih aman."
+      },
+      {
+       "t": "num",
+       "q": "Jika prakiraan 20°C, berapa prediksi jumlah terjual (bilangan bulat)?",
+       "a": 26,
+       "tol": 0.6,
+       "u": "gelas",
+       "h": "−6,4 + 1,6 × 20.",
+       "e": "−6,4 + 32 = 25,6, sekitar 26 gelas."
+      },
+      {
+       "t": "choice",
+       "q": "Prakiraannya hari sangat panas 40°C. Bolehkah memprediksi dengan garis ini?",
+       "o": [
+        "Boleh. Tinggal perpanjang garisnya",
+        "Harus hati-hati. Datanya hanya mencakup 2 sampai 31°C",
+        "Pada 40°C tidak laku, jadi prediksinya 0 gelas"
+       ],
+       "a": 1,
+       "fb": [
+        "Jika garis diperpanjang ke daerah tanpa data, prediksi bisa meleset jauh.",
+        "Benar. Memprediksi di luar rentang data (ekstrapolasi) tidak dapat diandalkan.",
+        "Karena tidak ada data, tidak bisa dikatakan 0 gelas juga."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Garis regresi hanya menunjukkan hubungan rata-rata. Pada suhu yang sama pun penjualan bervariasi. Saat memprediksi, pikirkan juga seberapa jauh bisa meleset."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Garis regresi y = a + b × x membuat jumlah kuadrat residual paling kecil (kuadrat terkecil).",
+        "Kemiringan b adalah “berapa y bertambah jika x bertambah 1”.",
+        "Prediksi di luar rentang data (ekstrapolasi) tidak dapat diandalkan."
+       ],
+       "memo": "Pakai “suhu prakiraan × 1,6 − 6 gelas” sebagai patokan dan siapkan limun sedikit lebih banyak."
+      }
+     ]
+    },
+    {
+     "title": "Korelasi dan sebab-akibat",
+     "sub": "Variabel ketiga, membandingkan dalam kondisi yang sama",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Pada hari limun laris, kari sepertinya kurang laku. Apakah limun dan kari berebut pelanggan?"
+      },
+      {
+       "t": "sim",
+       "id": "confound",
+       "task": "Untuk 141 hari di kawasan perkantoran, jumlah limun (mendatar) dan kari (tegak) yang terjual ditampilkan. Tekan “Warnai menurut suhu”."
+      },
+      {
+       "t": "choice",
+       "q": "Korelasi keseluruhan −0,09 (hampir tidak ada). Tetapi di antara hari-hari dengan suhu serupa, korelasinya positif. Bagaimana menurutmu?",
+       "o": [
+        "Limun dan kari berebut pelanggan",
+        "Suhu menaikkan limun dan menurunkan kari. Pada suhu yang sama, di hari ramai keduanya laris",
+        "Pewarnaan tidak ada artinya"
+       ],
+       "a": 1,
+       "fb": [
+        "Di antara hari dengan suhu serupa, justru keduanya laris bersama.",
+        "Benar. Besaran lain, yaitu suhu, menyembunyikan hubungan keduanya.",
+        "Dengan pewarnaan, terlihat hubungan yang tidak tampak secara keseluruhan."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Besaran lain yang memengaruhi kedua besaran (di sini suhu) disebut **variabel ketiga** (perancu). Variabel ketiga bisa membuat korelasi hanya tampak di permukaan atau menyembunyikannya."
+      },
+      {
+       "t": "choice",
+       "q": "“Pada hari es krim laris, kecelakaan di air juga banyak.” Apakah es krim penyebab kecelakaan?",
+       "o": [
+        "Makan es krim menyebabkan kecelakaan",
+        "Cuaca panas menambah penjualan es krim dan kegiatan berenang",
+        "Hanya kebetulan, tidak berhubungan"
+       ],
+       "a": 1,
+       "fb": [
+        "Sulit dipercaya bahwa makan es krim menyebabkan kecelakaan.",
+        "Benar. Panas adalah variabel ketiga. Korelasi belum tentu sebab (korelasi bukan sebab-akibat).",
+        "Ada korelasi. Tetapi penyebabnya di tempat lain."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Untuk memastikan sebab, penting membandingkan dengan kondisi lain yang sama (membandingkan hari bersuhu sama, membagi dengan undian lalu bereksperimen, dan sebagainya)."
+      },
+      {
+       "t": "choice",
+       "q": "Keputusan mana yang paling baik untuk toko?",
+       "o": [
+        "Berhenti menjual limun, maka kari akan laku",
+        "Siapkan lebih banyak limun di hari panas dan lebih banyak kari di hari dingin",
+        "Jangan menjual kari dan limun di hari yang sama"
+       ],
+       "a": 1,
+       "fb": [
+        "Limun dan kari tidak berebut pelanggan. Berhenti menjual limun mungkin tidak menambah penjualan kari.",
+        "Benar. Mengubah jumlah persiapan sesuai penyebabnya (suhu) adalah jawabannya.",
+        "Menjual di hari yang sama pun tidak menimbulkan perebutan."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Korelasi belum tentu sebab (korelasi bukan sebab-akibat).",
+        "Waspadai variabel ketiga yang memengaruhi keduanya.",
+        "Untuk memastikan sebab, bandingkan dalam kondisi yang sama."
+       ],
+       "memo": "Lihat suhu prakiraan: lebih banyak limun di hari panas, lebih banyak kari di hari dingin."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

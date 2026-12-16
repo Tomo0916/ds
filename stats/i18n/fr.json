@@ -142,6 +142,33 @@
   "sigN": "Fois où c’était significatif",
   "sig": "Significatif",
   "notSig": "Non significatif",
+  "it_lemonade": "Limonade",
+  "it_curry": "Curry",
+  "it_crepe": "Crêpe",
+  "tempC": "Température (°C)",
+  "soldN": "Nombre vendu",
+  "corrPos": "corrélation positive {s}",
+  "corrNeg": "corrélation négative {s}",
+  "corrNone": "Presque pas de corrélation",
+  "corrStrong": "forte",
+  "corrMid": "moyenne",
+  "corrWeak": "faible",
+  "nextQ": "Question suivante",
+  "whichR": "Quelle est la valeur de r ?",
+  "thisR": "r de ce nuage de points",
+  "scoreN": "Question {n}",
+  "sse": "Somme des carrés des résidus",
+  "showLS": "Afficher la meilleure droite",
+  "yourLine": "Votre droite",
+  "lsLine": "Droite de régression",
+  "closeEnough": "Très proche !",
+  "colorTemp": "Colorer selon la température",
+  "cold": "Froid (moins de 12 °C)",
+  "mild": "Doux (12–24 °C)",
+  "hot": "Chaud (24 °C et plus)",
+  "overall": "Ensemble",
+  "lemonSold": "Limonades vendues",
+  "currySold": "Currys vendus",
   "footer": "Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC."
  },
  "chapters": [
@@ -1703,7 +1730,216 @@
   {
    "title": "Corrélation et régression",
    "lead": "Étudier la relation entre deux grandeurs et l'utiliser pour prévoir.",
-   "lessons": []
+   "lessons": [
+    {
+     "title": "Le lien entre deux grandeurs",
+     "sub": "Nuage de points, coefficient de corrélation",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "J’ai l’impression que la limonade se vend bien quand il fait chaud. Est-ce vrai ? Étudions le lien entre la température et le nombre vendu."
+      },
+      {
+       "t": "sim",
+       "id": "scatter3",
+       "task": "Pour les 141 jours du quartier de bureaux, la température et le nombre vendu sont représentés par des points. Changez de produit (3 produits) et comparez l’alignement des points."
+      },
+      {
+       "t": "key",
+       "x": "Un graphique qui représente le lien entre deux grandeurs par des points s’appelle un **nuage de points**. S’il monte vers la droite, c’est une **corrélation positive** ; s’il descend, une **corrélation négative** ; sans pente nette, **pas de corrélation**."
+      },
+      {
+       "t": "key",
+       "x": "Le **coefficient de corrélation** r mesure la force du lien par un nombre entre −1 et 1. Plus il est proche de 1, plus la corrélation positive est forte ; proche de −1, plus la corrélation négative est forte ; proche de 0, pas de corrélation."
+      },
+      {
+       "t": "sim",
+       "id": "guessr",
+       "task": "Regardez le nuage de points et devinez le coefficient de corrélation r. Faites 3 questions."
+      },
+      {
+       "t": "choice",
+       "q": "Le coefficient de corrélation entre les currys vendus et la température vaut −0,46. Quelle phrase est juste ?",
+       "o": [
+        "Plus il fait chaud, moins le curry a tendance à se vendre",
+        "Quand la température monte, les ventes de curry baissent toujours",
+        "Le curry et la température n’ont pas de lien"
+       ],
+       "a": 0,
+       "fb": [
+        "Exact. C’est une « tendance ». Même par temps chaud, le curry se vend bien certains jours.",
+        "Pas « toujours ». Les points sont dispersés.",
+        "r = −0,46 est une corrélation négative moyenne."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "r ne mesure que la force d’un lien « en ligne droite ». Pour un lien en forme de colline, il peut y avoir un lien même si r est proche de 0. Regardez toujours le nuage de points, pas seulement r."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Le nuage de points montre le lien entre deux grandeurs.",
+        "Le coefficient de corrélation r va de −1 à 1 : près de 1, forte corrélation positive ; près de −1, forte corrélation négative.",
+        "Regardez non seulement r mais aussi la forme du nuage."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Prévoir avec une droite de régression",
+     "sub": "Droite de régression, moindres carrés, prévision",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "La prévision de demain est de 30 °C. Combien de limonades dois-je préparer ? En traçant une droite sur le nuage de points, on devrait pouvoir prévoir."
+      },
+      {
+       "t": "sim",
+       "id": "fitline",
+       "task": "Faites glisser les deux cercles pour tracer la droite qui colle le mieux aux points. Rendez la somme des carrés des écarts verticaux (traits rouges) entre les points et la droite aussi petite que possible."
+      },
+      {
+       "t": "key",
+       "x": "La droite qui rend la plus petite possible la somme des carrés des écarts verticaux (**résidus**) aux points s’appelle la **droite de régression**. Cette méthode s’appelle les **moindres carrés**.",
+       "f": "y = a + b × x (b : pente, a : ordonnée à l’origine)"
+      },
+      {
+       "t": "key",
+       "x": "La droite de régression de la limonade est y = −6,4 + 1,6 × x (x : température, y : nombre vendu). La pente 1,6 veut dire : « quand la température monte de 1 °C, on vend en moyenne 1,6 verre de plus »."
+      },
+      {
+       "t": "num",
+       "q": "Si la prévision est de 30 °C, quelle est la vente prévue (nombre entier) ?",
+       "a": 42,
+       "tol": 0.6,
+       "u": "verres",
+       "h": "Calculez −6,4 + 1,6 × 30.",
+       "e": "−6,4 + 48 = 41,6, soit environ 42 verres. Les prévisions varient : en préparer un peu plus est plus sûr."
+      },
+      {
+       "t": "num",
+       "q": "Si la prévision est de 20 °C, quelle est la vente prévue (nombre entier) ?",
+       "a": 26,
+       "tol": 0.6,
+       "u": "verres",
+       "h": "−6,4 + 1,6 × 20.",
+       "e": "−6,4 + 32 = 25,6, soit environ 26 verres."
+      },
+      {
+       "t": "choice",
+       "q": "La prévision annonce une canicule à 40 °C. Peut-on prévoir avec cette droite ?",
+       "o": [
+        "Oui, il suffit de prolonger la droite",
+        "Attention : les données ne vont que de 2 à 31 °C",
+        "À 40 °C rien ne se vend, donc on prévoit 0 verre"
+       ],
+       "a": 1,
+       "fb": [
+        "En prolongeant la droite là où il n’y a pas de données, la prévision peut être très fausse.",
+        "Exact. Prévoir hors de l’étendue des données (extrapolation) n’est pas fiable.",
+        "Il n’y a pas de données, on ne peut pas dire non plus que ce sera 0 verre."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "La droite de régression ne montre que le lien moyen. Même à température égale, les ventes varient. Quand vous prévoyez, pensez aussi à l’erreur possible."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "La droite de régression y = a + b × x rend minimale la somme des carrés des résidus (moindres carrés).",
+        "La pente b, c’est « de combien y augmente quand x augmente de 1 ».",
+        "Les prévisions hors de l’étendue des données (extrapolation) ne sont pas fiables."
+       ],
+       "memo": "Prendre « température prévue × 1,6 − 6 verres » comme repère et préparer un peu plus de limonade."
+      }
+     ]
+    },
+    {
+     "title": "Corrélation et causalité",
+     "sub": "Troisième variable, comparer à conditions égales",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Les jours où la limonade se vend bien, le curry semble peu se vendre. La limonade et le curry se disputent-ils les clients ?"
+      },
+      {
+       "t": "sim",
+       "id": "confound",
+       "task": "Pour les 141 jours du quartier de bureaux, on représente les limonades vendues (horizontal) et les currys vendus (vertical). Appuyez sur « Colorer selon la température »."
+      },
+      {
+       "t": "choice",
+       "q": "La corrélation globale vaut −0,09 (presque aucune). Mais entre jours de température semblable, la corrélation est positive. Qu’en pensez-vous ?",
+       "o": [
+        "La limonade et le curry se disputent les clients",
+        "La température fait monter la limonade et baisser le curry. À température égale, les jours d’affluence, les deux se vendent bien",
+        "La couleur ne sert à rien"
+       ],
+       "a": 1,
+       "fb": [
+        "Entre jours de température semblable, les deux se vendent au contraire bien ensemble.",
+        "Exact. Une autre grandeur, la température, cachait le lien entre les deux.",
+        "La couleur a révélé un lien invisible dans l’ensemble."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Une autre grandeur qui influence les deux (ici la température) s’appelle une **troisième variable** (facteur de confusion). Elle peut créer une corrélation de façade ou en cacher une."
+      },
+      {
+       "t": "choice",
+       "q": "« Les jours où la glace se vend bien, il y a aussi plus d’accidents de baignade. » La glace est-elle la cause des accidents ?",
+       "o": [
+        "Manger de la glace provoque des accidents",
+        "La chaleur augmente à la fois les ventes de glace et la baignade",
+        "C’est un hasard, il n’y a pas de lien"
+       ],
+       "a": 1,
+       "fb": [
+        "Il est difficile de croire que manger de la glace provoque des accidents.",
+        "Exact. La chaleur est la troisième variable. Une corrélation n’est pas forcément une cause (corrélation n’est pas causalité).",
+        "Il y a une corrélation, mais la cause est ailleurs."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Pour vérifier une cause, il est important de comparer à autres conditions égales (comparer des jours de même température, répartir au sort et faire une expérience, etc.)."
+      },
+      {
+       "t": "choice",
+       "q": "Quelle est la meilleure décision pour la boutique ?",
+       "o": [
+        "Arrêter la limonade pour vendre plus de curry",
+        "Préparer plus de limonade les jours chauds et plus de curry les jours froids",
+        "Ne pas vendre curry et limonade le même jour"
+       ],
+       "a": 1,
+       "fb": [
+        "La limonade et le curry ne se disputent pas les clients. Arrêter la limonade n’augmentera sans doute pas le curry.",
+        "Exact. Adapter les quantités à la cause (la température) est la bonne réponse.",
+        "Les vendre le même jour ne crée pas de concurrence."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Une corrélation n’est pas forcément une cause (corrélation n’est pas causalité).",
+        "Attention aux troisièmes variables qui influencent les deux.",
+        "Pour vérifier une cause, comparer à conditions égales."
+       ],
+       "memo": "Regarder la température prévue : plus de limonade les jours chauds, plus de curry les jours froids."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
