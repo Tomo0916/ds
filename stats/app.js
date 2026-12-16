@@ -489,7 +489,7 @@
   };
 
   FIG.ciStation = () => { const x = sc(8, 26, 40, W - 40);
-    return `<svg viewBox="0 0 ${W} 130"><line class="mu" x1="${x(15.2)}" x2="${x(15.2)}" y1="8" y2="100"/><text class="lab ink" x="${x(15.2) - 6}" y="18" text-anchor="end">${svgT('officeWd')} 15.2</text>`
+    return `<svg viewBox="0 0 ${W} 130"><line class="mu" x1="${x(15.2)}" x2="${x(15.2)}" y1="8" y2="100"/><text class="lab ink" x="${x(15.2) + 8}" y="18">${svgT('officeWd')} 15.2</text>`
       + `<line class="ci big" x1="${x(14)}" x2="${x(22)}" y1="62" y2="62"/><circle class="cip big" cx="${x(18)}" cy="62" r="7"/><text class="lab" x="${x(15.2) + 8}" y="44">${svgT('station')} x̄ = 18.0</text>`
       + `<text class="tk" x="${x(14)}" y="84">14.0</text><text class="tk" x="${x(22)}" y="84">22.0</text>` + axis(x, 8, 26, 100, 2) + `</svg>`; };
 

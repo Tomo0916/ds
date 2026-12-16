@@ -107,6 +107,27 @@
   "theory": "Distribusi normal",
   "actual": "Data sebenarnya",
   "below": "Peluang lebih kecil dari x",
+  "draw10": "Undi 10 hari",
+  "times": "{n} kali",
+  "popDist": "Laba 365 hari asli",
+  "meansDist": "Distribusi rata-rata sampel x̄ ({n} hari tiap kali)",
+  "sampleMean": "Rata-rata sampel",
+  "popMean": "Rata-rata sebenarnya",
+  "history": "x̄ sejauh ini",
+  "sdPop": "Simpangan baku asli",
+  "sdMeans": "Simpangan baku x̄",
+  "drawsN": "Jumlah pengulangan: {n}",
+  "ssLabel": "Jumlah kuadrat deviasi",
+  "trueVar": "Varians sebenarnya σ²",
+  "avgDivN": "Rata-rata varians ÷ n",
+  "avgDivN1": "Rata-rata varians ÷ (n − 1)",
+  "covered": "Selang yang memuat μ",
+  "showCI": "Tampilkan selang kepercayaan 95%",
+  "actualRate": "Proporsi sebenarnya",
+  "fcMark": "Peluang prakiraan",
+  "ci95": "Selang kepercayaan 95%",
+  "station": "Depan stasiun (16 hari)",
+  "officeWd": "Kawasan perkantoran, hari kerja",
   "footer": "Data: data masa lalu (365 hari) dari Simulasi Bisnis Kitchen Car. Referensi: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), siklus penyelidikan statistik PPDAC."
  },
  "chapters": [
@@ -890,7 +911,332 @@
   {
    "title": "Estimasi",
    "lead": "Memperkirakan rata-rata sebenarnya dari sedikit data.",
-   "lessons": []
+   "lessons": [
+    {
+     "title": "Dari sebagian ke keseluruhan",
+     "sub": "Populasi, sampel, pengambilan sampel acak",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Memeriksa catatan setahun penuh itu berat, ya. Bisakah kita memeriksa beberapa hari saja lalu memperkirakan rata-rata laba setahun?"
+      },
+      {
+       "t": "key",
+       "x": "Seluruh kelompok yang ingin diketahui disebut **populasi**, dan bagian yang benar-benar diperiksa disebut **sampel**. Rata-rata populasi disebut **rata-rata populasi** μ (mu), dan rata-rata sampel disebut **rata-rata sampel** x̄ (x bar)."
+      },
+      {
+       "t": "sim",
+       "id": "sample1",
+       "task": "Tahun ini (365 hari) kita jadikan populasi. Rata-rata sebenarnya μ adalah 5,2 ribu yen. Undi 10 hari lalu lihat rata-rata sampel x̄. Coba beberapa kali."
+      },
+      {
+       "t": "choice",
+       "q": "Cara memilih 10 hari mana yang paling baik?",
+       "o": [
+        "Memilih 10 hari cerah",
+        "Memilih 10 hari pertama bulan Januari",
+        "Mengundi 10 hari dari 365 hari"
+       ],
+       "a": 2,
+       "fb": [
+        "Hari cerah laris, jadi rata-ratanya terlalu tinggi.",
+        "Januari adalah musim dingin, jadi hasilnya berbeda dari rata-rata setahun.",
+        "Benar. Dengan undian tidak ada bias. Ini disebut **pengambilan sampel acak**."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "sampdist",
+       "task": "Kita ulangi berkali-kali “undi 10 hari lalu hitung x̄”. Mari lihat bagaimana x̄ menyebar."
+      },
+      {
+       "t": "key",
+       "x": "x̄ berubah setiap kali diundi. Tetapi jika dikumpulkan banyak, x̄ berkumpul di sekitar μ dan jauh lebih sedikit menyebar daripada data asli. Distribusi ini disebut **distribusi rata-rata sampel**."
+      },
+      {
+       "t": "choice",
+       "q": "Rata-rata x̄ dari 10 hari hasil undian adalah 1,0 ribu yen. Apa yang bisa dikatakan?",
+       "o": [
+        "Rata-rata setahun adalah 1,0 ribu yen",
+        "Rata-rata setahun mungkin di suatu tempat dekat 1,0 ribu yen",
+        "10 hari tidak memberi tahu apa pun"
+       ],
+       "a": 1,
+       "fb": [
+        "x̄ berubah setiap kali diundi, jadi tidak bisa dikatakan tepat.",
+        "Benar. x̄ sering muncul dekat μ, tetapi tidak tepat sama. Seberapa dekat, akan kita nyatakan dengan angka di pelajaran berikutnya.",
+        "Bukan berarti tidak tahu apa-apa. x̄ berkumpul di sekitar μ."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Memperkirakan keseluruhan (populasi) dari sebagian (sampel).",
+        "Sampel dipilih dengan undian (pengambilan sampel acak).",
+        "Rata-rata sampel x̄ berubah setiap kali diundi, tetapi berkumpul di sekitar μ."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Bagaimana jika harinya ditambah?",
+     "sub": "Galat baku, teorema limit pusat, n − 1",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Memeriksa 25 hari daripada 10, atau 100 hari daripada 25, tentu membuat x̄ lebih dekat ke μ. Tetapi seberapa dekat?"
+      },
+      {
+       "t": "sim",
+       "id": "nsize",
+       "task": "Ubah jumlah hari n setiap undian dan bandingkan distribusi x̄. Coba setidaknya 3 nilai."
+      },
+      {
+       "t": "key",
+       "x": "Sebaran x̄ (simpangan baku x̄) disebut **galat baku** (SE). Jika jumlah hari n ditambah, galat baku menjadi σ dibagi √n.",
+       "f": "SE = σ ÷ √n"
+      },
+      {
+       "t": "num",
+       "q": "Jika σ = 16,4 dan n = 25, berapa galat bakunya (1 angka desimal)?",
+       "a": 3.3,
+       "tol": 0.05,
+       "u": "",
+       "h": "√25 = 5. Hitung 16,4 ÷ 5.",
+       "e": "16,4 ÷ 5 ≈ 3,3. Rata-rata 25 hari bergeser sekitar 3,3 dari rata-rata sebenarnya."
+      },
+      {
+       "t": "num",
+       "q": "Agar galat baku menjadi setengah, jumlah hari harus dikali berapa?",
+       "a": 4,
+       "tol": 0,
+       "u": "kali",
+       "h": "√n harus menjadi 2 kali. n dikali berapa agar √n menjadi 2 kali?",
+       "e": "4 kali, karena √4 = 2. Agar 2 kali lebih tepat, dibutuhkan 4 kali usaha."
+      },
+      {
+       "t": "key",
+       "x": "Walaupun distribusi aslinya tidak berbentuk lonceng, jika n besar, distribusi x̄ mendekati bentuk lonceng (distribusi normal). Ini disebut **teorema limit pusat**. Karena itu, untuk x̄ kita bisa memakai “sekitar 95% berada dalam ±2 simpangan baku” dari Bab 2."
+      },
+      {
+       "t": "key",
+       "x": "Biasanya σ (simpangan baku populasi) tidak diketahui. Jadi kita menghitung simpangan baku s dari sampel dan memakainya sebagai pengganti σ. Di sini jumlah kuadrat deviasi dibagi **n − 1**, bukan n.",
+       "f": "s = √(jumlah kuadrat deviasi ÷ (n − 1))"
+      },
+      {
+       "t": "sim",
+       "id": "nminus1",
+       "task": "Kita pilih 5 hari setiap kali lalu menghitung varians. Ulangi 2000 kali untuk melihat mana yang lebih dekat ke varians sebenarnya σ²: dibagi n atau dibagi n − 1."
+      },
+      {
+       "t": "choice",
+       "q": "Mengapa jika dibagi n, varians menjadi sedikit terlalu kecil?",
+       "o": [
+        "Karena mudah salah hitung",
+        "Karena deviasi diukur dari rata-rata sampel itu sendiri x̄, bukan dari μ",
+        "Karena 5 hari terlalu sedikit"
+       ],
+       "a": 1,
+       "fb": [
+        "Walaupun perhitungannya benar, hasilnya tetap sedikit kecil.",
+        "Benar. x̄ tepat berada di tengah sampel, jadi deviasinya sedikit kecil. Membagi dengan n − 1 memperbaiki selisih itu.",
+        "Walaupun harinya banyak, membagi dengan n tetap sedikit kecil (selisihnya makin kecil jika n makin besar)."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Di Excel, simpangan baku yang dibagi n adalah **STDEV.P**, dan yang dibagi n − 1 adalah **STDEV.S**. Gunakan STDEV.S untuk memperkirakan populasi dari sampel. Gunakan STDEV.P jika datanya lengkap, seperti 365 hari di Bab 1."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Galat baku SE = σ ÷ √n. Dengan 4 kali hari, sebarannya menjadi setengah.",
+        "Jika n besar, distribusi x̄ mendekati distribusi normal (teorema limit pusat).",
+        "Simpangan baku sampel s dibagi n − 1 (STDEV.S di Excel)."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Selang kepercayaan",
+     "sub": "Pendugaan selang, selang kepercayaan 95%",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Aku mencoba berjualan di depan stasiun selama 16 hari. Rata-ratanya 18,0 ribu yen. Bolehkah dikatakan lebih untung daripada kawasan perkantoran di hari kerja (15,2 ribu yen)?"
+      },
+      {
+       "t": "key",
+       "x": "Daripada menjawab dengan satu angka, kita menjawab dengan **selang**: “rata-rata sebenarnya ada di sekitar sini”. Selang yang mengambil 2 galat baku di kiri dan kanan x̄ disebut **selang kepercayaan 95%**.",
+       "f": "x̄ − 2 × SE sampai x̄ + 2 × SE (SE = s ÷ √n)"
+      },
+      {
+       "t": "sim",
+       "id": "ci20",
+       "task": "Kita ulangi “undi 25 hari lalu buat selang kepercayaan 95%”. Lihat apakah selang memuat rata-rata sebenarnya μ (abu-abu) atau meleset (merah). Coba setidaknya 20 kali."
+      },
+      {
+       "t": "key",
+       "x": "Jika cara membuat selang kepercayaan 95% diulang, sekitar 95 dari 100 kali selangnya memuat μ. “95%” adalah seberapa sering cara ini tepat."
+      },
+      {
+       "t": "num",
+       "q": "16 hari di depan stasiun: rata-rata x̄ = 18,0, simpangan baku s = 8,0. Berapa galat baku SE?",
+       "a": 2.0,
+       "tol": 0.05,
+       "u": "",
+       "h": "√16 = 4.",
+       "e": "SE = 8,0 ÷ 4 = 2,0."
+      },
+      {
+       "t": "num",
+       "q": "Berapa ujung bawah selang kepercayaan 95% (x̄ − 2 × SE)?",
+       "a": 14.0,
+       "tol": 0.05,
+       "u": "ribu yen",
+       "h": "18,0 − 2 × 2,0.",
+       "e": "14,0 ribu yen. Ujung atasnya 18,0 + 4,0 = 22,0 ribu yen. Selang kepercayaan 95% adalah 14,0 sampai 22,0 ribu yen."
+      },
+      {
+       "t": "choice",
+       "fig": "ciStation",
+       "q": "Selang kepercayaan 95% depan stasiun adalah 14,0 sampai 22,0 ribu yen. Rata-rata kawasan perkantoran di hari kerja adalah 15,2 ribu yen. Bisakah dikatakan “depan stasiun benar-benar lebih untung”?",
+       "o": [
+        "Bisa. Karena 18,0 lebih besar dari 15,2",
+        "Belum bisa. Karena selangnya memuat 15,2",
+        "Tidak bisa. Karena 16 hari tidak memberi tahu apa pun"
+       ],
+       "a": 1,
+       "fb": [
+        "18,0 adalah rata-rata 16 hari. Rata-rata sebenarnya mungkin sekitar 14,0.",
+        "Benar. Masih mungkin rata-rata sebenarnya lebih kecil dari 15,2. Cara menilai seperti ini dipelajari di Bab 4 “Pengujian”.",
+        "Walau 16 hari, kita tahu “sekitar 14 sampai 22”. Bukan berarti tidak tahu apa-apa."
+       ]
+      },
+      {
+       "t": "choice",
+       "q": "Jika jumlah hari ditambah dari 16 menjadi 64, bagaimana lebar selangnya (anggap s tetap)?",
+       "o": [
+        "Menjadi seperempat",
+        "Menjadi setengah",
+        "Tidak berubah"
+       ],
+       "a": 1,
+       "fb": [
+        "Harinya 4 kali, tetapi karena ada √, lebarnya menjadi setengah.",
+        "Benar. √64 = 8 adalah 2 kali √16 = 4, jadi SE dan lebarnya menjadi setengah.",
+        "Jika harinya bertambah, selangnya menyempit."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Jika n kurang dari 30, memakai angka yang sedikit lebih besar dari 2 (nilai **distribusi t**) lebih tepat. Misalnya, untuk n = 16 nilainya 2,13. Bisa dihitung dengan CONFIDENCE.T di Excel."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Selang kepercayaan 95% = x̄ ± 2 × s ÷ √n.",
+        "Artinya “dengan cara ini, 95 dari 100 selang memuat μ”.",
+        "Jika selang memuat nilai pembanding, belum bisa dikatakan “berbeda”."
+       ],
+       "memo": "Depan stasiun sekitar 14 sampai 22 ribu yen sehari. Belum tahu apakah lebih baik dari kawasan perkantoran. Coba sedikit lebih lama sebelum memutuskan."
+      }
+     ]
+    },
+    {
+     "title": "Menduga proporsi",
+     "sub": "Galat baku proporsi, survei",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Di Bab 2 kita bilang “hari dengan peluang hujan 80% hanya 14 hari, jadi sulit dipercaya”. Mari tunjukkan seberapa sulit dipercaya dengan selang."
+      },
+      {
+       "t": "key",
+       "x": "Proporsi p̂ (p topi) juga punya galat baku. Selang kepercayaan 95% juga ±2 × SE, sama seperti rata-rata.",
+       "f": "SE = √(p̂ × (1 − p̂) ÷ n)"
+      },
+      {
+       "t": "num",
+       "q": "Ada 25 hari dengan peluang hujan 70%, dan 17 di antaranya hujan (p̂ = 0,68). Berapa galat baku SE (3 angka desimal)?",
+       "a": 0.093,
+       "tol": 0.0015,
+       "u": "",
+       "h": "Hitung 0,68 × 0,32 ÷ 25, lalu ambil √.",
+       "e": "√(0,68 × 0,32 ÷ 25) = √0,0087 ≈ 0,093."
+      },
+      {
+       "t": "num",
+       "q": "Berapa % ujung bawah selang kepercayaan 95% (bilangan bulat)?",
+       "a": 49,
+       "tol": 0.6,
+       "u": "%",
+       "h": "0,68 − 2 × 0,093.",
+       "e": "0,68 − 0,186 = 0,494, sekitar 49%. Ujung atasnya sekitar 87%. Prakiraan 70% ada di dalam selang ini."
+      },
+      {
+       "t": "sim",
+       "id": "propci",
+       "task": "Untuk tiap peluang hujan prakiraan, ditampilkan proporsi hari yang benar-benar hujan. Tekan “Tampilkan selang kepercayaan 95%” dan lihat bagaimana selang untuk prakiraan dengan hari yang sedikit."
+      },
+      {
+       "t": "choice",
+       "q": "Prakiraan mana yang selangnya paling lebar?",
+       "o": [
+        "Peluang hujan 10% (105 hari)",
+        "Peluang hujan 60% (36 hari)",
+        "Peluang hujan 50% (15 hari)"
+       ],
+       "a": 2,
+       "fb": [
+        "Ada 105 hari, jadi selangnya sempit.",
+        "Ada 36 hari, jadi lebih sempit daripada 15 hari.",
+        "Benar. Makin sedikit hari dan makin dekat proporsi ke 50%, makin lebar selangnya."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Dalam survei menu baru, 30 dari 100 orang menjawab “ingin membeli”. Berapa % ujung atas selang kepercayaan 95% (bilangan bulat)?",
+       "a": 39,
+       "tol": 0.6,
+       "u": "%",
+       "h": "SE = √(0,3 × 0,7 ÷ 100) ≈ 0,046.",
+       "e": "0,30 + 2 × 0,046 ≈ 0,39, sekitar 39%. Selangnya sekitar 21% sampai 39%. Walau bertanya kepada 100 orang, lebarnya masih sekitar ±9%."
+      },
+      {
+       "t": "choice",
+       "q": "Kamu ingin lebarnya dari ±9% menjadi sekitar ±3%. Berapa orang yang harus ditanya?",
+       "o": [
+        "300 orang",
+        "900 orang",
+        "3000 orang"
+       ],
+       "a": 1,
+       "fb": [
+        "Dengan 3 kali orang, lebarnya hanya menjadi sekitar 0,58 kali.",
+        "Benar. Agar lebarnya sepertiga, jumlah orang harus 3 × 3 = 9 kali.",
+        "Itu juga bisa, tetapi 900 orang sudah cukup."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Selang kepercayaan 95% untuk proporsi = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).",
+        "Jika datanya sedikit, selangnya lebar. Lihat bukan hanya proporsinya, tetapi juga dari berapa kasus.",
+        "Untuk membuat lebar setengah perlu 4 kali data; untuk sepertiga perlu 9 kali."
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Uji hipotesis",

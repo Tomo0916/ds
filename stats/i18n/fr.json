@@ -107,6 +107,27 @@
   "theory": "La loi normale",
   "actual": "Données réelles",
   "below": "Probabilité d'être inférieur à x",
+  "draw10": "Tirer 10 jours au sort",
+  "times": "{n} fois",
+  "popDist": "Bénéfice des 365 jours d’origine",
+  "meansDist": "Distribution de la moyenne d’échantillon x̄ ({n} jours à chaque fois)",
+  "sampleMean": "Moyenne de l’échantillon",
+  "popMean": "Vraie moyenne",
+  "history": "x̄ obtenus jusqu’ici",
+  "sdPop": "Écart-type d’origine",
+  "sdMeans": "Écart-type de x̄",
+  "drawsN": "Répétitions : {n}",
+  "ssLabel": "Somme des carrés des écarts",
+  "trueVar": "Vraie variance σ²",
+  "avgDivN": "Moyenne de la variance ÷ n",
+  "avgDivN1": "Moyenne de la variance ÷ (n − 1)",
+  "covered": "Intervalles qui contiennent μ",
+  "showCI": "Afficher les intervalles de confiance à 95 %",
+  "actualRate": "Proportion réelle",
+  "fcMark": "Probabilité annoncée",
+  "ci95": "Intervalle de confiance à 95 %",
+  "station": "Devant la gare (16 jours)",
+  "officeWd": "Bureaux, semaine",
   "footer": "Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC."
  },
  "chapters": [
@@ -890,7 +911,332 @@
   {
    "title": "Estimation",
    "lead": "Estimer la vraie moyenne à partir de peu de données.",
-   "lessons": []
+   "lessons": [
+    {
+     "title": "D’une partie au tout",
+     "sub": "Population, échantillon, échantillonnage aléatoire",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Examiner une année entière de données, c’est beaucoup de travail. Peut-on regarder seulement quelques jours et estimer le bénéfice moyen de l’année ?"
+      },
+      {
+       "t": "key",
+       "x": "L’ensemble qu’on veut connaître s’appelle la **population**, et la partie qu’on examine vraiment s’appelle l’**échantillon**. La moyenne de la population est la **moyenne de la population** μ (mu), et celle de l’échantillon est la **moyenne de l’échantillon** x̄ (x barre)."
+      },
+      {
+       "t": "sim",
+       "id": "sample1",
+       "task": "Prenons cette année (365 jours) comme population. La vraie moyenne μ vaut 5,2 milliers de yens. Tirez 10 jours au sort et regardez la moyenne de l’échantillon x̄. Essayez plusieurs fois."
+      },
+      {
+       "t": "choice",
+       "q": "Quelle est la meilleure façon de choisir les 10 jours ?",
+       "o": [
+        "Choisir 10 jours de soleil",
+        "Choisir les 10 premiers jours de janvier",
+        "Tirer au sort 10 jours parmi les 365"
+       ],
+       "a": 2,
+       "fb": [
+        "Les jours de soleil, on vend bien : la moyenne sort trop haute.",
+        "Janvier est une saison froide : on s’écarte de la moyenne de l’année.",
+        "Exact. Le tirage au sort n’introduit pas de biais. C’est l’**échantillonnage aléatoire**."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "sampdist",
+       "task": "On répète de nombreuses fois « tirer 10 jours au sort et calculer x̄ ». Regardons comment x̄ se répartit."
+      },
+      {
+       "t": "key",
+       "x": "x̄ change à chaque tirage. Mais si on en rassemble beaucoup, ils se regroupent autour de μ et sont beaucoup moins dispersés que les données d’origine. C’est la **distribution de la moyenne d’échantillon**."
+      },
+      {
+       "t": "choice",
+       "q": "La moyenne x̄ de 10 jours tirés au sort vaut 1,0 millier de yens. Que peut-on dire ?",
+       "o": [
+        "La moyenne de l’année est 1,0 millier de yens",
+        "La moyenne de l’année est sans doute quelque part près de 1,0 millier de yens",
+        "10 jours ne nous apprennent rien"
+       ],
+       "a": 1,
+       "fb": [
+        "x̄ change à chaque tirage : on ne peut pas dire que c’est exact.",
+        "Exact. x̄ tombe souvent près de μ, mais pas exactement. Dans la leçon suivante, on mesurera à quel point il en est proche.",
+        "Ils nous apprennent quelque chose : x̄ se regroupe autour de μ."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "On estime le tout (la population) à partir d’une partie (l’échantillon).",
+        "On choisit l’échantillon au sort (échantillonnage aléatoire).",
+        "La moyenne d’échantillon x̄ change à chaque tirage, mais se regroupe autour de μ."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Et avec plus de jours ?",
+     "sub": "Erreur type, théorème central limite, n − 1",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Avec 25 jours au lieu de 10, ou 100 au lieu de 25, x̄ devrait être plus proche de μ. Mais à quel point ?"
+      },
+      {
+       "t": "sim",
+       "id": "nsize",
+       "task": "Changez le nombre de jours n de chaque tirage et comparez les distributions de x̄. Essayez au moins 3 valeurs."
+      },
+      {
+       "t": "key",
+       "x": "La dispersion de x̄ (l’écart-type de x̄) s’appelle l’**erreur type** (SE). Quand on augmente le nombre de jours n, l’erreur type vaut σ divisé par √n.",
+       "f": "SE = σ ÷ √n"
+      },
+      {
+       "t": "num",
+       "q": "Si σ = 16,4 et n = 25, quelle est l’erreur type (à 1 décimale) ?",
+       "a": 3.3,
+       "tol": 0.05,
+       "u": "",
+       "h": "√25 = 5. Calculez 16,4 ÷ 5.",
+       "e": "16,4 ÷ 5 ≈ 3,3. La moyenne de 25 jours s’écarte d’environ 3,3 de la vraie moyenne."
+      },
+      {
+       "t": "num",
+       "q": "Pour diviser l’erreur type par deux, par combien faut-il multiplier le nombre de jours ?",
+       "a": 4,
+       "tol": 0,
+       "u": "fois",
+       "h": "Il faut que √n double. Pour quel n √n devient-il deux fois plus grand ?",
+       "e": "Par 4, car √4 = 2. Pour être deux fois plus précis, il faut quatre fois plus d’efforts."
+      },
+      {
+       "t": "key",
+       "x": "Même si la distribution d’origine n’est pas en cloche, la distribution de x̄ se rapproche d’une cloche (loi normale) quand n est grand. C’est le **théorème central limite**. C’est pourquoi on peut utiliser pour x̄ la règle du chapitre 2 : « environ 95 % à ±2 écarts-types »."
+      },
+      {
+       "t": "key",
+       "x": "En général, on ne connaît pas σ (l’écart-type de la population). On calcule donc l’écart-type s de l’échantillon et on l’utilise à la place de σ. On divise alors la somme des carrés des écarts par **n − 1**, et non par n.",
+       "f": "s = √(somme des carrés des écarts ÷ (n − 1))"
+      },
+      {
+       "t": "sim",
+       "id": "nminus1",
+       "task": "On choisit 5 jours à chaque fois et on calcule la variance. Répétez 2000 fois pour voir ce qui est le plus proche de la vraie variance σ² : diviser par n ou par n − 1."
+      },
+      {
+       "t": "choice",
+       "q": "Pourquoi la variance sort-elle un peu trop petite quand on divise par n ?",
+       "o": [
+        "Parce qu’on fait facilement des erreurs de calcul",
+        "Parce que les écarts sont mesurés à partir de la moyenne de l’échantillon x̄, et non de μ",
+        "Parce que 5 jours, c’est trop peu"
+       ],
+       "a": 1,
+       "fb": [
+        "Même avec un calcul juste, elle sort un peu trop petite.",
+        "Exact. x̄ est pile au milieu de l’échantillon, donc les écarts sortent un peu petits. Diviser par n − 1 corrige ce décalage.",
+        "Même avec beaucoup de jours, diviser par n donne un peu trop petit (le décalage diminue quand n augmente)."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Dans Excel, l’écart-type qui divise par n est **STDEV.P**, et celui qui divise par n − 1 est **STDEV.S**. On utilise STDEV.S pour estimer la population à partir d’un échantillon, et STDEV.P quand on a tout l’ensemble, comme les 365 jours du chapitre 1."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Erreur type SE = σ ÷ √n. Avec 4 fois plus de jours, la dispersion est divisée par deux.",
+        "Quand n est grand, la distribution de x̄ se rapproche d’une loi normale (théorème central limite).",
+        "L’écart-type de l’échantillon s divise par n − 1 (STDEV.S dans Excel)."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Intervalles de confiance",
+     "sub": "Estimation par intervalle, intervalle de confiance à 95 %",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "J’ai essayé de vendre devant la gare pendant 16 jours. La moyenne était de 18,0 milliers de yens. Peut-on dire que c’est plus rentable que le quartier de bureaux en semaine (15,2 milliers de yens) ?"
+      },
+      {
+       "t": "key",
+       "x": "Au lieu de répondre par un seul nombre, on répond par un **intervalle** : « la vraie moyenne est par ici ». L’intervalle qui va de 2 erreurs types de chaque côté de x̄ s’appelle l’**intervalle de confiance à 95 %**.",
+       "f": "de x̄ − 2 × SE à x̄ + 2 × SE (SE = s ÷ √n)"
+      },
+      {
+       "t": "sim",
+       "id": "ci20",
+       "task": "On répète « tirer 25 jours au sort et construire un intervalle de confiance à 95 % ». Regardez si l’intervalle contient la vraie moyenne μ (gris) ou la manque (rouge). Faites-le au moins 20 fois."
+      },
+      {
+       "t": "key",
+       "x": "Si on répète la construction de l’intervalle de confiance à 95 %, environ 95 intervalles sur 100 contiennent μ. « 95 % » est le taux de réussite de cette méthode."
+      },
+      {
+       "t": "num",
+       "q": "Les 16 jours devant la gare : moyenne x̄ = 18,0, écart-type s = 8,0. Quelle est l’erreur type SE ?",
+       "a": 2.0,
+       "tol": 0.05,
+       "u": "",
+       "h": "√16 = 4.",
+       "e": "SE = 8,0 ÷ 4 = 2,0."
+      },
+      {
+       "t": "num",
+       "q": "Quelle est la borne inférieure de l’intervalle de confiance à 95 % (x̄ − 2 × SE) ?",
+       "a": 14.0,
+       "tol": 0.05,
+       "u": "milliers de yens",
+       "h": "18,0 − 2 × 2,0.",
+       "e": "14,0 milliers de yens. La borne supérieure est 18,0 + 4,0 = 22,0 milliers de yens. L’intervalle de confiance à 95 % va de 14,0 à 22,0 milliers de yens."
+      },
+      {
+       "t": "choice",
+       "fig": "ciStation",
+       "q": "L’intervalle de confiance à 95 % devant la gare va de 14,0 à 22,0 milliers de yens. La moyenne du quartier de bureaux en semaine est de 15,2 milliers de yens. Peut-on dire « la gare est vraiment plus rentable » ?",
+       "o": [
+        "Oui, car 18,0 est plus grand que 15,2",
+        "Pas encore, car l’intervalle contient 15,2",
+        "Non, car 16 jours ne nous apprennent rien"
+       ],
+       "a": 1,
+       "fb": [
+        "18,0 est la moyenne de 16 jours. La vraie moyenne est peut-être d’environ 14,0.",
+        "Exact. Il reste possible que la vraie moyenne soit inférieure à 15,2. Vous apprendrez cette façon de juger au chapitre 4, « Tests ».",
+        "Même 16 jours nous ont appris « environ 14 à 22 ». Ce n’est pas rien."
+       ]
+      },
+      {
+       "t": "choice",
+       "q": "Si on passe de 16 à 64 jours, que devient la largeur de l’intervalle (s restant le même) ?",
+       "o": [
+        "Elle est divisée par 4",
+        "Elle est divisée par 2",
+        "Elle ne change pas"
+       ],
+       "a": 1,
+       "fb": [
+        "Il y a 4 fois plus de jours, mais à cause de la √, la largeur est divisée par deux.",
+        "Exact. √64 = 8, c’est deux fois √16 = 4 : l’erreur type et la largeur sont divisées par deux.",
+        "Avec plus de jours, l’intervalle se resserre."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Quand n est inférieur à 30, il est plus précis d’utiliser un nombre un peu plus grand que 2 (une valeur de la **loi de Student t**). Par exemple, pour n = 16, c’est 2,13. On peut le calculer avec CONFIDENCE.T dans Excel."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Intervalle de confiance à 95 % = x̄ ± 2 × s ÷ √n.",
+        "Cela veut dire : « avec cette méthode, 95 intervalles sur 100 contiennent μ ».",
+        "Si l’intervalle contient la valeur de comparaison, on ne peut pas encore dire qu’elles sont différentes."
+       ],
+       "memo": "La gare rapporte environ 14 à 22 milliers de yens par jour. On ne sait pas encore si c’est mieux que le quartier de bureaux. Essayer encore un peu avant de décider."
+      }
+     ]
+    },
+    {
+     "title": "Estimer une proportion",
+     "sub": "Erreur type d’une proportion, sondages",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Au chapitre 2, on a dit : « il n’y a que 14 jours avec 80 % de risque de pluie, c’est difficile de s’y fier ». Montrons avec un intervalle à quel point on peut s’y fier."
+      },
+      {
+       "t": "key",
+       "x": "Une proportion p̂ (p chapeau) a aussi une erreur type. L’intervalle de confiance à 95 % vaut ±2 × SE, comme pour une moyenne.",
+       "f": "SE = √(p̂ × (1 − p̂) ÷ n)"
+      },
+      {
+       "t": "num",
+       "q": "Il y a eu 25 jours avec 70 % de risque de pluie, et il a plu 17 de ces jours (p̂ = 0,68). Quelle est l’erreur type SE (à 3 décimales) ?",
+       "a": 0.093,
+       "tol": 0.0015,
+       "u": "",
+       "h": "Calculez 0,68 × 0,32 ÷ 25, puis prenez la √.",
+       "e": "√(0,68 × 0,32 ÷ 25) = √0,0087 ≈ 0,093."
+      },
+      {
+       "t": "num",
+       "q": "Quelle est la borne inférieure de l’intervalle de confiance à 95 %, en % (nombre entier) ?",
+       "a": 49,
+       "tol": 0.6,
+       "u": "%",
+       "h": "0,68 − 2 × 0,093.",
+       "e": "0,68 − 0,186 = 0,494, soit environ 49 %. La borne supérieure est d’environ 87 %. La prévision de 70 % se trouve dans cet intervalle."
+      },
+      {
+       "t": "sim",
+       "id": "propci",
+       "task": "Pour chaque probabilité de pluie annoncée, on affiche la proportion de jours où il a vraiment plu. Appuyez sur « Afficher les intervalles de confiance à 95 % » et regardez ce que deviennent les intervalles quand il y a peu de jours."
+      },
+      {
+       "t": "choice",
+       "q": "Quelle prévision a l’intervalle le plus large ?",
+       "o": [
+        "10 % de risque de pluie (105 jours)",
+        "60 % de risque de pluie (36 jours)",
+        "50 % de risque de pluie (15 jours)"
+       ],
+       "a": 2,
+       "fb": [
+        "Avec 105 jours, l’intervalle est étroit.",
+        "Avec 36 jours, il est plus étroit qu’avec 15 jours.",
+        "Exact. Moins il y a de jours et plus la proportion est proche de 50 %, plus l’intervalle est large."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "Dans un sondage sur un nouveau plat, 30 personnes sur 100 ont répondu « je veux l’acheter ». Quelle est la borne supérieure de l’intervalle de confiance à 95 %, en % (nombre entier) ?",
+       "a": 39,
+       "tol": 0.6,
+       "u": "%",
+       "h": "SE = √(0,3 × 0,7 ÷ 100) ≈ 0,046.",
+       "e": "0,30 + 2 × 0,046 ≈ 0,39, soit environ 39 %. L’intervalle va d’environ 21 % à 39 %. Même en interrogeant 100 personnes, il reste une largeur d’environ ±9 %."
+      },
+      {
+       "t": "choice",
+       "q": "Vous voulez passer d’une largeur de ±9 % à environ ±3 %. Combien de personnes faut-il interroger ?",
+       "o": [
+        "300 personnes",
+        "900 personnes",
+        "3000 personnes"
+       ],
+       "a": 1,
+       "fb": [
+        "Avec 3 fois plus de personnes, la largeur n’est multipliée que par 0,58 environ.",
+        "Exact. Pour diviser la largeur par 3, il faut 3 × 3 = 9 fois plus de personnes.",
+        "Ça marche aussi, mais 900 personnes suffisent."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Intervalle de confiance à 95 % d’une proportion = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).",
+        "Avec peu de cas, l’intervalle est large. Regardez non seulement la proportion, mais aussi le nombre de cas.",
+        "Pour diviser la largeur par 2, il faut 4 fois plus de données ; pour la diviser par 3, 9 fois plus."
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Tests d'hypothèse",

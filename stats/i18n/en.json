@@ -107,6 +107,27 @@
   "theory": "The normal distribution",
   "actual": "Actual data",
   "below": "Probability of being less than x",
+  "draw10": "Draw 10 days by lottery",
+  "times": "Run ×{n}",
+  "popDist": "Profit of the original 365 days",
+  "meansDist": "Distribution of the sample mean x̄ ({n} days each)",
+  "sampleMean": "Sample mean",
+  "popMean": "True mean",
+  "history": "x̄ so far",
+  "sdPop": "Original standard deviation",
+  "sdMeans": "Standard deviation of x̄",
+  "drawsN": "Repetitions: {n}",
+  "ssLabel": "Sum of squared deviations",
+  "trueVar": "True variance σ²",
+  "avgDivN": "Mean of variance ÷ n",
+  "avgDivN1": "Mean of variance ÷ (n − 1)",
+  "covered": "Intervals that contain μ",
+  "showCI": "Show 95% confidence intervals",
+  "actualRate": "Actual rate",
+  "fcMark": "Forecast chance",
+  "ci95": "95% confidence interval",
+  "station": "Station (16 days)",
+  "officeWd": "Office district, weekdays",
   "footer": "Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle."
  },
  "chapters": [
@@ -890,7 +911,332 @@
   {
    "title": "Estimation",
    "lead": "Estimate the true mean from a small amount of data.",
-   "lessons": []
+   "lessons": [
+    {
+     "title": "From a part to the whole",
+     "sub": "Population, sample, random sampling",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Checking a whole year of records is a lot of work. Could we look at just a few days and estimate the mean profit for the year?"
+      },
+      {
+       "t": "key",
+       "x": "The whole group you want to know about is the **population**. The part you actually look at is the **sample**. The mean of the population is the **population mean** μ (mu), and the mean of the sample is the **sample mean** x̄ (x-bar)."
+      },
+      {
+       "t": "sim",
+       "id": "sample1",
+       "task": "Let’s use this year (365 days) as the population. The true mean μ is 5.2 thousand yen. Draw 10 days by lottery and look at the sample mean x̄. Try it a few times."
+      },
+      {
+       "t": "choice",
+       "q": "Which is the best way to choose the 10 days?",
+       "o": [
+        "Choose 10 sunny days",
+        "Choose the first 10 days of January",
+        "Choose 10 of the 365 days by lottery"
+       ],
+       "a": 2,
+       "fb": [
+        "Sunny days sell well, so the mean comes out too high.",
+        "January is a cold season, so the result differs from the mean for the year.",
+        "Right. Choosing by lottery adds no bias. This is called **random sampling**."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "sampdist",
+       "task": "We repeat “draw 10 days by lottery and find x̄” many times. Let’s see how x̄ spreads out."
+      },
+      {
+       "t": "key",
+       "x": "x̄ changes every time you draw. But when you collect many of them, they gather around μ and spread out much less than the original data. This is the **sampling distribution of the mean**."
+      },
+      {
+       "t": "choice",
+       "q": "The mean x̄ of 10 days drawn by lottery was 1.0 thousand yen. What can you say?",
+       "o": [
+        "The mean for the year is 1.0 thousand yen",
+        "The mean for the year is probably somewhere near 1.0 thousand yen",
+        "10 days tell us nothing"
+       ],
+       "a": 1,
+       "fb": [
+        "x̄ changes with every draw, so you cannot say it is exactly right.",
+        "Right. x̄ often lands near μ, but not exactly. In the next lesson we will put a number on how near.",
+        "They do tell us something: x̄ gathers around μ."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Estimate the whole (population) from a part (sample).",
+        "Choose the sample by lottery (random sampling).",
+        "The sample mean x̄ changes with every draw, but it gathers around μ."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "What if we use more days?",
+     "sub": "Standard error, central limit theorem, n − 1",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Looking at 25 days instead of 10, or 100 instead of 25, should bring x̄ closer to μ. But how much closer?"
+      },
+      {
+       "t": "sim",
+       "id": "nsize",
+       "task": "Change the number of days n in each draw and compare the distributions of x̄. Try at least 3 values."
+      },
+      {
+       "t": "key",
+       "x": "The spread of x̄ (the standard deviation of x̄) is called the **standard error** (SE). When you increase the number of days n, the standard error becomes σ divided by √n.",
+       "f": "SE = σ ÷ √n"
+      },
+      {
+       "t": "num",
+       "q": "When σ = 16.4 and n = 25, what is the standard error (to 1 decimal place)?",
+       "a": 3.3,
+       "tol": 0.05,
+       "u": "",
+       "h": "√25 = 5. Calculate 16.4 ÷ 5.",
+       "e": "16.4 ÷ 5 ≈ 3.3. The mean of 25 days moves about 3.3 away from the true mean."
+      },
+      {
+       "t": "num",
+       "q": "To halve the standard error, how many times more days do you need?",
+       "a": 4,
+       "tol": 0,
+       "u": "times",
+       "h": "√n needs to double. For what n does √n become twice as large?",
+       "e": "4 times, because √4 = 2. To be twice as precise, you need four times the effort."
+      },
+      {
+       "t": "key",
+       "x": "Even if the original distribution is not bell-shaped, the distribution of x̄ gets close to a bell shape (normal distribution) when n is large. This is the **central limit theorem**. That is why we can use “about 95% within ±2 standard deviations” from Chapter 2 for x̄."
+      },
+      {
+       "t": "key",
+       "x": "Usually we do not know σ (the standard deviation of the population). So we calculate the standard deviation s from the sample and use it instead of σ. Here we divide the sum of squared deviations by **n − 1**, not by n.",
+       "f": "s = √(sum of squared deviations ÷ (n − 1))"
+      },
+      {
+       "t": "sim",
+       "id": "nminus1",
+       "task": "We choose 5 days at a time and calculate the variance. Repeat 2000 times to see which is closer to the true variance σ²: dividing by n or by n − 1."
+      },
+      {
+       "t": "choice",
+       "q": "Why does dividing by n make the variance come out a little too small?",
+       "o": [
+        "Because calculation mistakes happen easily",
+        "Because the deviations are measured from the sample’s own mean x̄, not from μ",
+        "Because 5 days are too few"
+       ],
+       "a": 1,
+       "fb": [
+        "Even with correct calculations, it comes out a little too small.",
+        "Right. x̄ is exactly in the middle of the sample, so the deviations come out a little small. Dividing by n − 1 corrects this.",
+        "Even with many days, dividing by n gives a slightly small value (the gap gets smaller as n grows)."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "In Excel, the standard deviation that divides by n is **STDEV.P**, and the one that divides by n − 1 is **STDEV.S**. Use STDEV.S when you estimate the population from a sample. Use STDEV.P when you have the whole group, like the 365 days in Chapter 1."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Standard error SE = σ ÷ √n. With 4 times the days, the spread is halved.",
+        "When n is large, the distribution of x̄ gets close to a normal distribution (central limit theorem).",
+        "The sample standard deviation s divides by n − 1 (STDEV.S in Excel)."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Confidence intervals",
+     "sub": "Interval estimation, 95% confidence interval",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "I tried selling in front of the station for 16 days. The mean was 18.0 thousand yen. Can I say it makes more money than the office district on weekdays (15.2 thousand yen)?"
+      },
+      {
+       "t": "key",
+       "x": "Instead of answering with one number, we answer with an **interval**: “the true mean is around here”. The interval that goes 2 standard errors on each side of x̄ is called the **95% confidence interval**.",
+       "f": "x̄ − 2 × SE to x̄ + 2 × SE (SE = s ÷ √n)"
+      },
+      {
+       "t": "sim",
+       "id": "ci20",
+       "task": "We repeat “draw 25 days by lottery and make a 95% confidence interval”. Check whether each interval contains the true mean μ (grey) or misses it (red). Try at least 20 times."
+      },
+      {
+       "t": "key",
+       "x": "If you repeat the way of making a 95% confidence interval, about 95 out of 100 intervals contain μ. “95%” is how often this method hits."
+      },
+      {
+       "t": "num",
+       "q": "The 16 days at the station: mean x̄ = 18.0, standard deviation s = 8.0. What is the standard error SE?",
+       "a": 2.0,
+       "tol": 0.05,
+       "u": "",
+       "h": "√16 = 4.",
+       "e": "SE = 8.0 ÷ 4 = 2.0."
+      },
+      {
+       "t": "num",
+       "q": "What is the lower end of the 95% confidence interval (x̄ − 2 × SE)?",
+       "a": 14.0,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "18.0 − 2 × 2.0.",
+       "e": "14.0 thousand yen. The upper end is 18.0 + 4.0 = 22.0 thousand yen. The 95% confidence interval is 14.0 to 22.0 thousand yen."
+      },
+      {
+       "t": "choice",
+       "fig": "ciStation",
+       "q": "The 95% confidence interval for the station is 14.0 to 22.0 thousand yen. The mean for the office district on weekdays is 15.2 thousand yen. Can you say “the station really makes more money”?",
+       "o": [
+        "Yes, because 18.0 is larger than 15.2",
+        "Not yet, because the interval includes 15.2",
+        "No, because 16 days tell us nothing"
+       ],
+       "a": 1,
+       "fb": [
+        "18.0 is the mean of 16 days. The true mean might be about 14.0.",
+        "Right. The true mean may still be smaller than 15.2. You will learn this way of judging in Chapter 4, “Testing”.",
+        "Even 16 days told us “about 14 to 22”. It is not true that we know nothing."
+       ]
+      },
+      {
+       "t": "choice",
+       "q": "If you increase the days from 16 to 64, what happens to the width of the interval (assume s stays the same)?",
+       "o": [
+        "It becomes a quarter",
+        "It becomes half",
+        "It does not change"
+       ],
+       "a": 1,
+       "fb": [
+        "The days are 4 times more, but because of the √, the width is halved.",
+        "Right. √64 = 8 is twice √16 = 4, so the SE and the width are halved.",
+        "With more days, the interval gets narrower."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "When n is less than 30, using a slightly larger number (a value from the **t-distribution**) instead of 2 is more accurate. For example, for n = 16 it is 2.13. You can calculate it with CONFIDENCE.T in Excel."
+      },
+      {
+       "t": "sum",
+       "x": [
+        "95% confidence interval = x̄ ± 2 × s ÷ √n.",
+        "It means “with this method, 95 out of 100 intervals contain μ”.",
+        "If the interval includes the value you compare with, you cannot yet say they are different."
+       ],
+       "memo": "The station makes about 14 to 22 thousand yen a day. We do not know yet whether it beats the office district. Try a little longer before deciding."
+      }
+     ]
+    },
+    {
+     "title": "Estimating a proportion",
+     "sub": "Standard error of a proportion, surveys",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "In Chapter 2 we said, “there are only 14 days with an 80% chance of rain, so it is hard to trust”. Let’s show how much we can trust it with an interval."
+      },
+      {
+       "t": "key",
+       "x": "A proportion p̂ (p-hat) also has a standard error. The 95% confidence interval is ±2 × SE, just like for a mean.",
+       "f": "SE = √(p̂ × (1 − p̂) ÷ n)"
+      },
+      {
+       "t": "num",
+       "q": "There were 25 days with a 70% chance of rain, and it rained on 17 of them (p̂ = 0.68). What is the standard error SE (to 3 decimal places)?",
+       "a": 0.093,
+       "tol": 0.0015,
+       "u": "",
+       "h": "Calculate 0.68 × 0.32 ÷ 25 and take the √.",
+       "e": "√(0.68 × 0.32 ÷ 25) = √0.0087 ≈ 0.093."
+      },
+      {
+       "t": "num",
+       "q": "What is the lower end of the 95% confidence interval, in % (a whole number)?",
+       "a": 49,
+       "tol": 0.6,
+       "u": "%",
+       "h": "0.68 − 2 × 0.093.",
+       "e": "0.68 − 0.186 = 0.494, about 49%. The upper end is about 87%. The forecast of 70% is inside this interval."
+      },
+      {
+       "t": "sim",
+       "id": "propci",
+       "task": "For each forecast chance of rain, we show the rate of days it actually rained. Press “Show 95% confidence intervals” and see what happens to the intervals for forecasts with fewer days."
+      },
+      {
+       "t": "choice",
+       "q": "Which forecast has the widest interval?",
+       "o": [
+        "10% chance of rain (105 days)",
+        "60% chance of rain (36 days)",
+        "50% chance of rain (15 days)"
+       ],
+       "a": 2,
+       "fb": [
+        "With 105 days, the interval is narrow.",
+        "With 36 days, it is narrower than with 15 days.",
+        "Right. The fewer the days, and the closer the rate is to 50%, the wider the interval."
+       ]
+      },
+      {
+       "t": "num",
+       "q": "In a survey about a new menu item, 30 out of 100 people said “I want to buy it”. What is the upper end of the 95% confidence interval, in % (a whole number)?",
+       "a": 39,
+       "tol": 0.6,
+       "u": "%",
+       "h": "SE = √(0.3 × 0.7 ÷ 100) ≈ 0.046.",
+       "e": "0.30 + 2 × 0.046 ≈ 0.39, about 39%. The interval is about 21% to 39%. Even when you ask 100 people, there is a width of about ±9%."
+      },
+      {
+       "t": "choice",
+       "q": "You want the width to go from ±9% to about ±3%. How many people should you ask?",
+       "o": [
+        "300 people",
+        "900 people",
+        "3000 people"
+       ],
+       "a": 1,
+       "fb": [
+        "With 3 times the people, the width only becomes about 0.58 times.",
+        "Right. To make the width a third, you need 3 × 3 = 9 times the people.",
+        "That works too, but 900 people are enough."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "95% confidence interval for a proportion = p̂ ± 2 × √(p̂ × (1 − p̂) ÷ n).",
+        "With few cases the interval is wide. Look not only at the rate but also at how many cases it comes from.",
+        "To halve the width you need 4 times the data; to make it a third, 9 times."
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Hypothesis testing",
