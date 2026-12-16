@@ -128,6 +128,20 @@
   "ci95": "Intervalle de confiance à 95 %",
   "station": "Devant la gare (16 jours)",
   "officeWd": "Bureaux, semaine",
+  "mon": "Lundi",
+  "fri": "Vendredi",
+  "ocDay": "Jours portes ouvertes",
+  "normalDay": "Jours ordinaires",
+  "shuffleN": "Mélanger ×{n}",
+  "realDiff": "Différence réelle",
+  "shuffledDiff": "Différence après mélange",
+  "diffDist": "Distribution des différences après mélange",
+  "beyond": "Au moins la différence réelle",
+  "pval": "Valeur p",
+  "testsN": "Tests effectués : {n}",
+  "sigN": "Fois où c’était significatif",
+  "sig": "Significatif",
+  "notSig": "Non significatif",
   "footer": "Données : historique (365 jours) de la simulation de gestion du food truck. Références : Brilliant, Seeing Theory (Université Brown), GAISE (American Statistical Association), cycle d'enquête statistique PPDAC."
  },
  "chapters": [
@@ -1432,7 +1446,259 @@
   {
    "title": "Tests d'hypothèse",
    "lead": "Décider si une différence est due au hasard ou réelle.",
-   "lessons": []
+   "lessons": [
+    {
+     "title": "Hasard ou vraie différence ?",
+     "sub": "Hypothèse nulle, test de permutation, valeur p",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Dans le quartier de bureaux en semaine, la moyenne du lundi est de 18,0 milliers de yens et celle du vendredi de 13,0 milliers de yens. 5 milliers de yens d’écart ! Et si je fermais le vendredi ?"
+      },
+      {
+       "t": "choice",
+       "q": "Pensez-vous que l’écart de 5 milliers de yens entre lundi et vendredi est une vraie différence ?",
+       "o": [
+        "Je pense que c’est une vraie différence",
+        "C’est peut-être le hasard",
+        "Je ne sais pas"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "On peut vérifier. Supposons qu’« en réalité, il n’y a pas de différence », et regardons quelle différence le hasard seul peut produire."
+      },
+      {
+       "t": "key",
+       "x": "D’abord, on suppose qu’« en réalité, il n’y a pas de différence ». C’est l’**hypothèse nulle**. Si elle est vraie, échanger au sort les étiquettes « lundi » et « vendredi » ne devrait pas changer la taille des différences obtenues."
+      },
+      {
+       "t": "sim",
+       "id": "perm",
+       "set": "monfri",
+       "task": "Mélangez au sort les étiquettes lundi (23 jours) et vendredi (26 jours), puis calculez la différence des moyennes. Répétez 1000 fois pour voir quelle différence le hasard seul peut produire."
+      },
+      {
+       "t": "key",
+       "x": "La proportion de mélanges qui donnent une différence au moins aussi grande que la différence réelle s’appelle la **valeur p**. Plus elle est petite, plus c’est « difficile à expliquer par le hasard » : une vraie différence est probable."
+      },
+      {
+       "t": "choice",
+       "q": "La valeur p lundi/vendredi est d’environ 0,1 (10 %). Comment jugez-vous ?",
+       "o": [
+        "Lundi et vendredi sont vraiment différents",
+        "Le hasard produit un tel écart environ 1 fois sur 10. On ne peut pas encore parler de vraie différence",
+        "Il est prouvé que lundi et vendredi sont identiques"
+       ],
+       "a": 1,
+       "fb": [
+        "Avec une valeur p de 10 %, un écart de cette taille arrive facilement par hasard.",
+        "Exact. On ne peut dire ni qu’il y a une différence, ni qu’il n’y en a pas. Pour décider, il faut plus de données.",
+        "Il n’est pas prouvé qu’il n’y a pas de différence. On peut seulement dire qu’on « ne peut pas affirmer qu’il y en a une »."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "perm",
+       "set": "oc",
+       "task": "Maintenant, pour les jours de semaine sur le campus, comparez les « jours portes ouvertes (4 jours) » et les « jours ordinaires (63 jours) ». Mélangez 1000 fois de la même façon."
+      },
+      {
+       "t": "choice",
+       "q": "L’écart des jours portes ouvertes (environ 18 milliers de yens) n’est presque jamais apparu en 1000 mélanges. Comment jugez-vous ?",
+       "o": [
+        "C’est sans doute le hasard",
+        "Il y a sans doute une vraie différence",
+        "Il n’y a que 4 jours, on ne peut rien dire"
+       ],
+       "a": 1,
+       "fb": [
+        "C’est un écart que le hasard ne produit même pas 1 fois sur 1000.",
+        "Exact. La valeur p est très petite (moins de 0,001) : le hasard ne l’explique pas. Les jours portes ouvertes, il faut aller sur le campus.",
+        "Même avec 4 jours, un écart aussi grand permet de juger. Le nombre de jours compte, mais la taille de l’écart aussi."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Supposer « pas de différence » (hypothèse nulle) et regarder quel écart le hasard peut produire.",
+        "La valeur p est la proportion de résultats dus au hasard au moins aussi grands que l’écart réel.",
+        "Plus la valeur p est petite, plus une vraie différence est probable."
+       ],
+       "memo": "Trop tôt pour fermer le vendredi. Les jours portes ouvertes, aller sur le campus."
+      }
+     ]
+    },
+    {
+     "title": "Valeur p et seuil de signification",
+     "sub": "Seuil de 5 %, deux types d’erreurs",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "En dessous de quelle valeur p peut-on parler de « vraie différence » ?"
+      },
+      {
+       "t": "key",
+       "x": "Quand la valeur p est inférieure à un seuil fixé à l’avance, on conclut qu’« **il y a une différence significative** ». Ce seuil s’appelle le **seuil de signification** ; on utilise en général 5 % (0,05)."
+      },
+      {
+       "t": "choice",
+       "q": "Dans une comparaison, la valeur p vaut 0,03. Au seuil de 5 %, quelle est la conclusion ?",
+       "o": [
+        "Il y a une différence significative",
+        "On ne peut pas dire qu’il y a une différence significative"
+       ],
+       "a": 0,
+       "fb": [
+        "Exact. 0,03 est inférieur à 0,05 : c’est significatif.",
+        "Comparez 0,03 et 0,05."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Il y a deux types d’erreurs. Dire « il y a une différence » alors qu’il n’y en a pas, c’est l’**erreur de type I**. Dire « on ne peut pas affirmer de différence » alors qu’il y en a une, c’est l’**erreur de type II**."
+      },
+      {
+       "t": "sim",
+       "id": "falsepos",
+       "task": "Choisissez deux groupes de 20 jours dans la même population (jours de semaine du quartier de bureaux) et testez-les. Regardez combien de fois le résultat est « significatif » alors qu’il n’y a pas de vraie différence. Répétez au moins 20 fois."
+      },
+      {
+       "t": "key",
+       "x": "Au seuil de 5 %, environ 1 test sur 20 est « significatif » même sans vraie différence (erreur de type I)."
+      },
+      {
+       "t": "choice",
+       "q": "Une boutique a essayé 20 nouveaux plats et dit : « un seul a augmenté les ventes de façon significative ». Qu’en pensez-vous ?",
+       "o": [
+        "Ce plat est vraiment populaire",
+        "Avec 20 tests, environ 1 est significatif par hasard. Il faut vérifier à nouveau",
+        "Avec un seuil de 10 %, on en trouverait plus"
+       ],
+       "a": 1,
+       "fb": [
+        "C’est peut-être un « significatif » dû au hasard. Avec 20 tests, environ 1 l’est même sans différence.",
+        "Exact. Quand on fait beaucoup de tests, des « significatifs » dus au hasard s’y glissent. Vérifiez avec de nouvelles données.",
+        "Relever le seuil ne fait qu’ajouter des « significatifs » dus au hasard."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Si valeur p < seuil (en général 5 %), « il y a une différence significative ».",
+        "« Significatif » sans vraie différence (erreur de type I) ; rater une vraie différence (erreur de type II).",
+        "En multipliant les tests, des « significatifs » dus au hasard s’y glissent."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Test t",
+     "sub": "Erreur type d’une différence, valeur t, intervalle de confiance d’une différence",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Mélanger 1000 fois à chaque fois, c’est long. On peut juger par le calcul seulement."
+      },
+      {
+       "t": "key",
+       "x": "La différence de deux moyennes divisée par l’**erreur type de la différence** s’appelle la **valeur t**. Si |t| dépasse environ 2, c’est significatif au seuil de 5 % (la même idée que « ±2 × SE » au chapitre 3).",
+       "f": "t = (différence des moyennes) ÷ √(s₁² ÷ n₁ + s₂² ÷ n₂)"
+      },
+      {
+       "t": "num",
+       "q": "Lundi : s₁ = 9,8, n₁ = 23. Vendredi : s₂ = 10,7, n₂ = 26. Quelle est l’erreur type de la différence √(s₁² ÷ n₁ + s₂² ÷ n₂) (à 1 décimale) ?",
+       "a": 2.9,
+       "tol": 0.05,
+       "u": "",
+       "h": "9,8² ÷ 23 ≈ 4,18 et 10,7² ÷ 26 ≈ 4,40. Additionnez, puis prenez la √.",
+       "e": "√(4,18 + 4,40) = √8,58 ≈ 2,9."
+      },
+      {
+       "t": "num",
+       "q": "La différence des moyennes est 18,0 − 13,0 = 5,0. Quelle est la valeur t (à 1 décimale) ?",
+       "a": 1.7,
+       "tol": 0.05,
+       "u": "",
+       "h": "Calculez 5,0 ÷ 2,9.",
+       "e": "5,0 ÷ 2,9 ≈ 1,7."
+      },
+      {
+       "t": "choice",
+       "q": "t = 1,7. Au seuil de 5 %, quelle est la conclusion ?",
+       "o": [
+        "|t| dépasse 2 : c’est significatif",
+        "|t| est inférieur à 2 : on ne peut pas dire qu’il y a une différence significative"
+       ],
+       "a": 1,
+       "fb": [
+        "Comparez 1,7 et 2.",
+        "Exact. Même conclusion que le test de permutation (valeur p d’environ 0,1)."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "Intervalle de confiance à 95 % d’une différence = (différence des moyennes) ± 2 × SE. S’il contient 0, on ne peut pas dire qu’il y a une différence significative. Test et intervalle de confiance disent la même chose sous deux formes."
+      },
+      {
+       "t": "num",
+       "q": "Quelle est la borne inférieure de l’intervalle de confiance à 95 % de l’écart lundi–vendredi (5,0) (à 1 décimale) ?",
+       "a": -0.8,
+       "tol": 0.05,
+       "u": "milliers de yens",
+       "h": "5,0 − 2 × 2,9.",
+       "e": "5,0 − 5,8 = −0,8. L’intervalle va de −0,8 à 10,8 milliers de yens et contient 0 : ce n’est donc pas significatif."
+      },
+      {
+       "t": "choice",
+       "q": "Pour le même écart de 5 milliers de yens, avec 4 fois plus de jours, l’erreur type serait divisée par deux (environ 1,5). Que devient alors la valeur t ?",
+       "o": [
+        "Elle reste d’environ 1,7",
+        "Elle devient environ 3,4 : c’est significatif",
+        "Elle devient environ 0,9"
+       ],
+       "a": 1,
+       "fb": [
+        "Si l’erreur type change, t change aussi.",
+        "Exact. « Non significatif » ne veut pas dire « pas de différence ». Souvent, il manque simplement des données.",
+        "Quand l’erreur type diminue, t augmente."
+       ]
+      },
+      {
+       "t": "choice",
+       "q": "Avec 10 000 jours de données, l’écart des moyennes entre la boutique A et la boutique B est de 0,1 millier de yens (100 yens), avec une valeur p de 0,001. Qu’en pensez-vous ?",
+       "o": [
+        "C’est un grand écart : passer tout de suite à la boutique B",
+        "C’est significatif, mais l’écart n’est que de 100 yens par jour : c’est peu pour une décision",
+        "C’est significatif, donc ça rapportera forcément"
+       ],
+       "a": 1,
+       "fb": [
+        "Une petite valeur p et un grand écart sont deux choses différentes.",
+        "Exact. Avec beaucoup de données, même un tout petit écart devient significatif. Regardez toujours aussi la taille de l’écart.",
+        "Même significatif, un petit écart change à peine le bénéfice."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "t = (différence des moyennes) ÷ (erreur type de la différence). Si |t| dépasse environ 2, c’est significatif.",
+        "Si l’intervalle de confiance à 95 % de la différence ne contient pas 0, c’est significatif.",
+        "« Non significatif » n’est pas « pas de différence ». Même « significatif », regardez la taille de l’écart."
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Corrélation et régression",

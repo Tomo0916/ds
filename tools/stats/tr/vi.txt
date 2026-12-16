@@ -126,6 +126,20 @@ Xác suất dự báo
 Khoảng tin cậy 95%
 Trước ga (16 ngày)
 Khu văn phòng, ngày thường
+Thứ Hai
+Thứ Sáu
+Ngày tham quan trường
+Ngày bình thường
+Xáo trộn ×{n}
+Chênh lệch thực tế
+Chênh lệch sau khi xáo
+Phân phối chênh lệch khi xáo trộn
+Bằng hoặc lớn hơn chênh lệch thực tế
+Giá trị p
+Số lần kiểm định: {n}
+Số lần có ý nghĩa
+Có ý nghĩa
+Không có ý nghĩa
 Dữ liệu: dữ liệu quá khứ (365 ngày) của trò chơi mô phỏng kinh doanh xe bán đồ ăn. Tham khảo: Brilliant, Seeing Theory (Đại học Brown), GAISE (Hiệp hội Thống kê Hoa Kỳ), quy trình khám phá thống kê PPDAC.
 Nhìn dữ liệu
 Đọc "mức bình thường" và "độ dao động" của cửa hàng từ bảng và biểu đồ.
@@ -579,5 +593,95 @@ Khi n nhỏ, CONFIDENCE.T (phân phối t) chính xác hơn.
 Với RAND và RANK, cũng có thể bốc thăm (chọn mẫu ngẫu nhiên) trong Excel.
 Kiểm định
 Xác định sự khác biệt là ngẫu nhiên hay thật.
+Ngẫu nhiên hay khác biệt thật?
+Giả thuyết không, kiểm định hoán vị, giá trị p
+Ở khu văn phòng ngày thường, trung bình thứ Hai là 18,0 nghìn yên, thứ Sáu là 13,0 nghìn yên. Chênh tới 5 nghìn yên! Hay là nghỉ bán thứ Sáu nhỉ?
+Bạn nghĩ chênh lệch 5 nghìn yên giữa thứ Hai và thứ Sáu có phải là khác biệt thật không?
+Tôi nghĩ là thật
+Có thể là ngẫu nhiên
+Không biết
+Có cách để kiểm tra. Giả sử “thực ra không có khác biệt”, rồi xem chỉ riêng ngẫu nhiên tạo ra chênh lệch lớn đến mức nào.
+Trước hết, giả sử “thực ra không có khác biệt”. Đây gọi là **giả thuyết không**. Nếu giả thuyết không đúng, thì dù bốc thăm hoán đổi nhãn “thứ Hai” và “thứ Sáu”, cách chênh lệch xuất hiện cũng không thay đổi.
+Bốc thăm xáo trộn nhãn thứ Hai (23 ngày) và thứ Sáu (26 ngày), rồi tính chênh lệch trung bình. Lặp lại 1000 lần để xem riêng ngẫu nhiên tạo ra chênh lệch lớn đến đâu.
+Tỉ lệ số lần xáo trộn cho chênh lệch bằng hoặc lớn hơn chênh lệch thực tế gọi là **giá trị p**. Giá trị p càng nhỏ thì càng “khó giải thích bằng ngẫu nhiên”, tức là có thể có khác biệt thật.
+Giá trị p của thứ Hai và thứ Sáu khoảng 0,1 (10%). Bạn đánh giá thế nào?
+Thứ Hai và thứ Sáu thật sự khác nhau
+Ngẫu nhiên cũng tạo ra chênh lệch này khoảng 1 trong 10 lần. Chưa thể nói là khác biệt thật
+Đã chứng minh thứ Hai và thứ Sáu giống nhau
+Giá trị p 10% thì chênh lệch cỡ này dễ xảy ra do ngẫu nhiên.
+Đúng vậy. Không thể nói có khác biệt, cũng không thể nói không có. Muốn quyết định thì cần thêm dữ liệu.
+Chưa chứng minh được là “không có khác biệt”. Chỉ là “không thể nói là có khác biệt”.
+Lần này, ở trường đại học ngày thường, so sánh “ngày tham quan trường (4 ngày)” và “ngày bình thường (63 ngày)”. Hãy xáo trộn 1000 lần như trên.
+Chênh lệch của ngày tham quan trường (khoảng 18 nghìn yên) gần như không xuất hiện trong 1000 lần xáo. Bạn đánh giá thế nào?
+Có lẽ là ngẫu nhiên
+Có lẽ có khác biệt thật
+Chỉ có 4 ngày nên không nói được gì
+Đây là chênh lệch mà ngẫu nhiên không tạo ra nổi 1 lần trong 1000 lần.
+Đúng vậy. Giá trị p rất nhỏ (dưới 0,001), không thể giải thích bằng ngẫu nhiên. Ngày tham quan trường nên đến trường đại học.
+Dù chỉ 4 ngày, chênh lệch lớn như vậy vẫn đánh giá được. Không chỉ số ngày mà độ lớn của chênh lệch cũng quan trọng.
+Giả sử “không có khác biệt” (giả thuyết không), rồi xem ngẫu nhiên tạo ra chênh lệch cỡ nào.
+Tỉ lệ ngẫu nhiên tạo ra chênh lệch bằng hoặc lớn hơn thực tế là giá trị p.
+Giá trị p càng nhỏ, càng có khả năng có khác biệt thật.
+Nghỉ thứ Sáu thì còn quá sớm. Ngày tham quan trường thì đến trường đại học.
+Giá trị p và mức ý nghĩa
+Mức ý nghĩa 5%, hai loại sai lầm
+Giá trị p nhỏ hơn bao nhiêu thì có thể nói là “khác biệt thật”?
+Khi giá trị p nhỏ hơn mức chuẩn đã định trước, ta kết luận “**có khác biệt có ý nghĩa**”. Mức chuẩn này gọi là **mức ý nghĩa**, thường dùng 5% (0,05).
+Trong một phép so sánh, giá trị p là 0,03. Với mức ý nghĩa 5%, kết quả thế nào?
+Có khác biệt có ý nghĩa
+Không thể nói là có khác biệt có ý nghĩa
+Đúng vậy. 0,03 nhỏ hơn 0,05 nên có ý nghĩa.
+Hãy so sánh 0,03 và 0,05.
+Có hai loại sai lầm khi đánh giá. Nói “có khác biệt” khi thực ra không có là **sai lầm loại I**. Nói “không thể nói là có khác biệt” khi thực ra có là **sai lầm loại II**.
+Chọn hai nhóm, mỗi nhóm 20 ngày, từ cùng một tổng thể (ngày thường ở khu văn phòng) rồi kiểm định. Hãy xem số lần ra “có ý nghĩa” dù thực ra không có khác biệt. Lặp lại ít nhất 20 lần.
+Kiểm định với mức ý nghĩa 5% thì dù thực ra không có khác biệt, khoảng 1 trong 20 lần vẫn ra “có ý nghĩa” (sai lầm loại I).
+Một cửa hàng thử 20 món mới và nói “chỉ có 1 món làm doanh thu tăng có ý nghĩa”. Bạn nghĩ sao?
+Món đó thật sự được ưa chuộng
+Kiểm định 20 lần thì ngẫu nhiên cũng có khoảng 1 lần có ý nghĩa. Nên kiểm tra lại
+Đổi mức ý nghĩa thành 10% thì sẽ tìm được nhiều hơn
+Có thể là “có ý nghĩa” do ngẫu nhiên. Kiểm định 20 lần thì dù không có khác biệt vẫn có khoảng 1 lần có ý nghĩa.
+Đúng vậy. Kiểm định nhiều lần thì kết quả “có ý nghĩa” do ngẫu nhiên sẽ lẫn vào. Hãy kiểm tra lại bằng dữ liệu mới.
+Nâng mức ý nghĩa lên thì kết quả “có ý nghĩa” do ngẫu nhiên càng tăng.
+Nếu giá trị p < mức ý nghĩa (thường 5%) thì “có khác biệt có ý nghĩa”.
+Không có khác biệt mà ra “có ý nghĩa” (sai lầm loại I); có khác biệt mà bỏ sót (sai lầm loại II).
+Kiểm định lặp lại nhiều thì kết quả “có ý nghĩa” do ngẫu nhiên sẽ lẫn vào.
+Kiểm định t
+Sai số chuẩn của chênh lệch, giá trị t, khoảng tin cậy của chênh lệch
+Mỗi lần xáo trộn 1000 lần thì vất vả quá. Có cách đánh giá chỉ bằng tính toán.
+Chênh lệch giữa hai trung bình chia cho **sai số chuẩn của chênh lệch** gọi là **giá trị t**. Nếu |t| lớn hơn khoảng 2 thì có ý nghĩa ở mức 5% (giống ý tưởng “±2 × SE” ở Chương 3).
+t = (chênh lệch trung bình) ÷ √(s₁² ÷ n₁ + s₂² ÷ n₂)
+Thứ Hai: s₁ = 9,8, n₁ = 23. Thứ Sáu: s₂ = 10,7, n₂ = 26. Sai số chuẩn của chênh lệch √(s₁² ÷ n₁ + s₂² ÷ n₂) là bao nhiêu (1 chữ số thập phân)?
+9,8² ÷ 23 ≈ 4,18 và 10,7² ÷ 26 ≈ 4,40. Cộng lại rồi lấy √.
+√(4,18 + 4,40) = √8,58 ≈ 2,9.
+Chênh lệch trung bình là 18,0 − 13,0 = 5,0. Giá trị t là bao nhiêu (1 chữ số thập phân)?
+Tính 5,0 ÷ 2,9.
+5,0 ÷ 2,9 ≈ 1,7.
+t = 1,7. Với mức ý nghĩa 5%, kết quả thế nào?
+|t| lớn hơn 2 nên có ý nghĩa
+|t| nhỏ hơn 2 nên không thể nói là có khác biệt có ý nghĩa
+Hãy so sánh 1,7 và 2.
+Đúng vậy. Cùng kết luận với kiểm định hoán vị (giá trị p khoảng 0,1).
+Khoảng tin cậy 95% của chênh lệch = (chênh lệch trung bình) ± 2 × SE. Nếu khoảng này chứa 0 thì không thể nói là có khác biệt có ý nghĩa. Kiểm định và khoảng tin cậy thể hiện cùng một điều theo hai cách.
+Đầu dưới của khoảng tin cậy 95% cho chênh lệch thứ Hai – thứ Sáu (5,0) là bao nhiêu (1 chữ số thập phân)?
+nghìn yên
+5,0 − 2 × 2,9.
+5,0 − 5,8 = −0,8. Khoảng là −0,8 đến 10,8 nghìn yên, có chứa 0. Vì vậy không có ý nghĩa.
+Cùng chênh lệch 5 nghìn yên, nếu số ngày gấp 4 thì SE giảm một nửa (khoảng 1,5). Khi đó giá trị t thế nào?
+Vẫn khoảng 1,7
+Thành khoảng 3,4 và có ý nghĩa
+Thành khoảng 0,9
+SE thay đổi thì t cũng thay đổi.
+Đúng vậy. “Không có ý nghĩa” không có nghĩa là “không có khác biệt”. Nhiều khi chỉ là thiếu dữ liệu.
+SE nhỏ đi thì t lớn lên.
+Với dữ liệu 10.000 ngày, chênh lệch trung bình giữa cửa hàng A và B là 0,1 nghìn yên (100 yên), giá trị p là 0,001. Bạn nghĩ sao?
+Chênh lệch lớn nên chuyển sang cửa hàng B ngay
+Có ý nghĩa, nhưng chênh lệch chỉ 100 yên mỗi ngày. Nhỏ đối với quyết định kinh doanh
+Có ý nghĩa nên chắc chắn có lời
+Giá trị p nhỏ và chênh lệch lớn là hai chuyện khác nhau.
+Đúng vậy. Dữ liệu nhiều thì chênh lệch rất nhỏ cũng có ý nghĩa. Luôn xem cả độ lớn của chênh lệch.
+Dù có ý nghĩa, chênh lệch nhỏ thì lợi nhuận hầu như không đổi.
+t = (chênh lệch trung bình) ÷ (sai số chuẩn của chênh lệch). |t| lớn hơn khoảng 2 thì có ý nghĩa.
+Khoảng tin cậy 95% của chênh lệch không chứa 0 thì có ý nghĩa.
+“Không có ý nghĩa” không phải “không có khác biệt”. Dù “có ý nghĩa”, vẫn phải xem độ lớn của chênh lệch.
 Tương quan và hồi quy
 Tìm hiểu quan hệ giữa hai đại lượng và dùng để dự đoán.

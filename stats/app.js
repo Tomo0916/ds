@@ -493,6 +493,55 @@
       + `<line class="ci big" x1="${x(14)}" x2="${x(22)}" y1="62" y2="62"/><circle class="cip big" cx="${x(18)}" cy="62" r="7"/><text class="lab" x="${x(15.2) + 8}" y="44">${svgT('station')} x̄ = 18.0</text>`
       + `<text class="tk" x="${x(14)}" y="84">14.0</text><text class="tk" x="${x(22)}" y="84">22.0</text>` + axis(x, 8, 26, 100, 2) + `</svg>`; };
 
+  /* ---------- chapter 4: testing ---------- */
+  const EVD = DAYS.map(d => ({ ...d, ev: ROWS[(d.day - 1) * 3].event || '' }));
+  const PERM = {
+    monfri: () => { const ow = EVD.filter(d => d.loc === 'office' && !d.we); return { a: ow.filter(d => d.weekday === 'Mon').map(d => d.p), b: ow.filter(d => d.weekday === 'Fri').map(d => d.p), la: 'mon', lb: 'fri', R: 15 }; },
+    oc: () => { const cw = EVD.filter(d => d.loc === 'campus' && !d.we); return { a: cw.filter(d => d.ev === 'opencampus@campus').map(d => d.p), b: cw.filter(d => d.ev === '').map(d => d.p), la: 'ocDay', lb: 'normalDay', R: 20 }; },
+  };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  WID.perm = (el, c, done) => {
+    const S = PERM[c.set](), all = [...S.a, ...S.b], nA = S.a.length, obs = mean(S.a) - mean(S.b), lo = -25, hi = 40, x = sc(lo, hi), x2 = sc(-S.R, S.R), diffs = [];
+    let idx = all.map((v, i) => i), shuffled = false;
+    el.innerHTML = `<svg viewBox="0 0 ${W} 200"></svg><div class="stat" id="pd"></div><div class="row">${[1, 100, 1000].map(k => `<button class="btn ${k === 1000 ? 'acc' : ''}" data-k="${k}">${ui('shuffleN', { n: k })}</button>`).join('')}</div><svg class="pb" viewBox="0 0 ${W} 175"></svg><p class="big" id="pp"></p>`;
+    const strip = (vals, base, cls) => { const st = {}; return vals.map(v => { const k = Math.round(v / 2.2); st[k] = (st[k] || 0) + 1; return `<circle class="${cls}" cx="${x(v).toFixed(1)}" cy="${base - (st[k] - 1) * 8}" r="4.2"/>`; }).join(''); };
+    const draw = () => {
+      const A = idx.slice(0, nA).map(i => all[i]), B = idx.slice(nA).map(i => all[i]), mA = mean(A), mB = mean(B);
+      let s = `<text class="lab" x="30" y="16">${svgT(S.la)}（${svgT('nDays', { n: nA })}）</text>` + strip(A, 72, 'dot pick') + `<line class="ml" x1="${x(mA)}" x2="${x(mA)}" y1="22" y2="80"/>`
+        + `<text class="lab ink" x="30" y="102">${svgT(S.lb)}（${svgT('nDays', { n: all.length - nA })}）</text>` + strip(B, 158, 'dot') + `<line class="mu" x1="${x(mB)}" x2="${x(mB)}" y1="108" y2="166"/>` + axis(x, lo, hi, 172, 5);
+      el.querySelector('svg').innerHTML = s;
+      el.querySelector('#pd').innerHTML = `<span>${ui('realDiff')} <b class="acc">${f1(obs)}</b></span>` + (shuffled ? `<span>${ui('shuffledDiff')} <b>${f1(mA - mB)}</b></span>` : '');
+      const bw = S.R / 15, cnt = counts(diffs, -S.R, S.R, bw), mx = Math.max(5, ...cnt), y = k => 140 - k / mx * 118;
+      let h = `<text class="tk" x="${x2(0)}" y="12">${svgT('diffDist')}</text>` + cnt.map((k, i) => { const v = -S.R + (i + .5) * bw; return k ? `<rect class="${Math.abs(v) >= Math.abs(obs) ? 'barn' : 'bar'}" x="${(x2(-S.R + i * bw) + .5).toFixed(1)}" y="${y(k).toFixed(1)}" width="${Math.max(1, x2(-S.R + bw) - x2(-S.R) - 1).toFixed(1)}" height="${(140 - y(k)).toFixed(1)}"/>` : ''; }).join('');
+      [obs, -obs].forEach(v => { const xv = x2(Math.max(-S.R, Math.min(S.R, v))); h += `<line class="ml dash" x1="${xv}" x2="${xv}" y1="18" y2="140"/>`; });
+      h += `<text class="lab" x="${x2(Math.min(S.R, Math.abs(obs))) - 4}" y="30" style="text-anchor:end">${f1(Math.abs(obs))}</text>` + axis(x2, -S.R, S.R, 140, 5);
+      el.querySelector('.pb').innerHTML = h;
+      const k = diffs.filter(v => Math.abs(v) >= Math.abs(obs) - 1e-9).length;
+      el.querySelector('#pp').innerHTML = diffs.length ? `${ui('beyond')}：<b>${k}</b> / ${diffs.length}　→　${ui('pval')} ${k === 0 && diffs.length >= 1000 ? '＜ <b class="acc">0.001</b>' : '≒ <b class="acc">' + (k / diffs.length).toFixed(3) + '</b>'}` : '';
+    };
+    const once = () => { shuffle(idx); diffs.push(mean(idx.slice(0, nA).map(i => all[i])) - mean(idx.slice(nA).map(i => all[i]))); };
+    let busy = false;
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (busy) return; busy = true; shuffled = true; const k = +b.dataset.k;
+      runner(once, k, Math.max(1, Math.ceil(k / 20)), () => { draw(); if (diffs.length >= 1000) done(); }); setTimeout(() => { busy = false; }, k > 1 ? 700 : 0); });
+    draw();
+  };
+
+  WID.falsepos = (el, c, done) => {
+    const OWv = EVD.filter(d => d.loc === 'office' && !d.we).map(d => d.p), res = [];
+    el.innerHTML = `<div class="row"><button class="btn acc" data-k="20">${ui('times', { n: 20 })}</button><button class="btn" data-k="100">${ui('times', { n: 100 })}</button></div><div class="tests"></div><p class="big" id="fp"></p>`;
+    const one = () => { const a = Array.from({ length: 20 }, () => OWv[Math.floor(Math.random() * OWv.length)]), b = Array.from({ length: 20 }, () => OWv[Math.floor(Math.random() * OWv.length)]);
+      const se = Math.sqrt(sdv(a) ** 2 / 20 + sdv(b) ** 2 / 20), t = (mean(a) - mean(b)) / se; res.push(2 * (1 - ncdf(Math.abs(t)))); };
+    const draw = () => {
+      el.querySelector('.tests').innerHTML = res.slice(-100).map(p => `<span class="tchip ${p < .05 ? 'sig' : ''}" title="p = ${p.toFixed(3)}">${p < .05 ? '!' : ''}</span>`).join('');
+      const k = res.filter(p => p < .05).length;
+      el.querySelector('#fp').innerHTML = res.length ? `${ui('testsN', { n: res.length })}　${ui('sigN')}：<b class="ng">${k}</b>（${Math.round(k / res.length * 100)}%）<br><span class="legend2"><span><i class="tchip"></i>${ui('notSig')}</span><span><i class="tchip sig"></i>${ui('sig')}（p ＜ 0.05）</span></span>` : '';
+      if (res.length >= 20) done();
+    };
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { for (let i = 0; i < +b.dataset.k; i++) one(); draw(); });
+    draw();
+  };
+
   /* ---------- course & cards ---------- */
   const lessons = () => T.chapters.flatMap((ch, ci) => ch.lessons.map((l, li) => ({ ch: ci + 1, n: li + 1, id: `${ci + 1}-${li + 1}`, l })));
 

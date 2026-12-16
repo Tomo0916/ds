@@ -126,6 +126,20 @@ Peluang prakiraan
 Selang kepercayaan 95%
 Depan stasiun (16 hari)
 Kawasan perkantoran, hari kerja
+Senin
+Jumat
+Hari open campus
+Hari biasa
+Acak ×{n}
+Selisih sebenarnya
+Selisih setelah diacak
+Distribusi selisih saat diacak
+Sama atau lebih dari selisih sebenarnya
+Nilai p
+Jumlah pengujian: {n}
+Jumlah yang signifikan
+Signifikan
+Tidak signifikan
 Data: data masa lalu (365 hari) dari Simulasi Bisnis Kitchen Car. Referensi: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), siklus penyelidikan statistik PPDAC.
 Melihat data
 Membaca "keadaan biasa" dan "variasi" toko dari tabel dan grafik.
@@ -579,5 +593,95 @@ Jika n kecil, CONFIDENCE.T (distribusi t) lebih tepat.
 Dengan RAND dan RANK, kamu juga bisa mengundi (pengambilan sampel acak) di Excel.
 Uji hipotesis
 Menentukan apakah suatu perbedaan kebetulan atau nyata.
+Kebetulan atau perbedaan nyata?
+Hipotesis nol, uji permutasi, nilai p
+Di kawasan perkantoran pada hari kerja, rata-rata hari Senin 18,0 ribu yen dan Jumat 13,0 ribu yen. Berbeda 5 ribu yen! Apa sebaiknya Jumat libur saja?
+Menurutmu, selisih 5 ribu yen antara Senin dan Jumat itu perbedaan nyata?
+Menurutku nyata
+Mungkin kebetulan
+Tidak tahu
+Ada cara untuk memeriksanya. Anggap “sebenarnya tidak ada perbedaan”, lalu lihat seberapa besar selisih yang muncul hanya karena kebetulan.
+Pertama, anggap “sebenarnya tidak ada perbedaan”. Ini disebut **hipotesis nol**. Jika hipotesis nol benar, menukar label “Senin” dan “Jumat” dengan undian tidak akan mengubah cara selisih muncul.
+Acak label Senin (23 hari) dan Jumat (26 hari) dengan undian, lalu hitung selisih rata-ratanya. Ulangi 1000 kali untuk melihat seberapa besar selisih yang muncul hanya karena kebetulan.
+Proporsi pengacakan yang menghasilkan selisih sama atau lebih besar dari selisih sebenarnya disebut **nilai p**. Makin kecil nilai p, makin “sulit dijelaskan oleh kebetulan”, artinya kemungkinan ada perbedaan nyata.
+Nilai p Senin dan Jumat sekitar 0,1 (10%). Bagaimana penilaianmu?
+Senin dan Jumat benar-benar berbeda
+Kebetulan bisa menghasilkan selisih ini sekitar 1 dari 10 kali. Belum bisa disebut perbedaan nyata
+Terbukti Senin dan Jumat sama
+Dengan nilai p 10%, selisih sebesar ini mudah terjadi karena kebetulan.
+Benar. Tidak bisa dikatakan ada perbedaan, dan juga tidak bisa dikatakan tidak ada. Untuk memutuskan, perlu lebih banyak data.
+Belum terbukti bahwa “tidak ada perbedaan”. Hanya “tidak bisa dikatakan ada perbedaan”.
+Sekarang, untuk hari kerja di kampus, bandingkan “hari open campus (4 hari)” dengan “hari biasa (63 hari)”. Acak 1000 kali dengan cara yang sama.
+Selisih pada hari open campus (sekitar 18 ribu yen) hampir tidak pernah muncul dalam 1000 kali pengacakan. Bagaimana penilaianmu?
+Mungkin kebetulan
+Mungkin ada perbedaan nyata
+Hanya 4 hari, jadi tidak bisa dikatakan apa-apa
+Ini selisih yang tidak muncul sekali pun dari 1000 kali karena kebetulan.
+Benar. Nilai p sangat kecil (kurang dari 0,001) dan tidak bisa dijelaskan oleh kebetulan. Pada hari open campus, sebaiknya pergi ke kampus.
+Walau hanya 4 hari, selisih sebesar ini bisa dinilai. Bukan hanya jumlah hari, besar selisih juga penting.
+Anggap “tidak ada perbedaan” (hipotesis nol), lalu periksa seberapa besar selisih yang muncul karena kebetulan.
+Proporsi kebetulan yang menghasilkan selisih sama atau lebih dari yang sebenarnya adalah nilai p.
+Makin kecil nilai p, makin mungkin ada perbedaan nyata.
+Terlalu cepat meliburkan Jumat. Pada hari open campus, pergi ke kampus.
+Nilai p dan taraf signifikansi
+Taraf signifikansi 5%, dua jenis kesalahan
+Nilai p harus lebih kecil dari berapa agar bisa disebut “perbedaan nyata”?
+Jika nilai p lebih kecil dari standar yang ditentukan sebelumnya, kita menilai “**ada perbedaan yang signifikan**”. Standar ini disebut **taraf signifikansi**; biasanya dipakai 5% (0,05).
+Dalam suatu perbandingan, nilai p adalah 0,03. Jika dinilai dengan taraf signifikansi 5%, hasilnya?
+Ada perbedaan yang signifikan
+Tidak bisa dikatakan ada perbedaan yang signifikan
+Benar. 0,03 lebih kecil dari 0,05, jadi signifikan.
+Bandingkan 0,03 dan 0,05.
+Ada dua jenis kesalahan dalam menilai. Mengatakan “ada perbedaan” padahal sebenarnya tidak ada disebut **kesalahan tipe I**. Mengatakan “tidak bisa dikatakan ada perbedaan” padahal sebenarnya ada disebut **kesalahan tipe II**.
+Pilih dua kelompok masing-masing 20 hari dari populasi yang sama (hari kerja di kawasan perkantoran), lalu uji. Lihat berapa kali hasilnya “signifikan” padahal sebenarnya tidak ada perbedaan. Ulangi setidaknya 20 kali.
+Jika diuji dengan taraf signifikansi 5%, sekitar 1 dari 20 kali hasilnya “signifikan” walaupun sebenarnya tidak ada perbedaan (kesalahan tipe I).
+Sebuah toko mencoba 20 menu baru dan berkata “hanya satu yang meningkatkan penjualan secara signifikan”. Bagaimana menurutmu?
+Menu itu benar-benar populer
+Dengan 20 kali uji, kira-kira 1 akan signifikan karena kebetulan. Sebaiknya diperiksa lagi
+Jika taraf signifikansi dibuat 10%, akan ditemukan lebih banyak
+Mungkin “signifikan” karena kebetulan. Dengan 20 kali uji, sekitar 1 akan signifikan walau tidak ada perbedaan.
+Benar. Jika banyak melakukan uji, hasil “signifikan” karena kebetulan akan ikut masuk. Periksa lagi dengan data baru.
+Menaikkan taraf signifikansi justru menambah hasil “signifikan” karena kebetulan.
+Jika nilai p < taraf signifikansi (biasanya 5%), “ada perbedaan yang signifikan”.
+“Signifikan” padahal tidak ada perbedaan (kesalahan tipe I); melewatkan perbedaan yang ada (kesalahan tipe II).
+Jika uji diulang-ulang, hasil “signifikan” karena kebetulan ikut masuk.
+Uji t
+Galat baku selisih, nilai t, selang kepercayaan selisih
+Mengacak 1000 kali setiap kali itu merepotkan. Ada cara menilai hanya dengan perhitungan.
+Selisih dua rata-rata dibagi **galat baku selisih** disebut **nilai t**. Jika |t| lebih besar dari sekitar 2, hasilnya signifikan pada taraf 5% (ide yang sama dengan “±2 × SE” di Bab 3).
+t = (selisih rata-rata) ÷ √(s₁² ÷ n₁ + s₂² ÷ n₂)
+Senin: s₁ = 9,8, n₁ = 23. Jumat: s₂ = 10,7, n₂ = 26. Berapa galat baku selisih √(s₁² ÷ n₁ + s₂² ÷ n₂) (1 angka desimal)?
+9,8² ÷ 23 ≈ 4,18 dan 10,7² ÷ 26 ≈ 4,40. Jumlahkan lalu ambil √.
+√(4,18 + 4,40) = √8,58 ≈ 2,9.
+Selisih rata-ratanya 18,0 − 13,0 = 5,0. Berapa nilai t (1 angka desimal)?
+Hitung 5,0 ÷ 2,9.
+5,0 ÷ 2,9 ≈ 1,7.
+t = 1,7. Jika dinilai dengan taraf signifikansi 5%, hasilnya?
+|t| lebih besar dari 2, jadi signifikan
+|t| lebih kecil dari 2, jadi tidak bisa dikatakan ada perbedaan yang signifikan
+Bandingkan 1,7 dan 2.
+Benar. Kesimpulannya sama dengan uji permutasi (nilai p sekitar 0,1).
+Selang kepercayaan 95% selisih = (selisih rata-rata) ± 2 × SE. Jika selang ini memuat 0, tidak bisa dikatakan ada perbedaan yang signifikan. Uji dan selang kepercayaan menunjukkan hal yang sama dalam bentuk berbeda.
+Berapa ujung bawah selang kepercayaan 95% untuk selisih Senin–Jumat (5,0) (1 angka desimal)?
+ribu yen
+5,0 − 2 × 2,9.
+5,0 − 5,8 = −0,8. Selangnya −0,8 sampai 10,8 ribu yen dan memuat 0. Jadi tidak signifikan.
+Dengan selisih 5 ribu yen yang sama, jika jumlah hari 4 kali lipat, SE menjadi setengah (sekitar 1,5). Bagaimana nilai t?
+Tetap sekitar 1,7
+Menjadi sekitar 3,4 dan signifikan
+Menjadi sekitar 0,9
+Jika SE berubah, t juga berubah.
+Benar. “Tidak signifikan” bukan berarti “tidak ada perbedaan”. Sering kali hanya datanya yang kurang.
+Jika SE mengecil, t membesar.
+Dengan data 10.000 hari, selisih rata-rata toko A dan toko B adalah 0,1 ribu yen (100 yen), dan nilai p 0,001. Bagaimana menurutmu?
+Selisihnya besar, jadi segera pindah ke toko B
+Signifikan, tetapi selisihnya hanya 100 yen per hari. Kecil untuk keputusan bisnis
+Karena signifikan, pasti untung
+Nilai p kecil dan selisih besar adalah dua hal berbeda.
+Benar. Jika datanya banyak, selisih sangat kecil pun menjadi signifikan. Selalu lihat juga besar selisihnya.
+Walau signifikan, jika selisihnya kecil, laba hampir tidak berubah.
+t = (selisih rata-rata) ÷ (galat baku selisih). Jika |t| lebih besar dari sekitar 2, signifikan.
+Jika selang kepercayaan 95% selisih tidak memuat 0, signifikan.
+“Tidak signifikan” bukan “tidak ada perbedaan”. Walau “signifikan”, lihat besar selisihnya.
 Korelasi dan regresi
 Meneliti hubungan dua besaran dan memakainya untuk memprediksi.

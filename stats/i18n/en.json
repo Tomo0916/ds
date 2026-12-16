@@ -128,6 +128,20 @@
   "ci95": "95% confidence interval",
   "station": "Station (16 days)",
   "officeWd": "Office district, weekdays",
+  "mon": "Monday",
+  "fri": "Friday",
+  "ocDay": "Open-campus days",
+  "normalDay": "Ordinary days",
+  "shuffleN": "Shuffle ×{n}",
+  "realDiff": "Actual difference",
+  "shuffledDiff": "Difference after shuffling",
+  "diffDist": "Distribution of differences after shuffling",
+  "beyond": "At least the actual difference",
+  "pval": "p-value",
+  "testsN": "Tests run: {n}",
+  "sigN": "Times it was significant",
+  "sig": "Significant",
+  "notSig": "Not significant",
   "footer": "Data: past records (365 days) from the Kitchen Car Business Simulation. References: Brilliant, Seeing Theory (Brown University), GAISE (American Statistical Association), the PPDAC statistical inquiry cycle."
  },
  "chapters": [
@@ -1432,7 +1446,259 @@
   {
    "title": "Hypothesis testing",
    "lead": "Decide whether a difference is chance or real.",
-   "lessons": []
+   "lessons": [
+    {
+     "title": "Chance or a real difference?",
+     "sub": "Null hypothesis, permutation test, p-value",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "In the office district on weekdays, Monday’s mean is 18.0 thousand yen and Friday’s is 13.0 thousand yen. That’s 5 thousand yen apart! Maybe I should take Fridays off?"
+      },
+      {
+       "t": "choice",
+       "q": "Do you think the 5-thousand-yen difference between Monday and Friday is real?",
+       "o": [
+        "I think it is real",
+        "It might be chance",
+        "I don’t know"
+       ],
+       "a": -1,
+       "fb": [
+        "",
+        "",
+        ""
+       ],
+       "after": "There is a way to check. Assume “there is really no difference” and see how big a difference chance alone can make."
+      },
+      {
+       "t": "key",
+       "x": "First, assume “there is really no difference”. This is called the **null hypothesis**. If the null hypothesis is true, swapping the labels “Monday” and “Friday” by lottery should not change how big the differences come out."
+      },
+      {
+       "t": "sim",
+       "id": "perm",
+       "set": "monfri",
+       "task": "Shuffle the labels of Monday (23 days) and Friday (26 days) by lottery and calculate the difference of the means. Repeat 1000 times to see how big a difference chance alone can make."
+      },
+      {
+       "t": "key",
+       "x": "The share of shuffles that give a difference as large as or larger than the actual one is called the **p-value**. The smaller the p-value, the harder it is to explain by chance, so a real difference is more likely."
+      },
+      {
+       "t": "choice",
+       "q": "The p-value for Monday vs Friday was about 0.1 (10%). How do you judge it?",
+       "o": [
+        "Monday and Friday really are different",
+        "Chance makes a difference this big about 1 time in 10. We cannot yet say it is real",
+        "It is proven that Monday and Friday are the same"
+       ],
+       "a": 1,
+       "fb": [
+        "With a p-value of 10%, a difference this big can easily happen by chance.",
+        "Right. We cannot say there is a difference, and we cannot say there isn’t. We need more data to decide.",
+        "It is not proven that there is no difference. We can only say “we cannot say there is a difference”."
+       ]
+      },
+      {
+       "t": "sim",
+       "id": "perm",
+       "set": "oc",
+       "task": "Now, for weekdays at the campus, compare “open-campus days (4 days)” with “ordinary days (63 days)”. Shuffle 1000 times in the same way."
+      },
+      {
+       "t": "choice",
+       "q": "The difference on open-campus days (about 18 thousand yen) almost never appeared in 1000 shuffles. How do you judge it?",
+       "o": [
+        "It is probably chance",
+        "There is probably a real difference",
+        "There are only 4 days, so we can’t say anything"
+       ],
+       "a": 1,
+       "fb": [
+        "It is a difference that chance does not produce even once in 1000 times.",
+        "Right. The p-value is very small (less than 0.001), so chance cannot explain it. Go to the campus on open-campus days.",
+        "Even with 4 days, a difference this big lets us judge. Not only the number of days but also the size of the difference matters."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "Assume “no difference” (null hypothesis) and check how big a difference chance can make.",
+        "The p-value is the share of chance results at least as big as the actual difference.",
+        "The smaller the p-value, the more likely the difference is real."
+       ],
+       "memo": "Too early to take Fridays off. On open-campus days, go to the campus."
+      }
+     ]
+    },
+    {
+     "title": "p-values and significance level",
+     "sub": "5% significance level, two kinds of mistakes",
+     "min": 10,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Below what p-value can we say it is “a real difference”?"
+      },
+      {
+       "t": "key",
+       "x": "When the p-value is smaller than a standard decided beforehand, we judge “**there is a significant difference**”. This standard is called the **significance level**; usually 5% (0.05) is used."
+      },
+      {
+       "t": "choice",
+       "q": "In one comparison, the p-value was 0.03. Judging at the 5% significance level, what is the result?",
+       "o": [
+        "There is a significant difference",
+        "We cannot say there is a significant difference"
+       ],
+       "a": 0,
+       "fb": [
+        "Right. 0.03 is smaller than 0.05, so it is significant.",
+        "Compare 0.03 and 0.05."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "There are two kinds of mistakes. A **type I error** is saying “there is a difference” when there really is none. A **type II error** is saying “we cannot say there is a difference” when there really is one."
+      },
+      {
+       "t": "sim",
+       "id": "falsepos",
+       "task": "Choose two groups of 20 days each from the same population (weekdays in the office district) and test them. See how often the result is “significant” even though there is really no difference. Repeat at least 20 times."
+      },
+      {
+       "t": "key",
+       "x": "Testing at the 5% significance level, about 1 time in 20 comes out “significant” even when there is no real difference (type I error)."
+      },
+      {
+       "t": "choice",
+       "q": "A shop tried 20 new menu items and says “only one significantly increased sales”. What do you think?",
+       "o": [
+        "That one is really popular",
+        "With 20 tests, about 1 is significant by chance. It should be checked again",
+        "Using a 10% significance level would find more"
+       ],
+       "a": 1,
+       "fb": [
+        "It may be a chance “significant”. With 20 tests, about 1 is significant even with no difference.",
+        "Right. When you run many tests, chance “significant” results slip in. Check again with new data.",
+        "Raising the significance level only adds more chance “significant” results."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "If p-value < significance level (usually 5%), “there is a significant difference”.",
+        "“Significant” when there is no difference (type I error); missing a real difference (type II error).",
+        "If you repeat tests, chance “significant” results slip in."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "t-test",
+     "sub": "Standard error of a difference, t-value, confidence interval of a difference",
+     "min": 12,
+     "cards": [
+      {
+       "t": "talk",
+       "w": "senpai",
+       "x": "Shuffling 1000 times every time is a lot of work. There is a way to judge just by calculation."
+      },
+      {
+       "t": "key",
+       "x": "The difference of two means divided by the **standard error of the difference** is called the **t-value**. If |t| is bigger than about 2, it is significant at the 5% level (the same idea as “±2 × SE” in Chapter 3).",
+       "f": "t = (difference of means) ÷ √(s₁² ÷ n₁ + s₂² ÷ n₂)"
+      },
+      {
+       "t": "num",
+       "q": "Monday: s₁ = 9.8, n₁ = 23. Friday: s₂ = 10.7, n₂ = 26. What is the standard error of the difference √(s₁² ÷ n₁ + s₂² ÷ n₂) (to 1 decimal place)?",
+       "a": 2.9,
+       "tol": 0.05,
+       "u": "",
+       "h": "9.8² ÷ 23 ≈ 4.18 and 10.7² ÷ 26 ≈ 4.40. Add them and take the √.",
+       "e": "√(4.18 + 4.40) = √8.58 ≈ 2.9."
+      },
+      {
+       "t": "num",
+       "q": "The difference of the means is 18.0 − 13.0 = 5.0. What is the t-value (to 1 decimal place)?",
+       "a": 1.7,
+       "tol": 0.05,
+       "u": "",
+       "h": "Calculate 5.0 ÷ 2.9.",
+       "e": "5.0 ÷ 2.9 ≈ 1.7."
+      },
+      {
+       "t": "choice",
+       "q": "t = 1.7. Judging at the 5% significance level, what is the result?",
+       "o": [
+        "|t| is bigger than 2, so it is significant",
+        "|t| is smaller than 2, so we cannot say there is a significant difference"
+       ],
+       "a": 1,
+       "fb": [
+        "Compare 1.7 and 2.",
+        "Right. The same conclusion as the permutation test (p-value about 0.1)."
+       ]
+      },
+      {
+       "t": "key",
+       "x": "95% confidence interval of a difference = (difference of means) ± 2 × SE. If this interval includes 0, we cannot say there is a significant difference. Tests and confidence intervals show the same thing in different forms."
+      },
+      {
+       "t": "num",
+       "q": "What is the lower end of the 95% confidence interval for the Monday–Friday difference (5.0) (to 1 decimal place)?",
+       "a": -0.8,
+       "tol": 0.05,
+       "u": "thousand yen",
+       "h": "5.0 − 2 × 2.9.",
+       "e": "5.0 − 5.8 = −0.8. The interval is −0.8 to 10.8 thousand yen and includes 0, so it is not significant."
+      },
+      {
+       "t": "choice",
+       "q": "With the same 5-thousand-yen difference, 4 times as many days would halve the SE (about 1.5). What happens to the t-value then?",
+       "o": [
+        "It stays about 1.7",
+        "It becomes about 3.4 and is significant",
+        "It becomes about 0.9"
+       ],
+       "a": 1,
+       "fb": [
+        "When the SE changes, t changes too.",
+        "Right. “Not significant” does not mean “no difference”. Often there is just not enough data.",
+        "When the SE gets smaller, t gets bigger."
+       ]
+      },
+      {
+       "t": "choice",
+       "q": "With 10,000 days of data, the difference between the means of shop A and shop B is 0.1 thousand yen (100 yen), and the p-value is 0.001. What do you think?",
+       "o": [
+        "It is a big difference, so switch to shop B now",
+        "It is significant, but the difference is only 100 yen a day — small for a business decision",
+        "It is significant, so it will surely make money"
+       ],
+       "a": 1,
+       "fb": [
+        "A small p-value and a big difference are different things.",
+        "Right. With lots of data, even a tiny difference becomes significant. Always look at the size of the difference too.",
+        "Even if significant, a small difference hardly changes the profit."
+       ]
+      },
+      {
+       "t": "sum",
+       "x": [
+        "t = (difference of means) ÷ (standard error of the difference). If |t| is bigger than about 2, it is significant.",
+        "If the 95% confidence interval of the difference does not include 0, it is significant.",
+        "“Not significant” is not “no difference”. Even when “significant”, look at the size of the difference."
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Correlation and regression",
