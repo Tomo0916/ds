@@ -378,6 +378,7 @@
   };
 
   /* ---------- chapter 3: estimation ---------- */
+  const JP = () => lang === 'ja' || lang === 'easy', cl = () => (JP() ? '：' : ': '), pl = s => (JP() ? `（${s}）` : ` (${s})`);
   const POP = DAYS.map(d => d.p), MU = mean(POP), SIG = Math.sqrt(POP.reduce((s, v) => s + (v - MU) ** 2, 0) / POP.length);
   const draw1 = n => Array.from({ length: n }, () => POP[Math.floor(Math.random() * POP.length)]);
   const counts = (v, lo, hi, bw) => { const nb = Math.round((hi - lo) / bw), c = Array(nb).fill(0); v.forEach(t => { const i = Math.floor((t - lo) / bw); if (i >= 0 && i < nb) c[i]++; }); return c; };
@@ -397,7 +398,7 @@
         const st = {}; s += smp.map(v => { const k = Math.round(v / 3); st[k] = (st[k] || 0) + 1; return `<circle class="dot pick" cx="${x(v).toFixed(1)}" cy="${92 - (st[k] - 1) * 13}" r="6.5"/>`; }).join('');
         const m = mean(smp); s += `<line class="ml" x1="${x(m)}" x2="${x(m)}" y1="30" y2="215"/><text class="lab" x="${x(m) + 5}" y="42">x̄ = ${f1(m)}</text>`;
         el.querySelector('#xb').innerHTML = `${ui('sampleMean')} x̄ ＝ <b class="acc">${f1(m)}</b>　${ui('popMean')} μ ＝ <b>${f1(MU)}</b>`;
-        el.querySelector('#xh').innerHTML = `<span class="hintx">${ui('history')}：</span>` + hist.slice(-10).map(v => `<span class="chip done">${f1(v)}</span>`).join('');
+        el.querySelector('#xh').innerHTML = `<span class="hintx">${ui('history')}${cl()}</span>` + hist.slice(-10).map(v => `<span class="chip done">${f1(v)}</span>`).join('');
       }
       el.querySelector('svg').innerHTML = s;
     };
@@ -462,7 +463,7 @@
       s += `<line class="mu" x1="${x(MU)}" x2="${x(MU)}" y1="16" y2="242"/>` + axis(x, lo, hi, 242, 5);
       el.querySelector('svg').innerHTML = s;
       const h = ivs.filter(v => v.hit).length;
-      el.querySelector('#cv').innerHTML = ivs.length ? `${ui('covered')}：<b>${h}</b> / ${ivs.length}（<b class="acc">${Math.round(h / ivs.length * 100)}%</b>）` : '';
+      el.querySelector('#cv').innerHTML = ivs.length ? `${ui('covered')}${cl()}<b>${h}</b> / ${ivs.length}${pl(`<b class="acc">${Math.round(h / ivs.length * 100)}%</b>`)}` : '';
     };
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (busy) return; const k = +b.dataset.k; busy = k > 1;
       runner(one, k, k === 100 ? 4 : 1, () => { draw(); if (ivs.length >= 20) done(); });
@@ -508,8 +509,8 @@
     const strip = (vals, base, cls) => { const st = {}; return vals.map(v => { const k = Math.round(v / 2.2); st[k] = (st[k] || 0) + 1; return `<circle class="${cls}" cx="${x(v).toFixed(1)}" cy="${base - (st[k] - 1) * 8}" r="4.2"/>`; }).join(''); };
     const draw = () => {
       const A = idx.slice(0, nA).map(i => all[i]), B = idx.slice(nA).map(i => all[i]), mA = mean(A), mB = mean(B);
-      let s = `<text class="lab" x="30" y="16">${svgT(S.la)}（${svgT('nDays', { n: nA })}）</text>` + strip(A, 72, 'dot pick') + `<line class="ml" x1="${x(mA)}" x2="${x(mA)}" y1="22" y2="80"/>`
-        + `<text class="lab ink" x="30" y="102">${svgT(S.lb)}（${svgT('nDays', { n: all.length - nA })}）</text>` + strip(B, 158, 'dot') + `<line class="mu" x1="${x(mB)}" x2="${x(mB)}" y1="108" y2="166"/>` + axis(x, lo, hi, 172, 5);
+      let s = `<text class="lab" x="30" y="16">${svgT(S.la)}${pl(svgT('nDays', { n: nA }))}</text>` + strip(A, 72, 'dot pick') + `<line class="ml" x1="${x(mA)}" x2="${x(mA)}" y1="22" y2="80"/>`
+        + `<text class="lab ink" x="30" y="102">${svgT(S.lb)}${pl(svgT('nDays', { n: all.length - nA }))}</text>` + strip(B, 158, 'dot') + `<line class="mu" x1="${x(mB)}" x2="${x(mB)}" y1="108" y2="166"/>` + axis(x, lo, hi, 172, 5);
       el.querySelector('svg').innerHTML = s;
       el.querySelector('#pd').innerHTML = `<span>${ui('realDiff')} <b class="acc">${f1(obs)}</b></span>` + (shuffled ? `<span>${ui('shuffledDiff')} <b>${f1(mA - mB)}</b></span>` : '');
       const bw = S.R / 15, cnt = counts(diffs, -S.R, S.R, bw), mx = Math.max(5, ...cnt), y = k => 140 - k / mx * 118;
@@ -518,7 +519,7 @@
       h += `<text class="lab" x="${x2(Math.min(S.R, Math.abs(obs))) - 4}" y="30" style="text-anchor:end">${f1(Math.abs(obs))}</text>` + axis(x2, -S.R, S.R, 140, 5);
       el.querySelector('.pb').innerHTML = h;
       const k = diffs.filter(v => Math.abs(v) >= Math.abs(obs) - 1e-9).length;
-      el.querySelector('#pp').innerHTML = diffs.length ? `${ui('beyond')}：<b>${k}</b> / ${diffs.length}　→　${ui('pval')} ${k === 0 && diffs.length >= 1000 ? '＜ <b class="acc">0.001</b>' : '≒ <b class="acc">' + (k / diffs.length).toFixed(3) + '</b>'}` : '';
+      el.querySelector('#pp').innerHTML = diffs.length ? `${ui('beyond')}${cl()}<b>${k}</b> / ${diffs.length}　→　${ui('pval')} ${k === 0 && diffs.length >= 1000 ? '＜ <b class="acc">0.001</b>' : '≒ <b class="acc">' + (k / diffs.length).toFixed(3) + '</b>'}` : '';
     };
     const once = () => { shuffle(idx); diffs.push(mean(idx.slice(0, nA).map(i => all[i])) - mean(idx.slice(nA).map(i => all[i]))); };
     let busy = false;
@@ -535,7 +536,7 @@
     const draw = () => {
       el.querySelector('.tests').innerHTML = res.slice(-100).map(p => `<span class="tchip ${p < .05 ? 'sig' : ''}" title="p = ${p.toFixed(3)}">${p < .05 ? '!' : ''}</span>`).join('');
       const k = res.filter(p => p < .05).length;
-      el.querySelector('#fp').innerHTML = res.length ? `${ui('testsN', { n: res.length })}　${ui('sigN')}：<b class="ng">${k}</b>（${Math.round(k / res.length * 100)}%）<br><span class="legend2"><span><i class="tchip"></i>${ui('notSig')}</span><span><i class="tchip sig"></i>${ui('sig')}（p ＜ 0.05）</span></span>` : '';
+      el.querySelector('#fp').innerHTML = res.length ? `${ui('testsN', { n: res.length })}　${ui('sigN')}${cl()}<b class="ng">${k}</b>${pl(Math.round(k / res.length * 100) + '%')}<br><span class="legend2"><span><i class="tchip"></i>${ui('notSig')}</span><span><i class="tchip sig"></i>${ui('sig')}${pl('p ＜ 0.05')}</span></span>` : '';
       if (res.length >= 20) done();
     };
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { for (let i = 0; i < +b.dataset.k; i++) one(); draw(); });
