@@ -78,7 +78,7 @@
       g.append(line(x(sh), 222, x(sh), 330, 'lna dash'), s('circle', { cx: x(sh), cy: y(res[sh]), r: 6, class: 'fa' }), txt(X, 360, t('d0'), 's'), txt(X + W, 360, t('d1'), 'e s'));
       out.replaceChildren(g);
       const top = res.indexOf(Math.max(...res)), hit = res[top] > .6;
-      msg.className = 'msg' + (all && hit ? ' ok' : ''); msg.textContent = all ? (hit ? t('peak', { d: top, v: res[top].toFixed(2), us: (top / 1.023).toFixed(0), km: (top / 1.023 * .299792458).toFixed(0) }) : t('none', { v: Math.max(...res).toFixed(2) })) : t('now', { d: sh, v: res[sh].toFixed(2).replace('-', '−') });
+      msg.className = 'msg' + (all && hit ? ' ok' : ''); msg.textContent = all ? (hit ? t('peak', { d: top, v: res[top].toFixed(2), us: (top / 1.023).toFixed(0), km: (top / 1.023 * .299792458).toFixed(0) }) : t('none', { v: Math.max(...res).toFixed(2) })) : t('now', { d: sh, v: (Math.round(res[sh] * 100) / 100 + 0).toFixed(2).replace('-', '−') });
     }
     el.append(pick([1, 2, 3].map(n => [n, t('prn', { n })]), prn, v => { prn = v; all = false; calc(); }).el, out, sls.el, sln.el,
       h('div', { class: 'row' }, btn(t('scan'), () => { all = true; const top = res.indexOf(Math.max(...res)); if (res[top] > .6) { sls.set(top); if (prn === 1) api.done(noise >= 4 ? 1 : 0); } else api.done(2); draw(); }, 'primary')), msg);
