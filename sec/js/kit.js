@@ -19,7 +19,10 @@ window.CS = (() => {
   }
   const h = (tag, at, ...kids) => put(mk(document.createElement(tag), at), kids);
   const s = (tag, at, ...kids) => put(mk(document.createElementNS(NS, tag), at), kids);
-  const svg = (w, hh, at, ...kids) => s('svg', { viewBox: `0 0 ${w} ${hh}`, role: 'img', ...at }, ...kids);
+  /* 図。横に長い図ほど、せまい画面で文字が小さくなるので、幅で組を分けて sec.css で文字を大きくする */
+  const svg = (w, hh, at, ...kids) => s('svg', { viewBox: `0 0 ${w} ${hh}`, role: 'img', class: w >= 600 ? 'wl' : w >= 460 ? 'wm' : 'ws', ...at }, ...kids);
+  /* 描く場所の本当の幅を知らせる。はじめは def、置かれて幅が分かったら on(幅) を呼ぶ */
+  const fit = (el, on, def) => { if (window.ResizeObserver) { let w = def; new ResizeObserver(e => { const n = Math.round(e[0].contentRect.width); if (n && Math.abs(n - w) > 12) { w = n; on(n); } }).observe(el); } return def; };
   const txt = (x, y, str, cls, at) => s('text', { x, y, class: cls || '', ...at }, String(str));
   const box = (x, y, w, hh, cls, r) => s('rect', { x, y, width: w, height: hh, rx: r === undefined ? 8 : r, class: cls || 'bx' });
   const line = (x1, y1, x2, y2, cls) => s('line', { x1, y1, x2, y2, class: cls || 'ln' });
@@ -67,5 +70,5 @@ window.CS = (() => {
   const inp = (v, on, at) => { const e = h('input', { type: 'text', autocomplete: 'off', spellcheck: 'false', ...at }); e.value = v; e.addEventListener('input', () => on(e.value)); return e; };
   const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
   const utf8 = x => new TextEncoder().encode(x);
-  return { p: el0, say, cells, inp, hex, utf8, reg, add: (n, f) => { reg[n] = f; }, h, s, svg, txt, box, line, path, arrow, btn, put, bits, slider, pick, bin, rng, anim, inline, esc, onMissing: null };
+  return { p: el0, say, cells, inp, hex, utf8, reg, add: (n, f) => { reg[n] = f; }, h, s, svg, fit, txt, box, line, path, arrow, btn, put, bits, slider, pick, bin, rng, anim, inline, esc, onMissing: null };
 })();

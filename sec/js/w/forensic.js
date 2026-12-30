@@ -7,7 +7,7 @@
   add('evid', (el, t, api) => {
     const A = Array.from('Evidence disk 01', c => c.charCodeAt(0)); let B = [...A]; const o = h('div'), m = say(); el.append(o, h('div', { class: 'row' }, btn(t('fix'), () => { B = [...A]; draw(); })), m.el); draw();
     function draw() {
-      const H = x => hex([x]), line = (n, X, f) => h('div', { style: 'margin:10px 0' }, h('p', { class: 'cap' }, n), h('div', { class: 'cellg' }, ...X.map((x, i) => f ? h('button', { type: 'button', class: 'cell ' + (x !== A[i] ? 'r' : ''), style: 'border:0;cursor:pointer', onclick: () => { B[i] ^= 1; draw(); } }, H(x)) : h('span', { class: 'cell' }, H(x)))), h('p', { class: 'mono', style: 'font-size:12.5px;overflow-wrap:anywhere;margin:6px 0 0' }, t('h') + ' ' + hex(SHA.sha256(Uint8Array.from(X)))));
+      const H = x => hex([x]), line = (n, X, f) => h('div', { style: 'margin:10px 0' }, h('p', { class: 'cap' }, n), h('div', { class: 'cellg' }, ...X.map((x, i) => f ? h('button', { type: 'button', class: 'cell ' + (x !== A[i] ? 'r' : ''), style: 'border:0;cursor:pointer;min-height:38px;min-width:38px', onclick: () => { B[i] ^= 1; draw(); } }, H(x)) : h('span', { class: 'cell' }, H(x)))), h('p', { class: 'mono', style: 'font-size:12.5px;overflow-wrap:anywhere;margin:6px 0 0' }, t('h') + ' ' + hex(SHA.sha256(Uint8Array.from(X)))));
       o.replaceChildren(line(t('org'), A, 0), line(t('cp'), B, 1)); const s = A.every((x, i) => x === B[i]); m.set(t(s ? 'same' : 'diff'), s ? 'ok' : 'ng'); if (!s) api.done(0);
     }
   });

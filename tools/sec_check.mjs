@@ -99,7 +99,7 @@ for (const u of [null, ...all]) {
   for (const f of ['../assets/core.js', 'js/toc.js', 'js/scope.js', 'js/parse.js', 'js/kit.js']) w.eval(rd(f));
   w.CS.onMissing = (n, k) => E(id, `体験「${n}」の文言が無い: ${k}`); w.CS.onError = e => E(id, e.stack.split('\n').slice(0, 4).join(' | '));
   const used = new Set(); if (u) { const o = w.CS.add; w.CS.add = (n, f) => o(n, (el, t, api) => { const tt = (k, v) => { used.add(n + '.' + k); return t(k, v); }; Object.assign(tt, { has: k => { used.add(n + '.' + k); return t.has(k); }, list: k => { used.add(n + '.' + k); return t.list(k); }, html: (k, v) => { used.add(n + '.' + k); return t.html(k, v); } }); f(el, tt, api); }); }
-  w.eval(rd('js/app.js')); await w.CS.ready; await new Promise(r => setTimeout(r, 10));
+  if (process.env.NARROW) w.CS.W0 = 340; w.eval(rd('js/app.js')); await w.CS.ready; await new Promise(r => setTimeout(r, 10));
   const main = w.document.getElementById('main'); if (!main.textContent.trim()) E(id, '画面が空');
   if (!u) { const n = main.querySelectorAll('.uc').length; console.log(`home: カード ${n}`); for (const r of ['map', 'map/tls', 'index']) { w.location.hash = '#/' + r; await new Promise(z => setTimeout(z, 30)); console.log(r, main.querySelectorAll('.node').length, main.querySelectorAll('.tracel li').length, main.querySelectorAll('.idl a').length); }
     /* つながりの画面：全体、各部、全単元 */
@@ -114,7 +114,16 @@ for (const u of [null, ...all]) {
   let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const bad = () => /\bNaN\b|undefined|\bnull\b|\[object|Infinity/.exec([...main.querySelectorAll('.stage')].map(x => (x.querySelector('.vv') ? '' : x.textContent) + ' ' + [...x.querySelectorAll('svg *')].map(e => [...e.attributes].map(a => a.value).join(' ')).join(' ')).join(' '));
   if (bad()) E(id, `はじめから ${bad()[0]}`);
-  main.querySelectorAll('.stage svg').forEach(g => { const [, , W0, H0] = g.getAttribute('viewBox').split(' ').map(Number); g.querySelectorAll('text').forEach(x => { const X = +x.getAttribute('x'), Y = +x.getAttribute('y'); if (x.closest('[transform]')) return; const c = x.getAttribute('class') || ''; const fs = c.includes('xl') ? 22 : /\bl\b/.test(c) ? 17 : /\bs\b/.test(c) ? 12 : 14; const len = [...x.textContent].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2000 ? 1 : .56), 0) * fs; const l = /\bm\b/.test(c) ? X - len / 2 : /\be\b/.test(c) ? X - len : X; if (l < -3 || l + len > W0 + 3 || Y > H0 + 2 || Y < fs * .7 - 2) W(id, `図の文字がはみ出す？「${x.textContent}」 (${Math.round(l)}〜${Math.round(l + len)} / ${W0}, y=${Y}/${H0})`); }); });
+  /* 図の文字：はみ出しと重なり。FS は sec.css の、広い画面とせまい画面の文字の大きさ */
+  const FS = nar => (g, c) => { const k = nar && c0(g, 'wl') ? 1 : nar && c0(g, 'wm') ? 2 : 0; return /\bxl\b/.test(c) ? [22, 26, 23][k] : /\bl\b/.test(c) ? 17 : /\bs2\b/.test(c) ? [13, 18.5, 15.5][k] : /\bs\b/.test(c) ? [12, 18.5, 15.5][k] : [14, 20, 16.5][k]; }, c0 = (g, x) => (g.getAttribute('class') || '').split(' ').includes(x);
+  const said = new Set(), figs = nar => main.querySelectorAll('.stage svg').forEach(g => {
+    const fsz = FS(nar), [, , W0, H0] = g.getAttribute('viewBox').split(' ').map(Number), B = [...g.querySelectorAll('text')].filter(x => x.textContent.trim() && !x.closest('[transform]')).map(x => { const X = +x.getAttribute('x'), Y = +x.getAttribute('y'), c = x.getAttribute('class') || '', f = fsz(g, c), len = [...x.textContent].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2000 ? 1 : .56), 0) * f, l = /\bm\b/.test(c) ? X - len / 2 : /\be\b/.test(c) ? X - len : X; return { x: x.textContent, l, r: l + len, t: Y - f * .85, b: Y + f * .2, f }; });
+    const say = m => { const k = m.replace(/[0-9.,−-]+/g, '#'); if (!said.has(k)) { said.add(k); W(id, (nar ? 'せまい画面：' : '') + m); } };
+    for (const q of B) if (q.l < -3 || q.r > W0 + 3 || q.b > H0 + 4 || q.t < -3) say(`図の文字がはみ出す「${q.x}」 (${Math.round(q.l)}〜${Math.round(q.r)} / ${W0}, y ${Math.round(q.t)}〜${Math.round(q.b)} / ${H0})`);
+    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const a = B[i], z = B[j], dx = Math.min(a.r, z.r) - Math.max(a.l, z.l), dy = Math.min(a.b, z.b) - Math.max(a.t, z.t); if (dx > 3 && dy > Math.min(a.f, z.f) * .4) say(`図の文字が重なる「${a.x}」と「${z.x}」`); }
+    g.querySelectorAll('rect').forEach(e => { const [x, y, ww, hh] = ['x', 'y', 'width', 'height'].map(k => +e.getAttribute(k)); if (ww < 14 || hh > 80) return; for (const q of B) { const cx = (q.l + q.r) / 2, cy = (q.t + q.b) / 2; if (cx > x && cx < x + ww && cy > y && cy < y + hh && q.r - q.l > ww + 2 && Math.abs(cx - x - ww / 2) < 6) say(`箱より長い文字「${q.x}」 ${Math.round(q.r - q.l)} > ${ww}`); } });
+  });
+  figs(0); figs(1);
   for (let k = 0; k < 400; k++) {
     const b = [...main.querySelectorAll('.stage button:not([disabled]), .stage input, .stage select, .stage [data-hit]')]; if (!b.length) break;
     const x = b[Math.floor(rnd() * b.length)];
@@ -122,7 +131,7 @@ for (const u of [null, ...all]) {
     else if (x.tagName === 'INPUT' && x.type !== 'checkbox') { x.value = [String(Math.floor(rnd() * 300)), 'abc', '', '-5', '0.1', '３'][Math.floor(rnd() * 6)]; x.dispatchEvent(new w.Event('input', { bubbles: true })); x.dispatchEvent(new w.Event('change', { bubbles: true })); }
     else if (x.tagName === 'SELECT') { x.selectedIndex = Math.floor(rnd() * x.options.length); x.dispatchEvent(new w.Event('change', { bubbles: true })); }
     else x.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-    if (k % 25 === 0) await new Promise(r => setTimeout(r, 5));
+    if (k % 25 === 0) await new Promise(r => setTimeout(r, 5)); if (k % 8 === 0) { figs(0); figs(1); }
     if (bad()) { E(id, `操作中に ${bad()[0]}（${x.textContent.slice(0, 20)}）`); break; }
   }
   await new Promise(r => setTimeout(r, 60));
