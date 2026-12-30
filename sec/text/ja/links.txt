@@ -10,7 +10,6 @@
 
 wifi part pad | WEPは、鍵の列をデータに混ぜる方法だった
 web part pad | セッションIDは、当てられない乱数で作る
-judge rule pad | 使ってよい暗号の一覧に、ストリーム暗号ものっている
 pad grow dh | 鍵を届ける難しさが、送らずに決める発明を生んだ
 mode part pad | CTRは、AESで「一度きりの鍵」に近い列を作る
 tls part mode | データは、認証付き暗号（AEAD）で守る
@@ -188,6 +187,30 @@ respond part people | 決めた手順を、机上演習でためしておく
 forensic part respond | 直す前に、入口と被害の証拠を残す
 law rule respond | 個人情報がもれたときの、報告と通知を決める
 respond need steps | 連絡のメールも、攻撃者に読まれているかもしれない
+factor def risk | 起こりやすさを下げる、代表的な対策
+rights part people | 申請する人と許す人を分ける、職務の分離
+people part log | 記録があると知らせて、「機会」を小さくする
+people part bio | 入退室の管理で、本人かどうかを確かめる
+forensic atk people | 消したつもりの媒体から、データの跡が見つかる
+ransom part spare | 切りはなした写しが、事業を続けるための備えになる
+law part log | 取引や同意の証拠を、変えられない形で残す
+law part sign | 電子署名のある文書を、本人が作ったものと推定する
+isms def law | ラベルや権限の管理が、「秘密として管理」の証拠になる
+orgs part vuln | CVEやCVSSを、共通の番号と物差しとして使う
+orgs part intel | 攻撃の情報を、業界や国をこえて分け合う
+orgs part steps | ATT&CKを、守る人どうしの共通のことばにする
+orgs rule ai | AIを作る・使う会社への手引きを、国が出している
+orgs rule iot | つながる機器を作る人への手引きがある
+judge part quantum | すすめる暗号の一覧に、量子計算機に備える表が加わった
+judge same isms | 製品を調べる認証と、会社の運営を調べる認証
+service part cloud | 使うクラウドの約束が、自分のサービスの約束の上限になる
+service part respond | 先に戻し、人を責めずに記録を残す考え方が同じ
+service def vuln | 弱点を直す変更を、安全に、早く出す
+audit part risk | 危険の大きい所に、調べる時間を多く使う
+audit rule people | 職務の分離ができているかを、記録で確かめる
+audit rule rights | 権限の付け方と見直しを、確かめる
+
+judge rule pad | KCipher-2が、使ってよい暗号の一覧にのっている
 
 pad cs gates XOR | 鍵の列を混ぜる計算は、XORの回路と同じ
 aes cs gates XOR | 混ぜる段で、XORをくり返す
