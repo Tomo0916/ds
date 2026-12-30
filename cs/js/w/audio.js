@@ -33,10 +33,10 @@
     const sl = F.map((f, i) => slider(t('f' + i), 0, 1, .1, a[i], v => v.toFixed(1), v => { a[i] = v; draw(true); }));
     el.append(...sl.map(x => x.el), view, h('div', { class: 'row' }, pbtn(t, 'play', () => tone(F.map((f, i) => [f, a[i] * .16])))));
     function draw(u) {
-      const g = svg(720, 250, { 'aria-label': t('aria') }), n = 480; let d = '', d2 = ''; const S = a[0] + a[1] + a[2] || 1, y = v => 116 - v * 70 / Math.max(S, 1);
-      for (let i = 0; i <= n; i++) { const tt = i / n * .01; d += `${i ? 'L' : 'M'}${(10 + i / n * 430).toFixed(1)},${y(F.reduce((q, f, k) => q + a[k] * Math.sin(2 * Math.PI * f * tt), 0)).toFixed(1)}`; }
-      g.append(txt(10, 18, t('wave'), 'b s'), line(10, 116, 440, 116, 'ln dash'), path(d, 'ln lna', { style: 'stroke-width:2.5;fill:none' }), txt(10, 214, '0', 's'), txt(440, 214, t('ms'), 's e'));
-      const f0 = 500, X = [40, 100, 160]; g.append(txt(f0, 18, t('spec'), 'b s'), line(f0, 190, 710, 190, 'ln')); F.forEach((f, i) => g.append(s('rect', { x: f0 + X[i] - 14, y: 190 - a[i] * 140, width: 28, height: a[i] * 140, class: ['fb', 'fg', 'fa'][i], rx: 3 }), txt(f0 + X[i], 214, f, 'm mono s'))); g.append(txt(f0 + 210, 236, t('hz'), 's e'));
+      const g = svg(480, 250, { 'aria-label': t('aria') }), n = 480; let d = '', d2 = ''; const S = a[0] + a[1] + a[2] || 1, y = v => 116 - v * 70 / Math.max(S, 1);
+      for (let i = 0; i <= n; i++) { const tt = i / n * .01; d += `${i ? 'L' : 'M'}${(8 + i / n * 286).toFixed(1)},${y(F.reduce((q, f, k) => q + a[k] * Math.sin(2 * Math.PI * f * tt), 0)).toFixed(1)}`; }
+      g.append(txt(8, 18, t('wave'), 'b s'), line(8, 116, 294, 116, 'ln dash'), path(d, 'ln lna', { style: 'stroke-width:2.5;fill:none' }), txt(8, 214, '0', 's'), txt(294, 214, t('ms'), 's e'));
+      const f0 = 316, X = [28, 80, 132]; g.append(txt(f0, 18, t('spec'), 'b s'), line(f0, 190, 476, 190, 'ln')); F.forEach((f, i) => g.append(s('rect', { x: f0 + X[i] - 14, y: 190 - a[i] * 140, width: 28, height: a[i] * 140, class: ['fb', 'fg', 'fa'][i], rx: 3 }), txt(f0 + X[i], 214, f, 'm mono s'))); g.append(txt(f0 + 160, 236, t('hz'), 's e'));
       view.replaceChildren(g); if (u) { if (!a[2] && (a[0] || a[1])) api.done(0); if (!a[0] && !a[1] && a[2]) api.done(1); }
     }
     draw();
@@ -48,12 +48,12 @@
     const sf = slider(t('freq'), 0, 100, 1, Math.round(inv(f)), v => `${hz(v)} Hz`, v => { f = hz(v); draw(true); }), sv = slider(t('lev'), 10, 75, 1, l, v => `${v} dB`, v => { l = v; draw(true); });
     el.append(pick([[true, t('m1')], [false, t('m0')]], true, v => { on = v; draw(true); }).el, sf.el, sv.el, view, h('div', { class: 'row' }, pbtn(t, 'both', () => tone([...(on ? [[F0, amp(L0)]] : []), [f, amp(l)]])), pbtn(t, 'only', () => tone(on ? [[F0, amp(L0)]] : [[f, amp(l)]]))), msg);
     function draw(u) {
-      const g = svg(720, 300, { 'aria-label': t('aria') }), X = q => 50 + inv(q) / 100 * 650, Y = d => 258 - Math.max(-5, Math.min(90, d)) * 2.6; let d = '', fill = `M50,258`;
-      for (let i = 0; i <= 130; i++) { const q = 200 * 40 ** (i / 130), p = `${X(q).toFixed(1)},${Y(thr(q)).toFixed(1)}`; d += (i ? 'L' : 'M') + p; fill += 'L' + p; } fill += 'L700,258Z';
-      g.append(path(fill, '', { style: 'fill:var(--soft);stroke:none' }), path(d, 'ln', { style: 'fill:none;stroke-width:2' })); [0, 20, 40, 60, 80].forEach(v => g.append(txt(42, Y(v) + 4, v, 's e mono'))); [200, 500, 1000, 2000, 4000, 8000].forEach(v => g.append(txt(X(v), 280, v, 's m mono')));
-      g.append(txt(8, 16, 'dB', 's'), txt(712, 296, 'Hz', 's e'), txt(X(5200), Y(quiet(5200)) - 60 > 200 ? 200 : 210, '', 's'));
+      const g = svg(480, 300, { 'aria-label': t('aria') }), X = q => 40 + inv(q) / 100 * 430, Y = d => 258 - Math.max(-5, Math.min(90, d)) * 2.6; let d = '', fill = `M40,258`;
+      for (let i = 0; i <= 130; i++) { const q = 200 * 40 ** (i / 130), p = `${X(q).toFixed(1)},${Y(thr(q)).toFixed(1)}`; d += (i ? 'L' : 'M') + p; fill += 'L' + p; } fill += 'L470,258Z';
+      g.append(path(fill, '', { style: 'fill:var(--soft);stroke:none' }), path(d, 'ln', { style: 'fill:none;stroke-width:2' })); [0, 20, 40, 60, 80].forEach(v => g.append(txt(33, Y(v) + 4, v, 's e mono'))); [200, 500, 1000, 2000, 4000, 8000].forEach(v => g.append(txt(X(v), 280, v, 's m mono')));
+      g.append(txt(8, 16, 'dB', 's'), txt(474, 296, 'Hz', 's e'), txt(X(5200), Y(quiet(5200)) - 60 > 200 ? 200 : 210, '', 's'));
       if (on) g.append(line(X(F0), 258, X(F0), Y(L0), 'ln'), s('circle', { cx: X(F0), cy: Y(L0), r: 7, class: 'fk' }), txt(X(F0), Y(L0) - 12, t('big'), 'm b s'));
-      const ok = l > thr(f); g.append(line(X(f), 258, X(f), Y(l), 'ln ' + (ok ? 'lna' : 'dash')), s('circle', { cx: X(f), cy: Y(l), r: 8, class: ok ? 'fa' : 'bx' }), txt(X(f) + 13, Y(l) + 5, t('small'), 'b s')); g.append(txt(60, 250, t('under'), 's'));
+      const ok = l > thr(f); g.append(line(X(f), 258, X(f), Y(l), 'ln ' + (ok ? 'lna' : 'dash')), s('circle', { cx: X(f), cy: Y(l), r: 8, class: ok ? 'fa' : 'bx' }), txt(X(f) + 13, Y(l) + 5, t('small'), 'b s')); g.append(txt(48, 250, t('under'), 's'));
       view.replaceChildren(g); const T0 = Math.round(thr(f)); msg.innerHTML = `<b class="${ok ? 'ok' : ''}">${t.html(ok ? 'yes' : 'no', { d: T0, l })}</b>` + (!ok && on && l > quiet(f) ? ' ' + t.html('why') : '');
       if (u && on && f > 1000) { if (!ok && l >= 30) { was[l] = 1; api.done(0); } if (ok && was[l] && f >= 2500) api.done(1); } if (u && on && f < 1000 && ok && l <= 45) api.done(2);
     }
@@ -68,11 +68,11 @@
     el.append(pick([[true, t('ear')], [false, t('flat')]], true, v => { ear = v; draw(true); }).el, slider(t('kbps'), 0, LV.length - 1, 1, 1, v => t('kv', { k: LV[v], r: Math.round(512 / LV[v] * 10) / 10 }), v => { kb = LV[v]; draw(true); }).el, slider(t('frame'), 0, 99, 1, fr, v => (v * N / SR).toFixed(2) + ' ' + t('sec'), v => { fr = v; draw(); }).el, view,
       h('div', { class: 'row' }, pbtn(t, 'p0', () => D.x), pbtn(t, 'p1', dec), pbtn(t, 'p2', () => { const y = dec(); return D.x.map((v, i) => i < N || i >= D.x.length - N ? 0 : v - y[i]); })), read, msg);
     function draw(u) {
-      if (!D) init(); const r = run(), nb = D.B.length - 1, g = svg(720, 270, { 'aria-label': t('aria') }), W = 660 / nb, X = b => 48 + b * W, o = window.CS.audio.spl(N), Y = d => 232 - Math.max(0, Math.min(90, d)) * 2.4;
-      [0, 20, 40, 60, 80].forEach(v => g.append(txt(42, Y(v) + 4, v, 's e mono'), line(48, Y(v), 708, Y(v), 'ln lns')));
+      if (!D) init(); const r = run(), nb = D.B.length - 1, g = svg(480, 270, { 'aria-label': t('aria') }), W = 430 / nb, X = b => 40 + b * W, o = window.CS.audio.spl(N), Y = d => 232 - Math.max(0, Math.min(90, d)) * 2.4;
+      [0, 20, 40, 60, 80].forEach(v => g.append(txt(33, Y(v) + 4, v, 's e mono'), line(40, Y(v), 472, Y(v), 'ln lns')));
       for (let b = 0; b < nb; b++) { let e = 0; for (let j = D.B[b]; j < D.B[b + 1]; j++) e += D.S[fr][j] ** 2; const s0 = db(e) + o, m = db(D.M[fr][b]) + o, n = db(r.n[fr][b]) + o, bad = n > m && n > 0;
-        g.append(s('rect', { x: X(b) + 2, y: Y(s0), width: W - 4, height: Math.max(0, 232 - Y(s0)), style: 'fill:var(--rule)' }), s('rect', { x: X(b) + 6, y: Y(n), width: W - 12, height: Math.max(0, 232 - Y(n)), class: bad ? 'fr' : 'fb' }), line(X(b), Y(m), X(b + 1), Y(m), 'ln')); }
-      [100, 500, 1000, 2000, 5000, 10000].forEach(f => { const k = f / (SR / 2) * N; let b = 0; while (D.B[b + 1] <= k) b++; g.append(txt(X(b + (k - D.B[b]) / (D.B[b + 1] - D.B[b])), 250, f, 's m mono')); }); g.append(txt(8, 14, 'dB', 's'), txt(712, 266, 'Hz', 's e'));
+        g.append(s('rect', { x: X(b) + 2, y: Y(s0), width: W - 4, height: Math.max(0, 232 - Y(s0)), style: 'fill:var(--rule)' }), s('rect', { x: X(b) + 5, y: Y(n), width: W - 10, height: Math.max(0, 232 - Y(n)), class: bad ? 'fr' : 'fb' }), line(X(b), Y(m), X(b + 1), Y(m), 'ln')); }
+      [100, 500, 1000, 2000, 5000, 10000].forEach(f => { const k = f / (SR / 2) * N; let b = 0; while (D.B[b + 1] <= k) b++; g.append(txt(X(b + (k - D.B[b]) / (D.B[b + 1] - D.B[b])), 250, f, 's m mono')); }); g.append(txt(8, 14, 'dB', 's'), txt(474, 266, 'Hz', 's e'));
       view.replaceChildren(g, h('p', { class: 'lbl' }, h('span', { style: 'display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--rule);vertical-align:-2px' }), ' ' + t('l_s') + '　', h('b', {}, '━ '), t('l_m') + '　', h('span', { style: 'display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--blue);vertical-align:-2px' }), ' ' + t('l_n') + '　', h('span', { style: 'display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--ng);vertical-align:-2px' }), ' ' + t('l_b')));
       read.replaceChildren(h('span', {}, t('over') + ' ', h('b', { class: r.over < .5 ? 'ok' : '' }, r.over.toFixed(0) + '%')), h('span', {}, t('noise') + ' ', h('b', {}, r.noise < .1 ? r.noise.toFixed(3) + '%' : r.noise.toFixed(1) + '%')));
       msg.innerHTML = t.html(r.over < .5 ? 'good' : r.over < 10 ? 'mid' : 'bad'); if (!u) return; tried[kb + '.' + ear] = 1; if (tried[kb + '.true'] && tried[kb + '.false']) api.done(0); if (ear && r.over < .5 && kb <= 48) api.done(1); if (!ear && r.over < .5) api.done(2);
@@ -82,9 +82,9 @@
 
   add('preecho', (el, t) => {
     const L = 4096, at = 2420, x = new Float32Array(L), r = rng(9); for (let i = at; i < L; i++) { const q = (i - at) / SR; x[i] = (Math.sin(2 * Math.PI * 1900 * q) * .5 + (r() - .5) * .9) * Math.exp(-q * 110); }
-    const g = svg(720, 330, { 'aria-label': t('cap') }), rows = [['r0', x]]; for (const N of [512, 64]) { const S = mdct(x, N), B = bands(N), M = S.map(X => mask(X, N, B)); rows.push(['r' + N, imdct(fit(S, M, B, 40000 * L / SR, true).Q, N, L)]); }
-    const a = 1700, b = 3100, X = i => 20 + (i - a) / (b - a) * 680;
-    rows.forEach(([k, y], j) => { const y0 = 66 + j * 104; let d = ''; for (let i = a; i < b; i++) d += `${i > a ? 'L' : 'M'}${X(i).toFixed(1)},${(y0 - y[i] * 46).toFixed(1)}`; g.append(txt(20, y0 - 34, t(k), 'b s'), path(d, 'ln ' + (j === 1 ? 'lnr' : 'lnb'), { style: 'fill:none;stroke-width:1.3' })); }); g.append(line(X(at), 14, X(at), 318, 'ln dash'), txt(X(at) + 6, 24, t('hit'), 's'));
+    const g = svg(480, 330, { 'aria-label': t('cap') }), rows = [['r0', x]]; for (const N of [512, 64]) { const S = mdct(x, N), B = bands(N), M = S.map(X => mask(X, N, B)); rows.push(['r' + N, imdct(fit(S, M, B, 40000 * L / SR, true).Q, N, L)]); }
+    const a = 1700, b = 3100, X = i => 8 + (i - a) / (b - a) * 464;
+    rows.forEach(([k, y], j) => { const y0 = 66 + j * 104; let d = ''; for (let i = a; i < b; i++) d += `${i > a ? 'L' : 'M'}${X(i).toFixed(1)},${(y0 - y[i] * 46).toFixed(1)}`; g.append(txt(8, y0 - 34, t(k), 'b s'), path(d, 'ln ' + (j === 1 ? 'lnr' : 'lnb'), { style: 'fill:none;stroke-width:1.3' })); }); g.append(line(X(at), 14, X(at), 318, 'ln dash'), txt(X(at) + 6, 24, t('hit'), 's'));
     const e = rows.map(([, y]) => { let v = 0; for (let i = at - 400; i < at - 130; i++) v += y[i] * y[i]; return db(v / 270) + FS + 3; }); window.CS.audio.pre = e; el.append(g);
   });
 })();

@@ -2,14 +2,14 @@
 (() => {
   const { add, h, s, svg, txt, box, line, path, btn, pick, slider } = window.CS;
   add('chips', (el, t) => {
-    const g = svg(720, 250, { 'aria-label': `${t('cpu')} / ${t('gpu')}` });
-    const chip = (x, name) => g.append(txt(x + 160, 16, name, 'm b l'), box(x, 26, 320, 180, 'bx', 10));
-    chip(0, t('cpu')); chip(390, t('gpu'));
-    g.append(box(12, 38, 140, 92, 'bxb', 6), txt(82, 89, t('ctl'), 'm b'));
-    for (let i = 0; i < 4; i++) { const x = 162 + (i % 2) * 74, y = 38 + (i >> 1) * 48; g.append(box(x, y, 70, 44, 'bxa', 6), txt(x + 35, y + 27, t('alu'), 'm b')); }
-    g.append(box(12, 138, 296, 58, 'bxs', 6), txt(160, 172, t('cache'), 'm b'));
-    for (let r = 0; r < 6; r++) { const y = 36 + r * 27.5; g.append(box(400, y, 14, 11, 'bxb', 2), box(400, y + 13, 14, 11, 'bxs', 2)); for (let c = 0; c < 15; c++) g.append(box(419 + c * 18.8, y, 16, 24, 'bxa', 3)); }
-    [['bxb', 'legend1'], ['bxa', 'legend2'], ['bxs', 'legend3']].forEach(([c, k], i) => g.append(box(i * 240, 226, 16, 16, c, 3), txt(i * 240 + 24, 239, t(k), 's')));
+    const g = svg(480, 292, { 'aria-label': `${t('cpu')} / ${t('gpu')}` });
+    const chip = (x, name) => g.append(txt(x + 116, 16, name, 'm b l'), box(x, 26, 232, 180, 'bx', 10));
+    chip(0, t('cpu')); chip(246, t('gpu'));
+    g.append(box(8, 38, 84, 92, 'bxb', 6), txt(50, 89, t('ctl'), 'm b'));
+    for (let i = 0; i < 4; i++) { const x = 98 + (i % 2) * 64, y = 38 + (i >> 1) * 48; g.append(box(x, y, 60, 44, 'bxa', 6), txt(x + 30, y + 27, t('alu'), 'm b')); }
+    g.append(box(8, 138, 214, 58, 'bxs', 6), txt(115, 172, t('cache'), 'm b'));
+    for (let r = 0; r < 6; r++) { const y = 36 + r * 27.5; g.append(box(253, y, 11, 11, 'bxb', 2), box(253, y + 13, 11, 11, 'bxs', 2)); for (let c = 0; c < 15; c++) g.append(box(268 + c * 13.7, y, 11.5, 24, 'bxa', 3)); }
+    [['bxb', 'legend1'], ['bxa', 'legend2'], ['bxs', 'legend3']].forEach(([c, k], i) => g.append(box(4, 220 + i * 24, 16, 16, c, 3), txt(28, 233 + i * 24, t(k), 's')));
     el.append(g);
   });
   add('paint', (el, t, api) => {
@@ -36,28 +36,28 @@
     el.append(h('pre', { class: 'mono', style: 'margin:0 0 10px;padding:10px 14px;background:var(--soft);border-radius:10px;font-size:14px;line-height:1.7;overflow:auto' }, code.map(([a, k]) => a.padEnd(18) + (k ? '# ' + t(k) : '')).join('\n')), h('div', { class: 'row' }, btn(t('same'), () => { x.fill(1); draw(true); }, 'sm'), btn(t('flip'), () => { x.forEach((_, i) => { x[i] = i % 2; }); draw(true); }, 'sm')), view);
     function draw(u) {
       const n1 = x.reduce((a, b) => a + b, 0), st = [...(n1 ? ['A1', 'A2', 'A3'] : []), ...(n1 < 8 ? ['B1', 'B2', 'B3'] : []), 'C1', 'C2'];
-      const g = svg(720, 58 + st.length * 32, { 'aria-label': t('res', { s: st.length, p: '' }) }); let busy = 0;
-      x.forEach((v, i) => { const X = 70 + i * 81, e = s('g', { 'data-hit': 1, role: 'button', tabindex: 0, 'aria-label': `x = ${v}`, style: 'cursor:pointer' }, box(X, 2, 73, 36, v ? 'bxk' : 'bx', 8), txt(X + 36, 25, 'x = ' + v, 'm b mono ' + (v ? 'inv' : ''))); const f = () => { x[i] ^= 1; draw(true); }; e.addEventListener('click', f); e.addEventListener('keydown', k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); f(); } }); g.append(e); });
-      st.forEach((o, r) => { const y = 50 + r * 32; g.append(txt(50, y + 19, r + 1, 'e s mono')); x.forEach((v, i) => { const on = o[0] === 'C' || (o[0] === 'A') === !!v, X = 70 + i * 81; if (on) busy++; g.append(box(X, y, 73, 27, on ? (o[0] === 'A' ? 'bxa' : o[0] === 'B' ? 'bxb' : 'bxg') : 'bxs', 5), txt(X + 36, y + 18, on ? o : t('idle'), 'm ' + (on ? 'b mono' : 's'))); }); });
+      const g = svg(480, 58 + st.length * 32, { 'aria-label': t('res', { s: st.length, p: '' }) }); let busy = 0;
+      x.forEach((v, i) => { const X = 28 + i * 56.5, e = s('g', { 'data-hit': 1, role: 'button', tabindex: 0, 'aria-label': `x = ${v}`, style: 'cursor:pointer' }, box(X, 2, 53, 36, v ? 'bxk' : 'bx', 8), txt(X + 26.5, 25, 'x = ' + v, 'm b mono ' + (v ? 'inv' : ''))); const f = () => { x[i] ^= 1; draw(true); }; e.addEventListener('click', f); e.addEventListener('keydown', k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); f(); } }); g.append(e); });
+      st.forEach((o, r) => { const y = 50 + r * 32; g.append(txt(20, y + 19, r + 1, 'e s mono')); x.forEach((v, i) => { const on = o[0] === 'C' || (o[0] === 'A') === !!v, X = 28 + i * 56.5; if (on) busy++; g.append(box(X, y, 53, 27, on ? (o[0] === 'A' ? 'bxa' : o[0] === 'B' ? 'bxb' : 'bxg') : 'bxs', 5), txt(X + 26.5, y + 18, on ? o : t('idle'), 'm ' + (on ? 'b mono' : 's'))); }); });
       view.replaceChildren(g, h('p', { class: 'msg', 'aria-live': 'polite' }, t('res', { s: st.length, p: Math.round(busy / st.length / 8 * 100) })));
       if (!u) return; if (n1 === 0 || n1 === 8) api.done(0); if (n1 === 1 || n1 === 7) api.done(1);
     }
     draw();
   });
   add('matmul', (el, t) => {
-    const A = [[1, 4, 2], [2, 0, 3]], B = [[1, 5], [4, 0], [2, 1]], C = A.map(r => [0, 1].map(j => r.reduce((a, v, k) => a + v * B[k][j], 0))), g = svg(720, 176, { 'aria-label': t('eq') }), Z = 42;
+    const A = [[1, 4, 2], [2, 0, 3]], B = [[1, 5], [4, 0], [2, 1]], C = A.map(r => [0, 1].map(j => r.reduce((a, v, k) => a + v * B[k][j], 0))), g = svg(480, 176, { 'aria-label': t('eq') }), Z = 42;
     const M = (x, y, m, hi) => m.forEach((r, i) => r.forEach((v, j) => g.append(box(x + j * Z, y + i * Z, Z - 4, Z - 4, hi(i, j) || 'bx', 6), txt(x + j * Z + 19, y + i * Z + 25, v, 'm b mono'))));
-    M(90, 40, A, i => i === 1 && 'bxa'); M(280, 18, B, (i, j) => j === 0 && 'bxb'); M(432, 40, C, (i, j) => i === 1 && j === 0 && 'bxg');
-    g.append(txt(246, 86, '×', 'm b l'), txt(396, 86, '=', 'm b l'), txt(360, 168, t('eq'), 'm mono b')); el.append(g);
+    M(24, 40, A, i => i === 1 && 'bxa'); M(212, 18, B, (i, j) => j === 0 && 'bxb'); M(362, 40, C, (i, j) => i === 1 && j === 0 && 'bxg');
+    g.append(txt(180, 86, '×', 'm b l'), txt(328, 86, '=', 'm b l'), txt(240, 168, t('eq'), 'm mono b')); el.append(g);
   });
   add('amdahl', (el, t, api) => {
     let p = 80, e = 3; const view = h('div'), f = (q, n) => 1 / ((1 - q / 100) + q / 100 / n);
     el.append(slider(t('p'), 0, 99.9, .1, p, v => v.toFixed(1) + '%', v => { p = v; draw(true); }).el, slider(t('n'), 0, 14, 1, e, v => (2 ** v).toLocaleString('en'), v => { e = v; draw(true); }).el, view);
     function draw(u) {
-      const n = 2 ** e, S = f(p, n), m = p >= 100 ? Infinity : 100 / (100 - p), top = Math.max(4, m * 1.15), X = k => 60 + k * 45, Y = v => 230 - v / top * 205, g = svg(720, 280, { 'aria-label': t('y') });
-      const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(q => top / q <= 6); for (let v = 0; v <= top; v += step) g.append(line(60, Y(v), 690, Y(v), 'lns'), txt(52, Y(v) + 4, v, 'e s'));
+      const n = 2 ** e, S = f(p, n), m = p >= 100 ? Infinity : 100 / (100 - p), top = Math.max(4, m * 1.15), X = k => 48 + k * 29.5, Y = v => 230 - v / top * 205, g = svg(480, 280, { 'aria-label': t('y') });
+      const step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(q => top / q <= 6); for (let v = 0; v <= top; v += step) g.append(line(48, Y(v), 474, Y(v), 'lns'), txt(42, Y(v) + 4, v, 'e s'));
       for (let k = 0; k <= 14; k += 2) g.append(txt(X(k), 250, (2 ** k).toLocaleString('en'), 'm s'));
-      g.append(line(60, Y(m), 690, Y(m), 'lnr dash'), path(Array.from({ length: 57 }, (_, i) => `${i ? 'L' : 'M'}${X(i / 4).toFixed(1)} ${Y(f(p, 2 ** (i / 4))).toFixed(1)}`).join(''), 'lna'), s('circle', { cx: X(e), cy: Y(S), r: 6, class: 'fk' }), txt(0, 14, t('y'), 's'), txt(690, 272, t('n'), 'e s'));
+      g.append(line(48, Y(m), 474, Y(m), 'lnr dash'), path(Array.from({ length: 57 }, (_, i) => `${i ? 'L' : 'M'}${X(i / 4).toFixed(1)} ${Y(f(p, 2 ** (i / 4))).toFixed(1)}`).join(''), 'lna'), s('circle', { cx: X(e), cy: Y(S), r: 6, class: 'fk' }), txt(0, 14, t('y'), 's'), txt(474, 272, t('n'), 'e s'));
       view.replaceChildren(g, h('p', { class: 'msg' }, t('res', { n: n.toLocaleString('en'), s: S < 10 ? S.toFixed(2) : S.toFixed(1), m: m < 10 ? m.toFixed(2) : m.toFixed(0) })));
       if (!u) return; if (Math.abs(p - 90) < .05 && e === 14) api.done(0); if (e === 10 && S > 100) api.done(1);
     }
