@@ -19,7 +19,7 @@
   }
   const W = 96, H = 64, FONT = { A: '01110100011000111111100011000110001', B: '11110100011000111110100011000111110', C: '01110100011000010000100001000101110' };
   const scene = () => { const p = new Float64Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let v = 205 - y * 1.1 + 10 * Math.sin(x / 13); const d = Math.hypot(x - 74, y - 15); if (d < 8) v = 250; const m = 40 - 13 * Math.sin(x / 15 + .6) - 4 * Math.sin(x / 5); if (y > m) v = 95 + 22 * Math.sin(x / 3.1 + y / 2.3) * Math.sin(y / 3.7) - (y - m) * .7; p[y * W + x] = clamp(v); } [...'ABC'].forEach((c, i) => [...FONT[c]].forEach((b, k) => { if (b === '1') for (let a = 0; a < 4; a++) p[(6 + (k / 5 | 0) * 2 + (a >> 1)) * W + 8 + i * 13 + (k % 5) * 2 + (a & 1)] = 10; })); return p; };
-  window.CS.jpeg = { dct, idct, codec, scene, W, H, ZZ, qtab };
+  window.CS.jpeg = { dct, idct, codec, scene, W, H, ZZ, qtab, img };
   add('sheet', (el, t) => {
     const g = svg(720, 330, { 'aria-label': t('lo') + ' → ' + t('hi') }); for (let v = 0; v < 8; v++) for (let u = 0; u < 8; u++) { const px = new Float64Array(64); for (let i = 0; i < 64; i++) px[i] = clamp(128 + 127 * Math.cos((2 * (i & 7) + 1) * u * Math.PI / 16) * Math.cos((2 * (i >> 3) + 1) * v * Math.PI / 16)); const e = s('image', { x: 210 + u * 38, y: 20 + v * 38, width: 34, height: 34, href: bmp(px, 8, 8), style: 'image-rendering:pixelated' }); g.append(e); }
     g.append(txt(200, 42, t('lo'), 'e b'), txt(522, 312, t('hi'), 'b')); el.append(g);

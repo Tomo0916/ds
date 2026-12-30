@@ -127,3 +127,4 @@ body.qa .wrap{max-width:none}body.qa .art{columns:3;column-gap:16px}body.qa .art
 .stage input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0}
 .t code{white-space:pre}
 @media (max-width:700px){body.qa .art{columns:1}}
+@media (max-width:700px){.cfig .stage,.cfig .stage *{background-image:none!important}}
