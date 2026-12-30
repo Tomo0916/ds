@@ -16,9 +16,9 @@
       h('div', { class: 'row' }, inp, btn(t('put'), go(put), 'primary'), btn(t('find'), go(find)), btn(t('many'), () => { for (let i = 0; i < 6; i++) put(t('w' + i)); w = inp.value = t('w5'); draw(); }, 'sm'), btn(t('clear'), () => { reset(); msg.textContent = t('start'); draw(); }, 'sm')),
       h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('size')), pick([16, 32, 64].map(n => [n, t('sizev', { n })]), m, v => { m = v; reset(); msg.textContent = t('start'); draw(); }).el), view, msg, inl);
     function draw() {
-      const C = 16, R = m / C, g = svg(720, 112 + R * 56, { 'aria-label': t('aria') }), X = i => 16 + (i % C) * 43, Y = i => 96 + (i / C | 0) * 56;
-      if (last) { const c = last.q ? 'b' : 'a'; g.append(box(270, 6, 180, 38, 'bx bx' + c), txt(360, 31, last.w, 'm b')); last.p.forEach((p, i) => { g.append(line(300 + i * 60, 44, X(p) + 21, Y(p) - 2, 'ln ln' + c)); }); }
-      B.forEach((b, i) => { const on = last && last.p.includes(i); g.append(box(X(i), Y(i), 39, 34, 'bx' + (b ? ' bxk' : '')), txt(X(i) + 19.5, Y(i) + 23, b, 'm b mono' + (b ? ' inv' : '')), txt(X(i) + 19.5, Y(i) + 48, i, 'm s mono')); if (on) g.append(s('rect', { x: X(i) - 2, y: Y(i) - 2, width: 43, height: 38, rx: 8, style: `fill:none;stroke:var(${last.q ? b ? '--blue' : '--ng' : '--acc'});stroke-width:4` })); });
+      const C = 16, R = m / C, g = svg(480, 112 + R * 56, { 'aria-label': t('aria') }), X = i => 7 + (i % C) * 29.2, Y = i => 96 + (i / C | 0) * 56;
+      if (last) { const c = last.q ? 'b' : 'a'; g.append(box(150, 6, 180, 38, 'bx bx' + c), txt(240, 31, last.w, 'm b')); last.p.forEach((p, i) => { g.append(line(180 + i * 60, 44, X(p) + 13, Y(p) - 2, 'ln ln' + c)); }); }
+      B.forEach((b, i) => { const on = last && last.p.includes(i); g.append(box(X(i), Y(i), 26.5, 34, 'bx' + (b ? ' bxk' : '')), txt(X(i) + 13.2, Y(i) + 23, b, 'm b mono' + (b ? ' inv' : '')), txt(X(i) + 13.2, Y(i) + 48, i, 'm s mono')); if (on) g.append(s('rect', { x: X(i) - 2, y: Y(i) - 2, width: 30.5, height: 38, rx: 8, style: `fill:none;stroke:var(${last.q ? b ? '--blue' : '--ng' : '--acc'});stroke-width:4` })); });
       view.replaceChildren(g); inl.textContent = `${t('ones', { p: Math.round(B.reduce((a, b) => a + b, 0) / m * 100) })}　${t('in')}: ${IN.join('、') || t('none')}`;
     }
     draw();
@@ -28,9 +28,9 @@
     let b = 8, k = 2; const rate = (b, k) => (1 - Math.exp(-k / b)) ** k, best = b => { let r = 1; for (let i = 2; i <= 16; i++) if (rate(b, i) < rate(b, r)) r = i; return r; }, view = h('div'), pc = v => (v * 100).toFixed(v >= .1 ? 0 : v >= .01 ? 1 : v >= .001 ? 2 : 3) + '%'; const hit = new Set();
     el.append(slider(t('bpi'), 2, 20, 1, b, v => v, v => { b = v; draw(true); }).el, slider(t('k'), 1, 16, 1, k, v => v, v => { k = v; draw(true); }).el, view);
     function draw(u) {
-      const g = svg(720, 320, { 'aria-label': t('aria') }), X = i => 84 + (i - 1) * 40, Y = p => 24 + Math.min(4.4, -Math.log10(p)) * 56, K = best(b), p = rate(b, k), one = 1 - Math.exp(-k / b);
-      [1, .1, .01, .001, .0001].forEach((v, i) => g.append(line(70, Y(v), 700, Y(v), 'ln lns'), txt(62, Y(v) + 5, ['100%', '10%', '1%', '0.1%', '0.01%'][i], 'e s mono')));
-      for (let i = 1; i <= 16; i++) g.append(txt(X(i), 290, i, 'm s mono' + (i === k ? ' b' : ''))); g.append(txt(385, 314, t('x'), 'm s'));
+      const g = svg(480, 320, { 'aria-label': t('aria') }), X = i => 66 + (i - 1) * 26.6, Y = p => 24 + Math.min(4.4, -Math.log10(p)) * 56, K = best(b), p = rate(b, k), one = 1 - Math.exp(-k / b);
+      [1, .1, .01, .001, .0001].forEach((v, i) => g.append(line(54, Y(v), 474, Y(v), 'ln lns'), txt(48, Y(v) + 5, ['100%', '10%', '1%', '0.1%', '0.01%'][i], 'e s mono')));
+      for (let i = 1; i <= 16; i++) g.append(txt(X(i), 290, i, 'm s mono' + (i === k ? ' b' : ''))); g.append(txt(264, 314, t('x'), 'm s'));
       g.append(s('path', { d: 'M' + Array.from({ length: 16 }, (_, i) => X(i + 1) + ',' + Y(rate(b, i + 1)).toFixed(1)).join('L'), class: 'ln lnb', style: 'fill:none;stroke-width:3' }));
       g.append(line(X(K), Y(1), X(K), 272, 'ln lng dash'), s('circle', { cx: X(k), cy: Y(p), r: 8, class: 'fa' }));
       const rd = (l, v, c) => h('div', {}, h('span', {}, l), h('b', { class: c || '' }, v));
