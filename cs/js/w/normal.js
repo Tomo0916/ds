@@ -10,7 +10,7 @@
     const B = ['a', 'b', 'c'].map(x => btn(t(x), () => { a = x; seen[k].add(x); if (seen[0].size === 3) api.done(0); if (seen[0].size === 3 && seen[1].size === 3) api.done(1); draw(); }, 'sm'));
     el.append(row(t('k'), pick([[0, t('k0')], [1, t('k1')]], 0, v => { k = +v; a = ''; draw(); }).el), h('div', { class: 'row' }, ...B), view);
     function draw() {
-      B.forEach((b, i) => { const on = a === 'abc'[i]; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('pri', on); });
+      B.forEach((b, i) => { const on = a === 'abc'[i]; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
       const tel = a === 'a' ? ['999', '222'] : TEL, T = []; let n = 0;
       if (!k) {
         const R = O.filter(o => !(a === 'b' && o[0] === 103)).map(o => [o[0], N[o[1]], tel[o[1]], I[o[2]]]); if (a === 'c') R.push(['', N[2], '333', '']); n = a === 'a' ? 3 : a ? 1 : 0;
