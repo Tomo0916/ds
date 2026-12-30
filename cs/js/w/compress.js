@@ -47,13 +47,13 @@
       const leaf = []; const depth = n => n.c !== undefined ? 0 : 1 + Math.max(depth(n.l), depth(n.r));
       const place = n => { if (n.c !== undefined) { n.x = leaf.length; leaf.push(n); } else { place(n.l); place(n.r); n.x = (n.l.x + n.r.x) / 2; } };
       roots.forEach(place);
-      const D = Math.max(...roots.map(depth)), W = 720, cw = W / leaf.length, X = n => (n.x + .5) * cw, H = 56 + D * 52, Y = n => H - 28 - (n.c !== undefined ? 0 : depth(n) * 52);
+      const D = Math.max(...roots.map(depth)), W = 480, cw = W / leaf.length, X = n => (n.x + .5) * cw, H = 56 + D * 52, Y = n => H - 28 - (n.c !== undefined ? 0 : depth(n) * 52);
       const g = svg(W, H, { 'aria-label': t('pickm') });
       const code = (n, p) => { n.code = p; if (n.l) { code(n.l, p + '0'); code(n.r, p + '1'); } };
       const fin = roots.length === 1; if (fin) code(roots[0], '');
       const dr = n => {
         if (n.l) for (const [k, b] of [[n.l, '0'], [n.r, '1']]) { g.append(line(X(n), Y(n), X(k), Y(k), 'ln')); g.append(s('rect', { x: (X(n) + X(k)) / 2 - 8, y: (Y(n) + Y(k)) / 2 - 9, width: 16, height: 18, class: 'inv' }), txt((X(n) + X(k)) / 2, (Y(n) + Y(k)) / 2 + 5, b, 'm mono b ' + (b === '0' ? 'ac' : 'bl'))); dr(k); }
-        const root = roots.includes(n) && !fin, r = 21;
+        const root = roots.includes(n) && !fin, r = Math.min(21, cw / 2 - 1);
         const e = s('g', root ? { 'data-hit': 1, tabindex: 0, role: 'button', style: 'cursor:pointer', 'aria-label': `${n.c || ''} ${n.n}` } : {}, s('circle', { cx: X(n), cy: Y(n), r, class: n === sel ? 'bxk' : root ? 'bxa' : n.c !== undefined ? 'bx' : 'bxs' }), n.c !== undefined ? txt(X(n), Y(n) - 1, n.c === ' ' ? '␣' : n.c, 'm b ' + (n === sel ? 'inv' : '')) : null, txt(X(n), Y(n) + (n.c !== undefined ? 14 : 5), n.n, 'm mono ' + (n.c !== undefined ? 's' : 'b') + (n === sel ? ' inv' : '')));
         if (root) { e.addEventListener('click', () => tap(n)); e.addEventListener('keydown', v => { if (v.key === 'Enter' || v.key === ' ') { v.preventDefault(); tap(n); } }); }
         g.append(e);

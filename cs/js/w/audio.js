@@ -50,7 +50,7 @@
     function draw(u) {
       const g = svg(480, 300, { 'aria-label': t('aria') }), X = q => 40 + inv(q) / 100 * 430, Y = d => 258 - Math.max(-5, Math.min(90, d)) * 2.6; let d = '', fill = `M40,258`;
       for (let i = 0; i <= 130; i++) { const q = 200 * 40 ** (i / 130), p = `${X(q).toFixed(1)},${Y(thr(q)).toFixed(1)}`; d += (i ? 'L' : 'M') + p; fill += 'L' + p; } fill += 'L470,258Z';
-      g.append(path(fill, '', { style: 'fill:var(--soft);stroke:none' }), path(d, 'ln', { style: 'fill:none;stroke-width:2' })); [0, 20, 40, 60, 80].forEach(v => g.append(txt(33, Y(v) + 4, v, 's e mono'))); [200, 500, 1000, 2000, 4000, 8000].forEach(v => g.append(txt(X(v), 280, v, 's m mono')));
+      g.append(path(fill, '', { style: 'fill:var(--soft);stroke:none' }), path(d, 'ln', { style: 'fill:none;stroke-width:2' })); [0, 20, 40, 60, 80].forEach(v => g.append(txt(33, Y(v) + 4, v, 's e mono'))); [200, 500, 1000, 2000, 4000, 8000].forEach(v => g.append(txt(X(v), 280, v, (v > 7000 ? 's e' : 's m') + ' mono')));
       g.append(txt(8, 16, 'dB', 's'), txt(474, 296, 'Hz', 's e'), txt(X(5200), Y(quiet(5200)) - 60 > 200 ? 200 : 210, '', 's'));
       if (on) g.append(line(X(F0), 258, X(F0), Y(L0), 'ln'), s('circle', { cx: X(F0), cy: Y(L0), r: 7, class: 'fk' }), txt(X(F0), Y(L0) - 12, t('big'), 'm b s'));
       const ok = l > thr(f); g.append(line(X(f), 258, X(f), Y(l), 'ln ' + (ok ? 'lna' : 'dash')), s('circle', { cx: X(f), cy: Y(l), r: 8, class: ok ? 'fa' : 'bx' }), txt(X(f) + 13, Y(l) + 5, t('small'), 'b s')); g.append(txt(48, 250, t('under'), 's'));
