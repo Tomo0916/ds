@@ -15,7 +15,7 @@
 
   const H = p => p <= 0 || p >= 1 ? 0 : -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
   const huff = (p, k) => { let q = Array.from({ length: 1 << k }, (_, m) => { let c = 0; for (let x = m; x; x >>= 1) c += x & 1; return p ** (k - c) * (1 - p) ** c; }).sort((a, b) => a - b), r = [], i = 0, j = 0, T = 0; const pop = () => j >= r.length || (i < q.length && q[i] <= r[j]) ? q[i++] : r[j++]; for (let c = 1; c < q.length; c++) { const v = pop() + pop(); T += v; r.push(v); } return T / k; };
-  add('coin', (el, t, api) => {
+  add('tossbits', (el, t, api) => {
     let p = 90, k = 1; const view = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.5em' });
     el.append(slider(t('p'), 50, 99, 1, p, v => v + '%', v => { p = v; draw(true); }).el, slider(t('k'), 1, 10, 1, k, v => t('kv', { n: v }), v => { k = v; draw(true); }).el, view, msg);
     function draw(u) {

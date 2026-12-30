@@ -5,7 +5,7 @@
   const rotR = y => { const x = y.l; y.l = x.r; x.r = y; up(y); return up(x); }, rotL = x => { const y = x.r; x.r = y.l; y.l = x; up(x); return up(y); };
   function insert(n, v, bal) { if (!n) return { v, h: 1 }; if (v < n.v) n.l = insert(n.l, v, bal); else n.r = insert(n.r, v, bal); up(n); if (!bal) return n; const b = ht(n.l) - ht(n.r); if (b > 1) { if (ht(n.l.l) < ht(n.l.r)) n.l = rotL(n.l); return rotR(n); } if (b < -1) { if (ht(n.r.r) < ht(n.r.l)) n.r = rotR(n.r); return rotL(n); } return n; }
   const node = (g, x, y, v, c, r) => g.append(s('circle', { cx: x, cy: y, r: r || 17, class: c || 'bx' }), txt(x, y + 5, v, 'm b mono', { style: `font-size:${r && r < 13 ? 10.5 : 14}px` }));
-  add('parts', (el, t) => {
+  add('treeparts', (el, t) => {
     const g = svg(720, 236, { 'aria-label': `${t('root')} / ${t('node')} / ${t('leaf')}` }), P = { a: [300, 36], b: [180, 116], c: [420, 116], d: [110, 200], e: [250, 200], f: [420, 200] };
     [['a', 'b'], ['a', 'c'], ['b', 'd'], ['b', 'e'], ['c', 'f']].forEach(([x, y]) => g.append(line(...P[x], ...P[y], 'ln'))); Object.entries(P).forEach(([k, [x, y]]) => g.append(s('circle', { cx: x, cy: y, r: 19, class: k === 'a' ? 'bxa' : 'def'.includes(k) ? 'bxg' : 'bxb' })));
     g.append(txt(330, 34, t('root'), 'b'), txt(450, 121, t('node'), 'b'), txt(450, 205, t('leaf'), 'b'), txt(384, 74, t('edge'), 's'), line(650, 36, 650, 200, 'lna'), line(640, 36, 660, 36, 'lna'), line(640, 200, 660, 200, 'lna'), txt(666, 122, t('h') + ' 3', 'b ac')); el.append(g);

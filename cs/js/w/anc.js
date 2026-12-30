@@ -22,7 +22,7 @@
     draw();
   });
 
-  add('share', (el, t, api) => {
+  add('anclimit', (el, t, api) => {
     let v = 0, d = 20; const seen = new Set([0]), sd = new Set(), view = h('div'); const X = f => 70 + Math.log10(f / 50) / 2 * 620, Y = x => 24 + -Math.max(-50, x) / 50 * 230;
     const cup = f => -32 / (1 + (700 / f) ** 1.6), can = f => { const lim = 1 / (6 * d / 1e6) * .55, r = left(f, d), e = Math.max(.02, r), roll = 1 / (1 + (f / lim) ** 4); return dB(roll * e + (1 - roll)); };
     el.append(pick([0, 1, 2].map(i => [i, t('v' + i)]), 0, x => { v = x; seen.add(x); draw(); }).el, slider(t('d'), 5, 100, 5, d, x => t('dv', { n: x }), x => { d = x; draw(); }).el, view);
