@@ -12,7 +12,7 @@
     function change() { const nx = 1 - cur; if (keep) { sav[cur] = { ...reg }; reg = sav[nx] ? { ...sav[nx] } : { pc: 0, a: 0 }; msg = cur ? 'm2' : 'm1'; } else { reg = { ...reg }; msg = 'mx'; broke = true; api.done(1); } cur = nx; sw++; draw(); if (keep && sw >= 4 && exp[0].a > 0 && exp[1].a > 0) api.done(0); }
     function draw() {
       const g = svg(720, 246, { 'aria-label': `${t('cpu')} PC ${reg.pc}, A ${reg.a}` });
-      P.forEach((p, k) => { const x = k * 474, on = cur === k; g.append(box(x, 26, 246, 122, on ? 'bxa' : 'bxs', 10), txt(x, 16, t(p.n), on ? 'b' : 's')); p.src.forEach((c, i) => { const hi = on && reg.pc === i; if (hi) g.append(box(x + 8, 36 + i * 36, 230, 30, 'fa', 6)); g.append(txt(x + 20, 56 + i * 36, i + '  ' + c, 'mono ' + (hi ? 'b' : ''), hi ? { style: 'fill:#111214' } : {})); }); });
+      P.forEach((p, k) => { const x = k * 474, on = cur === k; g.append(box(x, 26, 246, 122, on ? 'bxa' : 'bxs', 10), txt(x, 16, t(p.n), on ? 'b' : 's')); p.src.forEach((c, i) => { const hi = on && reg.pc === i; if (hi) g.append(box(x + 8, 36 + i * 36, 230, 30, 'fa', 6)); g.append(txt(x + 20, 56 + i * 36, i + ': ' + c, 'mono ' + (hi ? 'b' : ''), hi ? { style: 'fill:#111214' } : {})); }); });
       g.append(box(268, 26, 184, 122, 'bx', 10), txt(360, 48, t('cpu'), 'm b'), txt(290, 84, 'PC', 'b'), txt(436, 86, reg.pc, 'e b mono xl'), txt(290, 126, 'A', 'b'), txt(436, 128, reg.a, 'e b mono xl'));
       g.append(txt(0, 176, t('mem'), 's'));
       [0, 1].forEach(k => { const v = sav[k], x = k * 474; g.append(box(x, 186, 246, 50, v && cur !== k ? 'bxb' : 'bxs', 8), txt(x + 123, 217, v ? `PC ${v.pc}   A ${v.a}` : t('none'), 'm ' + (v ? 'mono b' : 's'))); });
