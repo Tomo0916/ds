@@ -237,6 +237,8 @@
  ["乱択アルゴリズム","randomized algorithm","乱択は「でたらめ（乱）に選ぶ（択）」。計算のとちゅうで乱数を使う方法。","approx"],
  ["モンテカルロ法","Monte Carlo method","モナコにある、カジノで有名な地区の名前。乱数を使う計算を、1940年代に米国の研究者がこう名づけた。","approx"],
  ["ミラー・ラビン法","Miller–Rabin primality test","primality は「素数であること」。ゲイリー・ミラー（1976年）とマイケル・ラビン（1980年）の名前から。","approx"],
+ ["セルオートマトン","cellular automaton","cell は「小さな部屋、マス」、automaton は「自分で動く物」。","life"],
+ ["創発","emergence","部分の決まりには書かれていないふるまいが、全体に現れること。","life"],
  ["二分法","bisection method","bi は「2つに」、section は「切る」。","newton"],
  ["ニュートン法","Newton's method","17世紀の科学者アイザック・ニュートンの名から。ほぼ同じ方法を整えたジョゼフ・ラフソンの名も合わせて、ニュートン・ラフソン法とも呼ぶ。","newton"],
  ["収束","convergence","くり返すうちに、1つの値に近づいていくこと。con は「いっしょに」、verge は「向かう」。","newton"],
