@@ -115,7 +115,7 @@ body.v-right #board{display:block;right:0;border-left:3px solid var(--rule)}body
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.lhead,.top,.pn,.rel,.cp{display:none}.try,.cfig,.codeb{break-inside:avoid}}
 /* 点検用：URL に ?qa を付けると、図と体験だけを段組みで並べる */
-body.qa .wrap{max-width:none}body.qa .art{columns:3;column-gap:16px}body.qa .art>*:not(.try):not(.cfig){display:none}body.qa .try,body.qa .cfig{break-inside:avoid;margin:0 0 14px;padding:12px}body.qa .top,body.qa footer,body.qa .pn,body.qa .lhead{display:none}
+body.qa .wrap{max-width:none}body.qa .art{columns:var(--qacols,3);column-gap:16px}body.qa .art>*:not(.try):not(.cfig){display:none}body.qa .try,body.qa .cfig{break-inside:avoid;margin:0 0 14px;padding:12px}body.qa .top,body.qa footer,body.qa .pn,body.qa .lhead{display:none}
 .stage input.in{width:9em;font-family:var(--mono);font-size:18px}
 .stage .lbl{margin:10px 0 6px}
 .t tr:has(td) th{border-bottom:1px solid var(--rule)}
