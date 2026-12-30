@@ -47,7 +47,10 @@ window.CS = (() => {
     const out = h('output', { class: 'mono' }, fmt(value));
     const inp = h('input', { type: 'range', min, max, step, value, 'aria-label': label });
     inp.addEventListener('input', () => { out.textContent = fmt(+inp.value); on(+inp.value); });
-    return { el: h('label', { class: 'sl' }, h('span', { html: inline(label) }), inp, out), get v() { return +inp.value; }, set(x) { inp.value = x; out.textContent = fmt(x); on(+inp.value); } };
+    /* 項目名と数字が長くて、つまみがつぶれるときは、項目名を上の行に出す */
+    const em = x => [...String(x)].reduce((n, c) => n + (c.charCodeAt(0) > 255 ? 1 : .6), 0), wide = v => { try { return em(fmt(v)); } catch (e) { return 0; } };
+    const long = em(label) + Math.max(wide(value), wide(min), wide(max)) > 15.8;
+    return { el: h('label', { class: 'sl' + (long ? ' long' : '') }, h('span', { html: inline(label) }), inp, out), get v() { return +inp.value; }, set(x) { inp.value = x; out.textContent = fmt(x); on(+inp.value); } };
   }
   /* 切り替えボタン（どれか1つを選ぶ） */
   function pick(items, value, on) {

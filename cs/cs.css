@@ -102,7 +102,7 @@ table.t{border-collapse:collapse;font-size:15px;line-height:1.6;min-width:min(10
 .sqll{display:flex;gap:10px;justify-content:space-between;align-items:flex-end;padding:6px 10px;border-left:3px solid var(--rule);margin:4px 0;font-size:14px}.sqll code{white-space:pre-wrap;font-family:var(--mono);font-size:13px;background:none;padding:0}.sqll small{color:var(--sub);text-align:right}
 .btn code{background:none;padding:0;color:inherit}.sqll.now{border-color:var(--acc);background:var(--accsoft)}.sqll.yet{opacity:.55}
 .barr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;width:100%;font:inherit;font-size:14px;text-align:left;padding:4px 8px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}.barr.on{background:var(--soft);font-weight:700}.barr:focus-visible{outline:2px solid var(--acc)}.barw{height:14px;border-radius:4px;overflow:hidden}.bari{display:block;height:100%;background:var(--blue);border-radius:4px}.barr.on .bari{background:var(--acc)}.barr b{text-align:right}
-.sl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;margin:8px 0}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;margin:8px 0}.sl.long{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.sl.long>span{grid-column:1/-1}
 
 /* 表示設定（stats/view.js）用 */
 body.v-wide .wrap{max-width:none}body.v-wide .art{max-width:none}body.v-wide main svg{max-width:960px;margin-left:auto;margin-right:auto}
