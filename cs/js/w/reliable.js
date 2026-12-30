@@ -1,0 +1,24 @@
+/* 単元「確実に届ける通信」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:5em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
+  const N = 12, sim = (W, loss, sd) => { /* 往復の時間を1、1個を送り出す時間を0.08とする */ const r = rng(sd * 97 + 14), K = [], F = [], ack = Array(N).fill(false), last = Array(N).fill(-1), got = Array(N).fill(0); let now = 0, nx = 0, base = 0, tx = 0, re = 0, dup = 0, al = 0; for (; now < 80; now += .02) { for (let i = F.length - 1; i >= 0; i--) if (F[i].t <= now + 1e-9) { const e = F.splice(i, 1)[0]; if (e.k === 'd') { got[e.i]++; if (got[e.i] > 1) dup++; const lost = r() < loss; if (lost) al++; K.push({ k: 'a', i: e.i, t: now, lost }); if (!lost) F.push({ k: 'a', i: e.i, t: now + .5 }); } else ack[e.i] = true; } while (base < N && ack[base]) base++; if (base >= N) break; if (now >= tx - 1e-9) { let q = -1; for (let i = base; i < nx; i++) if (!ack[i] && now - last[i] >= 1.3) { q = i; break; } if (q >= 0) re++; else if (nx < N && nx < base + W) q = nx++; if (q >= 0) { const lost = r() < loss; K.push({ k: 'd', i: q, t: now, lost, re: last[q] >= 0 }); last[q] = now; tx = now + .08; if (!lost) F.push({ k: 'd', i: q, t: now + .5 }); } } } return { K, T: now, re, dup, al, sent: N + re }; };
+  add('arq', (el, t, api) => {
+    let W = 1, l = 0, sd = 1; const view = h('div'), seen = {}; el.append(row(t('w'), pick([1, 3, 6, 12].map(n => [n, t('wn', { n })]), 1, v => { W = v; draw(); }).el), slider(t('l'), 0, 50, 5, 0, v => t('pc', { n: v }), v => { l = v; draw(); }).el, h('div', { class: 'row' }, btn(t('sd'), () => { sd++; draw(); }, 'sm')), view);
+    function draw() {
+      const R = sim(W, l / 100, sd), H = Math.max(200, Math.min(620, R.T * 46 + 30)), k = (H - 44) / R.T, S = svg(480, H, { 'aria-label': t('aria') }), Y = v => 30 + v * k; S.append(txt(70, 16, t('a'), 'm b s'), txt(410, 16, t('b'), 'm b s'), line(70, 24, 70, H - 4, 'lns'), line(410, 24, 410, H - 4, 'lns')); R.K.forEach(e => { const d = e.k === 'd', x0 = d ? 70 : 410, x1 = d ? 410 : 70, f = e.lost ? .55 : 1, a = x0 + (x1 - x0) * f, b = Y(e.t + .5 * f), L = line(x0, Y(e.t), a, b, 'ln'); L.style.cssText = `stroke:var(${e.lost ? '--ng' : d ? e.re ? '--acc' : '--blue' : '--ok'});stroke-width:${d ? 2 : 1.3};opacity:${d ? 1 : .7};${d ? '' : 'stroke-dasharray:4 3'}`; S.append(L); if (e.lost) S.append(txt(a, b + 5, '×', 'm b', { style: 'fill:var(--ng);font-size:17px' })); if (d) S.append(txt(62, Y(e.t) + 4, e.i + 1, 'e s', { style: 'font-size:10.5px' })); }); seen[W] = R.T; if (!l) seen['z' + W] = 1; if (seen.z1 && seen.z6) api.done(0); if (l === 30) api.done(1);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('tm'), t('tn', { n: R.T.toFixed(1) })), rd(t('sn'), t('nn', { n: R.sent })), rd(t('rs'), t('nn', { n: R.re }), R.re ? 'ng' : '')), msg(t(R.dup ? 's3' : R.re ? 's2' : W === 1 ? 's0' : 's1')), S);
+    }
+    draw();
+  });
+
+  add('fairshare', (el, t, api) => {
+    let r = 0, a0 = 80, b0 = 10; const view = h('div'); el.append(row(t('r'), pick([0, 1, 2, 3].map(i => [i, t('r' + i)]), 0, v => { r = v; draw(); }).el), slider(t('a0'), 5, 80, 5, 80, v => v, v => { a0 = v; draw(); }).el, slider(t('b0'), 5, 80, 5, 10, v => v, v => { b0 = v; draw(); }).el, view);
+    function draw() {
+      const M = 120, A = [a0], B = [b0]; let a = a0, b = b0, ov = 0, ua = 0, ub = 0, us = 0; for (let i = 1; i <= M; i++) { const c = a + b, over = c > 100; if (i > M / 2) { const k = over ? 100 / c : 1; ua += a * k; ub += b * k; us += Math.min(100, c); } if (over) { ov++; if (r === 1) { a = Math.max(1, a - 6); b = Math.max(1, b - 6); } else { a /= 2; if (r !== 3) b /= 2; else b = Math.min(100, b + 2); } } else if (r === 2) { a *= 2; b *= 2; } else { a += 2; b += 2; } A.push(a); B.push(b); }
+      const S = svg(480, 230, { 'aria-label': t('aria') }), X = i => 30 + i / M * 440, Y = v => 200 - v * 1.75, P = (L, c) => { const p = path(L.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Math.max(4, Y(v)).toFixed(1)).join(''), 'ln'); p.style.cssText = `stroke:var(${c});stroke-width:2.4;fill:none`; S.append(p); }; S.append(line(30, Y(0), 470, Y(0), 'lns'), line(30, Y(100), 470, Y(100), 'dash'), txt(470, Y(100) - 6, t('cap'), 'e s'), txt(24, Y(0) + 4, 0, 'e s'), txt(24, Y(100) + 4, 100, 'e s'), txt(24, Y(50) + 4, 50, 'e s'), txt(470, 222, t('tm'), 'e s')); P(A, '--blue'); P(B, '--acc'); const n = M / 2, fa = Math.abs(a0 - b0) >= 40; if (r === 0 && fa) api.done(0); if (r === 1 && fa) api.done(1); if (r === 3) api.done(2);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('av'), t('an', { a: Math.round(ua / n), b: Math.round(ub / n) })), rd(t('ut'), t('pc', { n: Math.round(us / n) })), rd(t('ls'), t('nn', { n: ov }))), S, msg(t('s' + r)));
+    }
+    draw();
+  });
+})();
