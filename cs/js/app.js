@@ -3,7 +3,7 @@
 (() => {
   const { inline, parse } = window.CSParse;
   const { h, put, btn, reg } = window.CS;
-  const { PARTS, UNITS, TECH, TECH_GROUPS, LANGS, V } = window.CS_TOC;
+  const { PARTS, PATHS, UNITS, TECH, TECH_GROUPS, LANGS, V } = window.CS_TOC;
   const A = window.AI;
   const main = document.getElementById('main');
   const KEY = 'ds-cs-progress';
@@ -183,7 +183,24 @@
     const tech = h('section', { class: 'techs', id: 'tech' }, h('h2', {}, T('techTitle')), h('p', { class: 'ld' }, T('techLead')),
       ...TECH_GROUPS.map(g => { const it = TECH.filter(x => x.g === g); return it.length ? h('div', { class: 'tg' }, h('h3', {}, ui.groups[g]), h('div', { class: 'tcards' }, ...it.map(x => h('a', { class: 'tc' + ((P[x.id] || {}).p === 100 ? ' read' : ''), href: '#/' + x.id }, h('b', { html: inline(ui.t[x.id]) }), h('p', { html: inline(ui.d[x.id]) }), h('small', {}, ...(x.uses || []).map(u => h('span', { class: 'uchip', html: inline(ui.t[u]) }))))))) : null; }));
     hero.querySelector('.row').append(h('a', { class: 'btn', href: '#/review' }, T('rvTitle')), h('a', { class: 'btn', href: '#/words' }, T('wdTitle')));
-    main.replaceChildren(hero, layers, tech);
+    /* 目的別の読む順番 */
+    const pbox = h('div', { class: 'pbox', 'aria-live': 'polite' }), pbs = PATHS.map(p => h('button', { type: 'button', class: 'btn', onclick: () => { P._path = P._path === p.id ? '' : p.id; save(); drawPath(); } }, A.plain(ui.paths[p.id].t)));
+    const drawPath = () => { const p = PATHS.find(x => x.id === P._path); pbs.forEach((b, i) => { const on = !!p && PATHS[i] === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); pbox.replaceChildren(...(p ? [h('p', { class: 'ld', html: inline(ui.paths[p.id].d) }), h('div', { class: 'ul' }, ...p.items.map((id, i) => card(id, i + 1)))] : [])); };
+    const card = (id, n, note) => { const g = ring(id); if (n && !g.classList.contains('full')) g.firstChild.textContent = String(n); else if (!n && !unitNo(id) && !g.classList.contains('full')) g.firstChild.textContent = '★'; return h('a', { class: 'uc', href: '#/' + id }, g, h('span', { class: 'ux' }, h('b', { html: inline(ui.t[id]) }), h('small', { html: inline(ui.d[id] || '') }), note ? h('small', { class: 'hit', html: note }) : null)); };
+    const paths = h('section', { class: 'paths' }, h('h2', {}, T('pathT')), h('p', { class: 'ld' }, T('pathLead')), h('div', { class: 'row' }, ...pbs), pbox);
+    /* 題・説明・用語・見出しからさがす。そのためのデータは、書き始めたときに読む */
+    let W = null; const found = h('section', { class: 'found', hidden: '' }), inp = h('input', { type: 'search', class: 'in', placeholder: T('find'), 'aria-label': T('find'), autocomplete: 'off', oninput: () => find() });
+    async function find() {
+      const q = inp.value.trim().split(/\s+/).map(norm).filter(Boolean), on = q.length > 0; found.hidden = !on; paths.hidden = layers.hidden = tech.hidden = on; if (!on) return;
+      if (!W) { W = {}; try { const l = contentLang(), get = async f => (await fetch(`text/${l}/${f}?v=${V}`)).json(), [a, b] = await Promise.all([WORDS[l] || get('terms.json'), get('find.json')]); WORDS[l] = a; Object.keys(b).forEach(k => { W[k] = { i: norm(b[k][0]), h: b[k].slice(1).map(x => [x, norm(x)]), w: [] }; }); a.forEach(([x, y, , u]) => { if (W[u]) W[u].w.push([x, norm(x + ' ' + y)]); }); } catch (e) { W = {}; } return find(); }
+      const hit = [...UNITS, ...TECH].map((u, i) => {
+        const a = norm(A.plain(ui.t[u.id])), b = a + ' ' + norm(A.plain(ui.d[u.id] || '')), x = W[u.id] || { i: '', h: [], w: [] }, w = b + ' ' + x.w.map(z => z[1]).join(' '), hs = w + ' ' + x.h.map(z => z[1]).join(' '), all = hs + ' ' + x.i, has = s => q.every(y => s.includes(y)), any = z => q.some(y => z[1].includes(y));
+        const r = has(a) ? 0 : has(b) ? 1 : has(w) ? 2 : has(hs) ? 3 : has(all) ? 4 : -1; if (r < 0) return null; const tw = x.w.filter(any).map(z => z[0]).slice(0, 4), hh = x.h.find(any); return [r, i, u.id, tw.length ? T('findW', { t: tw.map(inline).join('、') }) : hh ? T('findH', { t: inline(hh[0]) }) : ''];
+      }).filter(Boolean).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+      found.replaceChildren(h('p', { class: 'lbl', 'aria-live': 'polite' }, hit.length ? T('findN', { n: hit.length }) : T('findNone')), h('div', { class: 'ul' }, ...hit.map(x => card(x[2], 0, x[3]))));
+    }
+    hero.append(h('div', { class: 'row hf' }, inp)); drawPath();
+    main.replaceChildren(hero, found, paths, layers, tech);
   }
 
   /* ---- 復習テスト：いろいろな回の確認問題から10問を出す。1問につき、答えられるのは1回 ----

@@ -17,6 +17,8 @@ code{font-family:var(--mono);font-size:.9em;background:var(--soft);border-radius
 
 /* 目次 */
 .hh{padding:18px 0 10px}
+.hf{margin-top:12px}.hf .in{flex:1;min-width:0;max-width:560px}
+.paths,.found{padding:20px 0 4px}.paths h2{margin:0 0 4px}.paths .row{margin:14px 0 0}.pbox{margin-top:16px}.pbox .ld{margin:0 0 12px}.found .lbl{margin:0 0 10px;display:block}.uc .hit{color:var(--accink,var(--ink));font-weight:600}
 .layers{display:grid;gap:0;margin:18px 0 40px}
 .layer{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;padding:24px 0;border-top:2px solid var(--line)}
 .layer:last-child{border-bottom:2px solid var(--line)}

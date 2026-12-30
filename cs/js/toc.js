@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 112,
+  V: 113,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -11,6 +11,17 @@ window.CS_TOC = {
     { id: 'lang' },
     { id: 'net', ext: ['network', 'sql'] },
     { id: 'limit' }
+  ],
+  /* 目的別の読む順番。講座と技術の紹介を混ぜてよい。文言は ui.json の paths */
+  PATHS: [
+    { id: 'first', items: ['bits', 'text', 'compress', 'gates', 'cpu', 'cache', 'bigo', 'hash', 'index', 'pnp'] },
+    { id: 'prog', items: ['cond', 'memory', 'scope', 'types', 'list', 'bigo', 'recursion', 'except', 'testing', 'module', 'git'] },
+    { id: 'ai', items: ['matrix', 'bayes', 'entropy', 'newton', 'learn', 'montecarlo', 'markov', 'embed', 'llm', 'speech', 'diffusion'] },
+    { id: 'db', items: ['format', 'hash', 'tree', 'index', 'join', 'transaction', 'concurrency', 'replication', 'mapreduce', 'ticket'] },
+    { id: 'net', items: ['errors', 'queue', 'reliable', 'clocks', 'replication', 'wifi', 'browser', 'cdn', 'p2p', 'stream'] },
+    { id: 'web', items: ['usable', 'text', 'browser', 'async', 'cdn', 'search', 'collab', 'ticket', 'push', 'abtest'] },
+    { id: 'game', items: ['matrix', 'geom', 'random', 'physics', 'gameai', 'netgame', 'raytrace', 'gpu', 'synthesizer', 'vr'] },
+    { id: 'media', items: ['wave', 'compress', 'jpeg', 'audio', 'video', 'camera', 'stabil', 'synthesizer', 'speech', 'tts'] }
   ],
   UNITS: [
     { id: 'bits', part: 'data', w: ['bits'] },
@@ -66,6 +77,9 @@ window.CS_TOC = {
     { id: 'diff', part: 'algo', w: ['diff'] },
     { id: 'strsearch', part: 'algo', w: ['strsearch'] },
     { id: 'bloom', part: 'algo', w: ['bloom'] },
+    { id: 'newton', part: 'algo', w: ['newton'] },
+    { id: 'learn', part: 'algo', w: ['learn'] },
+    { id: 'montecarlo', part: 'algo', w: ['montecarlo'] },
     { id: 'compile', part: 'lang', w: ['compile'] },
     { id: 'memory', part: 'lang', w: ['memory'] },
     { id: 'scope', part: 'lang', w: ['scope'] },
@@ -87,10 +101,7 @@ window.CS_TOC = {
     { id: 'halting', part: 'limit', w: ['halting'] },
     { id: 'pnp', part: 'limit', w: ['pnp'] },
     { id: 'approx', part: 'limit', w: ['approx'] },
-    { id: 'life', part: 'limit', w: ['life'] },
-    { id: 'newton', part: 'algo', w: ['newton'] },
-    { id: 'learn', part: 'algo', w: ['learn'] },
-    { id: 'montecarlo', part: 'algo', w: ['montecarlo'] }
+    { id: 'life', part: 'limit', w: ['life'] }
   ],
   TECH_GROUPS: ['use', 'chip', 'dev', 'web', 'media', 'move', 'num', 'ai'],
   TECH: [
