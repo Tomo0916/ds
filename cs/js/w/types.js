@@ -40,7 +40,7 @@
     function draw() {
       const cur = todo[0], P = []; let x = 0, D = 0;
       (function go(n, d) { D = Math.max(D, d); if (n.l && !n.r) { go(n.l, d + 1); n.x = n.l.x; } else { if (n.l) go(n.l, d + 1); n.x = x++; if (n.r) go(n.r, d + 1); } n.d = d; P.push(n); })(tree, 0);
-      const W = 118, X = n => 280 + (n.x - (x - 1) / 2) * W, Y = n => 34 + n.d * 84, g = svg(560, 34 + D * 84 + 46, { 'aria-label': t('aria', { x: EX[k][0] }) }), nm = y => y === 'err' ? t('err') : y;
+      const W = 98, X = n => 240 + (n.x - (x - 1) / 2) * W, Y = n => 34 + n.d * 84, g = svg(480, 34 + D * 84 + 46, { 'aria-label': t('aria', { x: EX[k][0] }) }), nm = y => y === 'err' ? t('err') : y;
       P.forEach(n => [n.l, n.r].forEach(c => { if (c) g.append(line(X(n), Y(n) + 18, X(c), Y(c) - 18, 'ln')); }));
       P.forEach(n => { const w = Math.max(56, String(n.v).length * 9 + 22); g.append(box(X(n) - w / 2, Y(n) - 18, w, 36, n === cur ? 'bx bxa' : n.ty === 'err' ? 'bx bxr' : 'bx'), txt(X(n), Y(n) + 5, n.v, 'm mono b')); if (n.ty) g.append(txt(X(n), Y(n) + 34, nm(n.ty), 'm mono s ' + (n.ty === 'err' ? 'r' : 'ac'))); });
       view.replaceChildren(g); ask.innerHTML = cur ? t.html('ask', { x: '`' + cur.src + '`' }) : '';

@@ -10,9 +10,9 @@
       return { ev, use: ok * L / T * 100, bad: bad / (ok + bad) * 100 }; })();
     el.append(slider(t('n'), 1, 40, 1, n, v => t('nn', { n: v }), v => { n = v; draw(); }).el, h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('way')), pick([0, 1, 2].map(i => [i, t('w' + i)]), m, v => { m = v; draw(); }).el), view);
     function draw() {
-      const R = sim(), q = Math.min(5, n), S = svg(720, 40 + (q + 1) * 34, { 'aria-label': t('aria') }), X = v => 60 + v * 4.1, end = 160; const row = (y, l, b) => S.append(txt(50, y + 17, l, 'e s' + (b ? ' b' : '')), line(60, y + 24, 716, y + 24, 'lns'));
+      const R = sim(), q = Math.min(5, n), S = svg(480, 40 + (q + 1) * 34, { 'aria-label': t('aria') }), X = v => 42 + v * 2.7, end = 160; const row = (y, l, b) => S.append(txt(36, y + 17, l, 'e s' + (b ? ' b' : '')), line(42, y + 24, 476, y + 24, 'lns'));
       for (let i = 0; i < q; i++) row(6 + i * 34, t('pcn', { i: i + 1 })); const by = 22 + q * 34; row(by, t('air'), 1);
-      R.ev.forEach(e => { for (let i = 0; i < q; i++) for (let k = 0; k < e.k && e.T + k < end; k++) S.append(s('circle', { cx: X(e.T + k) + 2, cy: 24 + i * 34, r: 1.1, style: 'fill:var(--sub)' })); const a = e.T + e.k, w = Math.min(L, end - a) * 4.1 - 1.5; if (w <= 0) return; const c = e.good ? '--blue' : '--ng'; e.who.filter(i => i < q).forEach(i => S.append(bar(X(a), 8 + i * 34, w, 21, c))); S.append(bar(X(a), by + 2, w, 21, c)); });
+      R.ev.forEach(e => { for (let i = 0; i < q; i++) for (let k = 0; k < e.k && e.T + k < end; k++) S.append(s('circle', { cx: X(e.T + k) + 1.3, cy: 24 + i * 34, r: 1.1, style: 'fill:var(--sub)' })); const a = e.T + e.k, w = Math.min(L, end - a) * 2.7 - 1.2; if (w <= 0) return; const c = e.good ? '--blue' : '--ng'; e.who.filter(i => i < q).forEach(i => S.append(bar(X(a), 8 + i * 34, w, 21, c))); S.append(bar(X(a), by + 2, w, 21, c)); });
       if (m === 0 && n > 1) api.done(0); if (m === 1 && n >= 20) { many = true; api.done(1); } if (m === 2 && n >= 20 && many) api.done(2);
       view.replaceChildren(h('div', { class: 'read' }, rd(t('use'), t('pc', { n: Math.round(R.use) }), R.use > 65 ? 'ok' : ''), rd(t('bad'), t('pc', { n: Math.round(R.bad) }), R.bad > 30 ? 'ng' : '')), S, h('p', { class: 'lbl' }, t('more')), msg(t(n === 1 ? 's0' : !m ? 's1' : m === 2 ? 's4' : n >= 12 ? 's3' : 's2')));
     }

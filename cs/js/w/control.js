@@ -6,9 +6,9 @@
   const plot = (t, W, H, x1, y0, y1, xs, ys, xl) => { const L = 56, R = W - 14, T = 14, B = H - 30, X = v => L + v / x1 * (R - L), Y = v => B - (Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0) * (B - T), g = svg(W, H, { 'aria-label': t('aria') }); ys.forEach(v => g.append(line(L, Y(v), R, Y(v), 'ln lns'), txt(L - 8, Y(v) + 5, String(v).replace('-', '−'), 'e s mono'))); xs.forEach(v => g.append(txt(X(v), H - 8, xl(v), 'm s'))); return { g, X, Y, L, R, T, B, curve: (P, cls, w) => g.append(path('M' + P.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('L'), 'ln ' + cls, { style: `fill:none;stroke-width:${w || 3}` })) }; };
 
   add('loop', (el, t) => {
-    const g = svg(720, 210, { 'aria-label': t('back') }), b = (x, w, l, c) => g.append(box(x, 56, w, 46, 'bx ' + (c || '')), txt(x + w / 2, 85, t(l), 'm b'));
-    g.append(txt(10, 85, t('goal'), 'b'), arrow(50, 79, 84, 79, 'ln')); b(84, 96, 'cmp'); g.append(arrow(180, 79, 236, 79, 'ln'), txt(207, 68, t('diff'), 'm s')); b(236, 128, 'dec', 'bxa'); g.append(arrow(364, 79, 404, 79, 'ln')); b(404, 90, 'act', 'bxa'); g.append(arrow(494, 79, 534, 79, 'ln')); b(534, 116, 'thing', 'bxb');
-    g.append(line(650, 79, 704, 79, 'ln'), txt(592, 16, t('dist'), 'm s r'), arrow(592, 24, 592, 54, 'ln lnr', 'fr'), line(684, 79, 684, 168, 'ln lng'), arrow(684, 168, 440, 168, 'ln lng', 'fg'), box(344, 146, 96, 44, 'bx bxg'), txt(392, 174, t('sen'), 'm b'), line(344, 168, 132, 168, 'ln lng'), arrow(132, 168, 132, 104, 'ln lng', 'fg'), txt(560, 192, t('back'), 'm s g')); el.append(g);
+    const g = svg(480, 216, { 'aria-label': t('back') }), b = (x, w, l, c) => g.append(box(x, 56, w, 46, 'bx ' + (c || '')), txt(x + w / 2, 85, t(l), 'm b'));
+    g.append(txt(2, 85, t('goal'), 'b'), arrow(33, 79, 54, 79, 'ln')); b(54, 72, 'cmp'); g.append(arrow(126, 79, 170, 79, 'ln'), txt(146, 68, t('diff'), 'm s')); b(170, 102, 'dec', 'bxa'); g.append(arrow(272, 79, 296, 79, 'ln')); b(296, 60, 'act', 'bxa'); g.append(arrow(356, 79, 380, 79, 'ln')); b(380, 82, 'thing', 'bxb');
+    g.append(line(462, 79, 478, 79, 'ln'), txt(421, 16, t('dist'), 'm s r'), arrow(421, 24, 421, 54, 'ln lnr', 'fr'), line(471, 79, 471, 158, 'ln lng'), arrow(471, 158, 326, 158, 'ln lng', 'fg'), box(246, 136, 80, 44, 'bx bxg'), txt(286, 164, t('sen'), 'm b'), line(246, 158, 90, 158, 'ln lng'), arrow(90, 158, 90, 104, 'ln lng', 'fg'), txt(286, 204, t('back'), 'm s g')); el.append(g);
   });
 
   add('thermo', (el, t, api) => {

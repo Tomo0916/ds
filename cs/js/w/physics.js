@@ -8,8 +8,8 @@
     let m = 0, f = 60; const view = h('div'), seen = {};
     el.append(row(t('m'), pick([[0, t('m0')], [1, t('m1')]], 0, v => { m = v; draw(); }).el), row(t('f'), pick([30, 60, 120, 240].map(x => [x, t('fk', { n: x })]), 60, v => { f = v; draw(); }).el), view);
     function draw() {
-      const dt = 1 / f; let x = 1, v = 0; const P = [[0, 1]]; for (let i = 1; i <= 5 * f; i++) { if (m) { v -= 100 * x * dt; x += v * dt; } else [x, v] = [x + v * dt, v - 100 * x * dt]; P.push([i * dt, x]); } const e = (v * v / 2 + 50 * x * x) / 50, S = svg(720, 230, { 'aria-label': t('aria') }), X = a => 16 + a * 138, Y = b => 105 - Math.max(-3.3, Math.min(3.3, b)) * 30;
-      S.append(line(16, 105, 706, 105, 'lns')); const ex = []; for (let i = 0; i <= 500; i++) ex.push([i / 100, Math.cos(i / 10)]); const d = Q => 'M' + Q.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join('L'), a = path(d(ex), 'ln'), b = path(d(P), 'ln ' + (m ? 'lng' : 'lnr')); a.style.cssText = 'opacity:.3;stroke-width:5'; b.style.strokeWidth = 2; S.append(a, b, txt(706, 226, t('ax'), 'e s'));
+      const dt = 1 / f; let x = 1, v = 0; const P = [[0, 1]]; for (let i = 1; i <= 5 * f; i++) { if (m) { v -= 100 * x * dt; x += v * dt; } else [x, v] = [x + v * dt, v - 100 * x * dt]; P.push([i * dt, x]); } const e = (v * v / 2 + 50 * x * x) / 50, S = svg(480, 230, { 'aria-label': t('aria') }), X = a => 10 + a * 92.4, Y = b => 105 - Math.max(-3.3, Math.min(3.3, b)) * 30;
+      S.append(line(10, 105, 472, 105, 'lns')); const ex = []; for (let i = 0; i <= 500; i++) ex.push([i / 100, Math.cos(i / 10)]); const d = Q => 'M' + Q.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join('L'), a = path(d(ex), 'ln'), b = path(d(P), 'ln ' + (m ? 'lng' : 'lnr')); a.style.cssText = 'opacity:.3;stroke-width:5'; b.style.strokeWidth = 2; S.append(a, b, txt(472, 226, t('ax'), 'e s'));
       if (!m && e >= 100) { api.done(0); seen[f] = 1; } if (m && seen[f]) api.done(1); view.replaceChildren(h('div', { class: 'read' }, rd(t('e'), t('x', { n: nf(e) }), e > 1.5 ? 'ng' : 'ok')), S, msg(t(m ? 's1' : e < 100 ? 's2' : 's0')));
     }
     draw();

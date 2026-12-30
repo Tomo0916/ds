@@ -53,12 +53,12 @@
 
   /* 切り口の比 1:1:3:1:1 */
   add('ratio', (el, t) => {
-    const g = svg(680, 260, { 'aria-label': t('cap2') }), u = 22, ox = 130, oy = 20;
+    const g = svg(480, 260, { 'aria-label': t('cap2') }), u = 19, ox = 28, oy = 40;
     g.append(s('rect', { x: ox - u, y: oy - u * .6, width: 9 * u, height: 8.2 * u, fill: '#fff' }));
     [[0, 7, '#111214'], [1, 5, '#fff'], [2, 3, '#111214']].forEach(([a, n, f]) => g.append(s('rect', { x: ox + a * u, y: oy + a * u, width: n * u, height: n * u, fill: f })));
     const cx = ox + 3.5 * u, cy = oy + 3.5 * u;
     [[0, 'lna'], [35, 'lnb'], [90, 'lng']].forEach(([a, c]) => { const z = a * Math.PI / 180, R = 3.5 * u / Math.max(Math.abs(Math.cos(z)), Math.abs(Math.sin(z))) + 16; g.append(line(cx - R * Math.cos(z), cy - R * Math.sin(z), cx + R * Math.cos(z), cy + R * Math.sin(z), c)); });
-    const bar = (y, k, c, lab) => { let x = 400; g.append(txt(400, y - 8, lab, 's')); [1, 1, 3, 1, 1].forEach((n, i) => { g.append(s('rect', { x, y, width: n * k, height: 24, fill: i % 2 ? '#fff' : '#111214', stroke: '#111214' }), txt(x + n * k / 2, y + 42, n, 'm b')); x += n * k; }); g.append(line(392, y, 392, y + 24, c)); };
+    const bar = (y, k, c, lab) => { let x = 232; g.append(txt(232, y - 8, lab, 's')); [1, 1, 3, 1, 1].forEach((n, i) => { g.append(s('rect', { x, y, width: n * k, height: 24, fill: i % 2 ? '#fff' : '#111214', stroke: '#111214' }), txt(x + n * k / 2, y + 42, n, 'm b')); x += n * k; }); g.append(line(224, y, 224, y + 24, c)); };
     bar(30, 22, 'lna', t('l1')); bar(110, 26.8, 'lnb', t('l2')); bar(190, 22, 'lng', t('l3'));
     el.append(g);
   });

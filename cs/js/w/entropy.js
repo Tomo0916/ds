@@ -19,9 +19,9 @@
     let p = 90, k = 1; const view = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.5em' });
     el.append(slider(t('p'), 50, 99, 1, p, v => v + '%', v => { p = v; draw(true); }).el, slider(t('k'), 1, 10, 1, k, v => t('kv', { n: v }), v => { k = v; draw(true); }).el, view, msg);
     function draw(u) {
-      const e = H(p / 100), c = huff(p / 100, k), g = svg(720, 250, { 'aria-label': t('aria') }), X = v => 40 + v / 100 * 250, Y = v => 206 - v * 170; let d = ''; for (let i = 0; i <= 100; i++) d += `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(H(i / 100)).toFixed(1)}`;
-      g.append(txt(4, 16, t('cur'), 'b s'), line(40, 206, 290, 206, 'ln'), line(40, 206, 40, 30, 'ln'), txt(34, Y(1) + 4, '1', 's e mono'), txt(34, 210, '0', 's e mono'), path(d, 'ln lnb'), line(X(p), 206, X(p), Y(e), 'ln dash'), s('circle', { cx: X(p), cy: Y(e), r: 7, class: 'fa' })); [0, 50, 100].forEach(v => g.append(txt(X(v), 226, v + '%', 's m mono')));
-      g.append(txt(340, 16, t('unit'), 'b s')); [['raw', 1, 'bx bxs'], ['huf', c, 'bx bxa'], ['lim', e, 'bx bxb']].forEach(([n, v, cl], i) => { const y = 34 + i * 62; g.append(txt(340, y + 10, t(n), 's'), box(340, y + 16, Math.max(2, v * 290), 26, cl, 4), txt(348 + v * 290, y + 35, v.toFixed(3), 'mono b')); });
+      const e = H(p / 100), c = huff(p / 100, k), g = svg(480, 396, { 'aria-label': t('aria') }), X = v => 40 + v / 100 * 410, Y = v => 172 - v * 138; let d = ''; for (let i = 0; i <= 100; i++) d += `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(H(i / 100)).toFixed(1)}`;
+      g.append(txt(4, 16, t('cur'), 'b s'), line(40, 172, 450, 172, 'ln'), line(40, 172, 40, 28, 'ln'), txt(34, Y(1) + 4, '1', 's e mono'), txt(34, 176, '0', 's e mono'), path(d, 'ln lnb'), line(X(p), 172, X(p), Y(e), 'ln dash'), s('circle', { cx: X(p), cy: Y(e), r: 7, class: 'fa' })); [0, 50, 100].forEach(v => g.append(txt(X(v), 192, v + '%', 's m mono')));
+      g.append(txt(4, 230, t('unit'), 'b s')); [['raw', 1, 'bx bxs'], ['huf', c, 'bx bxa'], ['lim', e, 'bx bxb']].forEach(([n, v, cl], i) => { const y = 240 + i * 52; g.append(txt(4, y + 10, t(n), 's'), box(4, y + 16, Math.max(2, v * 400), 24, cl, 4), txt(12 + v * 400, y + 34, v.toFixed(3), 'mono b')); });
       view.replaceChildren(g); msg.innerHTML = p === 50 ? t.html('fair') : t.html('v', { a: c.toFixed(3), b: e.toFixed(3), c: Math.round((c / e - 1) * 100) }); if (!u) return; if (p === 50 && k > 1) api.done(0); if (p === 90 && c < .5) api.done(1); if (p === 95 && c / e < 1.1) api.done(2);
     }
     draw();
