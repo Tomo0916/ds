@@ -52,7 +52,7 @@
       const W = 640, x0 = (W - cols * size) / 2;
       const g = svg(W, rows * size + 4, { 'aria-label': t('n', { b, n }) });
       for (let i = 0; i < n; i++) g.append(box(x0 + (i % cols) * size + 1, Math.floor(i / cols) * size + 1, size - 3, size - 3, i < n / 2 ? 'bxs' : 'bxa', 3));
-      const kids = [h('p', { class: 'read' }, h('span', { html: inline(t('n', { b, n })) })), g];
+      const kids = [h('p', { style: 'font-size:20px;margin:8px 0' }, h('b', {}, t('n', { b, n }))), g];
       if (b <= 4) kids.push(h('p', { class: 'lbl' }, t('few')), h('div', { class: 'cellg' }, ...Array.from({ length: n }, (_, i) => h('span', { class: 'cell ' + (i < n / 2 ? '' : 'a') }, bin(i, b)))));
       out.replaceChildren(...kids);
       if (touched) { if (b === 6) api.done(0); if (b === 9) api.done(1); }

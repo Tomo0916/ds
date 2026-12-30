@@ -11,7 +11,7 @@
     function draw(v) {
       const x = v / 16, on = W.filter((_, i) => v >> (7 - i) & 1), bs = bin(v, 8);
       out.replaceChildren(h('p', { class: 'read' }, h('span', {}, t('sum'), h('b', {}, x)), h('span', {}, t('bin'), h('b', {}, bs.slice(0, 4).replace(/^0{1,3}/, '') + '.' + bs.slice(4)))),
-        h('p', { class: 'msg mono' }, on.length ? on.join(' + ') + ' = ' + x : t('none')), x > 0 && x < 0.5 ? h('p', { class: 'msg' }, t('near', { d: +Math.abs(x - 0.1).toFixed(4) })) : null);
+        h('p', { class: 'msg mono' }, on.length ? on.join(' + ') + ' = ' + x : t('none')), x > 0 && x < 0.5 ? h("p", { class: "msg" }, t("near", { d: +Math.abs(x - 0.1).toFixed(4) })) : "");
       if (x === 5.75) api.done(0); if (x === 0.625) api.done(1); if (x === 0.125) api.done(2);
     }
     draw(0);
