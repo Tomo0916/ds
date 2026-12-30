@@ -1,7 +1,7 @@
 /* toc.js — 単元の並び。from: もとになった発想（単元のid）。w: 読みこむ js/w/<名前>.js（common はいつも読む）。ok:0 は準備中。
  * V はキャッシュ対策の番号（公開のたびに index.html の ?v= と一緒に上げる） */
 window.CS_TOC = {
-  V: 3,
+  V: 4,
   LANGS: ['ja'],
   PARTS: [{ id: 'start' }, { id: 'hide' }, { id: 'check' }, { id: 'who' }, { id: 'net' }, { id: 'prog' }, { id: 'notice' }, { id: 'org' }],
   PAGES: [{ id: 'exam' }],
@@ -10,13 +10,13 @@ window.CS_TOC = {
     { id: 'shift', part: 'hide', from: ['protect'], w: ['shift'] },
     { id: 'pad', part: 'hide', from: ['shift'], w: ['pad'] },
     { id: 'aes', part: 'hide', from: ['shift'], w: ['aeslib', 'aes'] },
-    { id: 'mode', part: 'hide', from: ['aes', 'pad'], ok: 0 },
+    { id: 'mode', part: 'hide', from: ['aes', 'pad'], w: ['aeslib', 'mode'] },
     { id: 'dh', part: 'hide', from: ['shift'], w: ['dh'] },
-    { id: 'rsa', part: 'hide', from: ['dh'], ok: 0 },
-    { id: 'keys', part: 'hide', from: ['aes', 'rsa'], ok: 0 },
-    { id: 'leak', part: 'hide', from: ['keys'], ok: 0 },
-    { id: 'compute', part: 'hide', from: ['rsa'], ok: 0 },
-    { id: 'quantum', part: 'hide', from: ['rsa', 'pad'], ok: 0 },
+    { id: 'rsa', part: 'hide', from: ['dh'], w: ['rsa'] },
+    { id: 'keys', part: 'hide', from: ['aes', 'rsa'], w: ['keys'] },
+    { id: 'leak', part: 'hide', from: ['keys'], w: ['leak'] },
+    { id: 'compute', part: 'hide', from: ['rsa'], w: ['compute'] },
+    { id: 'quantum', part: 'hide', from: ['rsa', 'pad'], w: ['quantum'] },
     { id: 'hash', part: 'check', from: ['protect'], ok: 0 },
     { id: 'mac', part: 'check', from: ['hash', 'shift'], ok: 0 },
     { id: 'sign', part: 'check', from: ['hash', 'rsa'], ok: 0 },
