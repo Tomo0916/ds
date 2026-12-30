@@ -254,8 +254,7 @@
     A.LANGS.filter(l => LANGS.includes(l[0])).forEach(l => sel.append(h('option', { value: l[0] }, l[1])));
     sel.value = contentLang(); sel.onchange = () => { lang = sel.value; start(true); };
   }
-  if (/[?&]qa\b/.test(location.search)) document.body.classList.add('qa');
   const qw = /[?&]w=(\d+)/.exec(location.search); if (qw) document.querySelector('.wrap').style.maxWidth = qw[1] + 'px'; /* 点検用：幅をしぼって見る */
   window.addEventListener('hashchange', () => route());
-  window.CS.ready = start(true);
+  window.CS.ready = start(true); if (/[?&]qa\b/.test(location.search)) window.CS.ready.then(() => script(`js/qa.js?v=${V}`)).then(() => window.CS.qa()); /* 点検用（qa.js） */
 })();
