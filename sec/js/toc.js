@@ -1,7 +1,7 @@
 /* toc.js — 単元の並び。from: もとになった発想（単元のid）。w: 読みこむ js/w/<名前>.js（common はいつも読む）。ok:0 は準備中。
  * V はキャッシュ対策の番号（公開のたびに index.html の ?v= と一緒に上げる） */
 window.CS_TOC = {
-  V: 4,
+  V: 5,
   LANGS: ['ja'],
   PARTS: [{ id: 'start' }, { id: 'hide' }, { id: 'check' }, { id: 'who' }, { id: 'net' }, { id: 'prog' }, { id: 'notice' }, { id: 'org' }],
   PAGES: [{ id: 'exam' }],
@@ -17,11 +17,11 @@ window.CS_TOC = {
     { id: 'leak', part: 'hide', from: ['keys'], w: ['leak'] },
     { id: 'compute', part: 'hide', from: ['rsa'], w: ['compute'] },
     { id: 'quantum', part: 'hide', from: ['rsa', 'pad'], w: ['quantum'] },
-    { id: 'hash', part: 'check', from: ['protect'], ok: 0 },
-    { id: 'mac', part: 'check', from: ['hash', 'shift'], ok: 0 },
-    { id: 'sign', part: 'check', from: ['hash', 'rsa'], ok: 0 },
-    { id: 'pki', part: 'check', from: ['sign'], ok: 0 },
-    { id: 'tls', part: 'check', from: ['mode', 'dh', 'mac', 'pki'], ok: 0 },
+    { id: 'hash', part: 'check', from: ['protect'], w: ['sha', 'hash'] },
+    { id: 'mac', part: 'check', from: ['hash', 'shift'], w: ['mac'] },
+    { id: 'sign', part: 'check', from: ['hash', 'rsa'], w: ['sign'] },
+    { id: 'pki', part: 'check', from: ['sign'], w: ['pki'] },
+    { id: 'tls', part: 'check', from: ['mode', 'dh', 'mac', 'pki'], w: ['tls'] },
     { id: 'password', part: 'who', from: ['protect', 'hash'], ok: 0 },
     { id: 'factor', part: 'who', from: ['password', 'mac'], ok: 0 },
     { id: 'fido', part: 'who', from: ['factor', 'sign'], ok: 0 },
