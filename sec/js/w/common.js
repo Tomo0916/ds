@@ -1,0 +1,66 @@
+/* common.js — どの単元でも使う、文だけで書ける図と体験。
+ * seq    … やり取りの図。actors: A | !B | C（! は攻撃者）  case: 名前  step0: 0>1 | ことば | 説明（0>1! は赤、0>1+ は緑、1>1 はその場の作業）
+ * sorter … 分ける練習。cat: 名前  item: 文 | 番号 | 理由
+ * boxes  … 箱と矢印。row: A | B | C（!赤 +緑 *青 -うすい。先頭に = をつけると矢印なし） */
+(() => {
+  const { add, h, s, svg, txt, box, line, arrow, btn, inline } = window.CS;
+  const T = (k, v) => window.CS.T(k, v);
+  const wrap = (str, n) => { const r = []; let l = ''; let w = 0; for (const c of str) { const cw = c.charCodeAt(0) > 0x2000 ? 1 : .56; if (w + cw > n && !/[、。」）)…]/.test(c)) { r.push(l); l = ''; w = 0; } l += c; w += cw; } if (l) r.push(l); return r; };
+
+  add('seq', (el, t, api) => {
+    const act = t('actors').split(' | ').map(a => a.startsWith('!') ? { n: a.slice(1), bad: 1 } : { n: a });
+    const cases = t.list('case'); const N = Math.max(1, cases.length);
+    const S = Array.from({ length: N }, (_, i) => t.list('step' + i).map(x => { const [m, lab, d] = x.split(' | '); const q = /^(\d)>(\d)([!+]?)$/.exec(m.trim()); return { a: +q[1], b: +q[2], c: q[3], lab: lab || '', d: d || '' }; }));
+    let c = 0, k = 1; const stage = h('div'), say = h('div', { class: 'seqd', 'aria-live': 'polite' }), ctl = h('div', { class: 'row' });
+    const W = 680, pad = act.length > 3 ? 62 : 80, X = i => pad + i * (W - pad * 2) / (act.length - 1);
+    const seen = new Set();
+    function draw() {
+      const st = S[c]; let y = 74; const g = [];
+      st.slice(0, k).forEach((m, i) => {
+        const now = i === k - 1, col = m.c === '!' ? 'lnr' : m.c === '+' ? 'lng' : now ? 'lna' : 'ln', f = m.c === '!' ? 'fr' : m.c === '+' ? 'fg' : now ? 'fa' : 'fk';
+        if (m.a === m.b) {
+          const ls = wrap(m.lab, 12), w = 176, x = Math.min(Math.max(X(m.a) - w / 2, 2), W - w - 2), hh = ls.length * 17 + 12;
+          g.push(box(x, y, w, hh, m.c === '!' ? 'bxr' : m.c === '+' ? 'bxg' : 'bx', 6)); ls.forEach((l, j) => g.push(txt(x + w / 2, y + 19 + j * 17, l, 'm s2' + (now ? ' b' : ''))));
+          y += hh + 16;
+        } else {
+          const ls = wrap(m.lab, Math.max(8, Math.abs(X(m.b) - X(m.a)) / 13.5 - 1)), mx = (X(m.a) + X(m.b)) / 2;
+          ls.forEach((l, j) => g.push(txt(mx, y + 6 + j * 16, l, 'm s2' + (now ? ' b' : '')))); y += ls.length * 16 + 2;
+          const dir = X(m.b) > X(m.a) ? 1 : -1; g.push(arrow(X(m.a) + 5 * dir, y, X(m.b) - 5 * dir, y, col, f)); y += 26;
+        }
+      });
+      const H = y + 4, v = svg(W, H, { 'aria-label': st.slice(0, k).map(m => `${act[m.a].n}→${act[m.b].n}: ${m.lab}`).join('、') });
+      act.forEach((a, i) => { v.append(line(X(i), 46, X(i), H, 'lns')); });
+      act.forEach((a, i) => { const w = Math.min(150, (W - 20) / act.length - 8), ls = wrap(a.n, w / 14); v.append(box(X(i) - w / 2, 4, w, 42, a.bad ? 'bxr' : 'bxk', 8)); ls.forEach((l, j) => v.append(txt(X(i), (ls.length > 1 ? 21 : 30) + j * 17, l, 'm b' + (a.bad ? '' : ' inv')))); });
+      g.forEach(e => v.append(e)); stage.replaceChildren(v);
+      const m = st[k - 1]; say.innerHTML = `<b>${k}</b><span>${inline(m.d || m.lab)}</span>`;
+      const end = k >= st.length; if (end) { seen.add(c); if (seen.size === N) api.done(0); }
+      ctl.replaceChildren(btn(T('seqPrev'), () => { k = Math.max(1, k - 1); draw(); }), btn(T('seqNext'), () => { if (k < st.length) k++; draw(); }, 'primary'), btn(T('seqAll'), () => { k = st.length; draw(); }));
+      ctl.children[0].disabled = k === 1; ctl.children[1].disabled = end; ctl.children[2].disabled = end;
+    }
+    if (N > 1) { const pk = window.CS.pick(cases.map((x, i) => [i, x]), 0, v => { c = v; k = 1; draw(); }); el.append(pk.el); }
+    el.append(stage, say, ctl); draw();
+  });
+
+  add('sorter', (el, t, api) => {
+    const cats = t.list('cat'), items = t.list('item').map(x => { const [q, a, w] = x.split(' | '); return { q, a: +a, w: w || '' }; });
+    let i = 0, ok = 0, first = true; const box1 = h('div', { class: 'sorter' }); el.append(box1);
+    function show() {
+      if (i >= items.length) { box1.replaceChildren(h('p', { class: 'sq' }, T('sortEnd', { n: ok, m: items.length })), h('div', { class: 'row' }, btn(T('sortAgain'), () => { i = 0; ok = 0; first = true; show(); }))); api.done(0); return; }
+      const it = items[i], fb = h('p', { class: 'msg', 'aria-live': 'polite' }); first = true;
+      const bs = cats.map((c, j) => btn(inline(c), () => {
+        if (j === it.a) { if (first) ok++; bs.forEach((b, n) => { b.disabled = true; b.classList.toggle('good', n === it.a); }); fb.className = 'msg ok'; fb.innerHTML = `<b>${T('correct')}</b> ` + inline(it.w); nx.hidden = false; }
+        else { first = false; bs[j].disabled = true; bs[j].classList.add('bad'); fb.className = 'msg ng'; fb.textContent = T('sortNo'); }
+      }));
+      const nx = btn(T('sortNext'), () => { i++; show(); }, 'primary'); nx.hidden = true;
+      box1.replaceChildren(h('p', { class: 'sn' }, `${i + 1} / ${items.length}`), h('p', { class: 'sq', html: inline(it.q) }), h('div', { class: 'row sc' }, ...bs), fb, h('div', { class: 'row' }, nx));
+    }
+    show();
+  });
+
+  add('boxes', (el, t) => {
+    t.list('row').forEach(r => {
+      const plain = r.startsWith('='); const cs = (plain ? r.slice(1) : r).split(' | ');
+      el.append(h('div', { class: 'bxrow' }, ...cs.flatMap((c, i) => { const m = /^([!+*-]?)(.*)$/.exec(c.trim()); const b = h('span', { class: 'bxn ' + ({ '!': 'r', '+': 'g', '*': 'a', '-': 'q' }[m[1]] || ''), html: inline(m[2]).replace(/\/\//g, '<br>') }); return i && !plain ? [h('span', { class: 'bxa', 'aria-hidden': 'true' }, '→'), b] : [b]; })));
+    });
+  });
+})();
