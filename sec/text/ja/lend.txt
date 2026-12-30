@@ -151,5 +151,5 @@ IDaaS | Identity as a Service | 本人確認を、サービスとして提供す
 - [RFC 6749：OAuth 2.0（2012年）](https://www.rfc-editor.org/rfc/rfc6749)、[RFC 7636：PKCE（2015年）](https://www.rfc-editor.org/rfc/rfc7636)
 - [RFC 9700：OAuth 2.0 の安全な使い方（2025年）](https://www.rfc-editor.org/rfc/rfc9700)
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)、[RFC 7519：JWT](https://www.rfc-editor.org/rfc/rfc7519)
-- [OWASP API Security Top 10（2023年）](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
+- [OWASP API Security Top 10（2023年）](https://api-security.owasp.org/editions/2023/en/0x11-t10/)
 :::

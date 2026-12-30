@@ -159,7 +159,7 @@ DMZ | DeMilitarized Zone | 軍隊を置かないと決めた、境目の地帯�
 :::
 
 :::src
-- [Ingham, Forrest：A History and Survey of Network Firewalls](https://www.cs.unm.edu/~forrest/publications/firewalls-05.pdf)
+- [Ingham, Forrest：Network Firewalls（歴史の説明を含む）](https://www.cs.unm.edu/~forrest/publications/firewalls-05.pdf)
 - [NIST SP 800-41 Rev.1：ファイアウォールの指針（2009年）](https://csrc.nist.gov/pubs/sp/800/41/r1/final)
 - [IPA：Web Application Firewall 読本](https://www.ipa.go.jp/security/vuln/waf.html)
 :::

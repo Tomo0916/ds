@@ -8,7 +8,7 @@
   const wrap = (str, n) => { const r = []; let l = ''; let w = 0; for (const c of str) { const cw = c.charCodeAt(0) > 0x2000 ? 1 : .56; if (w + cw > n && !/[、。」）)…]/.test(c)) { r.push(l); l = ''; w = 0; } l += c; w += cw; } if (l) r.push(l); return r; };
 
   /* 名札の折り返し：英字の言葉と「（」のあとは、なるべく切らない */
-  const tag = (str, mw, fs) => { const w = x => [...x].reduce((q, c) => q + (c.charCodeAt(0) > 0x2000 ? 1 : .56), 0) * fs, tk = str.match(/[A-Za-z0-9&+-]+[./・]?|（[^）]*）|（|.[）、。ーァィゥェォッャュョ]*/g) || [str], r = []; let l = ''; for (const x of tk) for (const y of w(x) > mw ? x : [x]) { if (l && w(l + y) > mw && !/^[）、。]/.test(y)) { r.push(l); l = ''; } l += y; } if (l) r.push(l); const z = r.length - 1; if (z > 0 && r[z].length === 1 && r[z - 1].length > 3) { r[z] = r[z - 1].slice(-1) + r[z]; r[z - 1] = r[z - 1].slice(0, -1); } return r; };
+  const tag = (str, mw, fs) => { const w = x => [...x].reduce((q, c) => q + (c.charCodeAt(0) > 0x2000 ? 1 : /[A-Z@%]/.test(c) ? .7 : .56), 0) * fs, tk = str.match(/[A-Za-z0-9&+-]+[./・]?|（[^）]*）|（|.[）、。ーァィゥェォッャュョ]*/g) || [str], r = []; let l = ''; for (const x of tk) for (const y of w(x) > mw ? x : [x]) { if (l && w(l + y) > mw && !/^[）、。]/.test(y)) { r.push(l); l = ''; } l += y; } if (l) r.push(l); const z = r.length - 1; if (z > 0 && r[z].length === 1 && r[z - 1].length > 3) { r[z] = r[z - 1].slice(-1) + r[z]; r[z - 1] = r[z - 1].slice(0, -1); } return r; };
 
   add('seq', (el, t, api) => {
     const act = t('actors').split(' | ').map(a => a.startsWith('!') ? { n: a.slice(1), bad: 1 } : { n: a });
