@@ -251,6 +251,7 @@
     }
     if (!first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
   }
+  window.CS.title = id => ui.t[id] || id;
   async function start(first) {
     ui = await (await fetch(`text/${contentLang()}/ui.json?v=${V}`)).json();
     /* 選んだ言語の本文がまだ無いときは、ほかの教材と共通の言語設定を書きかえない */
