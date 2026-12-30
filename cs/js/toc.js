@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 121,
+  V: 122,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -20,7 +20,7 @@ window.CS_TOC = {
     { id: 'db', items: ['format', 'normal', 'hash', 'tree', 'index', 'join', 'columnar', 'transaction', 'concurrency', 'replication', 'mapreduce', 'ticket'] },
     { id: 'net', items: ['errors', 'queue', 'reliable', 'clocks', 'replication', 'wifi', 'browser', 'cdn', 'p2p', 'stream'] },
     { id: 'web', items: ['usable', 'text', 'browser', 'async', 'cdn', 'search', 'collab', 'ticket', 'push', 'abtest'] },
-    { id: 'game', items: ['matrix', 'geom', 'random', 'physics', 'gameai', 'netgame', 'raytrace', 'gpu', 'synthesizer', 'vr'] },
+    { id: 'game', items: ['matrix', 'geom', 'random', 'physics', 'gameai', 'emu', 'netgame', 'raytrace', 'gpu', 'synthesizer', 'vr'] },
     { id: 'media', items: ['wave', 'compress', 'jpeg', 'audio', 'video', 'camera', 'stabil', 'synthesizer', 'speech', 'tts'] }
   ],
   UNITS: [
@@ -137,6 +137,7 @@ window.CS_TOC = {
     { id: 'search', g: 'use', w: ['search'], uses: ['hash', 'graph', 'bigo'] },
     { id: 'camera', g: 'media', w: ['camera'], uses: ['bits', 'io', 'approx'] },
     { id: 'stabil', g: 'media', w: ['stabil'], uses: ['wave', 'matrix'] },
+    { id: 'deepspace', g: 'media', w: ['deepspace'], uses: ['errors', 'dp', 'compress'] },
     { id: 'jpeg', g: 'media', w: ['jpeg'], uses: ['wave', 'compress'] },
     { id: 'audio', g: 'media', w: ['audio'], uses: ['wave', 'compress', 'bits'] },
     { id: 'synthesizer', g: 'media', w: ['synthesizer'], uses: ['wave', 'higher', 'queue'] },
