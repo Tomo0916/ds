@@ -15,7 +15,7 @@
     const right = neg ? w + 7 : type === 'AND' ? 60 : 62;
     return { el: g, in: type === 'NOT' ? [[x + 8, y + 22]] : [[x + (type.includes('AND') ? 4 : 6), y + 12], [x + (type.includes('AND') ? 4 : 6), y + 32]], out: [x + right, y + 22] };
   }
-  const wire = (p, v) => s('polyline', { points: p.map(q => q.join(',')).join(' '), class: v ? 'lna' : 'lns', style: v ? 'stroke-width:3' : 'stroke-width:2.4', 'stroke-linejoin': 'round' });
+  const wire = (p, v) => s('polyline', { points: p.map(q => q.join(',')).join(' '), class: v ? 'lna' : 'lns', style: v ? 'stroke-width:3' : 'stroke-width:2.4;stroke:color-mix(in srgb,var(--ink) 40%,var(--card))', 'stroke-linejoin': 'round' });
   const dot = (x, y, v) => s('circle', { cx: x, cy: y, r: 4, class: v ? 'fa' : 'fs' });
   /* 押すと 0/1 が変わる入力 */
   function input(x, y, name, v, fn) {

@@ -34,7 +34,7 @@
     function draw() {
       const chip = (x, c) => h('span', { style: `display:inline-block;padding:3px 11px;border-radius:8px;border:2px solid var(${c});font:600 15px var(--mono);margin:2px 6px 2px 0` }, x), lane = (l, a, c) => h('div', { style: 'border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:64px' }, h('div', { class: 'lbl', style: 'margin:0' }, l), ...(a.length ? a.map(x => chip(x, c)) : [h('span', { style: 'color:var(--sub);font-size:14px' }, t('none'))]));
       view.replaceChildren(h('div', { style: 'font:15px/1.7 var(--mono);background:var(--soft);border-radius:12px;padding:10px 0;margin:8px 0;overflow-x:auto' }, ...PROG[p].map((l, i) => h('div', { style: `white-space:pre;padding:0 14px;${i === st.at ? 'background:var(--accsoft);box-shadow:inset 4px 0 var(--acc)' : ''}` }, l[0]))),
-        h('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px' }, lane(t('stack'), st.who ? [st.who] : [], '--acc'), lane(t('micro'), st.micro.map(x => x.n), '--ok'), lane(t('tasks'), st.tasks.map(x => x.n), '--blue'), lane(t('out'), st.out, '--ink')), h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, st.msg));
+        h('div', { style: 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px' }, lane(t('stack'), st.who ? [st.who] : [], '--acc'), lane(t('micro'), st.micro.map(x => x.n), '--ok'), lane(t('tasks'), st.tasks.map(x => x.n), '--blue'), lane(t('out'), st.out, '--ink')), h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, st.msg));
     }
     draw();
   });
