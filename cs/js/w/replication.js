@@ -3,13 +3,13 @@
   const { add, h, s, svg, txt, box, line, path, arrow, btn } = window.CS;
 
   add('lagfig', (el, t) => {
-    const g = svg(720, 270, { 'aria-label': t('title') });
-    const col = [[120, 'you', 'bxa'], [370, 'ld', 'bxb'], [610, 'fo', 'bx']];
-    col.forEach(([x, k, c]) => g.append(box(x - 80, 12, 160, 36, c, 8), txt(x, 36, t(k), 'm s b'), line(x, 48, x, 258, 'lns')));
+    const g = svg(480, 270, { 'aria-label': t('title') });
+    const col = [[66, 'you', 'bxa'], [240, 'ld', 'bxb'], [410, 'fo', 'bx']];
+    col.forEach(([x, k, c]) => g.append(box(x - 62, 12, 124, 36, c, 8), txt(x, 36, t(k), 'm s b'), line(x, 48, x, 258, 'lns')));
     const m = (x1, y1, x2, y2, k, c, f, x) => g.append(arrow(x1, y1, x2, y2, c, f), txt(x || (x1 + x2) / 2, Math.min(y1, y2) - 6, t(k), 'm s'));
-    m(124, 84, 366, 84, 'a1', 'lna', 'fa'); m(366, 118, 124, 118, 'a2', 'lnb', 'fb');
-    m(124, 164, 606, 164, 'a3', 'lna', 'fa', 246); m(606, 200, 124, 200, 'a4', 'lnr', 'fr', 246);
-    g.append(arrow(374, 128, 606, 238, 'lnb dash', 'fb'), txt(500, 244, t('a5'), 'm s'));
+    m(70, 84, 236, 84, 'a1', 'lna', 'fa'); m(236, 118, 70, 118, 'a2', 'lnb', 'fb');
+    m(70, 164, 406, 164, 'a3', 'lna', 'fa', 152); m(406, 200, 70, 200, 'a4', 'lnr', 'fr', 152);
+    g.append(arrow(244, 128, 406, 238, 'lnb dash', 'fb'), txt(330, 258, t('a5'), 'e s'));
     el.append(g);
   });
 
@@ -51,13 +51,13 @@
       draw();
     }
     function draw() {
-      const g = svg(720, 250, { 'aria-label': t('aria', { n: N.filter(n => n.up).length }) }), W = 132, X = i => 14 + i * 140;
-      g.append(line(X(0) + 66, 24, X(4) + 66, 24, 'ln')); for (let i = 0; i < 5; i++) g.append(line(X(i) + 66, 24, X(i) + 66, 44, 'ln'));
-      if (cut) g.append(s('rect', { x: X(1) + 118, y: 8, width: 36, height: 32, style: 'fill:var(--card)' }), txt(X(1) + 136, 31, '✕', 'm b r l'), line(X(1) + 136, 44, X(1) + 136, 240, 'lnr dash'));
+      const g = svg(480, 250, { 'aria-label': t('aria', { n: N.filter(n => n.up).length }) }), W = 92, X = i => 1 + i * 96.5;
+      g.append(line(X(0) + 46, 24, X(4) + 46, 24, 'ln')); for (let i = 0; i < 5; i++) g.append(line(X(i) + 46, 24, X(i) + 46, 44, 'ln'));
+      if (cut) g.append(s('rect', { x: X(1) + 79, y: 8, width: 32, height: 32, style: 'fill:var(--card)' }), txt(X(1) + 94.5, 31, '✕', 'm b r l'), line(X(1) + 94.5, 44, X(1) + 94.5, 240, 'lnr dash'));
       N.forEach((n, i) => {
         const e = s('g', { 'data-hit': 1, role: 'button', tabindex: 0, 'aria-label': t(n.up ? 'tip1' : 'tip0', { n: i + 1 }), style: 'cursor:pointer', onclick: () => flip(i), onkeydown: q => { if (q.key === 'Enter' || q.key === ' ') { q.preventDefault(); flip(i); } } });
         e.append(box(X(i), 44, W, 194, !n.up ? 'bxs' : n.lead ? 'bxa' : 'bx', 8), txt(X(i) + W / 2, 68, t('node', { n: i + 1 }), 'm b'), txt(X(i) + W / 2, 90, n.up ? (n.lead ? t('ldr') : t('fol')) : t('off'), 'm s' + (n.lead ? ' b' : '') + ''), txt(X(i) + W / 2, 110, t('term', { n: n.term }), 'm s'));
-        n.log.forEach((q, k) => { const x = X(i) + 10 + k % 4 * 29, y = 124 + Math.floor(k / 4) * 50, ok = k < n.com; e.append(box(x, y, 25, 40, n.up ? (ok ? 'bxg' : 'bx') : 'bxs', 4), txt(x + 12.5, y + 18, q.v, 'm mono b s'), txt(x + 12.5, y + 34, ok ? '✓' : '？', 'm s')); });
+        n.log.forEach((q, k) => { const x = X(i) + 6 + k % 4 * 20.5, y = 124 + Math.floor(k / 4) * 50, ok = k < n.com; e.append(box(x, y, 18.5, 40, n.up ? (ok ? 'bxg' : 'bx') : 'bxs', 4), txt(x + 9.2, y + 18, q.v, 'm mono b s'), txt(x + 9.2, y + 34, ok ? '✓' : '？', 'm s')); });
         g.append(e);
       });
       out.replaceChildren(g);

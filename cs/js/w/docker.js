@@ -12,10 +12,10 @@
     draw();
   });
   add('vmc', (el, t) => {
-    const g = svg(720, 270, { 'aria-label': `${t('vm')} / ${t('ct')}` }), B = (x, y, w, hh, k, c) => g.append(box(x, y, w, hh, c, 6), txt(x + w / 2, y + hh / 2 + 5, t(k), 'm b', { style: 'font-size:12.5px' }));
-    [[0, 'vm'], [380, 'ct']].forEach(([x, k]) => g.append(txt(x + 170, 16, t(k), 'm b l')));
-    for (let i = 0; i < 3; i++) { const x = i * 115; B(x, 30, 110, 30, 'app', 'bxa'); B(x, 64, 110, 30, 'lib', 'bxb'); B(x, 98, 110, 46, 'gos', 'bxr'); B(380 + x, 82, 110, 30, 'app', 'bxa'); B(380 + x, 116, 110, 30, 'lib', 'bxb'); }
-    B(0, 150, 340, 32, 'hv', 'bxs'); B(0, 188, 340, 32, 'kern', 'bxr'); B(0, 226, 340, 32, 'hw', 'bx'); B(380, 152, 340, 30, 'eng', 'bxs'); B(380, 188, 340, 32, 'kern', 'bxr'); B(380, 226, 340, 32, 'hw', 'bx'); el.append(g);
+    const g = svg(480, 270, { 'aria-label': `${t('vm')} / ${t('ct')}` }), B = (x, y, w, hh, k, c) => g.append(box(x, y, w, hh, c, 6), txt(x + w / 2, y + hh / 2 + 5, t(k), 'm b', { style: `font-size:${w < 90 && t(k).length > 6 ? 10.5 : 12.5}px` }));
+    [[0, 'vm'], [250, 'ct']].forEach(([x, k]) => g.append(txt(x + 115, 16, t(k), 'm b l')));
+    for (let i = 0; i < 3; i++) { const x = i * 78; B(x, 30, 74, 30, 'app', 'bxa'); B(x, 64, 74, 30, 'lib', 'bxb'); B(x, 98, 74, 46, 'gos', 'bxr'); B(250 + x, 82, 74, 30, 'app', 'bxa'); B(250 + x, 116, 74, 30, 'lib', 'bxb'); }
+    B(0, 150, 230, 32, 'hv', 'bxs'); B(0, 188, 230, 32, 'kern', 'bxr'); B(0, 226, 230, 32, 'hw', 'bx'); B(250, 152, 230, 30, 'eng', 'bxs'); B(250, 188, 230, 32, 'kern', 'bxr'); B(250, 226, 230, 32, 'hw', 'bx'); el.append(g);
   });
   add('cache', (el, t, api) => {
     const D = { bad: [['FROM python:3.13-slim', 0, ''], ['WORKDIR /app', 0, ''], ['COPY . .', 1, 'er'], ['RUN pip install -r requirements.txt', 40, ''], ['CMD ["python", "app.py"]', 0, '']], good: [['FROM python:3.13-slim', 0, ''], ['WORKDIR /app', 0, ''], ['COPY requirements.txt .', 1, 'r'], ['RUN pip install -r requirements.txt', 40, ''], ['COPY . .', 1, 'er'], ['CMD ["python", "app.py"]', 0, '']] };
@@ -31,9 +31,9 @@
     const act = (k, f) => () => { f(); msg = k; did.add(k); draw(); if (['mw', 'mn', 'mr'].every(x => did.has(x))) api.done(0); };
     el.append(h('div', { class: 'row' }, btn(t('wr'), act('mw', () => { up['app.py'] = 'v2'; })), btn(t('nw'), act('mn', () => { up['log.txt'] = 'v1'; })), btn(t('rm'), act('mr', () => { up['conf.ini'] = null; })), btn(t('kill'), () => { const had = up['log.txt']; up = {}; msg = 'mk'; draw(); if (had) api.done(1); }, 'primary')), view, m);
     function draw() {
-      const g = svg(720, 262, { 'aria-label': t('view') }), row = (y, k, o, c) => { g.append(txt(0, y + 26, t(k), 'b', { style: 'font-size:12.5px' })); F.forEach((f, i) => { const X = 216 + i * 126, has = f in o; g.append(box(X, y, 118, 42, !has ? 'bx' : o[f] === null ? 'bxr' : c, 6)); if (!has) g.lastChild.setAttribute('style', 'stroke-dasharray:4 5;stroke:var(--rule);fill:none'); else g.append(txt(X + 59, y + 18, f, 'm mono b', { style: 'font-size:12.5px' }), txt(X + 59, y + 34, o[f] === null ? '× ' + t('gone') : o[f], 'm s')); }); };
+      const g = svg(480, 270, { 'aria-label': t('view') }), row = (y, k, o, c) => { g.append(txt(2, y + 12, t(k), 'b', { style: 'font-size:12.5px' })); F.forEach((f, i) => { const X = 1 + i * 120, has = f in o; g.append(box(X, y + 18, 116, 42, !has ? 'bx' : o[f] === null ? 'bxr' : c, 6)); if (!has) g.lastChild.setAttribute('style', 'stroke-dasharray:4 5;stroke:var(--rule);fill:none'); else g.append(txt(X + 58, y + 36, f, 'm mono b', { style: 'font-size:12.5px' }), txt(X + 58, y + 52, o[f] === null ? '× ' + t('gone') : o[f], 'm s')); }); };
       const see = {}; F.forEach(f => { for (const L of [up, base.l2, base.l1]) if (f in L) { if (L[f] !== null) see[f] = L[f]; break; } });
-      row(4, 'view', see, 'bxg'); g.append(box(0, 56, 720, 3, 'fx', 0)); row(72, 'top', up, 'bxa'); row(136, 'l2', base.l2, 'bxb'); row(200, 'l1', base.l1, 'bxb'); view.replaceChildren(g); m.innerHTML = msg ? t.html(msg) : '';
+      row(0, 'view', see, 'bxg'); g.append(box(0, 66, 480, 2, 'fx', 0)); row(72, 'top', up, 'bxa'); row(139, 'l2', base.l2, 'bxb'); row(206, 'l1', base.l1, 'bxb'); view.replaceChildren(g); m.innerHTML = msg ? t.html(msg) : '';
     }
     draw();
   });
