@@ -18,14 +18,14 @@
       draw();
     }
     function draw() {
-      const S = ST(), g = svg(720, 292, { 'aria-label': t('aria', { a: yen(disk.A), b: yen(disk.B) }) }), sum = disk.A + disk.B;
-      g.append(txt(20, 24, t('steps'), 'b s'));
-      S.forEach((x, k) => { const y = 36 + k * 48, dn = k < i && i < 90, nx = k === i && !off; g.append(box(20, y, 300, 40, nx ? 'bxa' : dn ? 'bxg' : 'bx', 6), txt(34, y + 25, `${k + 1}. ${lab(x)}`, 's')); });
-      g.append(box(360, 8, 350, 276, off ? 'bxs' : 'bx', 10), txt(376, 32, t('disk'), 'b s'));
-      if (log) { g.append(txt(376, 60, t('log'), 's')); [0, 1, 2].forEach(k => { const x = lg[k]; g.append(box(376, 68 + k * 30, 318, 26, x ? 'bxb' : 'bxs', 4)); if (x) g.append(txt(388, 86 + k * 30, x[0] === 'c' ? 'COMMIT' : `${x[1]}: ${yen(x[2])} → ${yen(x[3])}`, 'mono s')); }); }
-      const y = log ? 184 : 96; g.append(txt(376, y - 6, t('table'), 's'));
-      ['A', 'B'].forEach((a, k) => g.append(box(376 + k * 162, y, 156, 48, 'bx', 6), txt(390 + k * 162, y + 30, t('acc', { a }), 's'), txt(520 + k * 162, y + 31, yen(disk[a]), 'e mono b')));
-      g.append(txt(694, y + 78, t('sum', { v: yen(sum) }), 'e s b' + (sum === 1500 ? '' : ' r')));
+      const S = ST(), g = svg(480, 292, { 'aria-label': t('aria', { a: yen(disk.A), b: yen(disk.B) }) }), sum = disk.A + disk.B;
+      g.append(txt(4, 24, t('steps'), 'b s'));
+      S.forEach((x, k) => { const y = 36 + k * 48, dn = k < i && i < 90, nx = k === i && !off; g.append(box(2, y, 206, 40, nx ? 'bxa' : dn ? 'bxg' : 'bx', 6), txt(12, y + 25, `${k + 1}. ${lab(x)}`, 's')); });
+      g.append(box(216, 8, 262, 276, off ? 'bxs' : 'bx', 10), txt(226, 32, t('disk'), 'b s'));
+      if (log) { g.append(txt(226, 60, t('log'), 's')); [0, 1, 2].forEach(k => { const x = lg[k]; g.append(box(226, 68 + k * 30, 242, 26, x ? 'bxb' : 'bxs', 4)); if (x) g.append(txt(236, 86 + k * 30, x[0] === 'c' ? 'COMMIT' : `${x[1]}: ${yen(x[2])} → ${yen(x[3])}`, 'mono s')); }); }
+      const y = log ? 184 : 96; g.append(txt(226, y - 6, t('table'), 's'));
+      ['A', 'B'].forEach((a, k) => g.append(box(226 + k * 123, y, 119, 48, 'bx', 6), txt(233 + k * 123, y + 30, t('acc', { a }), 's'), txt(338 + k * 123, y + 31, yen(disk[a]), 'e mono b')));
+      g.append(txt(468, y + 78, t('sum', { v: yen(sum) }), 'e s b' + (sum === 1500 ? '' : ' r')));
       out.replaceChildren(g);
       row.replaceChildren(...(off ? [btn(t('boot'), boot, 'primary')] : [...(i < S.length ? [btn(t('next'), step, 'primary')] : []), ...(i < 90 ? [btn(t('off'), cut)] : []), btn(t('reset'), init, 'sm')]));
       msg.className = 'msg ' + note[0]; msg.textContent = note[1];
@@ -35,12 +35,12 @@
 
   /* 図：同じ行の、いくつもの版 */
   add('mvcc', (el, t) => {
-    const g = svg(720, 250, { 'aria-label': t('title') });
-    g.append(arrow(30, 220, 700, 220, 'ln'), txt(700, 242, t('time'), 'e s'));
-    g.append(box(60, 30, 280, 44, 'bxb', 6), txt(200, 57, t('v1'), 'm s b'), box(344, 30, 346, 44, 'bxg', 6), txt(517, 57, t('v2'), 'm s b'));
-    g.append(line(342, 84, 342, 220, 'lna dash'), txt(350, 210, t('com'), 's'));
-    g.append(box(150, 104, 420, 34, 'bx', 6), txt(164, 126, t('r1'), 's'), box(420, 150, 220, 34, 'bx', 6), txt(434, 172, t('r2'), 's'));
-    g.append(arrow(150, 104, 150, 78, 'lnb', 'fb'), arrow(560, 150, 560, 78, 'lng', 'fg'));
+    const g = svg(480, 250, { 'aria-label': t('title') });
+    g.append(arrow(6, 220, 474, 220, 'ln'), txt(474, 242, t('time'), 'e s'));
+    g.append(box(8, 30, 196, 44, 'bxb', 6), txt(106, 57, t('v1'), 'm s b'), box(208, 30, 264, 44, 'bxg', 6), txt(340, 57, t('v2'), 'm s b'));
+    g.append(line(206, 84, 206, 220, 'lna dash'), txt(200, 212, t('com'), 'e s'));
+    g.append(box(60, 104, 300, 34, 'bx', 6), txt(72, 126, t('r1'), 's'), box(250, 150, 210, 34, 'bx', 6), txt(262, 172, t('r2'), 's'));
+    g.append(arrow(76, 104, 76, 78, 'lnb', 'fb'), arrow(430, 150, 430, 78, 'lng', 'fg'));
     el.append(g);
   });
 

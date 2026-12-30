@@ -3,8 +3,8 @@
   const { add, h, svg, txt, box, btn } = window.CS;
   /* 手順の並びを2列でかく。cur[k] は次に実行する手順、stuck[k] は待っているとき true */
   function lanes(names, steps, cur, stuck, note) {
-    const n = Math.max(steps[0].length, steps[1].length), g = svg(720, 40 + n * 42, { 'aria-label': names.join(' / ') });
-    [0, 1].forEach(k => { const x = k * 374; g.append(txt(x + 173, 18, names[k], 'm b')); steps[k].forEach((l, i) => { const y = 32 + i * 42, now = i === cur[k]; g.append(box(x, y, 346, 34, i < cur[k] ? 'bxg' : now ? (stuck[k] ? 'bxr' : 'bxa') : 'bxs', 7), txt(x + 14, y + 22, `${i + 1}. ${l}`, now ? 'b' : i < cur[k] ? '' : 's', { style: 'font-size:13.5px' })); if (note && note[k][i]) g.append(txt(x + 334, y + 22, note[k][i], 'e mono b')); }); });
+    const n = Math.max(steps[0].length, steps[1].length), g = svg(480, 40 + n * 42, { 'aria-label': names.join(' / ') });
+    [0, 1].forEach(k => { const x = k * 244; g.append(txt(x + 117, 18, names[k], 'm b')); steps[k].forEach((l, i) => { const y = 32 + i * 42, now = i === cur[k]; g.append(box(x + 1, y, 234, 34, i < cur[k] ? 'bxg' : now ? (stuck[k] ? 'bxr' : 'bxa') : 'bxs', 7), txt(x + 10, y + 22, `${i + 1}. ${l}`, now ? 'b' : i < cur[k] ? '' : 's', { style: 'font-size:13.5px' })); if (note && note[k][i]) g.append(txt(x + 226, y + 22, note[k][i], 'e mono b')); }); });
     return g;
   }
   add('race', (el, t, api) => {
@@ -25,7 +25,7 @@
     }
     function all() {
       const R = []; for (let b = 0; b < 64; b++) { const q = b.toString(2).padStart(6, '0'); if (q.split('1').length !== 4) continue; let y = 0; const r = [0, 0], c = [0, 0]; for (const d of q) { const k = +d; if (c[k] === 0) r[k] = y; else if (c[k] === 1) r[k]++; else y = r[k]; c[k]++; } R.push([q, y]); }
-      const g = svg(720, 5 * 38, { 'aria-label': t('sum', { n: R.length, k: R.filter(r => r[1] === 2).length }) }); R.forEach(([q, y], i) => { const X = (i % 4) * 182, Y = ((i / 4) | 0) * 38; [...q].forEach((d, j) => g.append(box(X + j * 21, Y + 2, 19, 26, d === '0' ? 'bxa' : 'bxb', 4), txt(X + j * 21 + 9.5, Y + 20, +d + 1, 'm mono b', { style: 'font-size:12px' }))); g.append(txt(X + 134, Y + 21, 'x=' + y, 'b mono ' + (y === 2 ? 'g' : 'r'))); });
+      const g = svg(480, Math.ceil(R.length / 2) * 38, { 'aria-label': t('sum', { n: R.length, k: R.filter(r => r[1] === 2).length }) }); R.forEach(([q, y], i) => { const X = 24 + (i % 2) * 240, Y = (i >> 1) * 38; [...q].forEach((d, j) => g.append(box(X + j * 21, Y + 2, 19, 26, d === '0' ? 'bxa' : 'bxb', 4), txt(X + j * 21 + 9.5, Y + 20, +d + 1, 'm mono b', { style: 'font-size:12px' }))); g.append(txt(X + 134, Y + 21, 'x=' + y, 'b mono ' + (y === 2 ? 'g' : 'r'))); });
       extra.replaceChildren(h('p', { class: 'msg', html: '<b>' + t.html('sum', { n: R.length, k: R.filter(r => r[1] === 2).length }) + '</b>' }), g); api.done(1);
     }
     init();

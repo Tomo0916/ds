@@ -7,7 +7,7 @@
     function draw(u) {
       const cnt = {}, done = new Set(), N = []; let x = 0, calls = 0;
       const go = (k, d) => { calls++; const o = { k, d, hit: memo && done.has(k), ch: [] }; N.push(o); cnt[k] = (cnt[k] || 0) + 1; if (k >= 2 && !o.hit) o.ch = [go(k - 1, d + 1), go(k - 2, d + 1)]; done.add(k); o.x = o.ch.length ? (o.ch[0].x + o.ch[1].x) / 2 : x++; return o; };
-      const R = go(n, 0), W = 700 / Math.max(1, x), dy = 48, g = svg(720, 40 + (n - 1) * dy, { 'aria-label': `fib(${n}) ${calls}` }), X = o => 10 + W * (o.x + .5), Y = o => 20 + o.d * dy, r = Math.max(9, Math.min(18, W * .48));
+      const R = go(n, 0), W = 468 / Math.max(1, x), dy = 48, g = svg(480, 40 + (n - 1) * dy, { 'aria-label': `fib(${n}) ${calls}` }), X = o => 6 + W * (o.x + .5), Y = o => 20 + o.d * dy, r = Math.max(9, Math.min(18, W * .48));
       N.forEach(o => o.ch.forEach(c => g.append(line(X(o), Y(o), X(c), Y(c), 'lns')))); N.forEach(o => g.append(s('circle', { cx: X(o), cy: Y(o), r, style: o.hit ? 'fill:var(--rule);stroke:var(--sub)' : `fill:hsl(${HUE[o.k]} 70% 62%);stroke:var(--ink)`, 'stroke-width': 1.2 }), txt(X(o), Y(o) + 5, o.k, 'm b mono', { style: `font-size:${r < 12 ? 11 : 14}px;fill:${o.hit ? 'var(--ink)' : '#111214'}` })));
       const top = Object.entries(cnt).filter(([k]) => k >= 1).sort((a, b) => b[1] - a[1])[0]; view.replaceChildren(g, h('p', { class: 'msg', html: '<b>' + (memo ? t.html('resm', { c: calls }) : t.html('res', { c: calls, k: top[0], m: top[1] })) + '</b>' })); if (!u) return; if (n === 7 && !memo) api.done(0); if (memo) api.done(1);
     }
@@ -19,7 +19,7 @@
     function draw(u) {
       const C = S[k], b = [0], f = [0]; for (let v = 1; v <= N; v++) { b[v] = 1e9; C.forEach(c => { if (c <= v && b[v - c] + 1 < b[v]) { b[v] = b[v - c] + 1; f[v] = c; } }); }
       const D = []; for (let v = N; v > 0; v -= f[v]) D.push(f[v]); D.sort((a, c) => c - a); const G = []; let x = N; [...C].reverse().forEach(c => { while (x >= c) { G.push(c); x -= c; } });
-      const col = 15, W = 47.5, rows = Math.floor(N / col) + 1, g = svg(720, rows * 48, { 'aria-label': t('dp', { n: b[N], l: D.join('+') }).replace(/<[^>]+>/g, '') }), src = C.filter(c => c <= N).map(c => N - c);
+      const col = 10, W = 47.5, rows = Math.floor(N / col) + 1, g = svg(480, rows * 48, { 'aria-label': t('dp', { n: b[N], l: D.join('+') }).replace(/<[^>]+>/g, '') }), src = C.filter(c => c <= N).map(c => N - c);
       b.forEach((v, i) => { const X = 3 + (i % col) * W, Y = (i / col | 0) * 48; g.append(box(X, Y + 2, W - 3, 42, i === N ? 'bxk' : src.includes(i) ? 'bxa' : 'bx', 5), txt(X + 5, Y + 14, i, 's' + (i === N ? ' inv' : ''), { style: 'font-size:10px' + (i === N ? ';opacity:.8' : '') }), txt(X + W / 2, Y + 36, v, 'm b mono' + (i === N ? ' inv' : ''), { style: 'font-size:17px' })); });
       const d = G.length - D.length; view.replaceChildren(g, h('p', { class: 'lbl', html: t.html('from', { s: C.filter(c => c <= N).map(c => `${N} − ${c} = ${N - c} → ${b[N - c]} + 1`).join('、') }) }), h('p', { class: 'msg', html: '<b>' + t.html('dp', { n: D.length, l: D.join(' + ') }) + '</b><br>' + t.html('gr', { n: G.length, l: G.join(' + ') }) }), h('p', { class: 'msg', html: d ? `<b class="ng">${t.html('diff', { d })}</b>` : t.html('same') }));
       if (!u) return; if (k === 'c1' && d) api.done(0); if (k === 'c2') { ok.add(N); if (ok.size >= 3) api.done(1); }
