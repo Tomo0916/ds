@@ -35,7 +35,7 @@
   const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
   add('paths', (el, t, api) => {
-    let n = 1; const view = h('div'), big = v => { const U = ['', '万', '億', '兆', '京', '垓', '𥝱', '穣']; let i = 0; while (v >= 1e4 && i < 7) { v /= 1e4; i++; } return i ? (v >= 100 ? Math.round(v) : v.toFixed(1)) + U[i] : String(Math.round(v)); };
+    let n = 1; const view = h('div'), big = v => { const U = ['', '万', '億', '兆', '京', '垓', '𥝱', '穣']; let i = 0; while (v >= 1e4 && i < 7) { v /= 1e4; i++; } return i ? (v >= 100 ? Math.round(v) : +v.toFixed(1)) + U[i] : String(Math.round(v)); };
     el.append(slider(t('n'), 1, 12, 1, n, v => t('ch', { n: v * 10 }), v => { n = v; draw(); }).el, view);
     function draw() {
       const all = 16 ** n, box = 10 * n, S = svg(480, 200, { 'aria-label': t('aria') }), X = i => 60 + i * 34, Y = v => 172 - Math.log10(v) * 10.6; [0, 4, 8, 12].forEach(e => S.append(line(50, Y(10 ** e), 474, Y(10 ** e), 'lns'), txt(46, Y(10 ** e) + 5, e ? big(10 ** e) : '1', 'e s'))); const P = f => 'M' + Array.from({ length: 12 }, (_, i) => `${X(i)},${Y(f(i + 1)).toFixed(1)}`).join('L'), a = path(P(k => 16 ** k), 'ln lnr'), b = path(P(k => 20 * k), 'ln lng'); [a, b].forEach(p => { p.style.strokeWidth = 3; }); S.append(a, b, s('circle', { cx: X(n - 1), cy: Y(all), r: 6, style: 'fill:var(--ng)' }), s('circle', { cx: X(n - 1), cy: Y(20 * n), r: 6, style: 'fill:var(--ok)' }), txt(262, 194, t('ax'), 'm s'));
