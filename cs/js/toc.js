@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 141,
+  V: 142,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -16,7 +16,7 @@ window.CS_TOC = {
   PATHS: [
     { id: 'first', items: ['bits', 'text', 'compress', 'gates', 'cpu', 'cache', 'bigo', 'hash', 'index', 'pnp'] },
     { id: 'prog', items: ['cond', 'memory', 'scope', 'types', 'list', 'bigo', 'recursion', 'except', 'testing', 'module', 'deps', 'git'] },
-    { id: 'ai', items: ['matrix', 'bayes', 'entropy', 'newton', 'learn', 'montecarlo', 'markov', 'embed', 'llm', 'rag', 'agent', 'speech', 'diffusion'] },
+    { id: 'ai', items: ['matrix', 'bayes', 'entropy', 'newton', 'learn', 'reward', 'montecarlo', 'markov', 'embed', 'llm', 'rag', 'agent', 'speech', 'diffusion'] },
     { id: 'db', items: ['format', 'normal', 'hash', 'tree', 'index', 'join', 'columnar', 'lsm', 'transaction', 'concurrency', 'replication', 'mapreduce', 'ticket'] },
     { id: 'net', items: ['errors', 'queue', 'reliable', 'clocks', 'replication', 'wifi', 'cellular', 'oneway', 'browser', 'cdn', 'p2p', 'stream'] },
     { id: 'web', items: ['usable', 'text', 'browser', 'async', 'cdn', 'search', 'collab', 'ticket', 'push', 'abtest'] },
@@ -82,6 +82,7 @@ window.CS_TOC = {
     { id: 'bloom', part: 'algo', w: ['bloom'] },
     { id: 'newton', part: 'algo', w: ['newton'] },
     { id: 'learn', part: 'algo', w: ['learn'] },
+    { id: 'reward', part: 'algo', w: ['reward'] },
     { id: 'montecarlo', part: 'algo', w: ['montecarlo'] },
     { id: 'compile', part: 'lang', w: ['compile'] },
     { id: 'optimize', part: 'lang', w: ['optimize'] },
