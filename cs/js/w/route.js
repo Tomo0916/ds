@@ -46,3 +46,19 @@
     el.append(pick([0, 1, 2, 3].map(k => [k, t('m' + k)]), m, v => { m = v; draw(); }).el, out, msg, tb, h('div', { class: 'row' }, btn(t('again'), () => { sd++; init(); }, 'sm'))); init();
   });
 })();
+
+/* 見積もりを大きくすると */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('astarw', (el, t, api) => {
+    const C = 30, R = 14, N = C * R; let w = 0; const r = rng(5), K = Array.from({ length: N }, () => { const v = r(); return v < .22 ? 0 : v < .5 ? 3 : 1; }), A = 7 * C + 3, B = 6 * C + 27; K[A] = K[B] = 1; const nb = i => { const x = i % C, y = (i / C) | 0, o = []; if (x) o.push(i - 1); if (x < C - 1) o.push(i + 1); if (y) o.push(i - C); if (y < R - 1) o.push(i + C); return o.filter(j => K[j]); }, H = i => Math.abs(i % C - B % C) + Math.abs(((i / C) | 0) - ((B / C) | 0));
+    function run(w) { const d = Array(N).fill(1e9), p = Array(N).fill(-1), done = new Set(), op = new Set([A]); d[A] = 0; while (op.size) { let b = -1, bv = 1e9; op.forEach(i => { const v = d[i] + w * H(i) + i * 1e-7; if (v < bv) { bv = v; b = i; } }); op.delete(b); done.add(b); if (b === B) break; nb(b).forEach(j => { if (done.has(j)) return; const v = d[b] + K[j]; if (v < d[j]) { d[j] = v; p[j] = b; op.add(j); } }); } const P = [B]; while (p[P[0]] >= 0) P.unshift(p[P[0]]); return { n: done.size, len: d[B], done, P }; } const best = run(0).len, view = h('div'), seen = {};
+    el.append(slider(t('w'), 0, 5, .5, w, v => t('x', { n: v }), v => { w = v; draw(); }).el, view);
+    function draw() {
+      const q = run(w), z = 23.4, S = svg(710, R * z + 8, { 'aria-label': t('aria') }); K.forEach((k, i) => { const x = 4 + (i % C) * z, y = 4 + ((i / C) | 0) * z; S.append(s('rect', { x, y, width: z - 1.5, height: z - 1.5, rx: 3, style: `fill:var(${!k ? '--ink' : q.done.has(i) ? '--blue' : k === 3 ? '--soft' : '--card'});opacity:${!k ? .75 : q.done.has(i) ? k === 3 ? .75 : .45 : 1};stroke:var(--rule)` })); }); const pt = i => [4 + (i % C) * z + 11, 4 + ((i / C) | 0) * z + 11], pp = path('M' + q.P.map(i => pt(i).join(',')).join('L'), 'ln lna'); pp.style.strokeWidth = 5; S.append(pp); [[A, 's'], [B, 'g']].forEach(([i, k]) => { const [x, y] = pt(i); S.append(s('circle', { cx: x, cy: y, r: 11, style: 'fill:var(--acc)' }), txt(x, y + 5, t(k), 'm s b', { style: 'fill:#16181d' })); });
+      seen[w] = 1; if (seen[0] && seen[1]) api.done(0); if (q.len > best) api.done(1); view.replaceChildren(h('div', { class: 'read' }, rd(t('cnt'), t('k', { n: q.n })), rd(t('len'), t('min', { n: q.len }), q.len > best ? 'ng' : 'ok'), rd(t('best'), t('min', { n: best }))), S, msg(t(w === 0 ? 's0' : w <= 1 ? 's1' : q.len > best ? 's2' : 's3')));
+    }
+    draw();
+  });
+})();

@@ -29,3 +29,19 @@
     el.append(pick(S.map((x, k) => [k, x]), i, v => { i = v; must = null; last = null; draw(); }).el, out, msg, h('div', { class: 'row' }, btn(t('learn'), () => { if (!last) { msg.textContent = t('first'); return; } const k = last.y + last.w; adj[k] = (adj[k] || 0) - 3; const w = last.w; must = null; last = null; draw(t('learned', { w })); }, 'primary'), btn(t('reset'), () => { adj = {}; must = null; last = null; draw(); }, 'sm'))); draw();
   });
 })();
+
+/* 並びの数と、計算の回数 */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('paths', (el, t, api) => {
+    let n = 1; const view = h('div'), big = v => { const U = ['', '万', '億', '兆', '京', '垓', '𥝱', '穣']; let i = 0; while (v >= 1e4 && i < 7) { v /= 1e4; i++; } return i ? (v >= 100 ? Math.round(v) : v.toFixed(1)) + U[i] : String(Math.round(v)); };
+    el.append(slider(t('n'), 1, 12, 1, n, v => t('ch', { n: v * 10 }), v => { n = v; draw(); }).el, view);
+    function draw() {
+      const all = 16 ** n, box = 10 * n, S = svg(480, 200, { 'aria-label': t('aria') }), X = i => 60 + i * 34, Y = v => 172 - Math.log10(v) * 10.6; [0, 4, 8, 12].forEach(e => S.append(line(50, Y(10 ** e), 474, Y(10 ** e), 'lns'), txt(46, Y(10 ** e) + 5, e ? big(10 ** e) : '1', 'e s'))); const P = f => 'M' + Array.from({ length: 12 }, (_, i) => `${X(i)},${Y(f(i + 1)).toFixed(1)}`).join('L'), a = path(P(k => 16 ** k), 'ln lnr'), b = path(P(k => 20 * k), 'ln lng'); [a, b].forEach(p => { p.style.strokeWidth = 3; }); S.append(a, b, s('circle', { cx: X(n - 1), cy: Y(all), r: 6, style: 'fill:var(--ng)' }), s('circle', { cx: X(n - 1), cy: Y(20 * n), r: 6, style: 'fill:var(--ok)' }), txt(262, 194, t('ax'), 'm s'));
+      const sec = all / 1e9, tm = sec < 1 ? t('t0') : sec < 3600 ? t('t1', { n: Math.round(sec) }) : sec < 86400 * 365 ? t('t2', { n: Math.round(sec / 86400) || 1 }) : t('t3', { n: big(sec / 86400 / 365) }); if (all >= 1e8) api.done(0); if (n === 12) api.done(1);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('all'), t('way', { n: big(all) }), 'ng'), rd(t('box'), t('k', { n: box })), rd(t('tm'), tm, sec < 1 ? 'ok' : 'ng')), S, msg(t(n < 5 ? 's0' : 's1', { n: 20 * n })));
+    }
+    draw();
+  });
+})();

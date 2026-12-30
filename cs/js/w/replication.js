@@ -68,3 +68,20 @@
     el.append(out, row, msg); init();
   });
 })();
+
+/* 台数と、止まる時間 */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('avail', (el, t, api) => {
+    const PP = [.9, .95, .99, .995, .999]; let n = 1, i = 2, m = 0; const view = h('div'), seen = {}, C = (n, k) => { let r = 1; for (let j = 1; j <= k; j++) r = r * (n - k + j) / j; return r; }, need = (n, m) => m ? (n >> 1) + 1 : 1, dn = (n, p, m) => { let d = 0; for (let k = 0; k < need(n, m); k++) d += C(n, k) * p ** k * (1 - p) ** (n - k); return d; };
+    const tm = d => { const sec = d * 365 * 86400; return sec >= 86400 ? t('day', { n: (sec / 86400).toFixed(1) }) : sec >= 3600 ? t('hour', { n: (sec / 3600).toFixed(1) }) : sec >= 60 ? t('min', { n: (sec / 60).toFixed(1) }) : sec >= .1 ? t('sec', { n: sec.toFixed(1) }) : t('zero'); };
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('rule')), pick([[0, t('m0')], [1, t('m1')]], 0, v => { m = v; draw(); }).el), slider(t('n'), 1, 7, 1, n, v => t('nk', { n: v }), v => { n = v; draw(); }).el, slider(t('p'), 0, 4, 1, i, v => +(PP[v] * 100).toFixed(1) + '%', v => { i = v; draw(); }).el, view);
+    function draw() {
+      const p = PP[i], d = dn(n, p, m), S = svg(480, 216, { 'aria-label': t('aria') }), X = v => 118 + Math.max(0, Math.log10(v * 365 * 86400) + 1) * 30; for (let k = 1; k <= 7; k++) { const y = 6 + (k - 1) * 30, q = dn(k, p, m); S.append(txt(4, y + 17, t('nk', { n: k }), 's' + (k === n ? ' b' : '')), s('rect', { x: 46, y: y + 2, width: Math.max(2, X(q) - 118), height: 20, rx: 4, style: `fill:var(${k === n ? '--acc' : '--bluesoft'});stroke:var(${k === n ? '--acc' : '--blue'})` }), txt(56 + Math.max(2, X(q) - 118), y + 17, tm(q), 's' + (k === n ? ' b' : ''))); }
+      seen[m + '' + n] = d; if (!m && n >= 2) api.done(0); if (m && seen['13'] !== undefined && seen['14'] !== undefined) api.done(1); if (m && i === 2 && d * 365 * 86400 < 600) api.done(2);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('ok'), t('off', { n: n - need(n, m) })), rd(t('dt'), tm(d), d < .0002 ? 'ok' : 'ng')), S, msg(t(!m ? n === 1 ? 's0' : 's1' : n === 1 ? 's0' : n === 2 ? 's2' : n % 2 ? 's3' : 's4')));
+    }
+    draw();
+  });
+})();

@@ -41,3 +41,20 @@
     el.append(pick([['raw', t('raw')], ['ot', t('ot')], ['crdt', t('crdt')]], mode, v => { mode = v; open(true); }).el, h('div', { class: 'row' }, btn(t('ex1'), () => ex(t('exa'), t('exb')), 'sm'), btn(t('ex2'), () => ex(t('exc'), t('exd')), 'sm')), h('div', { style: 'display:flex;gap:14px;flex-wrap:wrap' }, A.el, B.el), h('div', { class: 'row' }, bj, ba), msg, ids); open(true);
   });
 })();
+
+/* 数を、機械ごとに数える */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('gcount', (el, t, api) => {
+    let on = false, m = 0, A, B, real, last = ''; const view = h('div'); const init = () => { A = { a: 6, b: 4, s: 10 }; B = { a: 6, b: 4, s: 10 }; real = 10; last = ''; on = false; }; init();
+    const jb = btn('', () => { on = !on; if (on) sync(); else last = ''; draw(); }, 'primary'); el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('how')), pick([[0, t('m0')], [1, t('m1')], [2, t('m2')]], 0, v => { m = v; init(); draw(); }).el), h('div', { class: 'row' }, jb, btn(t('reset'), () => { init(); draw(); }, 'sm')), view);
+    const val = X => m === 2 ? X.a + X.b : X.s, tap = (X, k) => { if (real >= 40) return; X[k]++; X.s++; real++; if (on) { if (m < 2) { A.s = B.s = Math.max(A.s, B.s); } else sync(); } draw(); };
+    function sync() { if (m === 2) { ['a', 'b'].forEach(k => { A[k] = B[k] = Math.max(A[k], B[k]); }); } else if (m === 0) { A.s = B.s = Math.max(A.s, B.s); } else { A.s = B.s = A.s + B.s; } last = val(A) === real ? 'ok' : 'ng'; if (m < 2 && last === 'ng') api.done(0); if (m === 2 && real >= 13 && A.a > 6 && A.b > 4) api.done(1); }
+    function draw() {
+      jb.textContent = t(on ? 'cut' : 'join'); const card = (X, k, nm) => h('div', { style: 'flex:1 1 200px;border:1.5px solid var(--rule);border-radius:12px;padding:12px;text-align:center' }, h('p', { class: 'lbl' }, nm), h('p', { style: 'font-size:2rem;font-weight:700;margin:.1em 0' }, '♥ ' + val(X)), m === 2 ? h('p', { class: 'lbl' }, t('in', { a: X.a, b: X.b })) : '', btn(t('like'), () => tap(X, k)));
+      view.replaceChildren(h('div', { class: 'row', style: 'align-items:stretch' }, card(A, 'a', t('na')), card(B, 'b', t('nb'))), h('div', { class: 'read' }, rd(t('real'), t('times', { n: real }))), msg(last === 'ng' && on ? t('s1', { n: val(A), r: real }) : last === 'ok' && on ? t('s2') : t(on ? 's3' : 's0')));
+    }
+    draw();
+  });
+})();
