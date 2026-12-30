@@ -251,6 +251,7 @@
     }
     if (!first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
   }
+  window.CS.text = id => text(id, contentLang());
   window.CS.title = id => ui.t[id] || id;
   async function start(first) {
     ui = await (await fetch(`text/${contentLang()}/ui.json?v=${V}`)).json();
