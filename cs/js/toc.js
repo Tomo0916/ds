@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 53,
+  V: 54,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -100,6 +100,7 @@ window.CS_TOC = {
     { id: 'token', g: 'ai', w: ['token'], uses: ['text', 'compress', 'bigo'] },
     { id: 'speech', g: 'ai', w: ['speech'], uses: ['entropy', 'automata', 'dp'] },
     { id: 'llm', g: 'ai', w: ['llm'], uses: ['entropy', 'parallel', 'float'] },
+    { id: 'translate', g: 'ai', w: ['translate'], uses: ['greedy', 'backtrack', 'entropy'] },
     { id: 'embed', g: 'ai', w: ['embed-data', 'embed'], uses: ['graph', 'text', 'bigo'] },
     { id: 'gameai', g: 'ai', w: ['gameai'], uses: ['tree', 'recursion', 'pnp'] },
     { id: 'quantize', g: 'ai', w: ['quantize'], uses: ['float', 'bits'] }
