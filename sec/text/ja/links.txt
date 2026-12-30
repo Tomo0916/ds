@@ -177,6 +177,17 @@ people def steps | 別の方法で確かめる手順で、だましを防ぐ
 skip steps vuln | 問題の選択肢の説明だけ
 detect same malware | 特徴と見くらべるか、いつもとの差を見るか
 detect need tls | 暗号化された中身は見えないので、置く場所を考える
+log need packet | NAPTの先の機械は、ポート番号まで残さないと分からない
+log def password | 失敗と成功の記録から、パスワードへの攻撃に気づく
+log part malware | 端末の動きの記録（EDR）も、合わせて見る
+firewall def vuln | 更新できない間、通信を止めて時間をかせぐ
+intel part log | もらった手がかりを、過去の記録にも当てる
+intel part detect | 警報が鳴らないところを、自分からさがす
+respond part malware | ワームの騒ぎが、出動の係を作るきっかけになった
+respond part people | 決めた手順を、机上演習でためしておく
+forensic part respond | 直す前に、入口と被害の証拠を残す
+law rule respond | 個人情報がもれたときの、報告と通知を決める
+respond need steps | 連絡のメールも、攻撃者に読まれているかもしれない
 
 pad cs gates XOR | 鍵の列を混ぜる計算は、XORの回路と同じ
 aes cs gates XOR | 混ぜる段で、XORをくり返す
@@ -196,6 +207,7 @@ sdlc cs testing テスト | まちがいを見つけるために、確かめる
 build cs testing テスト | 思い付かない入力まで、ためしてみる
 supply cs compile コンパイラ | 文字を命令に変える道具そのものを、信じてよいか
 cloud cs docker コンテナ | OSを共有したまま、見える範囲を分ける
+forensic cs files 消し | 消したファイルの跡は、上書きされるまで残る
 ai cs quantize 重み | AIの中身は、大量の数の集まり
 
 # 基礎の単元の名前（id title | 名前）
@@ -215,3 +227,4 @@ testing title | テストとデバッグ
 compile title | コンパイラ
 docker title | Docker とコンテナ
 quantize title | AIモデルの量子化
+files title | ファイルシステム
