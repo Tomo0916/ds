@@ -1,7 +1,7 @@
 /* 技術の紹介「オンライン対戦」 */
 (() => {
   const { add, h, s, svg, txt, line, path, box, pick, slider, rng } = window.CS;
-  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x), chk = (l, f) => { const c = h('input', { type: 'checkbox', onchange: () => f(c.checked) }); return h('label', { class: 'row', style: 'cursor:pointer' }, c, ' ', l); };
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x), chk = (l, f) => { const c = h('input', { type: 'checkbox', onchange: () => f(c.checked) }); return h('label', { style: 'display:flex;gap:10px;align-items:flex-start;margin:.7em 0;cursor:pointer' }, c, h('span', {}, l)); };
   const stepd = P => 'M' + P.map(([x, y], i) => (i ? `H${x.toFixed(1)}V` : `${x.toFixed(1)},`) + y.toFixed(1)).join('');
 
   add('npredict', (el, t, api) => {
@@ -38,10 +38,10 @@
   });
 
   add('rollback', (el, t, api) => {
-    let m = 0, L = 3; const Q = [...'・'.repeat(9) + '→'.repeat(14) + '↓'.repeat(8) + '→'.repeat(17)], view = h('div'); let six = false;
+    let m = 0, L = 3; const Q = [...'・'.repeat(5) + '→'.repeat(10) + '↓'.repeat(6) + '→'.repeat(11)], view = h('div'); let six = false;
     el.append(row(t('m'), pick([[0, t('m0')], [1, t('m1')]], 0, v => { m = v; draw(); }).el), slider(t('l'), 0, 10, 1, L, v => t('fr', { n: v }), v => { L = v; draw(); }).el, view);
     function draw() {
-      const U = Q.map((_, i) => m ? Q[Math.max(0, i - L)] : i < L ? '' : Q[i - L]), bad = m ? U.map((u, i) => u !== Q[i]) : U.map(() => false), n = bad.filter(Boolean).length, S = svg(720, 150, { 'aria-label': t('aria') }), cell = (i, y, v, st) => { const x = 4 + i * 14.85; S.append(s('rect', { x, y, width: 13.4, height: 30, rx: 3, style: st }), txt(x + 6.7, y + 20, v === '・' ? '–' : v, 'm b')); }; S.append(txt(4, 16, t('rl'), 's b'), txt(4, 92, t('us'), 's b')); Q.forEach((v, i) => { cell(i, 24, v, 'fill:var(--bluesoft);stroke:var(--blue)'); cell(i, 100, U[i], bad[i] ? 'fill:var(--ngbg);stroke:var(--ng);stroke-width:2' : U[i] ? 'fill:var(--okbg);stroke:var(--ok)' : 'fill:var(--soft);stroke:var(--rule)'); }); for (const i of [9, 23, 31]) if (i + L < 48) { const l = line(10.7 + i * 14.85, 54, 10.7 + (i + L) * 14.85, 100, 'ln dash'); l.style.opacity = .45; S.append(l); }
+      const U = Q.map((_, i) => m ? Q[Math.max(0, i - L)] : i < L ? '' : Q[i - L]), bad = m ? U.map((u, i) => u !== Q[i]) : U.map(() => false), n = bad.filter(Boolean).length, S = svg(720, 150, { 'aria-label': t('aria') }), cell = (i, y, v, st) => { const x = 4 + i * 22.3; S.append(s('rect', { x, y, width: 20, height: 30, rx: 4, style: st }), txt(x + 10, y + 20, v === '・' ? '–' : v, 'm b')); }; S.append(txt(4, 16, t('rl'), 's b'), txt(4, 92, t('us'), 's b')); Q.forEach((v, i) => { cell(i, 24, v, 'fill:var(--bluesoft);stroke:var(--blue)'); cell(i, 100, U[i], bad[i] ? 'fill:var(--ngbg);stroke:var(--ng);stroke-width:2' : U[i] ? 'fill:var(--okbg);stroke:var(--ok)' : 'fill:var(--soft);stroke:var(--rule)'); }); for (const i of [5, 15, 21]) if (i + L < 32) { const l = line(14 + i * 22.3, 54, 14 + (i + L) * 22.3, 100, 'ln dash'); l.style.opacity = .45; S.append(l); }
       if (!m && L >= 6) { api.done(0); six = true; } if (m && L >= 6 && six) api.done(1); view.replaceChildren(h('div', { class: 'read' }, rd(t('d'), t('fr', { n: m ? 0 : L }), m || L < 3 ? 'ok' : 'ng'), rd(t('rb'), m ? t('of', { n }) : '—')), S, msg(t(m ? 's1' : 's0')));
     }
     draw();
