@@ -4,7 +4,7 @@
     const R = [['10.2.0.0/16', 1], ['10.2.8.0/24', 2], ['10.3.0.0/16', 3], [t('r0'), 0]], Q = [['10.2.40.7', 1], ['10.2.8.15', 2], ['10.3.1.200', 3], ['198.51.100.9', 0]]; let k = 0;
     const q = h('p', { class: 'sq' }), m = say(), c = h('div', { class: 'row' }), nx = h('div', { class: 'row' });
     el.append(h('div', { class: 'scroll' }, h('table', { class: 't' }, h('tr', {}, h('th', {}, t('net')), h('th', {}, t('next'))), ...R.map(r => h('tr', {}, h('td', { class: 'mono' }, r[0]), h('td', {}, t('n' + r[1])))))), q, c, m.el, nx); show();
-    function show() { const [ip, a] = Q[k]; m.set(''); q.innerHTML = window.CS.inline(t('to', { ip: '`' + ip + '`' })); nx.replaceChildren(); c.replaceChildren(...[1, 2, 3, 0].map(i => btn(t('n' + i), () => { if (i !== a) { m.set(t('ng'), 'ng'); return; } m.set(t('ok') + ' ' + t('w' + k), 'ok'); if (k === 3) { api.done(0); return; } nx.replaceChildren(btn('→', () => { k++; show(); }, 'primary')); }))); }
+    function show() { const [ip, a] = Q[k]; m.set(''); q.innerHTML = window.CS.inline(t('to', { ip: '`' + ip + '`' })); nx.replaceChildren(); c.replaceChildren(...[1, 2, 3, 0].map(i => btn(t('n' + i), () => { if (i !== a) { m.set(t('ng'), 'ng'); return; } m.set(t('ok') + ' ' + t('w' + k), 'ok'); if (k === 3) { api.done(0); return; } nx.replaceChildren(btn(window.CS.T('sortNext'), () => { k++; show(); }, 'primary')); }))); }
   });
   add('dijk', (el, t, api) => {
     const V = { A: [50, 130], B: [190, 50], C: [190, 210], D: [370, 50], E: [370, 210], F: [510, 130] }, E = [['A', 'B', 2], ['A', 'C', 4], ['B', 'C', 1], ['B', 'D', 6], ['C', 'E', 3], ['D', 'E', 1], ['D', 'F', 2], ['E', 'F', 6]], cut = new Set();
