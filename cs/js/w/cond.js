@@ -15,7 +15,7 @@
       const c = i => (n[i] ? 'not ' : '') + P[i], o = i => op[i] ? ' or ' : ' and ', code = (p === 1 ? '(' : '') + c(0) + o(0) + (p === 2 ? '(' : '') + c(1) + (p === 1 ? ')' : '') + o(1) + c(2) + (p === 2 ? ')' : '');
       const Z = [0, 1, 2, 3, 4, 5, 6, 7].filter(ev), key = Z.join(''), num = Z.reduce((a, z) => a + CNT[z], 0), S = svg(720, 370, { 'aria-label': t('aria') });
       C.forEach((q, i) => S.append(s('circle', { cx: q[0], cy: q[1], r: R, style: `fill:color-mix(in srgb,var(${['--blue', '--ok', '--ink'][i]}) 9%,transparent);stroke:var(${['--blue', '--ok', '--line'][i]});stroke-width:2.5` })));
-      [[222, 46], [498, 46], [360, 344]].forEach((q, i) => S.append(txt(q[0], q[1] + 12, t(K[i]), 'm b')));
+      [[222, 46], [490, 46], [360, 344]].forEach((q, i) => S.append(txt(q[0], q[1] + 12, t(K[i]), 'm b')));
       PT.forEach(([q, z]) => { const on = ev(z); S.append(s('circle', { cx: q[0], cy: q[1] - 9, r: 5.5, style: `fill:${on ? 'var(--acc)' : 'color-mix(in srgb,var(--ink) 34%,var(--card))'}` }), s('path', { d: `M${q[0] - 9},${q[1] + 10} a9,11 0 0 1 18,0 z`, style: `fill:${on ? 'var(--acc)' : 'color-mix(in srgb,var(--ink) 34%,var(--card))'}` })); });
       const g = key === '567' ? 0 : key === '13567' && !p && op[0] && !op[1] ? 1 : key === '4' ? 2 : -1; if (g >= 0) api.done(g);
       view.replaceChildren(h('p', { class: 'lbl', style: 'margin-bottom:2px' }, t('code')), h('div', { class: 'mono', style: 'background:var(--soft);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere' }, code), h('div', { class: 'read' }, h('div', {}, h('span', {}, t('n')), h('b', {}, t('nn', { n: num })))), S, h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, t(g >= 0 ? 'g' + g : 'say')));
