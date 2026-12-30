@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 10,
+  V: 11,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -39,7 +39,7 @@ window.CS_TOC = {
     { id: 'automata', part: 'lang', w: ['automata'] },
     { id: 'testing', part: 'lang', w: ['testing'] }
   ],
-  TECH_GROUPS: ['chip', 'dev', 'web', 'media', 'num'],
+  TECH_GROUPS: ['chip', 'dev', 'web', 'media', 'num', 'ai'],
   TECH: [
     { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['cpu', 'cache', 'float'] },
     { id: 'ssd', g: 'chip', w: ['ssd'], uses: ['latch', 'cache', 'errors'] },
@@ -49,6 +49,8 @@ window.CS_TOC = {
     { id: 'jpeg', g: 'media', w: ['jpeg'], uses: ['compress', 'bits'] },
     { id: 'qr', g: 'media', w: ['qr'], uses: ['errors', 'text', 'bits'] },
     { id: 'y2038', g: 'num', w: ['y2038'], uses: ['negative', 'bits'] },
-    { id: 'quantize', g: 'num', w: ['quantize'], uses: ['float', 'bits'] }
+    { id: 'gps', g: 'media', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
+    { id: 'token', g: 'ai', w: ['token'], uses: ['text', 'compress', 'bigo'] },
+    { id: 'quantize', g: 'ai', w: ['quantize'], uses: ['float', 'bits'] }
   ]
 };
