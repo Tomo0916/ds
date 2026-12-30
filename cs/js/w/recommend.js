@@ -10,7 +10,7 @@
     function draw(u) {
       const S = R.map(sim), P = K6.map(i => { if (me[i]) return null; let a = 0, b = 0; R.forEach((r, k) => { if (S[k] > .2 && r[i]) { a += S[k] * (r[i] - 3); b += S[k]; } }); return b ? 3 + a / b : null; });
       const ord = R.map((_, k) => k).sort((a, b) => (S[b] ?? -9) - (S[a] ?? -9) || a - b);
-      view.replaceChildren(h('table', { class: 't', 'aria-label': t('aria'), style: 'font-size:14px' }, h('tr', {}, h('th', {}, ''), ...K6.map(i => h('th', { style: 'text-align:center' }, t('i' + i))), h('th', { style: 'text-align:center' }, t('sim'))),
+      view.replaceChildren(h('table', { class: 't', 'aria-label': t('aria'), style: 'font-size:14px' }, h('tr', {}, h('th', {}, ''), ...K6.map(i => h('th', { style: 'text-align:center' }, t('i' + i))), h('th', { style: 'text-align:center;min-width:5.2em' }, t('sim'))),
         h('tr', { style: 'background:var(--accsoft)' }, h('td', { style: 'white-space:nowrap' }, h('b', {}, t('you'))), ...K6.map(i => { const c = td(sels[i]); if (P[i] !== null) c.append(h('div', { class: 'mono', style: 'color:var(--blue);font-weight:700' }, P[i].toFixed(1))); return c; }), td('')),
         ...ord.map(k => h('tr', { style: S[k] > .2 ? '' : 'color:var(--sub)' }, h('td', { style: 'white-space:nowrap' }, t('u', { n: NM[k] })), ...R[k].map(v => td(v || '・', v >= 4 ? 'font-weight:700' : '')), td(S[k] === null ? '－' : S[k].toFixed(2).replace('-', '−'), S[k] > .2 ? 'font-weight:700;color:var(--ok)' : '')))));
       const n = me.filter(Boolean).length, q = K6.filter(i => P[i] !== null).sort((a, b) => P[b] - P[a])[0]; msg.innerHTML = n < 2 ? t.html('none') : n === 6 ? t.html('all') : q === undefined ? t.html('few') : `<b class="ok">${t.html('rec', { m: t('i' + q), v: P[q].toFixed(1) })}</b>`;
