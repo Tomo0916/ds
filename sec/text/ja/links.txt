@@ -1,0 +1,217 @@
+# 知識のつながり。1行に1つ：単元 種類 単元 | つながりの理由
+# 種類（左の単元から見た言い方）
+#   part … 左は、右を部品として使う        need … 左の前に、右を知っておくとよい
+#   atk  … 左は、右をねらう・すりぬける    def  … 左は、右を守る・防ぐ
+#   same … 同じ考え方が出てくる            rule … 左は、右の決まり・ものさしになる
+#   grow … 左の足りなさから、右が生まれた（発想の地図の線は、ここに書かなくても自動で入る）
+#   cs   … 左の土台が、コンピュータサイエンスの基礎の右の単元にある。3つ目のことばは、両方の本文に出てくる言葉
+#   skip（行の先頭に書く） … 本文にリンクはあるが、問題の選択肢の説明などで、つながりとは言えないもの
+# 本文どうしのリンク（[[id|…]]）か、発想の地図の線がある組だけを書く。tools/sec_check.mjs が確かめる。
+
+wifi part pad | WEPは、鍵の列をデータに混ぜる方法だった
+web part pad | セッションIDは、当てられない乱数で作る
+judge rule pad | 使ってよい暗号の一覧に、ストリーム暗号ものっている
+pad grow dh | 鍵を届ける難しさが、送らずに決める発明を生んだ
+mode part pad | CTRは、AESで「一度きりの鍵」に近い列を作る
+tls part mode | データは、認証付き暗号（AEAD）で守る
+dh part rsa | ECDHは、同じ楕円曲線の計算を使う
+pki def dh | 鍵交換の相手が本物かを、証明書で確かめる
+tls part dh | 使い捨ての鍵交換で、毎回の鍵を決める
+sign part rsa | RSAや楕円曲線の計算を、署名にも使う
+keys part pad | 鍵は、暗号論的に安全な乱数で作る
+keys part dh | 鍵の受け渡しに、DHを使う
+leak atk rsa | 計算にかかる時間や電力から、秘密鍵を読み取る
+leak part hash | TPMは、動いたプログラムの指紋を記録する
+judge rule leak | 秘密を守る装置が安全かを、第三者が調べる
+pki part compute | 認証局の大切な鍵を、何か所かに分けて持つ
+compute part rsa | RSAの式の性質で、暗号のまま計算できる
+leak atk compute | 計算中を守る仕組みにも、サイドチャネル攻撃が見つかる
+quantum atk dh | 量子計算機は、DHや楕円曲線の計算も解ける
+quantum atk rsa | 量子計算機は、大きな数の素因数分解を解ける
+quantum part pad | 一度きりの鍵を、量子の性質で届ける
+password part hash | パスワードの代わりに、ハッシュ値を保存する
+sign part hash | 長い文は、ハッシュ値にしてから署名する
+forensic part hash | 写しが元と同じことを、ハッシュ値で示す
+mac part hash | HMACは、鍵を混ぜてハッシュ値を計算する
+mac part aes | ブロック暗号で作るMACもある
+mac part mode | CBCのように鎖でつなぎ、最後の値だけを使う
+fido same mac | 毎回変わる数を使い、記録の送り直しを防ぐ
+sign same mac | どちらも改ざんを見つける。署名は、否認防止にもなる
+leak atk mac | 値をくらべる時間の差から、正しい値を当てる
+sign part dh | 同じ「逆にたどれない計算」を使う。署名は、鍵交換も守る
+sign part pad | 毎回ちがう、当てられない乱数を混ぜる
+pki part sign | 認証局が、名前と公開鍵の組に署名する
+pki part dns | 証明書を出してよい認証局を、DNSに書いておく
+tls part pki | 相手が本物かを、証明書で確かめる
+tls part sign | 鍵交換の数に、証明書の鍵で署名する
+tls part mac | 会話の全部から、検査の値を計算する
+web def tls | HSTSで、暗号化をやめさせる攻撃を防ぐ
+factor def password | パスワードがもれても、もう1つの証拠で止める
+factor part hash | 使い捨ての番号を、ハッシュの一方通行で作る
+factor part mac | 秘密と時刻からHMACを計算し、番号にする
+factor part bio | 「本人の体」は、3つの要素の1つ
+fido part sign | サイトごとの秘密鍵で署名し、本人だと示す
+ai atk bio | 作られた顔の映像で、本人確認をだます
+bio part leak | 顔や指紋は、安全な部品の中だけで照合する
+law rule bio | 体の特徴のデータも、個人情報として扱う
+rights part protect | 最小権限の原則を、設定に当てはめる
+skip rights mac | 略語が同じMACだという注意だけ
+db part rights | アカウントごとに、必要な表だけを許す
+db part keys | 保存するデータを、どの層で暗号化するかを選ぶ
+ticket same mac | 時刻を入れて、記録の送り直しを防ぐ
+ticket part tls | LDAPで流れる合言葉を、TLSで守る
+ticket part sign | 「この人は本人です」という文書に署名する
+factor def ticket | 1回で全部に入れるので、入口を多要素にする
+lend part hash | 引きかえ券の盗み取りを、ハッシュの一方通行で防ぐ
+csrf atk lend | 乱数（state）や戻り先の確認がないと、乗せかえられる
+flood part packet | 送り主をいつわり、返事を標的に向ける
+packet part tcp | NAPTは、ポート番号もいっしょに書きかえる
+malware atk packet | 中から外へ話しかけるので、NAPTの内側でも止まらない
+packet part lan | となりの機械の番号を、ARPでたずねる
+tunnel part packet | 小包を、別の小包に入れて運ぶ
+tls def lan | 途中に入りこまれても、中身を読まれない
+admit def lan | DHCPスヌーピングで、うその返事を止める
+firewall def lan | VLANの間に、門番を置く
+wifi def lan | 壁の外にも届く電波に、鍵をかける
+skip lan route | 問題の選択肢の説明だけ
+skip lan dns | 問題の選択肢の説明だけ
+pki def route | 「この網を伝えてよい会社」を、証明書で確かめる
+dns part route | 同じ番号の機械を各地に置き、近い所へ届ける
+route def flood | エニーキャストで、攻撃の通信を分ける
+route part tunnel | 拠点の間を、暗号化した管でつなぐ
+mail part tcp | 25番などの窓口で、機械から機械へ渡す
+dns part tcp | 53番の窓口と、あいさつのないUDPを使う
+vuln part tcp | 開いている窓口を調べ、よけいなものを閉じる
+firewall part tcp | 窓口の番号で、通すかどうかを決める
+flood atk tcp | つなぎかけの席をうめる（SYNフラッド）
+mail part dns | SPF・DKIM・DMARCの設定を、DNSに書く
+packet atk dns | 送り主をいつわって、うその答えを届ける
+flood part dns | DNSの長い返事を、標的にぶつける
+dns part sign | DNSSECは、答えに署名を付ける
+dns part tls | DoTとDoHで、質問の中身をかくす
+log part dns | 怪しい名前への問い合わせを見張る
+mail part tls | 渡すときの通信を、暗号化する
+mail def malware | 乗っ取られたPCが、直接ばらまくのを止める
+mail part sign | DKIMは、手紙に会社の署名を付ける
+mail part pki | S/MIMEは、1人ずつの証明書を使う
+steps atk mail | 差出人のふりや、似たドメインでだます
+wifi part mode | WEPの鍵の列は、RC4というストリーム暗号で作った
+wifi same hash | 同じ数が重なる見こみは、誕生日の問題と同じ
+wifi part aes | WPA2は、AESで暗号化する
+wifi part dh | WPA3は、鍵交換で、その回だけの鍵を作る
+wifi part admit | 会社の無線LANは、IEEE 802.1Xで1人ずつ確かめる
+admit part password | 利用者名とパスワードで確かめる方法もある
+admit part pki | EAP-TLSは、証明書で機械を確かめる
+admit part sign | 秘密鍵を持っていることを、署名で示す
+admit same fido | 渡す秘密がないので、相手をまちがえても盗まれない
+admit def malware | 感染した機械を、隔離した網で止める
+admit part leak | TPMの記録で、端末の状態を確かめる
+admit def packet | 番号を貸した記録で、うその送信元を止める
+malware atk firewall | 中から外へ出る向きで、門番をすりぬける
+firewall def inject | WAFで、よくある攻撃の形を止める
+firewall part log | だれがどこを見たかを、記録に残す
+firewall part tls | リバースプロキシが、TLSの計算を引き受ける
+firewall part detect | UTMは、侵入の検知もまとめて行う
+firewall def steps | 乗っ取られた機械が、指令サーバーと話すのを止める
+tunnel part dh | 鍵交換（IKE）で、管の鍵を決める
+tunnel part pki | つなぐ相手を、証明書で確かめる
+tunnel part tls | SSL-VPNは、TLSの中を通る
+ransom atk tunnel | VPN装置の弱点や、弱いパスワードから入る
+vuln def tunnel | 外から見える装置の、更新を急ぐ
+factor def tunnel | VPNの入口に、もう1つの証拠を求める
+lan grow tunnel | VLANの数の限界が、上に重ねる網を生んだ
+flood part malware | 乗っ取った何万台もの機械から、いっせいに送る
+flood part iot | 初めのパスワードのままのカメラが、攻撃に使われた
+mobile same tls | 古い方式に下げさせてから、だます
+mobile need firewall | 会社の出口を通らないので、見張る場所を考える
+iot part mobile | 遠くの物をつなぐ。更新を届ける道にもなる
+log part netops | 記録を、syslogで別の機械に集める
+netops part dns | DNSの答えを順番に変え、仕事を分ける
+netops part firewall | ロードバランサーは、リバースプロキシとしても働く
+netops part tls | ロードバランサーが、TLSの計算を引き受ける
+netops def steps | 通信の量や相手の変化から、持ち出しに気づく
+skip netops detect | 問題の選択肢の説明だけ
+zero def steps | 中へ入られても、横への広がりをおそくする
+cloud same zero | 箱どうしも、話してよい相手だけに細かく分ける
+zero part rights | 使うたびに、必要な権限だけを許す
+overflow same db | 確かめてから書くまでを、割りこめない1つの処理にする
+inject atk db | 文の作りを変えて、見せない行まで読み出す
+xss same inject | 文字をつないで作った文の中で、データが命令になる
+rights def inject | アプリの権限をしぼり、被害を小さくする
+xss atk web | ページの中の命令が、番号札（cookie）を読む
+web part rights | ページが開かれるたびに、権限を確かめる
+csrf atk web | 番号札が自動で送られることを、悪用する
+skip web log | 番号札をURLに入れない、という注意だけ
+xss same overflow | 命令とデータが、同じ場所に並んでいる
+xss part hash | よそから読みこむ部品を、ハッシュ値で確かめる
+csrf atk cloud | サーバーに代わりに通信させ、クラウドの鍵を取る
+malware same overflow | 命令もデータも同じ数なので、自分を写せる
+forensic def malware | 安全な箱の中で動かして、行いを調べる
+vuln def malware | 弱点を更新でふさぎ、入られる道をへらす
+ransom part aes | ファイルは、速い共通鍵で暗号化する
+ransom part rsa | その共通鍵を、攻撃者の公開鍵で包む
+ransom part steps | 中で時間をかけて広がってから、いっせいに動く
+ransom part flood | サイトを止めるおどしも、組み合わせる
+log def ransom | いつの写しなら安全かを、記録から決める
+ransom same overflow | 炭鉱の小鳥のように、先に変わるもので気づく
+factor def ransom | 盗んだパスワードだけでは、入れなくする
+zero def ransom | 網を細かく分け、広がりを止める
+respond def ransom | 決めておいた手順で、すぐに動く
+build part protect | STRIDEは、守りたい性質を1つずつ裏返したもの
+vuln part build | 検査で、知られた弱点の残りを見つける
+supply part vuln | 部品の一覧を、弱点の知らせと見くらべる
+supply part sign | 変更や成果物に署名し、途中の改ざんを見つける
+orgs def supply | 取引先の守りを、組織どうしで確かめる
+factor def cloud | 管理者の画面に、もう1つの証拠を求める
+cloud part rights | だれが、どの機能を使えるかを決める（IAM）
+cloud part sdlc | 設定をコードで書き、レビューしてから出す
+audit def ai | 学ばせたデータの出どころを、記録でたどる
+ai same inject | 命令とデータの境目がない文に、命令をまぜる
+rights def ai | AIができることと、さがせる文書をしぼる
+ai same csrf | 正しい権限を持つ代理人が、別の人の頼みで動く
+xss atk ai | AIの出力をそのまま画面に出すと、命令として動く
+isms def iot | 制御システムの守り方も、回し続ける
+iot part leak | 更新に署名する鍵を、専用の装置で守る
+judge rule iot | 国際的な基準の認証を、買うときの条件にする
+people def steps | 別の方法で確かめる手順で、だましを防ぐ
+skip steps vuln | 問題の選択肢の説明だけ
+detect same malware | 特徴と見くらべるか、いつもとの差を見るか
+detect need tls | 暗号化された中身は見えないので、置く場所を考える
+
+pad cs gates XOR | 鍵の列を混ぜる計算は、XORの回路と同じ
+aes cs gates XOR | 混ぜる段で、XORをくり返す
+rsa cs pnp 暗号 | 見つけるのは難しく、確かめるのは一瞬、という性質を使う
+quantum cs pnp 暗号 | 「難しい問題だから安全」という前提が、ゆらぐ
+hash cs hash ハッシュ関数 | 中身から番号を計算する、という発想の出どころ
+hash cs git SHA-1 | 中身の番号をつなぐと、過去を変えられなくなる
+db cs transaction トランザクション | 途中で止まっても、こわれないようにする
+route cs graph ダイクストラ | 点と線の図から、いちばん軽い道をさがす
+dns cs cache キャッシュ | 聞いた答えを手元に置き、速くする
+packet cs bits ビット | アドレスの網の部分を、ビットで見分ける
+overflow cs cpu 命令 | 命令も、ただの数としてメモリに並ぶ
+overflow cs list スタック | 戻り先を、最後に積んだものから下ろす
+overflow cs concurrency 同時 | 2つの作業の順番で、結果が変わる
+malware cs halting ウイルス | 必ず見分けるプログラムは、作れない
+sdlc cs testing テスト | まちがいを見つけるために、確かめる
+build cs testing テスト | 思い付かない入力まで、ためしてみる
+supply cs compile コンパイラ | 文字を命令に変える道具そのものを、信じてよいか
+cloud cs docker コンテナ | OSを共有したまま、見える範囲を分ける
+ai cs quantize 重み | AIの中身は、大量の数の集まり
+
+# 基礎の単元の名前（id title | 名前）
+gates title | 論理回路：スイッチで考える
+pnp title | P と NP
+hash title | ハッシュ表
+git title | Git
+transaction title | トランザクション
+graph title | グラフと探索
+cache title | メモリの階層とキャッシュ
+bits title | ビットと2進数
+cpu title | CPUが命令を実行するしくみ
+list title | 配列・リスト・スタック・キュー
+concurrency title | 同時に動かすときの事故
+halting title | 止まるかどうかの問題
+testing title | テストとデバッグ
+compile title | コンパイラ
+docker title | Docker とコンテナ
+quantize title | AIモデルの量子化
