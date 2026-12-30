@@ -1,0 +1,209 @@
+/* app.js — 目次と本文の表示、練習問題、進み具合。
+ * 体験ツールと図は js/w/<ファイル名>.js に書き、CS.add('名前', 関数) で登録する（部品は js/kit.js）。 */
+(() => {
+  const { inline, parse } = window.CSParse;
+  const { h, put, btn, reg } = window.CS;
+  const { PARTS, UNITS, TECH, TECH_GROUPS, LANGS, V } = window.CS_TOC;
+  const A = window.AI;
+  const main = document.getElementById('main');
+  const KEY = 'ds-cs-progress';
+  let P = {}; try { P = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+  const prog = id => P[id] || (P[id] = { d: {} });
+
+  let lang = A.detect(); let ui = {};
+  const contentLang = () => LANGS.includes(lang) ? lang : 'ja';
+  const T = (k, v) => A.fill(ui[k] === undefined ? `[${k}]` : ui[k], v);
+  const all = [...UNITS.map(u => ({ ...u, kind: 'unit' })), ...TECH.map(u => ({ ...u, kind: 'tech' }))];
+  const byId = id => all.find(u => u.id === id);
+  const unitNo = id => UNITS.findIndex(u => u.id === id) + 1;
+
+  const loaded = {};
+  const script = src => loaded[src] || (loaded[src] = new Promise((ok, ng) => {
+    const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => { delete loaded[src]; e.remove(); ng(new Error(src)); }; document.head.append(e);
+  }));
+  const cache = {};
+  async function text(id, l) {
+    const k = l + '/' + id;
+    if (!cache[k]) {
+      const r = await fetch(`text/${l}/${id}.txt?v=${V}`);
+      if (!r.ok) { if (l !== 'ja') return text(id, 'ja'); throw new Error(k); }
+      cache[k] = parse(await r.text());
+    }
+    return cache[k];
+  }
+
+  /* ---- 本文 ---- */
+  function runWidget(b, id, ctx) {
+    const box = h(b.t === 'fig' ? 'figure' : 'section', { class: b.t === 'fig' ? 'fig cfig' : 'try' });
+    const t = (k, v) => {
+      if (b.s[k] === undefined) { if (window.CS.onMissing) window.CS.onMissing(b.name, k); return `[${k}]`; }
+      return A.fill(Array.isArray(b.s[k]) ? b.s[k].join('\n') : b.s[k], v);
+    };
+    t.has = k => b.s[k] !== undefined;
+    t.list = k => [].concat(b.s[k] === undefined ? [] : b.s[k]);
+    t.html = (k, v) => inline(t(k, v));
+    const stage = h('div', { class: 'stage' });
+    if (b.t === 'fig') {
+      box.append(stage);
+      if (b.s.cap) box.append(h('figcaption', { html: inline(b.s.cap) }));
+    } else {
+      const n = ctx.tryNo++;
+      const tasks = t.list('task');
+      box.append(h('p', { class: 'kick' }, T('try')), h('h3', { html: inline(b.s.title || '') }));
+      if (b.s.lead) box.append(h('p', { class: 'trylead', html: inline(b.s.lead) }));
+      box.append(stage);
+      const li = tasks.map((x, i) => {
+        const key = `t${n}.${i}`; ctx.items.push(key);
+        return h('li', { class: prog(id).d[key] ? 'done' : '' }, h('span', { class: 'ck', 'aria-hidden': 'true' }), h('span', { html: inline(x) }));
+      });
+      if (li.length) box.append(h('p', { class: 'taskh' }, T('tasks')), h('ul', { class: 'tasks', 'aria-live': 'polite' }, ...li));
+      stage.api = { done(i) { const key = `t${n}.${i || 0}`; if (li[i || 0]) li[i || 0].classList.add('done'); if (!prog(id).d[key]) { prog(id).d[key] = 1; save(); ctx.onProg(); } } };
+    }
+    const f = reg[b.name];
+    if (!f) stage.append(h('p', { class: 'ng' }, `widget: ${b.name}`));
+    else f(stage, t, stage.api || { done() {} });
+    return box;
+  }
+
+  function quiz(b, id, ctx) {
+    const n = ctx.quizNo++; const key = `q${n}`; ctx.items.push(key);
+    const d = prog(id).d;
+    const box = h('section', { class: 'quiz' }, h('p', { class: 'kick' }, T('quiz')));
+    b.q.split('\n').forEach((x, i) => box.append(h('p', { class: 'qq', html: inline(x) })));
+    const fb = h('div', { class: 'fb', 'aria-live': 'polite' });
+    const win = () => { fb.className = 'fb ok'; fb.innerHTML = `<b>${T('correct')}</b> ${inline(b.e || '')}`; if (!d[key]) { d[key] = 1; save(); ctx.onProg(); } };
+    if (b.t === 'quiz') {
+      /* 正解の場所がかたよらないように並べかえる（同じ問題はいつも同じ順） */
+      const r = window.CS.rng([...b.q].reduce((a, c) => (a * 31 + c.codePointAt(0)) | 0, 7));
+      const ord = b.opts.map((_, i) => i); for (let i = ord.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+      const bs = b.opts.map((o, i) => h('button', { type: 'button', class: 'opt', html: inline(o), onclick: () => {
+        if (i === b.a) { bs.forEach((x, j) => { x.disabled = true; x.classList.toggle('good', j === b.a); }); win(); }
+        else { bs[i].classList.add('bad'); bs[i].disabled = true; fb.className = 'fb ng'; fb.innerHTML = `<b>${T('wrong')}</b> ${inline(b.fb[i] || b.hint || '')}`; }
+      } }));
+      box.append(h('div', { class: 'optl' }, ...ord.map(i => bs[i])));
+    } else {
+      const inp = h('input', { type: 'text', class: 'in', inputmode: 'text', autocomplete: 'off', 'aria-label': T('answer') });
+      const norm = x => x.normalize('NFKC').replace(/[\s,_]/g, '').toLowerCase();
+      let miss = 0;
+      const go = () => {
+        const v = norm(inp.value); if (!v) return;
+        if (b.ans.some(a => norm(a) === v)) { inp.disabled = true; ck.disabled = true; show.remove(); win(); }
+        else { miss++; fb.className = 'fb ng'; fb.innerHTML = `<b>${T('wrong')}</b> ${inline(b.hint || '')}`; show.hidden = miss < 2; }
+      };
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) go(); });
+      const ck = btn(T('check'), go, 'primary');
+      const show = btn(T('show'), () => { inp.value = b.ans[0]; go(); }); show.hidden = true;
+      box.append(h('div', { class: 'row' }, inp, ck, show));
+    }
+    box.append(fb);
+    return box;
+  }
+
+  function blocks(list, id, ctx) {
+    return list.map(b => {
+      switch (b.t) {
+        case 'p': return h('p', { html: inline(b.x) });
+        case 'h2': { const a = 's' + (++ctx.sec); ctx.toc.push([a, b.x]); return h('h2', { id: a, html: inline(b.x) }); }
+        case 'h3': return h('h3', { html: inline(b.x) });
+        case 'ul': case 'ol': return h(b.t, {}, ...b.items.map(x => h('li', { html: inline(x) })));
+        case 'code': return h('div', { class: 'codeb' }, h('span', { class: 'cl' }, b.lang), copyBtn(b.x), h('pre', {}, h('code', {}, b.x)));
+        case 'out': return h('div', { class: 'codeb outb' }, h('span', { class: 'cl' }, T('out')), h('pre', {}, h('code', {}, b.x)));
+        case 'table': return h('div', { class: 'scroll' }, h('table', { class: 't' }, b.cap ? h('caption', { html: inline(b.cap) }) : null, ...b.rows.map((r, i) => h('tr', {}, ...r.map(c => h(b.head && i === 0 ? 'th' : 'td', { html: inline(c) }))))));
+        case 'term': return h('dl', { class: 'terms' }, ...b.rows.flatMap(r => [h('dt', {}, h('b', { html: inline(r[0]) }), r[1] ? h('span', { class: 'en', lang: 'en' }, r[1]) : null), h('dd', { html: inline(r[2] || '') })]));
+        case 'note': return h('aside', { class: 'notec' }, b.title ? h('b', { class: 'nt', html: inline(b.title) }) : null, ...blocks(b.blocks, id, ctx));
+        case 'deep': return h('details', { class: 'deep' }, h('summary', {}, h('span', { class: 'dp' }, T('deep')), h('span', { html: inline(b.title) })), h('div', { class: 'dbody' }, ...blocks(b.blocks, id, ctx)));
+        case 'sum': return h('section', { class: 'sumc' }, h('h2', {}, T('sum')), ...blocks(b.blocks, id, ctx));
+        case 'src': return h('section', { class: 'srcs' }, h('h3', {}, T('src')), h('ul', {}, ...b.items.map(x => h('li', { html: inline(x) }))));
+        case 'more': return h('section', { class: 'srcs' }, h('h3', {}, T('more')), h('ul', {}, ...b.items.map(x => h('li', { html: inline(x) }))));
+        case 'fig': case 'try': return runWidget(b, id, ctx);
+        case 'quiz': case 'num': return quiz(b, id, ctx);
+      }
+      return null;
+    });
+  }
+  function copyBtn(x) {
+    const b = h('button', { type: 'button', class: 'cp', onclick: async () => { try { await navigator.clipboard.writeText(x); b.textContent = T('copied'); setTimeout(() => { b.textContent = T('copy'); }, 1500); } catch (e) {} } }, T('copy'));
+    return b;
+  }
+
+  async function page(u) {
+    const l = contentLang();
+    const [doc] = await Promise.all([text(u.id, l), ...(u.w || []).map(w => script(`js/w/${w}.js?v=${V}`))]);
+    const tech = u.kind === 'tech';
+    const ctx = { sec: 0, toc: [], items: [], tryNo: 0, quizNo: 0, onProg: () => bar() };
+    const barI = h('i'); const barT = h('span', { class: 'bt' });
+    const bar = () => {
+      const d = prog(u.id).d; const n = ctx.items.filter(k => d[k]).length;
+      const pc = ctx.items.length ? Math.round(n / ctx.items.length * 100) : 0;
+      P[u.id].p = pc; save(); barI.style.width = pc + '%'; barT.textContent = `${n} / ${ctx.items.length}`;
+    };
+    const body = blocks(doc.blocks, u.id, ctx);
+    const part = tech ? null : PARTS.find(p => p.id === u.part);
+    const head = h('header', { class: 'uh' },
+      h('p', { class: 'kick' }, tech ? T('techKick') : `${T('part', { n: PARTS.indexOf(part) + 1 })}　${ui.parts[part.id].t}`),
+      h('h1', { html: (tech ? '' : `<span class="no">${unitNo(u.id)}</span>`) + inline(doc.meta.title) }),
+      h('p', { class: 'lead', html: inline(doc.meta.lead || '') }));
+    if (doc.meta.goals.length) head.append(h('div', { class: 'goalbox2' }, h('b', {}, tech ? T('techGoals') : T('goals')), h('ul', {}, ...doc.meta.goals.map(x => h('li', { html: inline(x) })))));
+    if (ctx.toc.length > 2) head.append(h('nav', { class: 'mini', 'aria-label': T('inPage') }, ...ctx.toc.map(([a, x], i) => h('a', { href: '#' + a, onclick: e => { e.preventDefault(); document.getElementById(a).scrollIntoView({ behavior: 'smooth' }); }, html: `<i>${i + 1}</i>` + inline(x) }))));
+    const list = tech ? TECH : UNITS; const at = list.findIndex(x => x.id === u.id);
+    const nav = h('nav', { class: 'pn' });
+    for (const [d, k] of [[-1, 'prev'], [1, 'next']]) { const o = list[at + d]; nav.append(o ? h('a', { class: 'pnl ' + k, href: '#/' + o.id }, h('small', {}, T(k)), h('b', { html: inline(ui.t[o.id]) })) : h('span')); }
+    const rel = tech ? (u.uses || []) : TECH.filter(x => (x.uses || []).includes(u.id)).map(x => x.id);
+    const relBox = rel.length ? h('section', { class: 'rel' }, h('h3', {}, tech ? T('uses') : T('usedIn')), h('div', { class: 'relg' }, ...rel.map(r => h('a', { class: 'relc', href: '#/' + r }, h('b', { html: inline(ui.t[r]) }), h('small', { html: inline(ui.d[r] || '') }))))) : null;
+    main.replaceChildren(
+      h('div', { class: 'lhead' }, h('a', { class: 'back', href: '#/' }, T('back')), h('div', { class: 'pbar', 'aria-hidden': 'true' }, barI), barT),
+      put(h('article', { class: tech ? 'art tech' : 'art' }), [head, ...body, relBox]), nav);
+    bar();
+    document.title = A.plain(doc.meta.title) + ' | ' + A.plain(ui.title);
+  }
+
+  /* ---- 目次 ---- */
+  const ring = id => { const p = (P[id] || {}).p || 0; return h('span', { class: 'ring' + (p === 100 ? ' full' : ''), style: `--p:${p}`, 'aria-label': p + '%' }, h('span', {}, p === 100 ? '✓' : String(unitNo(id) || ''))); };
+  function home() {
+    document.title = A.plain(ui.title);
+    const last = P._last && byId(P._last) ? P._last : null;
+    const hero = h('header', { class: 'hh' }, h('h1', { html: inline(ui.title) }), h('p', { class: 'lead', html: inline(ui.lead) }),
+      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/' + (last || UNITS[0].id), html: last ? T('resume', { t: inline(ui.t[last]) }) : T('start') }), h('a', { class: 'btn', href: '#tech', onclick: e => { e.preventDefault(); document.getElementById('tech').scrollIntoView({ behavior: 'smooth' }); } }, T('toTech'))));
+    /* 下の層ほど土台。画面では上から順に学ぶ */
+    const layers = h('div', { class: 'layers' }, ...PARTS.map((p, i) => {
+      const us = UNITS.filter(u => u.part === p.id);
+      return h('section', { class: 'layer', style: `--i:${i}` },
+        h('div', { class: 'lt' }, h('p', { class: 'kick' }, T('part', { n: i + 1 })), h('h2', { html: inline(ui.parts[p.id].t) }), h('p', { class: 'ld', html: inline(ui.parts[p.id].d) })),
+        h('div', { class: 'ul' },
+          ...us.map(u => h('a', { class: 'uc', href: '#/' + u.id }, ring(u.id), h('span', { class: 'ux' }, h('b', { html: inline(ui.t[u.id]) }), h('small', { html: inline(ui.d[u.id] || '') })))),
+          ...(p.ext || []).map(x => h('a', { class: 'uc ext', href: ui.ext[x].u }, h('span', { class: 'ring x', 'aria-hidden': 'true' }, h('span', {}, '↗')), h('span', { class: 'ux' }, h('b', { html: inline(ui.ext[x].t) }), h('small', { html: inline(ui.ext[x].d) })))),
+          us.length || (p.ext || []).length ? null : h('p', { class: 'soon' }, T('soon'))));
+    }));
+    const tech = h('section', { class: 'techs', id: 'tech' }, h('h2', {}, T('techTitle')), h('p', { class: 'ld' }, T('techLead')),
+      ...TECH_GROUPS.map(g => { const it = TECH.filter(x => x.g === g); return it.length ? h('div', { class: 'tg' }, h('h3', {}, ui.groups[g]), h('div', { class: 'tcards' }, ...it.map(x => h('a', { class: 'tc' + ((P[x.id] || {}).p === 100 ? ' read' : ''), href: '#/' + x.id }, h('b', { html: inline(ui.t[x.id]) }), h('p', { html: inline(ui.d[x.id]) }), h('small', {}, ...(x.uses || []).map(u => h('span', { class: 'uchip', html: inline(ui.t[u]) }))))))) : null; }));
+    main.replaceChildren(hero, layers, tech);
+  }
+
+  async function route(first) {
+    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    try {
+      const u = byId(id);
+      if (u) { P._last = id; save(); await page(u); } else home();
+    } catch (e) {
+      main.replaceChildren(h('p', { class: 'ng' }, T('loadErr')), btn(T('retry'), () => route()));
+      if (window.CS.onError) window.CS.onError(e);
+    }
+    if (!first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+  }
+  async function start(first) {
+    ui = await (await fetch(`text/${contentLang()}/ui.json?v=${V}`)).json();
+    /* 選んだ言語の本文がまだ無いときは、ほかの教材と共通の言語設定を書きかえない */
+    if (LANGS.includes(lang)) A.apply(lang); else document.documentElement.lang = 'ja';
+    const hm = document.getElementById('home'); hm.innerHTML = inline(ui.home);
+    document.getElementById('foot').innerHTML = inline(ui.foot);
+    await route(first);
+  }
+  if (LANGS.length > 1) {
+    const sel = document.getElementById('lang'); document.getElementById('langBox').hidden = false;
+    A.LANGS.filter(l => LANGS.includes(l[0])).forEach(l => sel.append(h('option', { value: l[0] }, l[1])));
+    sel.value = contentLang(); sel.onchange = () => { lang = sel.value; start(true); };
+  }
+  window.addEventListener('hashchange', () => route());
+  window.CS.ready = start(true);
+})();
