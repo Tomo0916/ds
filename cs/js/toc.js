@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 143,
+  V: 144,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -15,11 +15,11 @@ window.CS_TOC = {
   /* 目的別の読む順番。講座と技術の紹介を混ぜてよい。文言は ui.json の paths */
   PATHS: [
     { id: 'first', items: ['bits', 'text', 'compress', 'gates', 'cpu', 'cache', 'bigo', 'hash', 'index', 'pnp'] },
-    { id: 'prog', items: ['cond', 'memory', 'scope', 'types', 'list', 'bigo', 'recursion', 'except', 'testing', 'module', 'deps', 'git'] },
+    { id: 'prog', items: ['cond', 'memory', 'scope', 'types', 'list', 'bigo', 'recursion', 'except', 'state', 'testing', 'module', 'deps', 'git'] },
     { id: 'ai', items: ['matrix', 'bayes', 'entropy', 'newton', 'learn', 'reward', 'montecarlo', 'markov', 'embed', 'llm', 'rag', 'agent', 'speech', 'diffusion'] },
     { id: 'db', items: ['format', 'normal', 'hash', 'tree', 'index', 'join', 'columnar', 'lsm', 'transaction', 'concurrency', 'replication', 'mapreduce', 'ticket'] },
     { id: 'net', items: ['errors', 'queue', 'reliable', 'clocks', 'replication', 'wifi', 'cellular', 'oneway', 'browser', 'fiber', 'cdn', 'p2p', 'stream'] },
-    { id: 'web', items: ['usable', 'text', 'browser', 'async', 'cdn', 'search', 'collab', 'ticket', 'push', 'abtest'] },
+    { id: 'web', items: ['usable', 'state', 'text', 'browser', 'async', 'cdn', 'search', 'collab', 'ticket', 'push', 'abtest'] },
     { id: 'game', items: ['matrix', 'geom', 'random', 'physics', 'gameai', 'emu', 'netgame', 'raytrace', 'gpu', 'synthesizer', 'vr'] },
     { id: 'media', items: ['wave', 'compress', 'jpeg', 'audio', 'video', 'camera', 'stabil', 'synthesizer', 'speech', 'tts'] }
   ],
@@ -95,6 +95,7 @@ window.CS_TOC = {
     { id: 'deps', part: 'lang', w: ['deps'] },
     { id: 'poly', part: 'lang', w: ['poly'] },
     { id: 'testing', part: 'lang', w: ['testing'] },
+    { id: 'state', part: 'lang', w: ['state'] },
     { id: 'usable', part: 'lang', w: ['usable'] },
     { id: 'except', part: 'lang', w: ['except'] },
     { id: 'normal', part: 'net', w: ['normal'] },
