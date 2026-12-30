@@ -24,7 +24,7 @@
   });
 
   add('thrash', (el, t, api) => {
-    let n = 60, o = 0; const view = h('div'); el.append(slider(t('n'), 10, 200, 10, n, v => t('ko', { n: v }), v => { n = +v; draw(1); }).el, row(t('o'), pick([[0, t('o0')], [1, t('o1')]], 0, v => { o = +v; draw(1); }).el), view);
+    let n = 20, o = 0; const view = h('div'); el.append(slider(t('n'), 10, 200, 10, n, v => t('ko', { n: v }), v => { n = +v; draw(1); }).el, row(t('o'), pick([[0, t('o0')], [1, t('o1')]], 0, v => { o = +v; draw(1); }).el), view);
     function draw(u) {
       const js = n * .01, L = .4 + n * .012, c = o ? 1 : n, T = js + c * L, g = svg(480, 118, { 'aria-label': t('aria') }), sc = Math.max(20, T) / 456, X = v => 12 + v / sc, k = Math.min(c, 60); let x = 0; for (let i = 0; i < k; i++) { const a = js / k, b = c * L / k; g.append(s('rect', { x: X(x), y: 34, width: Math.max(.6, a / sc), height: 42, class: 'fb' }), s('rect', { x: X(x + a), y: 34, width: Math.max(.6, b / sc), height: 42, class: 'fa' })); x += a + b; } g.append(line(X(16.7), 22, X(16.7), 90, 'ln lnr dash'), txt(Math.min(400, Math.max(12, X(16.7) - 34)), 16, t('lim'), 's b r'), txt(12, 108, '0', 's mono'), txt(468, 108, t('ms', { n: Math.round(sc * 456) }), 'e s mono'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('c'), t('ti', { n: c })), rd(t('t'), t('ms', { n: T.toFixed(1) }), T > 16.7 ? 'ng' : 'ok')), msg(t('m' + o))); if (!u) return; if (!o && T > 16.7) api.done(0); if (o && n === 200 && T <= 16.7) api.done(1);
@@ -35,7 +35,7 @@
   add('loadorder', (el, t, api) => {
     let k = 0; const S = new Set([0]), view = h('div'); el.append(row(t('k'), pick([[0, t('k0')], [1, t('k1')]], 0, v => { k = +v; S.add(k); if (S.size === 2) api.done(0); draw(); }).el), view);
     function draw() {
-      const R = k ? [['h', [[0, 40]]], ['c', [[5, 105]]], ['j', [[5, 305]]], ['r', [[305, 405]]]] : [['h', [[0, 5], [405, 440]], [5, 405]], ['c', [[5, 105]]], ['j', [[5, 305]]], ['r', [[305, 405]]]], see = k ? 115 : 450, run = k ? 405 : 440, g = svg(480, 212, { 'aria-label': t('aria') }), X = v => 12 + v / 480 * 456, C = { h: '--blue', c: '--ok', j: '--sub', r: '--acc' };
+      const R = k ? [['h', [[0, 40]]], ['c', [[5, 105]]], ['j', [[5, 305]]], ['r', [[305, 405]]]] : [['h', [[0, 5], [405, 440]], [5, 405]], ['c', [[5, 105]]], ['j', [[5, 305]]], ['r', [[305, 405]]]], see = k ? 115 : 450, run = k ? 405 : 450, g = svg(480, 212, { 'aria-label': t('aria') }), X = v => 12 + v / 480 * 456, C = { h: '--blue', c: '--ok', j: '--sub', r: '--acc' };
       R.forEach(([n, B, w], i) => { const y = 8 + i * 45; g.append(txt(12, y + 12, t(n), 's b')); if (w) g.append(s('rect', { x: X(w[0]), y: y + 18, width: X(w[1]) - X(w[0]), height: 18, style: 'fill:none;stroke:var(--sub);stroke-width:1.4;stroke-dasharray:5 4' }), txt(X(200), y + 32, t('wait'), 'm s')); B.forEach(([a, b]) => g.append(s('rect', { x: X(a), y: y + 18, width: Math.max(4, X(b) - X(a)), height: 18, rx: 3, style: `fill:var(${C[n]})` }))); }); g.append(line(X(see), 8, X(see), 190, 'ln lna'), txt(X(see) + (k ? 6 : -6), 206, t('f'), (k ? '' : 'e ') + 's b'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('f'), t('ms', { n: see }), k ? 'ok' : 'ng'), rd(t('w'), t('ms', { n: run }))), msg(t('m' + k)));
     }
