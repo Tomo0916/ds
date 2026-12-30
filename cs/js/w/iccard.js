@@ -10,12 +10,12 @@
     el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('way')), pick([[0, t('p0')], [1, t('p1')]], 0, n => { w = n; [sz, sv].forEach(q => { q.el.style.opacity = n ? .35 : 1; q.el.querySelector('input').disabled = !!n; }); reset(); }).el), sz.el, sv.el, h('div', { class: 'row' }, btn(t('go'), () => { clearInterval(id); if (!anim()) { pr = 1; return end(); } pr = 0; id = setInterval(() => { if (!view.isConnected) return clearInterval(id); pr = Math.min(1, pr + .02); if (pr >= 1) { clearInterval(id); return end(); } draw(); }, 30); draw(); }, 'primary')), view);
     function end() { const q = calc(); if (!w && z === 8 && v === 100) api.done(0); if (w && q.stay >= NEED) api.done(1); draw(); }
     function draw() {
-      const q = calc(), S = svg(720, 330, { 'aria-label': t('aria') }), y = gy - q.zz * K - 12, x0 = 40, x1 = 680, L = cx - q.half * K, R = cx + q.half * K; let x = x0;
+      const q = calc(), S = svg(720, 336, { 'aria-label': t('aria') }), y = gy - q.zz * K - 12, x0 = 40, x1 = 680, L = cx - q.half * K, R = cx + q.half * K; let x = x0;
       if (pr >= 0) { const p = pr; x = w ? p < .4 ? x0 + (cx - x0) * p / .4 : p < .6 ? cx : cx + (x1 - cx) * (p - .6) / .4 : x0 + (x1 - x0) * p; } const inn = q.half && x > L && x < R, done = pr >= 1, ok = q.stay >= NEED;
       S.append(path(`M${cx - 140},${gy} A140,140 0 0 1 ${cx + 140},${gy} Z`, '', { style: 'fill:var(--accsoft);stroke:var(--acc);stroke-width:2;stroke-dasharray:6 6' }), s('rect', { x: cx - 60, y: gy, width: 120, height: 26, rx: 6, style: 'fill:var(--ink)' }), s('text', { x: cx, y: gy + 18, class: 'm b s', style: 'fill:var(--card)' }, t('rd')), line(30, gy + 27, 690, gy + 27, 'ln'));
       S.append(line(x0, y, x1, y, 'ln dash')); if (q.half) { S.append(line(L, y, R, y, 'ln lna')); S.lastChild.style.strokeWidth = 6; }
       S.append(s('rect', { x: x - 38, y: y - 9, width: 76, height: 18, rx: 4, style: `fill:var(${inn ? '--acc' : '--card'});stroke:var(--line);stroke-width:2.5` }), txt(x, y - 18, t('card'), 'm s b'));
-      const W = 620, M = .8, bx = 60, bar = (yy, val, c) => s('rect', { x: bx, y: yy, width: Math.min(1, val / M) * W, height: 9, rx: 3, style: `fill:var(${c})` }); S.append(bar(300, NEED, '--blue'), bar(314, q.stay, ok ? '--ok' : '--ng'));
+      const W = 620, M = .8, bx = 60, bar = (yy, val, c) => s('rect', { x: bx, y: yy, width: Math.min(1, val / M) * W, height: 9, rx: 3, style: `fill:var(${c})` }); S.append(bar(298, NEED, '--blue'), bar(316, q.stay, ok ? '--ok' : '--ng'), txt(bx + NEED / M * W + 8, 307, t('need'), 's'), txt(bx + Math.min(1, q.stay / M) * W + 8, 325, t('stay'), 's'));
       view.replaceChildren(h('div', { class: 'read' }, rd(t('stay'), t('sv', { n: q.stay.toFixed(2) }), ok ? 'ok' : 'ng'), rd(t('need'), t('sv', { n: NEED.toFixed(2) }))), S, h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, t(!done ? 's0' : !q.half ? 'out' : ok ? 'good' : 'short')));
     }
     draw();
