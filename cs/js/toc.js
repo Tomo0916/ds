@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 16,
+  V: 17,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -44,19 +44,21 @@ window.CS_TOC = {
     { id: 'halting', part: 'limit', w: ['halting'] },
     { id: 'pnp', part: 'limit', w: ['pnp'] }
   ],
-  TECH_GROUPS: ['chip', 'dev', 'web', 'media', 'num', 'ai'],
+  TECH_GROUPS: ['use', 'chip', 'dev', 'web', 'media', 'num', 'ai'],
   TECH: [
+    { id: 'route', g: 'use', w: ['route'], uses: ['graph', 'bigo'] },
+    { id: 'ime', g: 'use', w: ['ime'], uses: ['dp', 'automata', 'tree'] },
     { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['cpu', 'cache', 'float'] },
     { id: 'ssd', g: 'chip', w: ['ssd'], uses: ['latch', 'cache', 'errors'] },
     { id: 'docker', g: 'dev', w: ['docker'], uses: ['process', 'files', 'vmem'] },
     { id: 'git', g: 'dev', w: ['sha1', 'git'], uses: ['files', 'compress'] },
-    { id: 'search', g: 'web', w: ['search'], uses: ['hash', 'graph', 'bigo'] },
+    { id: 'search', g: 'use', w: ['search'], uses: ['hash', 'graph', 'bigo'] },
     { id: 'jpeg', g: 'media', w: ['jpeg'], uses: ['compress', 'bits'] },
     { id: 'video', g: 'media', w: ['jpeg', 'video'], uses: ['compress', 'bits'] },
     { id: 'qr', g: 'media', w: ['qr'], uses: ['errors', 'text', 'bits'] },
     { id: 'y2038', g: 'num', w: ['y2038'], uses: ['negative', 'bits'] },
     { id: 'random', g: 'num', w: ['random'], uses: ['bits', 'latch'] },
-    { id: 'gps', g: 'media', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
+    { id: 'gps', g: 'use', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
     { id: 'token', g: 'ai', w: ['token'], uses: ['text', 'compress', 'bigo'] },
     { id: 'quantize', g: 'ai', w: ['quantize'], uses: ['float', 'bits'] }
   ]
