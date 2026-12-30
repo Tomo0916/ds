@@ -2,7 +2,7 @@
 (() => {
   const { add, h, s, svg, txt, line, path, pick, slider, rng } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
-  const gl = (x1, y1, x2, y2) => s('line', { x1, y1, x2, y2, style: 'stroke:var(--line);stroke-width:1' }), key = (c, l, d) => h('span', { style: 'display:inline-flex;align-items:center;gap:6px;margin-right:14px' }, h('i', { style: `width:16px;height:12px;border-radius:3px;${d ? `border:2px dashed var(${c})` : `background:var(${c})`}` }), l);
+  const gl = (x1, y1, x2, y2) => s('line', { x1, y1, x2, y2, style: 'stroke:var(--line);stroke-width:1' }), key = (c, l, d) => h('span', { style: 'display:inline-flex;align-items:center;gap:6px;margin-right:14px' }, h('i', { style: `width:16px;height:12px;border-radius:3px;${d ? `border:2px dashed var(${c})` : `background:var(${c});border:1px solid var(--sub)`}` }), l);
 
   add('sawbid', (el, t, api) => {
     let r = 0, st = 1; const view = h('div'), A = 60, B = 50, LO = 10, N = 240;

@@ -47,7 +47,7 @@ for (const lang of TOC.LANGS) {
     });
     if (n.q < 3) W(id, `問題が少ない（${n.q}）`); if (!n.w) W(id, '図も体験も無い');
     for (const [code, out, at] of py) {
-      try { const r = execFileSync('python3', ['-I', '-c', code], { encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'pipe'] }); if (r.trimEnd() !== out.trimEnd()) E(id, `${at}行目：実行結果がちがう\n--- 本文\n${out}\n--- 実際\n${r}`); }
+      try { const r = execFileSync('python3', ['-I', '-c', code], { encoding: 'utf8', timeout: 60000, ...(process.getuid && process.getuid() === 0 ? { uid: 65534, gid: 65534 } : {}), stdio: ['ignore', 'pipe', 'pipe'] }); if (r.trimEnd() !== out.trimEnd()) E(id, `${at}行目：実行結果がちがう\n--- 本文\n${out}\n--- 実際\n${r}`); }
       catch (e) { const r = (e.stderr || '') + ''; const last = r.trim().split('\n').pop(); if (!out.trimEnd().endsWith(last) || !last) E(id, `${at}行目：Python エラー ${r.slice(-300)}`); }
     }
     if (lang !== 'ja') { const a = structure(parse(rd(`text/ja/${u.id}.txt`))), b = structure(d); a.forEach((x, i) => { if (x !== b[i]) E(id, `日本語版と形がちがう(${i})：${x} / ${b[i]}`); }); if (a.length !== b.length) E(id, 'ブロックの数がちがう'); if (/[ぁ-んァ-ヶ]/.test(src) && lang !== 'easy') W(id, 'かなが残っている'); }
