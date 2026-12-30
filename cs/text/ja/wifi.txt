@@ -178,6 +178,8 @@ task: 近所が「ばらばら」だと、どこを選んでも雑音がある�
 - **アンテナを増やす**：何本ものアンテナで、同時に別のデータを送る（MIMO）。
 - **1回の順番を分け合う**：Wi-Fi 6からは、親機が細い波を何台かに配り、1回の順番で、何台もが同時に送れるようになった（OFDMA）。
 
+町じゅうで電波を使い回し、走りながらつなぎかえるしくみは、[[cellular|携帯電話の電波]]にあります。
+
 :::term
 Wi-Fi | Wi-Fi | 1999年ごろにつけられた商品の名前。規格の番号「IEEE 802.11」が覚えにくいので作られた。何かの略ではない。
 CSMA/CA | Carrier Sense Multiple Access with Collision Avoidance | carrier は「（情報を）運ぶ波」、sense は「感じ取る」、collision avoidance は「衝突をよける」。
