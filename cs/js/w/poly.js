@@ -17,11 +17,11 @@
     }
     function draw() {
       const S = steps(), [at, note, hit] = S[k], C = chain(), n = C.length, H = 26 + n * 78, g = svg(480, H, { 'aria-label': t('aria') }), y = i => H - 72 - i * 78, m = CM[c];
-      g.append(s('rect', { x: 6, y: y(0) - 8, width: 142, height: 74, rx: 10, style: `fill:var(--bluesoft);stroke:var(--blue);stroke-width:${at < 0 || hit === 2 ? 3 : 1.4}` }), txt(77, y(0) + 14, t('o' + o), 'm b s'), txt(77, y(0) + 34, OB[o][1], 'm mono s'), txt(77, y(0) + 55, 'class ●', 'm s'));
+      g.append(s('rect', { x: 6, y: y(0) - 8, width: 142, height: 74, rx: 10, style: `fill:var(--bluesoft);stroke:var(--blue);stroke-width:${at < 0 || hit === 2 ? 3 : 1.4}` }), txt(77, y(0) + 14, t('o' + o), 'm b'), txt(77, y(0) + 34, OB[o][1], 'm mono'), txt(77, y(0) + 55, 'class ●', 'm mono'));
       g.append(arrow(148, y(0) + 40, 204, y(0) + 34, k > 0 ? 'lna' : 'lns'));
       C.forEach((x, i) => {
-        const on = at === i, col = on ? (hit > 0 ? '--ok' : hit < 0 ? '--ng' : '--acc') : '--rule'; g.append(s('rect', { x: 208, y: y(i) - 2, width: 264, height: 60, rx: 8, style: `fill:var(--card);stroke:var(${col});stroke-width:${on ? 3 : 1.4}` }), txt(218, y(i) + 17, x, 'b mono s')); let cx = 218;
-        Object.keys(CL[x].m).forEach(q => { const w = 16 + q.length * 8.6, f = on && hit > 0 && q === m; g.append(s('rect', { x: cx, y: y(i) + 26, width: w, height: 25, rx: 5, style: `fill:var(${f ? '--okbg' : '--soft'});stroke:var(${f ? '--ok' : '--rule'});stroke-width:${f ? 2.5 : 1}` }), txt(cx + w / 2, y(i) + 43, q, 'm mono s')); cx += w + 8; });
+        const on = at === i, col = on ? (hit > 0 ? '--ok' : hit < 0 ? '--ng' : '--acc') : '--rule'; g.append(s('rect', { x: 208, y: y(i) - 2, width: 264, height: 60, rx: 8, style: `fill:var(--card);stroke:var(${col});stroke-width:${on ? 3 : 1.4}` }), txt(218, y(i) + 17, x, 'b mono')); let cx = 218;
+        Object.keys(CL[x].m).forEach(q => { const w = 16 + q.length * 9.2, f = on && hit > 0 && q === m; g.append(s('rect', { x: cx, y: y(i) + 26, width: w, height: 25, rx: 5, style: `fill:var(${f ? '--okbg' : '--soft'});stroke:var(${f ? '--ok' : '--rule'});stroke-width:${f ? 2.5 : 1}` }), txt(cx + w / 2, y(i) + 44, q, 'm mono')); cx += w + 8; });
         if (i < n - 1) g.append(arrow(340, y(i) - 3, 340, y(i + 1) + 60, at > i ? 'lna' : 'lns'), txt(350, y(i) - 6, t('par'), 's'));
       });
       if (k === S.length - 1) { if (hit === 2) { if (c === 0) { ran.add(o); if (ran.has(0) && ran.has(1)) api.done(0); if (o === 2) api.done(1); } } else if (hit === -1) api.done(2); }
