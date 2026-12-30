@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 124,
+  V: 125,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -17,7 +17,7 @@ window.CS_TOC = {
     { id: 'first', items: ['bits', 'text', 'compress', 'gates', 'cpu', 'cache', 'bigo', 'hash', 'index', 'pnp'] },
     { id: 'prog', items: ['cond', 'memory', 'scope', 'types', 'list', 'bigo', 'recursion', 'except', 'testing', 'module', 'git'] },
     { id: 'ai', items: ['matrix', 'bayes', 'entropy', 'newton', 'learn', 'montecarlo', 'markov', 'embed', 'llm', 'rag', 'speech', 'diffusion'] },
-    { id: 'db', items: ['format', 'normal', 'hash', 'tree', 'index', 'join', 'columnar', 'transaction', 'concurrency', 'replication', 'mapreduce', 'ticket'] },
+    { id: 'db', items: ['format', 'normal', 'hash', 'tree', 'index', 'join', 'columnar', 'lsm', 'transaction', 'concurrency', 'replication', 'mapreduce', 'ticket'] },
     { id: 'net', items: ['errors', 'queue', 'reliable', 'clocks', 'replication', 'wifi', 'browser', 'cdn', 'p2p', 'stream'] },
     { id: 'web', items: ['usable', 'text', 'browser', 'async', 'cdn', 'search', 'collab', 'ticket', 'push', 'abtest'] },
     { id: 'game', items: ['matrix', 'geom', 'random', 'physics', 'gameai', 'emu', 'netgame', 'raytrace', 'gpu', 'synthesizer', 'vr'] },
@@ -98,6 +98,7 @@ window.CS_TOC = {
     { id: 'index', part: 'net', w: ['index'] },
     { id: 'join', part: 'net', w: ['join'] },
     { id: 'columnar', part: 'net', w: ['columnar'] },
+    { id: 'lsm', part: 'net', w: ['lsm'] },
     { id: 'mapreduce', part: 'net', w: ['mapreduce'] },
     { id: 'transaction', part: 'net', w: ['transaction'] },
     { id: 'replication', part: 'net', w: ['replication'] },
