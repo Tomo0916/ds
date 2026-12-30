@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 6,
+  V: 7,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -29,10 +29,12 @@ window.CS_TOC = {
     { id: 'concurrency', part: 'os', w: ['concurrency'] },
     { id: 'files', part: 'os', w: ['files'] }
   ],
-  TECH_GROUPS: ['chip', 'media', 'num'],
+  TECH_GROUPS: ['chip', 'dev', 'media', 'num'],
   TECH: [
     { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['cpu', 'cache', 'float'] },
     { id: 'ssd', g: 'chip', w: ['ssd'], uses: ['latch', 'cache', 'errors'] },
+    { id: 'docker', g: 'dev', w: ['docker'], uses: ['process', 'files', 'vmem'] },
+    { id: 'git', g: 'dev', w: ['sha1', 'git'], uses: ['files', 'compress'] },
     { id: 'qr', g: 'media', w: ['qr'], uses: ['errors', 'text', 'bits'] },
     { id: 'y2038', g: 'num', w: ['y2038'], uses: ['negative', 'bits'] },
     { id: 'quantize', g: 'num', w: ['quantize'], uses: ['float', 'bits'] }

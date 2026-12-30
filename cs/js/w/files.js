@@ -32,7 +32,7 @@
     el.append(h('label', { class: 'sl', style: 'grid-template-columns:auto 1fr' }, ck, t('jr')), h('div', { class: 'row' }, go, pw, btn(t('reset'), init, 'sm')), view, m);
     function init() { i = 0; cut = false; m.textContent = ''; draw(); }
     function off() { if (cut) return; cut = true; const L = S().length, good = k => `<b class="ok">${t(k)}</b>`; if (i === L) m.innerHTML = good('all'); else if (!j) { m.innerHTML = i ? `<b class="ng">${t('n' + i)}</b>` : good('r0'); if (i === 2) api.done(0); } else { m.innerHTML = i < 2 ? good(i ? 'u' : 'r0') : good(i < 3 ? 'u' : 'd'); pts.add(i); if (pts.size >= 3) api.done(1); } draw(); }
-    function draw() { const L = S(), g = svg(720, L.length * 42 + 4, { 'aria-label': `${i} / ${L.length}` }); L.forEach((k, n) => { const y = 4 + n * 42, d = n < i; g.append(box(0, y, 720, 34, d ? 'bxg' : cut ? 'bxs' : n === i ? 'bxa' : 'bxs', 7), txt(16, y + 22, `${n + 1}  ${t(k)}`, d || (n === i && !cut) ? 'b' : 's')); }); if (cut && i < L.length) g.append(s('line', { x1: 0, x2: 720, y1: 4 + i * 42 - 4, y2: 4 + i * 42 - 4, class: 'lnr', style: 'stroke-width:4' })); view.replaceChildren(g); go.disabled = cut || i >= L.length; pw.disabled = cut; }
+    function draw() { const L = S(), g = svg(720, L.length * 42 + 4, { 'aria-label': `${i} / ${L.length}` }); L.forEach((k, n) => { const y = 4 + n * 42, d = n < i; g.append(box(0, y, 720, 34, d ? 'bxg' : cut ? 'bxs' : n === i ? 'bxa' : 'bxs', 7), txt(16, y + 22, `${n + 1}. ${t(k)}`, d || (n === i && !cut) ? 'b' : 's')); }); if (cut && i < L.length) g.append(s('line', { x1: 0, x2: 720, y1: 4 + i * 42 - 4, y2: 4 + i * 42 - 4, class: 'lnr', style: 'stroke-width:4' })); view.replaceChildren(g); go.disabled = cut || i >= L.length; pw.disabled = cut; }
     init();
   });
 })();

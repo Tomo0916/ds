@@ -4,7 +4,7 @@
   /* 手順の並びを2列でかく。cur[k] は次に実行する手順、stuck[k] は待っているとき true */
   function lanes(names, steps, cur, stuck, note) {
     const n = Math.max(steps[0].length, steps[1].length), g = svg(720, 40 + n * 42, { 'aria-label': names.join(' / ') });
-    [0, 1].forEach(k => { const x = k * 374; g.append(txt(x + 173, 18, names[k], 'm b')); steps[k].forEach((l, i) => { const y = 32 + i * 42, now = i === cur[k]; g.append(box(x, y, 346, 34, i < cur[k] ? 'bxg' : now ? (stuck[k] ? 'bxr' : 'bxa') : 'bxs', 7), txt(x + 14, y + 22, `${i + 1}  ${l}`, now ? 'b' : i < cur[k] ? '' : 's', { style: 'font-size:13.5px' })); if (note && note[k][i]) g.append(txt(x + 334, y + 22, note[k][i], 'e mono b')); }); });
+    [0, 1].forEach(k => { const x = k * 374; g.append(txt(x + 173, 18, names[k], 'm b')); steps[k].forEach((l, i) => { const y = 32 + i * 42, now = i === cur[k]; g.append(box(x, y, 346, 34, i < cur[k] ? 'bxg' : now ? (stuck[k] ? 'bxr' : 'bxa') : 'bxs', 7), txt(x + 14, y + 22, `${i + 1}. ${l}`, now ? 'b' : i < cur[k] ? '' : 's', { style: 'font-size:13.5px' })); if (note && note[k][i]) g.append(txt(x + 334, y + 22, note[k][i], 'e mono b')); }); });
     return g;
   }
   add('race', (el, t, api) => {
