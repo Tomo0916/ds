@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 39,
+  V: 40,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -55,7 +55,8 @@ window.CS_TOC = {
     { id: 'transaction', part: 'net', w: ['transaction'] },
     { id: 'replication', part: 'net', w: ['replication'] },
     { id: 'halting', part: 'limit', w: ['halting'] },
-    { id: 'pnp', part: 'limit', w: ['pnp'] }
+    { id: 'pnp', part: 'limit', w: ['pnp'] },
+    { id: 'approx', part: 'limit', w: ['approx'] }
   ],
   TECH_GROUPS: ['use', 'chip', 'dev', 'web', 'media', 'move', 'num', 'ai'],
   TECH: [
