@@ -1,7 +1,7 @@
 /* 単元「でたらめで計算する」 */
 (() => {
   const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
-  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x), gl = (x1, y1, x2, y2) => s('line', { x1, y1, x2, y2, style: 'stroke:var(--line);stroke-width:1' });
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x), gl = (x1, y1, x2, y2) => s('line', { x1, y1, x2, y2, class: 'lns' });
   const dots = (L, cls, r) => s('path', { d: L.map(([x, y]) => `M${x.toFixed(1)},${y.toFixed(1)}h.01`).join(''), style: `fill:none;stroke:var(${cls});stroke-width:${r};stroke-linecap:round` });
 
   add('piboard', (el, t, api) => {
