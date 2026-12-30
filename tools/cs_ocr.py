@@ -10,11 +10,14 @@ def trim(I): n = np.where(I.sum(0) > .3)[0]; return I[:, n[0]:n[-1] + 1] if len(
 def cen(I): t = trim(I)[:, :8]; O = np.zeros((8, 8)); o = (8 - t.shape[1]) // 2; O[:, o:o + t.shape[1]] = t; return O
 X = np.array([cen(i / 16) for i in d.images]); Xt, yt, Xe, ye = X[:1350], y[:1350], X[1350:], y[1350:]
 S = [Xt] + [.6 * Xt + .4 * np.roll(Xt, (dy, dx), (1, 2)) for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]]; A = np.vstack(S); B = np.hstack([yt] * 5)
+def bar(r):  # もとのデータの「1」は、頭や足のついた形が多い。ただの縦棒も「1」だと教えるため、計算で作った棒を足す
+    x0 = 16 + r.uniform(-2, 2); k = r.uniform(-.12, .35); w = r.uniform(1.3, 2.4); I = np.zeros((32, 32)); yy, xx = np.mgrid[0:32, 0:32] + .5
+    I[(np.abs(xx - x0 + k * (yy - 16)) < w) & (yy > 2) & (yy < 30)] = 1; return cen(I.reshape(8, 4, 8, 4).mean((1, 3)))
 def join(ids, gap, XX):
     T = [trim(XX[i]) for i in ids]; C = np.zeros((8, sum(t.shape[1] for t in T) + gap * (len(T) - 1))); x = 0; cu = []
     for t in T: C[:, x:x + t.shape[1]] = np.maximum(C[:, x:x + t.shape[1]], t); cu.append((x, x + t.shape[1])); x += t.shape[1] + gap
     return C, cu
-r = np.random.default_rng(9); N, P, L = [], [], []
+r = np.random.default_rng(9); q1 = np.random.default_rng(5); A = np.vstack([A, [bar(q1) for _ in range(300)]]); B = np.hstack([B, [1] * 300]); N, P, L = [], [], []
 for _ in range(9000):
     ids = r.integers(0, len(Xt), 3); C, cu = join(ids, int(r.integers(-1, 2)), Xt); a = int(r.integers(0, C.shape[1] - 2)); b = a + int(r.integers(2, 9))
     if b > C.shape[1]: continue
