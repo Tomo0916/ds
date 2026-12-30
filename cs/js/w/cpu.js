@@ -47,7 +47,7 @@
     function draw(u) {
       const rows = []; let c = 0; const J = j && n > 3;
       for (let i = 0; i < n; i++) { rows.push([i + 1, c, false]); if (on) { if (J && i === 3) { rows.push(['×', c + 1, true, 2], ['×', c + 2, true, 1]); c += 3; } else c += 1; } else c += 3; }
-      const last = Math.max(...rows.filter(r => !r[2]).map(r => r[1] + 3)), H = rows.length * 24 + 26, u0 = Math.min(26, 670 / last), g = svg(720, H, { 'aria-label': t('tot', { n, c: last, x: (last / n).toFixed(2) }) }), C = ['bxb', 'bxa', 'bxg'];
+      const last = Math.max(...rows.filter(r => !r[2]).map(r => r[1] + 3)), H = rows.length * 24 + 26, u0 = Math.min(26, 434 / last), g = svg(480, H, { 'aria-label': t('tot', { n, c: last, x: (last / n).toFixed(2) }) }), C = ['bxb', 'bxa', 'bxg'];
       for (let x = 0; x < last; x++) if (last < 20 || x % 5 === 4) g.append(txt(40 + x * u0 + u0 / 2, 14, x + 1, 'm s'));
       rows.forEach(([l, x, dead, len], i) => { g.append(txt(28, 38 + i * 24, l, 'e s' + (dead ? ' r' : ''))); for (let p = 0; p < (len || 3); p++) { g.append(box(40 + (x + p) * u0, 22 + i * 24, u0 - 2, 21, dead ? 'bxs' : C[p], 4)); if (u0 > 15) g.append(txt(40 + (x + p) * u0 + u0 / 2 - 1, 37 + i * 24, dead ? '×' : t('FDE'[p]), 'm s')); } });
       st.replaceChildren(g, h('p', { class: 'msg' }, h('b', {}, t('tot', { n, c: last, x: (last / n).toFixed(2) }))), h('p', { class: 'msg' }, on && J ? t('flush') : ''));

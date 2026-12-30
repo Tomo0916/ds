@@ -20,7 +20,7 @@
     const lock = d => bs.forEach(b => { b.disabled = d; });
     el.append(pick([[false, t('uns')], [true, t('sig')]], sig, v => { sig = v; draw(0); msg.textContent = t('now', { b: bin(at, 4), v: m(val(at)) }); }).el, stage, h('div', { class: 'row' }, ...bs), msg);
     function draw(steps) {
-      const g = svg(640, 400, { 'aria-label': t('now', { b: bin(at, 4), v: m(val(at)) }) });
+      const g = svg(480, 400, { viewBox: '80 0 480 400', 'aria-label': t('now', { b: bin(at, 4), v: m(val(at)) }) });
       g.append(s('circle', { cx: 320, cy: 200, r: 132, class: 'lns' }));
       if (steps) {
         const [x1, y1] = pos(trail, 88), [x2, y2] = pos(trail + steps, 88);
@@ -69,8 +69,8 @@
     const sa = slider('A', -128, 127, 1, a, f, v => { a = v; draw(true); }), sb = slider('B', -128, 127, 1, b, f, v => { b = v; draw(true); });
     el.append(sa.el, sb.el, out);
     function draw(u) {
-      const sum = a + b, c = s8(sum), bad = sum !== c, X = v => 360 + v * 1.36;
-      const g = svg(720, 120, { 'aria-label': m(c) });
+      const sum = a + b, c = s8(sum), bad = sum !== c, X = v => 240 + v * .86;
+      const g = svg(480, 120, { 'aria-label': m(c) });
       g.append(s('rect', { x: X(-128), y: 44, width: X(127) - X(-128), height: 22, class: 'bxg', rx: 4 }), line(X(-256), 55, X(254), 55, 'lns'));
       for (const v of [-128, 0, 127]) g.append(line(X(v), 40, X(v), 70, 'ln'), txt(X(v), 88, m(v), 'm s'));
       if (bad) g.append(line(X(sum), 55, X(c), 55, 'lnr dash'), s('circle', { cx: X(sum), cy: 55, r: 7, class: 'bxr' }), txt(X(sum), 30, m(sum), 'm r'));

@@ -53,7 +53,7 @@
       const ok = Object.keys(P).every(k => v[k] === orig[k]); show(ok); if (n === 1 && ok) api.done(0); if (n === 2 && !ok) api.done(1);
     }
     function show(ok) {
-      const g = svg(640, 356, { 'aria-label': 'Hamming(7,4)', style: 'max-width:560px;margin:0 auto' });
+      const g = svg(480, 356, { 'aria-label': 'Hamming(7,4)', viewBox: '80 0 480 356' });
       C.forEach(([b, n, x, y]) => { const o = st === 2 && odd.some(q => q[0] === b); g.append(s('circle', { cx: x, cy: y, r: 112, class: o ? 'lnr' : 'ln', style: o ? 'fill:var(--ng);fill-opacity:.1' : '' })); });
       g.append(txt(150, 60, 'A', 'xl b m'), txt(490, 60, 'B', 'xl b m'), txt(446, 330, 'C', 'xl b m'));
       Object.keys(P).map(Number).forEach(k => { const [x, y] = P[k], d = DATA.includes(k), ch = st > 0 && orig && v[k] !== orig[k], can = st === 1 || (st === 0 && d);

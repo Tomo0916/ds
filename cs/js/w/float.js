@@ -67,7 +67,7 @@
     const out = h('div'), sl = slider(t('bits'), 1, 5, 1, 2, v => String(v), v => draw(v, true));
     el.append(sl.el, out);
     function draw(b, u) {
-      const X = v => 16 + v * 43, g = svg(720, 90, { 'aria-label': t('bits') + ' ' + b });
+      const X = v => 14 + v * 28.2, g = svg(480, 90, { 'aria-label': t('bits') + ' ' + b });
       g.append(line(X(0), 50, X(16), 50, 'ln'));
       for (let e = 0; e < 4; e++) { const lo = 2 ** e, gap = lo / 2 ** b; if (e % 2 === 0) g.insertBefore(s('rect', { x: X(lo), y: 14, width: X(2 * lo) - X(lo), height: 36, class: 'fx' }), g.firstChild); for (let k = 0; k < 2 ** b; k++) { const v = lo + k * gap; g.append(line(X(v), 22, X(v), 50, 'lna')); } }
       g.append(line(X(16), 22, X(16), 50, 'lna'));

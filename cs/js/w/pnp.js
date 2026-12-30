@@ -32,13 +32,13 @@
     /* 2本の道をつなぎかえて、短くなる間くり返す */
     function untie(q) { q = q.slice(); let go = true; while (go) { go = false; for (let i = 0; i < N - 1; i++) for (let j = i + 1; j < N; j++) { const r = [...q.slice(0, i + 1), ...q.slice(i + 1, j + 1).reverse(), ...q.slice(j + 1)]; if (len(r) < len(q) - 1e-9) { q = r; go = true; } } } return q; }
     function init() {
-      const r = rng(seed); P = []; while (P.length < N) { const q = [50 + r() * 620, 40 + r() * 300]; if (P.every(o => Math.hypot(o[0] - q[0], o[1] - q[1]) > 85)) P.push(q); }
+      const r = rng(seed); P = []; while (P.length < N) { const q = [34 + r() * 412, 34 + r() * 352]; if (P.every(o => Math.hypot(o[0] - q[0], o[1] - q[1]) > 85)) P.push(q); }
       D = P.map(a => P.map(b => Math.hypot(a[0] - b[0], a[1] - b[1]))); best = opt(); tour = [0]; kind = ''; draw();
     }
     function tap(i) { if (tour.length === N) { tour = [0]; kind = ''; if (!i) return draw(); } if (tour.includes(i)) { if (i === tour[tour.length - 1] && i) tour.pop(); } else tour.push(i); if (tour.length === N) { kind = 'you'; api.done(0); if (len(tour) <= len(best) * 1.05) api.done(1); } draw(); }
     function set(q, k) { tour = q; kind = k; if (k === 'near' && len(q) > len(best) + 1) api.done(2); draw(); }
     function draw() {
-      const g = svg(720, 380, { 'aria-label': t('aria', { n: tour.length }) }), full = tour.length === N;
+      const g = svg(480, 420, { 'aria-label': t('aria', { n: tour.length }) }), full = tour.length === N;
       tour.forEach((v, i) => { const w = tour[i + 1] ?? (full ? 0 : null); if (w !== null) g.append(line(P[v][0], P[v][1], P[w][0], P[w][1], kind === 'best' ? 'lng' : 'lna')); });
       P.forEach(([x, y], i) => { const k = tour.indexOf(i), e = s('g', { 'data-hit': 1, role: 'button', tabindex: 0, 'aria-label': t('city', { n: i + 1 }), style: 'cursor:pointer', onclick: () => tap(i), onkeydown: q => { if (q.key === 'Enter' || q.key === ' ') { q.preventDefault(); tap(i); } } }, s('circle', { cx: x, cy: y, r: 19, class: i === 0 ? 'bxk' : k >= 0 ? 'bxa' : 'bx' }), txt(x, y + 6, i === 0 ? t('home') : k >= 0 ? k + 1 : '', 'm b s' + (i === 0 ? ' inv' : ''))); g.append(e); });
       out.replaceChildren(g);

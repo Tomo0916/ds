@@ -30,11 +30,11 @@
   const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
   add('epochs', (el, t, api) => {
-    const K = [[1900, 2000, 'y2'], [1999.64, 2019.27, 'gps'], [1901.95, 2038.05, 's32'], [1900, 2036.1, 'ntp'], [1970, 2106.1, 'u32'], [1980, 2108, 'fat'], [-1e9, 1e9, 's64']]; let y = 2026; const view = h('div'), X = v => 150 + (Math.max(1890, Math.min(2200, v)) - 1890) * 1.8;
+    const K = [[1900, 2000, 'y2'], [1999.64, 2019.27, 'gps'], [1901.95, 2038.05, 's32'], [1900, 2036.1, 'ntp'], [1970, 2106.1, 'u32'], [1980, 2108, 'fat'], [-1e9, 1e9, 's64']]; let y = 2026; const view = h('div'), X = v => 6 + (Math.max(1890, Math.min(2200, v)) - 1890) * 1.46;
     el.append(slider(t('y'), 1900, 2200, 1, y, v => t('yy', { n: v }), v => { y = v; draw(); }).el, view);
     function draw() {
-      const S = svg(720, 30 + K.length * 32, { 'aria-label': t('aria') }); let ok = 0; [1900, 1950, 2000, 2050, 2100, 2150, 2200].forEach(v => S.append(line(X(v), 22, X(v), 26 + K.length * 32, 'lns'), txt(X(v), 16, v, 'm s mono')));
-      K.forEach(([a, b, k], i) => { const g = y >= a && y < b, yy = 30 + i * 32; ok += g; S.append(s('rect', { x: X(a), y: yy, width: X(b) - X(a), height: 22, rx: 5, style: `fill:var(${g ? '--okbg' : '--ngbg'});stroke:var(${g ? '--ok' : '--ng'})` }), txt(144, yy + 16, t(k), 'e s' + (g ? ' b' : ''))); if (b < 3000) S.append(X(b) - X(a) < 60 ? txt(X(b) + 6, yy + 16, t(k + 'e'), 's mono') : txt(X(b) - 5, yy + 16, t(k + 'e'), 'e s mono')); }); S.append(line(X(y), 20, X(y), 28 + K.length * 32, 'ln lna'));
+      const S = svg(480, 34 + K.length * 46, { 'aria-label': t('aria') }); let ok = 0; [1900, 1950, 2000, 2050, 2100, 2150, 2200].forEach(v => S.append(line(X(v), 22, X(v), 30 + K.length * 46, 'lns'), txt(X(v), 16, v, 'm s mono')));
+      K.forEach(([a, b, k], i) => { const g = y >= a && y < b, yy = 48 + i * 46; ok += g; S.append(s('rect', { x: X(a), y: yy, width: X(b) - X(a), height: 22, rx: 5, style: `fill:var(${g ? '--okbg' : '--ngbg'});stroke:var(${g ? '--ok' : '--ng'})` }), txt(6, yy - 5, t(k), 's' + (g ? ' b' : ''))); if (b < 3000) S.append(X(b) - X(a) < 60 ? txt(X(b) + 6, yy + 16, t(k + 'e'), 's mono') : txt(X(b) - 5, yy + 16, t(k + 'e'), 'e s mono')); }); S.append(line(X(y), 20, X(y), 32 + K.length * 46, 'ln lna'));
       if (y === 2038 || y === 2039) api.done(0); if (ok === 1) api.done(1);
       view.replaceChildren(h('div', { class: 'read' }, rd(t('okn'), `${ok} / ${K.length}`, ok === K.length ? 'ok' : 'ng')), S, msg(t(y < 1970 ? 's3' : y < 2036 ? 's0' : y < 2108 ? 's1' : 's2')));
     }

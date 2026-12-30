@@ -4,16 +4,16 @@
 
   /* 図：衛星4つから電波が届く */
   add('gpsfig', (el, t) => {
-    const g = svg(720, 330, { 'aria-label': t('title') });
-    const S = [[90, 70, 'A'], [260, 38, 'B'], [450, 40, 'C'], [630, 78, 'D']];
-    g.append(path('M0 300 Q360 235 720 300 L720 330 L0 330 Z', 'bxs'), txt(360, 318, t('earth'), 'm s'));
+    const g = svg(480, 330, { 'aria-label': t('title') });
+    const S = [[56, 70, 'A'], [172, 38, 'B'], [304, 40, 'C'], [422, 78, 'D']];
+    g.append(path('M0 300 Q240 235 480 300 L480 330 L0 330 Z', 'bxs'), txt(240, 318, t('earth'), 'm s'));
     S.forEach(([x, y, n], i) => {
-      g.append(line(x, y + 16, 360, 252, 'lna dash'));
+      g.append(line(x, y + 16, 240, 252, 'lna dash'));
       g.append(s('rect', { x: x - 42, y: y - 7, width: 26, height: 14, class: 'bxb' }), s('rect', { x: x + 16, y: y - 7, width: 26, height: 14, class: 'bxb' }), box(x - 14, y - 14, 28, 28, 'bxk', 4), txt(x, y + 5, n, 'm b inv'));
     });
-    g.append(box(349, 246, 22, 34, 'bxa', 5));
-    g.append(box(14, 130, 200, 62, 'bx', 8), txt(114, 155, t('say1'), 'm s'), txt(114, 177, t('say2'), 'm s b'));
-    g.append(box(506, 130, 200, 62, 'bx', 8), txt(606, 155, t('rcv1'), 'm s'), txt(606, 177, t('rcv2'), 'm s b'));
+    g.append(box(229, 246, 22, 34, 'bxa', 5));
+    g.append(box(4, 130, 138, 62, 'bx', 8), txt(73, 155, t('say1'), 'm s'), txt(73, 177, t('say2'), 'm s b'));
+    g.append(box(336, 130, 140, 62, 'bx', 8), txt(406, 155, t('rcv1'), 'm s'), txt(406, 177, t('rcv2'), 'm s b'));
     el.append(g);
   });
 
@@ -68,7 +68,7 @@
     const sls = slider(t('shift'), 0, N - 1, 1, 0, v => String(v), v => { sh = v; draw(); });
     const sln = slider(t('noise'), 0, 4, 1, 0, v => v ? t('nx', { n: v }) : t('n0'), v => { noise = v; all = false; recv(); });
     function draw() {
-      const g = svg(720, 380, { 'aria-label': t('aria') }), W = 640, X = 70, M = 56, w = W / M;
+      const g = svg(480, 380, { 'aria-label': t('aria') }), W = 440, X = 28, M = 56, w = W / M;
       const sq = (f, y, a, c) => { let d = ''; for (let i = 0; i < M; i++) { const v = y - f(i) * a; d += (i ? `L` : `M`) + (X + i * w).toFixed(1) + ' ' + v.toFixed(1) + `L${(X + (i + 1) * w).toFixed(1)} ${v.toFixed(1)}`; } return path(d, c, { fill: 'none' }); };
       const amp = 24 / Math.max(1, noise * 1.8);
       g.append(txt(8, 22, t('rx'), 's b'), sq(i => Math.max(-1.6 / amp * 16, Math.min(1.6 / amp * 16, rx[i])), 56, amp, 'lnb'), txt(8, 112, t('me', { n: prn }), 's b'), sq(i => me[(i - sh + N) % N], 146, 20, 'lna'));
