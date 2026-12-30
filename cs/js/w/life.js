@@ -1,0 +1,38 @@
+/* 単元「単純な決まりから生まれる複雑さ」 */
+(() => {
+  const { add, h, s, svg, path, line, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x), fill = (d, c, o) => { const p = path(d || 'M0,0', ''); p.style.cssText = `fill:var(${c});stroke:none;opacity:${o || 1}`; return p; };
+
+  add('rulerow', (el, t, api) => {
+    const W = 96, H = 58, U = 5, PR = [90, 30, 110, 184, 250]; let R = 90, st = 0; const seen = new Set(), view = h('div'), tg = h('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;margin:.6em 0' });
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('pre')), ...PR.map(n => btn(t('rn', { n }), () => { R = n; if (n === 184) st = 1; draw(); }, 'sm'))), tg, h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('st')), ...[0, 1].map(i => btn(t('s' + i), () => { st = i; draw(); }, 'sm'))), view);
+    function draw() {
+      tg.replaceChildren(...[7, 6, 5, 4, 3, 2, 1, 0].map(i => { const on = R >> i & 1, S = s('svg', { viewBox: '0 0 58 44', width: 58, height: 44, 'aria-hidden': 'true' }); [2, 1, 0].forEach((b, k) => S.append(s('rect', { x: 3 + k * 18, y: 2, width: 16, height: 16, rx: 3, style: `fill:var(${i >> b & 1 ? '--ink' : '--card'});stroke:var(--sub)` }))); S.append(s('rect', { x: 21, y: 25, width: 16, height: 16, rx: 3, style: `fill:var(${on ? '--acc' : '--card'});stroke:var(${on ? '--acc' : '--sub'});stroke-width:1.6` })); return h('button', { type: 'button', class: 'btn sm', 'aria-pressed': String(!!on), 'aria-label': i.toString(2).padStart(3, '0') + ' → ' + on, style: 'padding:4px;justify-content:center', onclick: () => { R ^= 1 << i; draw(); } }, S); }));
+      const r = rng(5); let a = Array.from({ length: W }, (_, i) => st ? +(r() < .42) : +(i === W / 2)), d = '', dead = false; const S = svg(480, H * U, { 'aria-label': t('aria') }); for (let y = 0; y < H; y++) { a.forEach((v, x) => { if (v) d += `M${x * U},${y * U}h${U}v${U}h-${U}z`; }); const b = a.map((_, x) => R >> (a[(x + W - 1) % W] * 4 + a[x] * 2 + a[(x + 1) % W]) & 1); if (y === H - 2) dead = b.every(v => v === b[0]) && a.every(v => v === a[0]); a = b; } S.append(fill(d, '--ink', .9)); seen.add(R); if ([90, 30, 110].every(x => seen.has(x))) api.done(0); if (!PR.includes(R)) api.done(1);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('r'), t('rn', { n: R }))), S, msg(t(PR.includes(R) ? 'm' + R : dead ? 'dead' : 'm0')));
+    }
+    draw();
+  });
+
+  const P = (r0, c0, a) => a.flatMap((l, r) => [...l].flatMap((x, c) => x === 'O' ? [[r0 + r, c0 + c]] : [])), PA = [() => P(3, 4, ['.O', '..O', 'OOO']), () => P(12, 18, ['OOO']), () => P(11, 18, ['.OO', 'OO', '.O']), () => P(3, 1, ['........................O', '......................O.O', '............OO......OO............OO', '...........O...O....OO............OO', 'OO........O.....O...OO', 'OO........O...O.OO....O.O', '..........O.....O.......O', '...........O...O', '............OO']), () => { const r = rng((Math.random() * 1e6) | 0), o = []; for (let y = 0; y < 26; y++) for (let x = 0; x < 40; x++) if (r() < .28) o.push([y, x]); return o; }];
+  add('lifeboard', (el, t, api) => {
+    const W = 40, H = 26, U = 12, M = 12, K = (r, c) => (r + 50) * 200 + c + 50; let L, gen, pre, tm = null, own = false, p1 = '', p2 = '', nowP = 0; const view = h('div'), go = btn(t('go'), () => tm ? stop() : (tm = setInterval(() => { if (!el.isConnected) return stop(); step(); draw(); if (state() === 'm2' || state() === 'm4') stop(); }, 110), go.textContent = t('st'), 0), 'primary');
+    const stop = () => { clearInterval(tm); tm = null; go.textContent = t('go'); }, sig = () => [...L].sort((a, b) => a - b).join(), load = i => { stop(); L = new Set((i < 0 ? [] : PA[i]()).map(([r, c]) => K(r, c))); gen = 0; pre = i; own = i < 0; p1 = p2 = ''; draw(); };
+    const step = () => { p2 = p1; p1 = sig(); const n = new Map(); L.forEach(k => { for (const d of [-201, -200, -199, -1, 1, 199, 200, 201]) n.set(k + d, (n.get(k + d) || 0) + 1); }); let N = new Set(), cut = false; n.forEach((v, k) => { if (v === 3 || (v === 2 && L.has(k))) { const r = (k / 200 | 0) - 50, c = k % 200 - 50; if (r < -M || c < -M || r >= H + M || c >= W + M) cut = true; else N.add(k); } }); if (cut) N = new Set([...N].filter(k => { const r = (k / 200 | 0) - 50, c = k % 200 - 50; return r > -4 && c > -4 && r < H + 3 && c < W + 3; })); L = N; gen++; if (pre === 0 && gen >= 8) api.done(0); if (pre === 2 && gen >= 100) api.done(1); if (own && L.size && sig() === p1) api.done(2); }, state = () => !gen ? 'm0' : !L.size ? 'm4' : sig() === p1 ? 'm2' : sig() === p2 ? 'm3' : 'm1';
+    el.append(row(t('p'), ...[0, 1, 2, 3, 4].map(i => btn(t('p' + i), () => load(i), 'sm'))), h('div', { class: 'row' }, go, btn(t('one'), () => { stop(); step(); draw(); }, 'sm'), btn(t('cl'), () => load(-1), 'sm')), view);
+    function draw() {
+      const S = svg(480, H * U, { 'aria-label': t('aria') }); let g = '', d = '', n = 0; for (let i = 0; i <= W; i++) g += `M${i * U},0V${H * U}`; for (let i = 0; i <= H; i++) g += `M0,${i * U}H480`; const q = path(g, 'lns'); q.style.strokeWidth = .7; L.forEach(k => { const r = (k / 200 | 0) - 50, c = k % 200 - 50; if (r >= 0 && c >= 0 && r < H && c < W) { n++; d += `M${c * U + 1},${r * U + 1}h${U - 2}v${U - 2}h-${U - 2}z`; } }); S.append(s('rect', { x: 0, y: 0, width: 480, height: H * U, style: 'fill:var(--card)' }), q, fill(d, '--acc')); S.style.cursor = 'pointer'; S.addEventListener('click', e => { const b = S.getBoundingClientRect(); if (!b.width) return; const k = K(Math.floor((e.clientY - b.top) / b.height * H), Math.floor((e.clientX - b.left) / b.width * W)); if (L.has(k)) L.delete(k); else L.add(k); own = true; pre = -1; p1 = p2 = ''; draw(); });
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('gen'), gen), rd(t('pop'), n)), S, msg(t(state())));
+    }
+    load(0);
+  });
+
+  add('jamroad', (el, t, api) => {
+    const W = 100, H = 90, U = 4.8; let n = 8, p = 30, jam = false; const view = h('div'); el.append(slider(t('d'), 4, 60, 2, 8, v => t('dn', { n: v }), v => { n = v; draw(); }).el, slider(t('p'), 0, 60, 5, 30, v => t('pn', { n: v }), v => { p = v; draw(); }).el, view);
+    function draw() {
+      const r = rng(9), X = Array.from({ length: n }, (_, i) => Math.floor(i * W / n)), V = Array(n).fill(0); let a = '', b = '', sv = 0, ss = 0, q = 0; const S = svg(480, 6 + H * 3.4, { 'aria-label': t('aria') }); for (let y = -60; y < H; y++) { const nv = V.map((v, i) => { const gap = n === 1 ? 99 : (X[(i + 1) % n] - X[i] + W) % W - 1; v = Math.min(v + 1, 5, gap); if (v && r() * 100 < p) v--; return v; }); nv.forEach((v, i) => { V[i] = v; X[i] = (X[i] + v) % W; }); if (y >= 0) X.forEach((x, i) => { const d = `M${(x * U).toFixed(1)},${(3 + y * 3.4).toFixed(1)}h3.8v2.9h-3.8z`; if (V[i]) a += d; else b += d; sv += V[i]; ss += !V[i]; q++; }); } S.append(s('rect', { x: 0, y: 0, width: 480, height: 6 + H * 3.4, style: 'fill:var(--soft)' }), fill(a, '--blue'), fill(b, '--ng')); const st = ss / q, z = st < .015 ? p ? 'm0' : n <= 16 ? 'm0' : 'm2' : n >= 44 ? 'm3' : 'm1'; if (z === 'm1' && st > .08) { api.done(0); jam = n; } if (jam && p === 0 && n === jam) api.done(1);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('v'), t('vn', { n: (sv / q).toFixed(1) })), rd(t('s'), t('sn', { n: Math.round(st * 100) }), st > .08 ? 'ng' : 'ok')), S, msg(t(z)));
+    }
+    draw();
+  });
+})();
