@@ -33,3 +33,30 @@
     fill(rand());
   });
 })();
+
+/* 範囲で探す、枝の数と段の数 */
+(() => {
+  const { add, h, s, svg, txt, line, slider } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('rangetree', (el, t, api) => {
+    const V = Array.from({ length: 31 }, (_, i) => 3 + i * 3); let lo = 30, hi = 45; const view = h('div'); const a = slider(t('lo'), 0, 99, 1, lo, v => String(v), v => { lo = v; if (hi < v) { hi = v; b.set(v); } draw(); }), b = slider(t('hi'), 0, 99, 1, hi, v => String(v), v => { hi = v; if (lo > v) { lo = v; a.set(v); } draw(); }); el.append(a.el, b.el, view);
+    function draw() {
+      const S = svg(720, 250, { 'aria-label': t('aria') }), st = {}, pos = {}; (function lay(l, r, d) { if (l > r) return; const m = (l + r) >> 1; pos[m] = [18 + m * 22.8, 26 + d * 50]; lay(l, m - 1, d + 1); lay(m + 1, r, d + 1); })(0, 30, 0);
+      (function go(l, r, on) { if (l > r) return; const m = (l + r) >> 1, v = V[m]; st[m] = !on ? 0 : v >= lo && v <= hi ? 2 : 1; const L = on && v >= lo, R = on && v <= hi; [[l, m - 1, L], [m + 1, r, R]].forEach(([x, y, o]) => { if (x > y) return; const c = (x + y) >> 1, e = line(...pos[m], ...pos[c], 'ln' + (o ? ' lnb' : ' lns')); S.append(e); go(x, y, o); }); })(0, 30, true);
+      Object.keys(pos).forEach(m => { const [x, y] = pos[m], q = st[m]; S.append(s('circle', { cx: x, cy: y, r: 13, style: `fill:var(${['--card', '--bluesoft', '--ok'][q]});stroke:var(${['--line', '--blue', '--ok'][q]});stroke-width:1.5${q ? '' : ';opacity:.55'}` }), txt(x, y + 5, V[m], 'm s mono' + (q === 2 ? ' b' : ''), q === 2 ? { style: 'fill:var(--card)' } : q ? {} : { style: 'opacity:.55' })); });
+      const got = Object.values(st).filter(x => x === 2).length, vis = Object.values(st).filter(Boolean).length; if (got >= 5 && vis <= 14 && !(lo === 30 && hi === 45)) api.done(0); if (!got) api.done(1);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('got'), t('k', { n: got }), 'ok'), rd(t('vis'), `${vis} / 31`)), S, msg(t(got ? got > 25 ? 's2' : 's0' : 's1')));
+    }
+    draw();
+  });
+  add('btreefan', (el, t, api) => {
+    const FF = [2, 5, 10, 50, 100, 500, 1000], NN = [1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9]; let i = 0, j = 3, u = false; const view = h('div'), nf = v => v.toLocaleString('ja-JP');
+    el.append(slider(t('f'), 0, 6, 1, 0, v => t('fk', { n: nf(FF[v]) }), v => { i = v; u = true; draw(); }).el, slider(t('n'), 0, 6, 1, 3, v => t('nk', { n: nf(NN[v]) }), v => { j = v; u = true; draw(); }).el, view);
+    function draw() {
+      const f = FF[i], N = NN[j]; let d = 1, c = f; while (c < N) { c *= f; d++; } const S = svg(480, 236, { 'aria-label': t('aria') }), show = Math.min(d, 6), hh = 210 / show; for (let k = 0; k < show; k++) { const last = k === show - 1, cnt = last ? f ** d : f ** (k + 1), w = 60 + 400 * Math.log(Math.min(cnt, N) + 1) / Math.log(1e9), y = 4 + k * hh; if (last && d > 6) S.append(txt(240, y - 1, '⋮', 'm b')); S.append(s('rect', { x: 240 - w / 2, y: y + 4, width: w, height: Math.min(30, hh - 8), rx: 5, style: `fill:var(${last ? '--accsoft' : '--bluesoft'});stroke:var(${last ? '--acc' : '--blue'})` }), txt(240, y + 4 + Math.min(30, hh - 8) / 2 + 5, t('lv', { d: last ? d : k + 1, n: nf(Math.min(cnt, N)) }), 'm s mono')); }
+      if (u && N >= 1e6 && f === 2) api.done(0); if (u && N >= 1e9 && d <= 4) api.done(1);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('d'), t('dk', { n: d }), d > 8 ? 'ng' : 'ok'), rd(t('tm'), t('us', { n: nf(d * 80) }), d > 8 ? 'ng' : 'ok')), S, msg(t(f === 2 ? 's0' : d <= 4 ? 's2' : 's1')));
+    }
+    draw();
+  });
+})();
