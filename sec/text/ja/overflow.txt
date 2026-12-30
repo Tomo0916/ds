@@ -171,5 +171,5 @@ ASLR | Address Space Layout Randomization | 番地の並べ方を、でたらめ
 - [Computer History Museum：The Stored Program](https://www.computerhistory.org/revolution/birth-of-the-computer/4/88)
 - [RFC 1135：The Helminthiasis of the Internet（モリスワームの記録、1989年）](https://www.rfc-editor.org/rfc/rfc1135)
 - [StackGuard（USENIX Security、1998年）](https://www.usenix.org/conference/7th-usenix-security-symposium/stackguard-automatic-adaptive-detection-and-prevention)
-- [IPA：セキュア・プログラミング講座](https://www.ipa.go.jp/security/awareness/vendor/programmingv2/index.html)
+- [IPA：セキュア・プログラミング講座（保存版）](https://www.ipa.go.jp/archive/security/vuln/programming/index.html)
 :::

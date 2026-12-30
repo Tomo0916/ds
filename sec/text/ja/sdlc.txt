@@ -239,5 +239,5 @@ SOA | Service-Oriented Architecture | サービスを中心にした作り。
 - [NATO Software Engineering Conference 1968（報告書）](http://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF)
 - [アジャイルソフトウェア開発宣言（2001年）](https://agilemanifesto.org/iso/ja/manifesto.html)
 - [Google：Site Reliability Engineering（Embracing Risk）](https://sre.google/sre-book/embracing-risk/)
-- [IPA：共通フレーム（SLCP）](https://www.ipa.go.jp/publish/secbooks.html)
+- [IPA：共通フレーム（SLCP）](https://www.ipa.go.jp/digital/kaihatsu/slcp/index.html)
 :::

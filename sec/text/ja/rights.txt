@@ -147,7 +147,7 @@ PAM | Privileged Access Management | 特権アクセス管理。
 :::
 
 :::src
-- [B. Lampson「Protection」（1971年）](https://www.microsoft.com/en-us/research/publication/protection/)
+- [B. Lampson「Protection」（1971年）](https://www.bwlampson.site/08-Protection/WebPage.html)
 - [Saltzer・Schroeder（1975年）](https://web.mit.edu/Saltzer/www/publications/protection/)
 - [NIST：RBACの資料集](https://csrc.nist.gov/projects/role-based-access-control/rbac-library)
 - [NIST SP 800-162：ABACの説明](https://csrc.nist.gov/pubs/sp/800/162/upd2/final)

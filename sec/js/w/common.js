@@ -7,6 +7,9 @@
   const T = (k, v) => window.CS.T(k, v);
   const wrap = (str, n) => { const r = []; let l = ''; let w = 0; for (const c of str) { const cw = c.charCodeAt(0) > 0x2000 ? 1 : .56; if (w + cw > n && !/[、。」）)…]/.test(c)) { r.push(l); l = ''; w = 0; } l += c; w += cw; } if (l) r.push(l); return r; };
 
+  /* 名札の折り返し：英字の言葉と「（」のあとは、なるべく切らない */
+  const tag = (str, mw, fs) => { const w = x => [...x].reduce((q, c) => q + (c.charCodeAt(0) > 0x2000 ? 1 : .6), 0) * fs, tk = str.match(/[A-Za-z0-9.&+-]+[/・]?|（[^）]*）|（|.[）、。ーァィゥェォッャュョ]*/g) || [str], r = []; let l = ''; for (const x of tk) for (const y of w(x) > mw ? x : [x]) { if (l && w(l + y) > mw && !/^[）、。]/.test(y)) { r.push(l); l = ''; } l += y; } if (l) r.push(l); const z = r.length - 1; if (z > 0 && r[z].length === 1 && r[z - 1].length > 3) { r[z] = r[z - 1].slice(-1) + r[z]; r[z - 1] = r[z - 1].slice(0, -1); } return r; };
+
   add('seq', (el, t, api) => {
     const act = t('actors').split(' | ').map(a => a.startsWith('!') ? { n: a.slice(1), bad: 1 } : { n: a });
     const cases = t.list('case'); const N = Math.max(1, cases.length);
@@ -17,7 +20,7 @@
     let W = fit(stage, w => { W = Math.max(300, Math.min(680, w)); draw(); }, window.CS.W0 || 680);
     const seen = new Set();
     function draw() {
-      const n = act.length, nar = W < 520, aw = Math.min(150, W / n - (nar ? 5 : 10)), pad = Math.max(aw / 2 + 2, nar ? 0 : n > 3 ? 62 : 80), X = i => pad + i * (W - pad * 2) / (n - 1), fs = nar ? 13 : 14, A = act.map(a => wrap(a.n, Math.max(3, (aw - 8) / fs - .9))), hd = Math.max(...A.map(l => l.length)) * 17 + 12;
+      const n = act.length, nar = W < 520, aw = Math.min(150, W / n - (nar ? 5 : 10)), pad = Math.max(aw / 2 + 2, nar ? 0 : n > 3 ? 62 : 80), X = i => pad + i * (W - pad * 2) / (n - 1), fs = nar ? 13 : 14, A = act.map(a => tag(a.n, aw - 5, fs - (nar ? .8 : 0))), hd = Math.max(...A.map(l => l.length)) * 17 + 12;
       const st = S[c]; let y = hd + 34; const g = [], put = (x, y0, l, now) => { const hw = len(l) * 6.7; g.push(txt(Math.max(hw + 3, Math.min(W - hw - 3, x)), y0, l, 'm s2 halo' + (now ? ' b' : ''))); };
       st.slice(0, k).forEach((m, i) => {
         const now = i === k - 1, col = m.c === '!' ? 'lnr' : m.c === '+' ? 'lng' : now ? 'lna' : 'ln', f = m.c === '!' ? 'fr' : m.c === '+' ? 'fg' : now ? 'fa' : 'fk';

@@ -194,7 +194,7 @@ GraphQL | Graph Query Language | つながり（graph）をたどって聞く言
 :::
 
 :::src
-- [CERN：A short history of the Web](https://home.cern/science/computing/birth-web/short-history-web)
+- [CERN：A short history of the Web](https://home.cern/science/computing/the-birth-of-the-web/short-history-web/)
 - [RFC 6265：cookie（2011年）](https://www.rfc-editor.org/rfc/rfc6265)
 - [RFC 6454：オリジンの考え方（2011年）](https://www.rfc-editor.org/rfc/rfc6454)
 - [RFC 6797：HSTS（2012年）](https://www.rfc-editor.org/rfc/rfc6797)

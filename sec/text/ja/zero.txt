@@ -167,6 +167,6 @@ SASE | Secure Access Service Edge | 利用者に近い所（edge）から届け�
 
 :::src
 - [NIST SP 800-207：Zero Trust Architecture（2020年）](https://csrc.nist.gov/pubs/sp/800/207/final)
-- [IPA：ゼロトラスト導入指南書](https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2021/zero-trust.html)
+- [IPA：ゼロトラストという戦術の使い方（2021年）](https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2021/zero-trust.html)
 - [The Open Group：Jericho Forum](https://collaboration.opengroup.org/jericho/)
 :::

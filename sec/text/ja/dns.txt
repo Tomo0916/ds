@@ -171,7 +171,7 @@ DoH | DNS over HTTPS | HTTPSの上で、DNSを話す。
 
 :::src
 - [RFC 1034：ドメイン名の考え方（1987年。最初の版は1983年のRFC 882）](https://www.rfc-editor.org/rfc/rfc1034)
-- [Duo：The Great DNS Vulnerability of 2008](https://duo.com/blog/the-great-dns-vulnerability-of-2008-by-dan-kaminsky)
+- [CERT/CC VU#800113：DNSのキャッシュポイズニングの弱点（2008年）](https://kb.cert.org/vuls/id/800113)
 - [RFC 5452：うその答えに強くする方法（2009年）](https://www.rfc-editor.org/rfc/rfc5452)
 - [RFC 4033：DNSSECの導入（2005年）](https://www.rfc-editor.org/rfc/rfc4033)
 - [RFC 7858：DoT（2016年）](https://www.rfc-editor.org/rfc/rfc7858)、[RFC 8484：DoH（2018年）](https://www.rfc-editor.org/rfc/rfc8484)
