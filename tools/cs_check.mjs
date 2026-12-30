@@ -18,6 +18,8 @@ const all = [...TOC.UNITS, ...TOC.TECH]; const ids = all.map(u => u.id);
 const walk = (bs, f) => bs.forEach(b => { f(b); if (b.blocks) walk(b.blocks, f); });
 const structure = d => { const r = []; walk(d.blocks, b => r.push(b.t + (b.name ? ':' + b.name + ':' + Object.keys(b.s).sort() : '') + (b.t === 'quiz' ? `:${b.opts.length}:${b.a}` : '') + (b.items ? ':' + b.items.length : '') + (b.t === 'table' ? ':' + b.rows.map(r => r.length) : ''))); return r; };
 
+/* 体験や図の名前が重なると、続けて2つの記事を見たときに、後から読んだほうへ入れかわってしまう */
+{ const seen = {}; for (const f of fs.readdirSync(path.join(cs, 'js/w'))) for (const m of rd('js/w/' + f).matchAll(/\badd\('([\w-]+)'/g)) { if (seen[m[1]]) E('js/w', `体験の名前が重なっている: ${m[1]}（${seen[m[1]]} と ${f}）`); seen[m[1]] = f; } }
 for (const lang of TOC.LANGS) {
   const ui = JSON.parse(rd(`text/${lang}/ui.json`)), uj = JSON.parse(rd('text/ja/ui.json'));
   const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => typeof v === 'object' ? keys(v, p + k + '.') : [p + k]);

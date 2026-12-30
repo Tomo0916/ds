@@ -25,7 +25,7 @@
     }
     init();
   });
-  add('chain', (el, t, api) => {
+  add('commits', (el, t, api) => {
     const O = ['first page', 'add photo', 'fix typo', 'change color'], cur = O.slice(), T = O.map((_, i) => obj('blob', 'v' + i)); const ids = a => a.reduce((r, m, i) => [...r, commit(T[i], r[i - 1], m, i)], []), base = ids(O), row = O.map(() => ({ id: h('b', { class: 'mono' }), par: h('span', { class: 'mono' }), box: null })), msg = h('p', { class: 'msg', 'aria-live': 'polite' });
     const ins = O.map((v, i) => h('input', { type: 'text', value: v, maxlength: 40, 'aria-label': `${t('msg')} ${i + 1}`, oninput: e => { cur[i] = e.target.value; draw(true); } }));
     el.append(h('div', { style: 'display:grid;gap:8px' }, ...O.map((_, i) => row[i].box = h('div', { style: 'border:2px solid var(--rule);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px;align-items:center' }, h('div', {}, `${i + 1}　`, row[i].id), h('div', { style: 'font-size:14px' }, `${t('par')}: `, row[i].par), ins[i]))), h('div', { class: 'row' }, btn(t('reset'), () => { O.forEach((v, i) => { cur[i] = v; ins[i].value = v; }); draw(); }, 'sm')), msg);

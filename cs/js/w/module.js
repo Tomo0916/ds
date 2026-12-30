@@ -3,7 +3,7 @@
   const { add, h, btn, pick, inline } = window.CS;
   const code = (s, hot) => h('pre', { style: `margin:6px 0 0;padding:8px 10px;border-radius:8px;background:${hot ? 'color-mix(in srgb,var(--ngbg) 60%,var(--card))' : 'var(--soft)'};font:13.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere` }, s);
 
-  add('split', (el, t, api) => {
+  add('pieces', (el, t, api) => {
     let w = 0, c = 0; const seen = [new Set(), new Set()], view = h('div');
     const A = [[1, 'rows.append([id, name, math, eng])', 1], [2, 'total = row[2] + row[3]', 2], [3, 'rows.sort(key=lambda r:\n    r[2] + r[3])', 3], [4, 'print(row[1], row[2], row[3])', 4]];
     const B = [[0, 'def name(i): return rows[i][1]\ndef math(i): return rows[i][2]\ndef eng(i):  return rows[i][3]'], [1, 'book.add(id, name, math, eng)'], [2, 'def total(i):\n    return book.math(i) + book.eng(i)'], [3, 'ids.sort(key=total)'], [4, 'print(book.name(i), total(i))']];
