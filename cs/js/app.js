@@ -184,7 +184,7 @@
       ...TECH_GROUPS.map(g => { const it = TECH.filter(x => x.g === g); return it.length ? h('div', { class: 'tg' }, h('h3', {}, ui.groups[g]), h('div', { class: 'tcards' }, ...it.map(x => h('a', { class: 'tc' + ((P[x.id] || {}).p === 100 ? ' read' : ''), href: '#/' + x.id }, h('b', { html: inline(ui.t[x.id]) }), h('p', { html: inline(ui.d[x.id]) }), h('small', {}, ...(x.uses || []).map(u => h('span', { class: 'uchip', html: inline(ui.t[u]) }))))))) : null; }));
     hero.querySelector('.row').append(h('a', { class: 'btn', href: '#/review' }, T('rvTitle')), h('a', { class: 'btn', href: '#/words' }, T('wdTitle')));
     /* 目的別の読む順番 */
-    const pbox = h('div', { class: 'pbox', 'aria-live': 'polite' }), pbs = PATHS.map(p => h('button', { type: 'button', class: 'btn', onclick: () => { P._path = P._path === p.id ? '' : p.id; save(); drawPath(); } }, A.plain(ui.paths[p.id].t)));
+    const pbox = h('div', { class: 'pbox', 'aria-live': 'polite' }), pbs = PATHS.map(p => h('button', { type: 'button', class: 'btn', onclick: () => { P._path = P._path === p.id ? '' : p.id; save(); /* 先生が、この順番のリンクを配れるように、番地も変える */ history.replaceState(null, '', P._path ? '#/path/' + P._path : '#/'); drawPath(); } }, A.plain(ui.paths[p.id].t)));
     const drawPath = () => { const p = PATHS.find(x => x.id === P._path); pbs.forEach((b, i) => { const on = !!p && PATHS[i] === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); pbox.replaceChildren(...(p ? [h('p', { class: 'ld', html: inline(ui.paths[p.id].d) }), h('div', { class: 'ul' }, ...p.items.map((id, i) => card(id, i + 1)))] : [])); };
     const card = (id, n, note) => { const g = ring(id); if (n && !g.classList.contains('full')) g.firstChild.textContent = String(n); else if (!n && !unitNo(id) && !g.classList.contains('full')) g.firstChild.textContent = '★'; return h('a', { class: 'uc', href: '#/' + id }, g, h('span', { class: 'ux' }, h('b', { html: inline(ui.t[id]) }), h('small', { html: inline(ui.d[id] || '') }), note ? h('small', { class: 'hit', html: note }) : null)); };
     const paths = h('section', { class: 'paths' }, h('h2', {}, T('pathT')), h('p', { class: 'ld' }, T('pathLead')), h('div', { class: 'row' }, ...pbs), pbox);
@@ -264,12 +264,13 @@
     const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     try {
       const u = byId(id);
-      if (u) { P._last = id; save(); await page(u); } else if (id === 'review') await review(); else if (id === 'words') await words(); else if (id && /[?&]qa\b/.test(location.search)) main.replaceChildren(id + ' ?'); else home();
+      if (u) { P._last = id; save(); await page(u); } else if (id === 'review') await review(); else if (id === 'words') await words(); else if (/^path\//.test(id) && PATHS.some(p => p.id === id.slice(5))) { P._path = id.slice(5); save(); home(); } else if (id && /[?&]qa\b/.test(location.search)) main.replaceChildren(id + ' ?'); else home();
     } catch (e) {
       main.replaceChildren(h('p', { class: 'ng' }, T('loadErr')), btn(T('retry'), () => route()));
       if (window.CS.onError) window.CS.onError(e);
     }
     if (!first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+    if (/^path\//.test(id)) { const s = main.querySelector('.paths'); if (s) s.scrollIntoView(); }
   }
   window.CS.text = id => text(id, contentLang());
   window.CS.title = id => ui.t[id] || id;
