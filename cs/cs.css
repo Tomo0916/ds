@@ -115,7 +115,7 @@ body.v-right #board{display:block;right:0;border-left:3px solid var(--rule)}body
 @media (max-width:899px){.vhold{display:none}body.v-right,body.v-left{padding:0}#board{display:none!important}.wrap{zoom:1}}
 @media (max-width:700px){.layer{grid-template-columns:1fr;gap:12px}.layer .lt{position:static}.try{padding:16px 14px;margin-left:-6px;margin-right:-6px}.cfig{padding:10px}.art{font-size:16.5px}.sw{font-size:19px;min-width:0;min-height:48px}.bitrow{gap:4px}}
 @media (max-width:700px){.stage svg.wide{min-width:calc(var(--w)*.8px)}
-.stage:has(>svg.wide),.stage :has(>svg.wide){overflow-x:auto;background:linear-gradient(90deg,var(--card) 40%,transparent) left/40px 100% no-repeat local,linear-gradient(270deg,var(--card) 40%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,light-dark(#0003,#fff3),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,light-dark(#0003,#fff3),transparent) right/12px 100% no-repeat scroll}body.qa .art{columns:1}}
+.stage:has(>svg.wide),.stage :has(>svg.wide){overflow-x:auto;background:linear-gradient(90deg,var(--card) 40%,transparent) left/40px 100% no-repeat local,linear-gradient(270deg,var(--card) 40%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,light-dark(#0003,#fff3),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,light-dark(#0003,#fff3),transparent) right/12px 100% no-repeat scroll}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.lhead,.top,.pn,.rel,.cp{display:none}.try,.cfig,.codeb{break-inside:avoid}}
 /* 点検用：URL に ?qa を付けると、図と体験だけを段組みで並べる */
@@ -126,3 +126,4 @@ body.qa .wrap{max-width:none}body.qa .art{columns:3;column-gap:16px}body.qa .art
 .stage .btn{flex:none}
 .stage input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0}
 .t code{white-space:pre}
+@media (max-width:700px){body.qa .art{columns:1}}
