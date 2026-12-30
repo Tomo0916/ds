@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 129,
+  V: 130,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -15,7 +15,7 @@ window.CS_TOC = {
   /* 目的別の読む順番。講座と技術の紹介を混ぜてよい。文言は ui.json の paths */
   PATHS: [
     { id: 'first', items: ['bits', 'text', 'compress', 'gates', 'cpu', 'cache', 'bigo', 'hash', 'index', 'pnp'] },
-    { id: 'prog', items: ['cond', 'memory', 'scope', 'types', 'list', 'bigo', 'recursion', 'except', 'testing', 'module', 'git'] },
+    { id: 'prog', items: ['cond', 'memory', 'scope', 'types', 'list', 'bigo', 'recursion', 'except', 'testing', 'module', 'deps', 'git'] },
     { id: 'ai', items: ['matrix', 'bayes', 'entropy', 'newton', 'learn', 'montecarlo', 'markov', 'embed', 'llm', 'rag', 'agent', 'speech', 'diffusion'] },
     { id: 'db', items: ['format', 'normal', 'hash', 'tree', 'index', 'join', 'columnar', 'lsm', 'transaction', 'concurrency', 'replication', 'mapreduce', 'ticket'] },
     { id: 'net', items: ['errors', 'queue', 'reliable', 'clocks', 'replication', 'wifi', 'browser', 'cdn', 'p2p', 'stream'] },
@@ -91,6 +91,7 @@ window.CS_TOC = {
     { id: 'types', part: 'lang', w: ['types'] },
     { id: 'automata', part: 'lang', w: ['automata'] },
     { id: 'module', part: 'lang', w: ['module'] },
+    { id: 'deps', part: 'lang', w: ['deps'] },
     { id: 'poly', part: 'lang', w: ['poly'] },
     { id: 'testing', part: 'lang', w: ['testing'] },
     { id: 'usable', part: 'lang', w: ['usable'] },
