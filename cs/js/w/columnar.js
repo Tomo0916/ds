@@ -30,7 +30,7 @@
   });
 
   add('blockskip', (el, t, api) => {
-    const N = 16 * 64, r = rng(31), D = Array.from({ length: N }, () => 100 + Math.floor(Math.pow(r(), 1.4) * 880)), S = [D, [...D].sort((a, b) => a - b)]; let o = 0, a = 700; const view = h('div'); el.append(row(t('o'), pick([[0, t('o0')], [1, t('o1')]], 0, v => { o = +v; draw(1); }).el), slider(t('a'), 0, 1000, 50, a, n => t('yen', { n: n.toLocaleString('en') }), v => { a = +v; draw(1); }).el, view);
+    const N = 16 * 64, r = rng(31), D = Array.from({ length: N }, () => 100 + Math.floor(Math.pow(r(), 1.4) * 880)), S = [D, [...D].sort((a, b) => a - b)]; let o = 0, a = 700; const view = h('div'); el.append(row(t('o'), pick([[0, t('o0')], [1, t('o1')]], 0, v => { o = +v; draw(1); }).el), slider(t('a'), 0, 1000, 50, a, n => t('yen', { n: n.toLocaleString('en'), m: (+n + 100).toLocaleString('en') }), v => { a = +v; draw(1); }).el, view);
     function draw(u) {
       const B = Array.from({ length: 16 }, (_, i) => S[o].slice(i * 64, i * 64 + 64)), M = B.map(b => [Math.min(...b), Math.max(...b)]), op = M.map(([x, y]) => x <= a + 100 && y >= a), hit = B.map(b => b.some(v => v >= a && v <= a + 100)), n = op.filter(Boolean).length, X = v => 30 + v / 1100 * 430, g = svg(480, 316, { 'aria-label': t('aria') });
       g.append(s('rect', { x: X(a), y: 8, width: X(100) - X(0), height: 276, style: 'fill:var(--okbg);stroke:var(--ok);stroke-width:1.5' })); [0, 250, 500, 750, 1000].forEach(v => g.append(line(X(v), 8, X(v), 284, 'lns'), txt(X(v), 304, v.toLocaleString('en'), 'm s')));
