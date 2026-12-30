@@ -58,7 +58,10 @@
         return h('li', { class: prog(id).d[key] ? 'done' : '' }, h('span', { class: 'ck', 'aria-hidden': 'true' }), h('span', { html: inline(x) }));
       });
       if (li.length) box.append(h('p', { class: 'taskh' }, T('tasks')), h('ul', { class: 'tasks', 'aria-live': 'polite' }, ...li));
-      stage.api = { done(i) { const key = `t${n}.${i || 0}`; if (li[i || 0]) li[i || 0].classList.add('done'); if (!prog(id).d[key]) { prog(id).d[key] = 1; save(); ctx.onProg(); } } };
+      /* 開いただけで課題が達成にならないよう、最初にさわるまでは待たせておく */
+      let used = false; const early = new Set(), begin = () => { if (used) return; used = true; early.forEach(i => stage.api.done(i)); };
+      ['pointerdown', 'keydown', 'input', 'click'].forEach(e => stage.addEventListener(e, begin, true));
+      stage.api = { done(i) { if (!used) { early.add(i || 0); return; } const key = `t${n}.${i || 0}`; if (li[i || 0]) li[i || 0].classList.add('done'); if (!prog(id).d[key]) { prog(id).d[key] = 1; save(); ctx.onProg(); } } };
     }
     const f = reg[b.name];
     if (!f) stage.append(h('p', { class: 'ng' }, `widget: ${b.name}`));

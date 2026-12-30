@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 61,
+  V: 62,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -24,6 +24,7 @@ window.CS_TOC = {
     { id: 'modulo', part: 'data', w: ['modulo'] },
     { id: 'cond', part: 'data', w: ['cond'] },
     { id: 'wave', part: 'data', w: ['wave'] },
+    { id: 'matrix', part: 'data', w: ['matrix'] },
     { id: 'gates', part: 'hw', w: ['logic', 'gates'] },
     { id: 'adder', part: 'hw', w: ['logic', 'adder'] },
     { id: 'latch', part: 'hw', w: ['logic', 'latch'] },
@@ -75,9 +76,9 @@ window.CS_TOC = {
     { id: 'cdn', g: 'web', w: ['cdn'], uses: ['cache', 'hash', 'replication'] },
     { id: 'iccard', g: 'use', w: ['iccard'], uses: ['transaction', 'replication', 'io'] },
     { id: 'ime', g: 'use', w: ['ime'], uses: ['dp', 'automata', 'tree'] },
-    { id: 'raytrace', g: 'media', w: ['raytrace'], uses: ['tree', 'recursion', 'bigo'] },
+    { id: 'raytrace', g: 'media', w: ['raytrace'], uses: ['tree', 'recursion', 'matrix'] },
     { id: 'blockchain', g: 'web', w: ['blockchain'], uses: ['replication', 'pnp', 'errors'] },
-    { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['cpu', 'cache', 'float'] },
+    { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['matrix', 'cache', 'float'] },
     { id: 'ssd', g: 'chip', w: ['ssd'], uses: ['latch', 'cache', 'errors'] },
     { id: 'quantum', g: 'chip', w: ['quantum'], uses: ['bits', 'pnp', 'errors'] },
     { id: 'gc', g: 'dev', w: ['gc'], uses: ['graph', 'list', 'vmem'] },
@@ -99,11 +100,11 @@ window.CS_TOC = {
     { id: 'y2038', g: 'num', w: ['y2038'], uses: ['negative', 'bits'] },
     { id: 'random', g: 'num', w: ['random'], uses: ['bits', 'modulo', 'latch'] },
     { id: 'abtest', g: 'use', w: ['abtest'], uses: ['hash', 'approx', 'testing'] },
-    { id: 'recommend', g: 'use', w: ['recommend'], uses: ['heap', 'bigo', 'graph'] },
+    { id: 'recommend', g: 'use', w: ['recommend'], uses: ['matrix', 'heap', 'graph'] },
     { id: 'gps', g: 'use', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
     { id: 'token', g: 'ai', w: ['token'], uses: ['text', 'compress', 'bigo'] },
     { id: 'speech', g: 'ai', w: ['speech'], uses: ['entropy', 'automata', 'dp'] },
-    { id: 'llm', g: 'ai', w: ['llm'], uses: ['entropy', 'parallel', 'float'] },
+    { id: 'llm', g: 'ai', w: ['llm'], uses: ['matrix', 'entropy', 'parallel'] },
     { id: 'translate', g: 'ai', w: ['translate'], uses: ['greedy', 'backtrack', 'entropy'] },
     { id: 'facerec', g: 'ai', w: ['facerec'], uses: ['dp', 'backtrack', 'approx'] },
     { id: 'embed', g: 'ai', w: ['embed-data', 'embed'], uses: ['graph', 'text', 'bigo'] },
