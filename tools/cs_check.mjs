@@ -74,6 +74,9 @@ for (const u of [null, ...all]) {
   let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const texts = x => { const o = [], it = w.document.createTreeWalker(x, 4); while (it.nextNode()) o.push(it.currentNode.data); return o.join(' '); };
   const bad = () => /\bNaN\b|undefined|\bnull\b|\[object|Infinity/.exec([...main.querySelectorAll('.stage')].map(x => (x.querySelector('.vv') ? '' : texts(x)) + ' ' + [...x.querySelectorAll('svg *')].map(e => [...e.attributes].map(a => a.value).join(' ')).join(' ')).join(' '));
+  /* 属性は、書きこまれた瞬間に見る。毎回すべての図を読み直すより、ずっと速い */
+  let badAt = null; const sa = w.Element.prototype.setAttribute; w.Element.prototype.setAttribute = function (k, v) { if (/\bNaN\b|undefined|\bnull\b|\[object|Infinity/.test(String(v)) && this.namespaceURI.endsWith('svg')) badAt = badAt || [`${k}="${v}"`]; return sa.call(this, k, v); };
+  const quick = () => badAt || /\bNaN\b|undefined|\bnull\b|\[object|Infinity/.exec([...main.querySelectorAll('.stage')].map(x => (x.querySelector('.vv') ? '' : x.textContent)).join(' '));
   if (bad()) E(id, `はじめから ${bad()[0]}`);
   main.querySelectorAll('.stage svg').forEach(g => { const [, , W0, H0] = g.getAttribute('viewBox').split(' ').map(Number); g.querySelectorAll('text').forEach(x => { const X = +x.getAttribute('x'), Y = +x.getAttribute('y'); if (x.closest('[transform]')) return; const c = x.getAttribute('class') || ''; const fs = c.includes('xl') ? 22 : /\bl\b/.test(c) ? 17 : /\bs\b/.test(c) ? 12 : 14; const len = [...x.textContent].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2000 ? 1 : .56), 0) * fs; const l = /\bm\b/.test(c) ? X - len / 2 : /\be\b/.test(c) ? X - len : X; if (l < -3 || l + len > W0 + 3 || Y > H0 + 2 || Y < fs * .7 - 2) W(id, `図の文字がはみ出す？「${x.textContent}」 (${Math.round(l)}〜${Math.round(l + len)} / ${W0}, y=${Y}/${H0})`); }); });
   for (let k = 0; k < 400; k++) {
@@ -84,7 +87,7 @@ for (const u of [null, ...all]) {
     else if (x.tagName === 'SELECT') { x.selectedIndex = Math.floor(rnd() * x.options.length); x.dispatchEvent(new w.Event('change', { bubbles: true })); }
     else x.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     if (k % 25 === 0) await new Promise(r => setTimeout(r, 5));
-    if (bad()) { E(id, `操作中に ${bad()[0]}（${x.textContent.slice(0, 20)}）`); break; }
+    const z = quick() || (k % 40 === 39 ? bad() : null); if (z) { E(id, `操作中に ${z[0]}（${x.textContent.slice(0, 20)}）`); break; }
   }
   await new Promise(r => setTimeout(r, 60));
   const doc = parse(rd(`text/ja/${u.id}.txt`)); walk(doc.blocks, b => { if (b.s) Object.keys(b.s).filter(k => !['title', 'lead', 'task', 'cap'].includes(k) && !used.has(b.name + '.' + k)).forEach(k => W(id, `使っていない文言: ${b.name}.${k}`)); });
