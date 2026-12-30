@@ -15,7 +15,9 @@
     "codeDesc": "Kode per topik dengan data sebelumnya dari game, beserta grafik hasilnya. Salin dan langsung pakai.",
     "keibaTitle": "Materi sebelumnya: analisis data dengan pacuan kuda",
     "statsTitle": "Statistika dengan Kitchen Car",
-    "statsDesc": "Belajar rata-rata, sebaran, dan distribusi dengan data toko selama setahun."
+    "statsDesc": "Belajar rata-rata, sebaran, dan distribusi dengan data toko selama setahun.",
+    "sortTitle": "Lomba Sorting",
+    "sortDesc": "Adu 9 cara mengurutkan, ukur waktu sebenarnya, dan perkirakan waktu untuk 100 juta angka."
   },
   "sessions": [
     "Dasar pacuan kuda dan perkenalan dengan data",

@@ -15,7 +15,9 @@
     "codeDesc": "Code by topic using the game's past data, with the resulting charts. Copy and use it as it is.",
     "keibaTitle": "Earlier materials: data analysis with horse racing",
     "statsTitle": "Statistics with the Kitchen Car",
-    "statsDesc": "Learn averages, spread and distributions by playing with a year of shop data."
+    "statsDesc": "Learn averages, spread and distributions by playing with a year of shop data.",
+    "sortTitle": "Sorting Race",
+    "sortDesc": "Race 9 sorting methods, measure the real time, and predict how long 100 million numbers would take."
   },
   "sessions": [
     "Horse racing basics and meeting the data",

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ソート大会</title>
 <link rel="stylesheet" href="../assets/style.css?v=20261209a">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--blue:light-dark(#1d4ed8,#7aa2ff);--soft:light-dark(#f3f4f6,#24262a)}
 .wrap{max-width:1100px}
@@ -51,7 +52,7 @@ svg .pt{fill:var(--ink)}
 </head>
 <body>
 <div class="wrap">
- <div class="top"><a class="home" id="home" href="../index.html">← DS</a><select id="lang"><option value="ja">日本語</option><option value="en">English</option></select></div>
+ <div class="top"><a class="home" id="home" href="../index.html">← DS</a><select id="lang" aria-label="Language"></select></div>
  <h1 id="t_title"></h1>
  <p class="lead" id="t_lead"></p>
 
@@ -99,6 +100,7 @@ svg .pt{fill:var(--ink)}
  <p class="note" id="t_foot" style="margin-bottom:40px"></p>
 </div>
 
+<script src="../assets/core.js"></script>
 <script>
 'use strict';
 /* ---------- words ---------- */
@@ -122,6 +124,7 @@ ja: {
  predRes: (a, b, t) => `個数が2倍になると、時間は約 <b class="acc">${a}</b> 倍。1億個なら約 <b class="acc">${t}</b> と予想できます。`,
  predQ: '<b>考えよう：</b>この予想は、測った範囲よりずっと大きい個数への「外挿」です。メモリが足りなくなるなど、予想どおりにならない理由はある？（統計学 第5章）',
  xlab: '個数（目もりは10倍ずつ）', ylab: '時間（ミリ秒）',
+ sep: '：',
  foot: 'すべてこのページの中で計算しています（1つのタブ・1つの計算コア）。動画「12種類のソートで1億個を並べる」を参考にしました。',
  u: { ms: 'ミリ秒', s: '秒', min: '分', h: '時間', d: '日', y: '年' },
  A: { bubble: 'バブルソート', insert: '挿入ソート', select: '選択ソート', shell: 'シェルソート', merge: 'マージソート', quick: 'クイックソート', heap: 'ヒープソート', radix: '基数ソート', count: '計数ソート', builtin: 'ブラウザ内蔵' },
@@ -145,26 +148,248 @@ en: {
  predRes: (a, b, t) => `When the size doubles, the time becomes about <b class="acc">${a}</b> times. For 100 million numbers we predict about <b class="acc">${t}</b>.`,
  predQ: '<b>Think:</b> this prediction is an "extrapolation" far beyond the sizes we measured. Why might it fail, for example running out of memory? (Statistics, Chapter 5)',
  xlab: 'Numbers (each tick ×10)', ylab: 'Time (ms)',
+ sep: ': ',
  foot: 'Everything is calculated inside this page (one tab, one core). Inspired by the video "Sorting 100 million numbers with 12 sorts".',
  u: { ms: 'ms', s: 's', min: 'min', h: 'hours', d: 'days', y: 'years' },
  A: { bubble: 'Bubble sort', insert: 'Insertion sort', select: 'Selection sort', shell: 'Shell sort', merge: 'Merge sort', quick: 'Quick sort', heap: 'Heap sort', radix: 'Radix sort', count: 'Counting sort', builtin: 'Built-in' },
 },
+easy: {
+ title: 'ソート{大会|たいかい}： いちばん はやいのは どれ？',
+ lead: 'ソート（ならべかえ）の やりかたは たくさん あります。レースで うごきを {見|み}ます。{本当|ほんとう}の {時間|じかん}を はかります。そして、1{億|おく}{個|こ}（100,000,000{個|こ}）なら どのくらい かかるか {予想|よそう}しましょう。',
+ raceH: 'レース： うごきを くらべる', raceP: 'ばらばらの ぼうを、9つの やりかたで いっしょに ならべます。どの やりかたも 「1{回|かい} くらべる」「1{回|かい} {書|か}きかえる」を おなじ はやさで すすめます。',
+ n: 'ぼうの {数|かず}', kind: 'データ', speed: 'はやさ', go: 'スタート', reset: 'やりなおす',
+ kinds: { rnd: 'ばらばら', near: 'だいたい ならんでいる', rev: 'ぎゃくの {順番|じゅんばん}', dup: 'おなじ {数|かず}が {多|おお}い' },
+ cmp: 'くらべた', wr: 'かいた', done: 'おわり',
+ raceNote: 'ここの {順位|じゅんい}は 「くらべた {回数|かいすう}＋{書|か}いた {回数|かいすう}」で きまります。{本当|ほんとう}の コンピュータの {時間|じかん}とは {少|すこ}し ちがいます（2で はかります）。',
+ raceQ: '<b>やってみよう：</b>データを 「だいたい ならんでいる」や 「ぎゃくの {順番|じゅんばん}」に かえて みましょう。{順位|じゅんい}は どう かわりますか？ いつも 1{位|い}の やりかたは ありますか？',
+ timeH: '{本当|ほんとう}の {時間|じかん}を はかる', timeP: 'あなたの コンピュータで、ならべおわるまでの {時間|じかん}を {本当|ほんとう}に はかります。おなじ やりかたを {何回|なんかい}か はかって、{中央値|ちゅうおうち}（まんなかの {値|あたい}）で くらべます。',
+ n2: 'データの {数|かず}', rep: '{回数|かいすう}', tgo: 'はかる', running: 'はかって います…',
+ thAlgo: 'やりかた', thMed: '{中央値|ちゅうおうち}', thMin: '{最小|さいしょう}', thMax: '{最大|さいだい}', thRank: '{順位|じゅんい}', ms: 'ミリ{秒|びょう}', slow: 'おそすぎるので はかりません',
+ timeNote: '{時間|じかん}は コンピュータ・ブラウザ・ほかに うごいている アプリで かわります。「ブラウザのソート」は、JavaScriptに はじめから {入|はい}っている ソートです。',
+ timeQ: '<b>{考|かんが}えよう：</b>おなじ やりかたでも、はかる たびに {時間|じかん}が {少|すこ}し ちがいます。2つの やりかたの {点|てん}が かさなって いるとき、「こっちが はやい」と いえますか？（{統計学|とうけいがく} {第|だい}4{章|しょう}「{偶然|ぐうぜん}か、{本当|ほんとう}の {差|さ}か」）',
+ predH: '1{億|おく}{個|こ}なら {何秒|なんびょう}？', predP: '1{億|おく}{個|こ}を {本当|ほんとう}に ならべると、{時間|じかん}が かかりすぎる やりかたも あります。{少|すく}ない {数|かず}で はかって、グラフから {予想|よそう}しましょう。',
+ algo: 'やりかた', pgo: 'はかって {予想|よそう}する',
+ predRes: (a, b, t) => `{数|かず}が 2{倍|ばい}に なると、{時間|じかん}は だいたい <b class="acc">${a}</b> {倍|ばい}に なります。1{億|おく}{個|こ}なら だいたい <b class="acc">${t}</b> と {予想|よそう}できます。`,
+ predQ: '<b>{考|かんが}えよう：</b>この {予想|よそう}は、はかった はんいより ずっと {大|おお}きい {数|かず}への 「{外挿|がいそう}」（はかって いない ところを {予想|よそう}する こと）です。メモリが たりなくなる など、{予想|よそう}どおりに ならない {理由|りゆう}は ありますか？（{統計学|とうけいがく} {第|だい}5{章|しょう}）',
+ xlab: 'データの かず（めもりは 10ばいずつ）', ylab: 'じかん（ミリびょう）',
+ foot: 'ぜんぶ この ページの {中|なか}で {計算|けいさん}して います（タブ 1つ・{計算|けいさん}コア 1つ）。{動画|どうが}「12{種類|しゅるい}のソートで1{億|おく}{個|こ}を{並|なら}べる」を {参考|さんこう}に しました。',
+ sep: '：',
+ u: { ms: 'ミリびょう', s: 'びょう', min: 'ふん', h: 'じかん', d: 'にち', y: 'ねん' },
+ A: { bubble: 'バブルソート', insert: 'そうにゅうソート', select: 'せんたくソート', shell: 'シェルソート', merge: 'マージソート', quick: 'クイックソート', heap: 'ヒープソート', radix: 'きすうソート', count: 'けいすうソート', builtin: 'ブラウザのソート' },
+},
+ne: {
+ title: 'सर्टिङ दौड: कुन तरिका सबैभन्दा छिटो?',
+ lead: 'डाटा क्रमबद्ध गर्ने (sort) धेरै तरिकाहरू छन्। दौडमा तिनीहरूको चाल हेर्नुहोस्, वास्तविक समय नाप्नुहोस्, र १० करोड (100 million) संख्या मिलाउन कति समय लाग्छ भनेर अनुमान गर्नुहोस्।',
+ raceH: 'दौड: चाल तुलना गर्नुहोस्', raceP: 'नौ वटा तरिकाले एउटै मिसिएका पट्टीहरूलाई एकैसाथ मिलाउँछन्। हरेक तरिकाले "एक पटक तुलना" वा "एक पटक लेखाइ" एउटै गतिमा गर्छ।',
+ n: 'पट्टी संख्या', kind: 'डाटा', speed: 'गति', go: 'सुरु', reset: 'फेरि सुरु',
+ kinds: { rnd: 'मिसिएको', near: 'लगभग क्रमबद्ध', rev: 'उल्टो क्रम', dup: 'धेरै दोहोरिएका संख्या' },
+ cmp: 'तुलना', wr: 'लेखाइ', done: 'सकियो',
+ raceNote: 'यहाँ स्थान "तुलना + लेखाइ" को संख्याले तय हुन्छ। यो कम्प्युटरको वास्तविक समयभन्दा अलि फरक हुन्छ (भाग २ मा नापिन्छ)।',
+ raceQ: '<b>गरेर हेर्नुहोस्:</b> डाटालाई "लगभग क्रमबद्ध" वा "उल्टो क्रम" मा बदल्नुहोस्। स्थान कसरी बदलिन्छ? के कुनै तरिका सधैं पहिलो हुन्छ?',
+ timeH: 'वास्तविक समय नाप्नुहोस्', timeP: 'तपाईंको आफ्नै कम्प्युटरले हरेक तरिकालाई वास्तवमा कति समय लाग्छ भनेर नाप्छ। हरेक तरिका धेरै पटक चलाइन्छ र मध्यिका (median) तुलना गरिन्छ।',
+ n2: 'संख्याको परिमाण', rep: 'पटक', tgo: 'नाप्नुहोस्', running: 'नाप्दै…',
+ thAlgo: 'तरिका', thMed: 'मध्यिका', thMin: 'न्यूनतम', thMax: 'अधिकतम', thRank: 'स्थान', ms: 'ms', slow: 'धेरै ढिलो, नापिएन',
+ timeNote: 'समय कम्प्युटर, ब्राउजर र चलिरहेका अरू एपअनुसार फरक पर्छ। "Built-in" भनेको JavaScript मा पहिल्यै समावेश भएको sort हो।',
+ timeQ: '<b>सोच्नुहोस्:</b> एउटै तरिकाले पनि हरेक पटक अलि फरक समय लिन्छ। दुई तरिकाका थोप्लाहरू एकअर्कामा खप्टिन्छन् भने, एउटा अर्कोभन्दा छिटो छ भन्न सकिन्छ? (तथ्यांकशास्त्र, अध्याय ४ "संयोग कि वास्तविक फरक?")',
+ predH: '१० करोडका लागि कति समय?', predP: 'केही तरिकाले १० करोड संख्या मिलाउन धेरै लामो समय लिन्छन्। सानो परिमाणमा नापेर ग्राफबाट अनुमान गर्नुहोस्।',
+ algo: 'तरिका', pgo: 'नापेर अनुमान गर्नुहोस्',
+ predRes: (a, b, t) => `संख्याको परिमाण दोब्बर हुँदा समय करिब <b class="acc">${a}</b> गुणा हुन्छ। १० करोड संख्याका लागि करिब <b class="acc">${t}</b> लाग्ने अनुमान छ।`,
+ predQ: '<b>सोच्नुहोस्:</b> यो अनुमान हामीले नापेको दायराभन्दा धेरै बाहिरको "बहिर्वेशन (extrapolation)" हो। मेमोरी नपुग्ने जस्ता कारणले यो अनुमान किन नमिल्न सक्छ? (तथ्यांकशास्त्र, अध्याय ५)',
+ xlab: 'संख्याको परिमाण (हरेक चिन्ह ×10)', ylab: 'समय (ms)',
+ foot: 'सबै हिसाब यही पेजभित्र हुन्छ (एउटा ट्याब, एउटा कोर)। "१२ प्रकारका sort ले १० करोड संख्या मिलाउने" भन्ने भिडियोबाट प्रेरित।',
+ sep: ': ',
+ u: { ms: 'ms', s: 'सेकेन्ड', min: 'मिनेट', h: 'घण्टा', d: 'दिन', y: 'वर्ष' },
+ A: { bubble: 'Bubble sort', insert: 'Insertion sort', select: 'Selection sort', shell: 'Shell sort', merge: 'Merge sort', quick: 'Quick sort', heap: 'Heap sort', radix: 'Radix sort', count: 'Counting sort', builtin: 'Built-in' },
+},
+fr: {
+ title: 'Course de tris : lequel est le plus rapide ?',
+ lead: 'Il existe de nombreuses façons de trier des données. Regardez-les faire la course, mesurez le temps réel, puis prévoyez combien de temps il faudrait pour 100 millions de nombres.',
+ raceH: 'Course : comparer les mouvements', raceP: 'Neuf méthodes trient en même temps les mêmes barres mélangées. Chaque méthode fait « une comparaison » ou « une écriture » à la même vitesse.',
+ n: 'Barres', kind: 'Données', speed: 'Vitesse', go: 'Départ', reset: 'Recommencer',
+ kinds: { rnd: 'Mélangées', near: 'Presque triées', rev: 'Ordre inverse', dup: 'Beaucoup de doublons' },
+ cmp: 'comparaisons', wr: 'écritures', done: 'terminé',
+ raceNote: 'Ici, le classement dépend du nombre de « comparaisons + écritures ». C\'est un peu différent du vrai temps de calcul de l\'ordinateur (mesuré dans la partie 2).',
+ raceQ: '<b>Essayez :</b> passez les données en « Presque triées » ou « Ordre inverse ». Comment le classement change-t-il ? Une méthode est-elle toujours première ?',
+ timeH: 'Mesurer le temps réel', timeP: 'Votre ordinateur mesure le temps que met vraiment chaque méthode. Chaque méthode est lancée plusieurs fois et on compare les médianes.',
+ n2: 'Nombres', rep: 'Essais', tgo: 'Mesurer', running: 'Mesure en cours…',
+ thAlgo: 'Méthode', thMed: 'Médiane', thMin: 'Min', thMax: 'Max', thRank: 'Rang', ms: 'ms', slow: 'trop lent, non mesuré',
+ timeNote: 'Les temps varient selon l\'ordinateur, le navigateur et les autres applications ouvertes. Le « Tri intégré » est le tri fourni avec JavaScript.',
+ timeQ: '<b>Réfléchissez :</b> une même méthode met un temps légèrement différent à chaque essai. Si les points de deux méthodes se chevauchent, peut-on dire que l\'une est plus rapide ? (Statistiques, chapitre 4 « Hasard ou vraie différence ? »)',
+ predH: 'Combien de temps pour 100 millions ?', predP: 'Certaines méthodes prendraient beaucoup trop de temps pour 100 millions de nombres. Mesurez sur de petites tailles et faites une prévision à partir du graphique.',
+ algo: 'Méthode', pgo: 'Mesurer et prévoir',
+ predRes: (a, b, t) => `Quand la taille double, le temps est multiplié par environ <b class="acc">${a}</b>. Pour 100 millions de nombres, on prévoit environ <b class="acc">${t}</b>.`,
+ predQ: '<b>Réfléchissez :</b> cette prévision est une « extrapolation » bien au-delà des tailles mesurées. Pourquoi pourrait-elle être fausse, par exemple si la mémoire ne suffit plus ? (Statistiques, chapitre 5)',
+ xlab: 'Nombres (×10 à chaque graduation)', ylab: 'Temps (ms)',
+ foot: 'Tous les calculs se font dans cette page (un onglet, un cœur de processeur). Inspiré de la vidéo « Trier 100 millions de nombres avec 12 tris ».',
+ sep: ' : ',
+ u: { ms: 'ms', s: 's', min: 'min', h: 'heures', d: 'jours', y: 'ans' },
+ A: { bubble: 'Tri à bulles', insert: 'Tri par insertion', select: 'Tri par sélection', shell: 'Tri de Shell', merge: 'Tri fusion', quick: 'Tri rapide', heap: 'Tri par tas', radix: 'Tri par base', count: 'Tri par comptage', builtin: 'Tri intégré' },
+},
+my: {
+ title: 'အစဉ်လိုက်စီခြင်း ပြိုင်ပွဲ: ဘယ်နည်းက အမြန်ဆုံးလဲ?',
+ lead: 'အစဉ်လိုက်စီ (sort) နည်းလမ်းတွေ အများကြီး ရှိပါတယ်။ ပြိုင်ပွဲမှာ လှုပ်ရှားပုံကို ကြည့်ပါ၊ တကယ့်အချိန်ကို တိုင်းပါ၊ ပြီးရင် ကိန်းဂဏန်း သန်း ၁၀၀ ဆိုရင် ဘယ်လောက်ကြာမလဲ ခန့်မှန်းကြည့်ပါ။',
+ raceH: 'ပြိုင်ပွဲ: လှုပ်ရှားပုံကို နှိုင်းယှဉ်ကြည့်ပါ', raceP: 'ရောထွေးနေတဲ့ ဘားတန်းတွေကို နည်းလမ်း ၉ မျိုးနဲ့ တပြိုင်နက် စီပါတယ်။ နည်းလမ်းတိုင်းက "တစ်ကြိမ် နှိုင်းယှဉ်ခြင်း" နဲ့ "တစ်ကြိမ် ရေးခြင်း" ကို အမြန်နှုန်း တူတူနဲ့ လုပ်ပါတယ်။',
+ n: 'ဘားအရေအတွက်', kind: 'ဒေတာ', speed: 'အမြန်နှုန်း', go: 'စတင်ပါ', reset: 'ပြန်စပါ',
+ kinds: { rnd: 'ရောထွေး', near: 'အနီးပါး စီပြီးသား', rev: 'ပြောင်းပြန်', dup: 'တူတဲ့ ဂဏန်းများ' },
+ cmp: 'နှိုင်းယှဉ်မှု', wr: 'ရေးမှု', done: 'ပြီးပါပြီ',
+ raceNote: 'ဒီမှာ အဆင့်ကို "နှိုင်းယှဉ်တဲ့ အကြိမ် + ရေးတဲ့ အကြိမ်" နဲ့ ဆုံးဖြတ်ပါတယ်။ တကယ့် ကွန်ပျူတာ အချိန်နဲ့ နည်းနည်း ကွာပါတယ် (အပိုင်း ၂ မှာ တိုင်းပါမယ်)။',
+ raceQ: '<b>စမ်းကြည့်ပါ:</b> ဒေတာကို "အနီးပါး စီပြီးသား" ဒါမှမဟုတ် "ပြောင်းပြန်" ပြောင်းကြည့်ပါ။ အဆင့်တွေ ဘယ်လို ပြောင်းသွားလဲ? အမြဲတမ်း ပထမ ရတဲ့ နည်းလမ်း ရှိသလား?',
+ timeH: 'တကယ့်အချိန်ကို တိုင်းကြည့်ပါ', timeP: 'သင့်ကွန်ပျူတာပေါ်မှာ စီပြီးဆုံးတဲ့အထိ တကယ်ကြာတဲ့ အချိန်ကို တိုင်းပါတယ်။ နည်းလမ်းတစ်ခုစီကို အကြိမ်ကြိမ် တိုင်းပြီး အလယ်ကိန်း (median) နဲ့ နှိုင်းယှဉ်ပါတယ်။',
+ n2: 'ကိန်းအရေအတွက်', rep: 'အကြိမ်ရေ', tgo: 'တိုင်းပါ', running: 'တိုင်းနေပါတယ်…',
+ thAlgo: 'နည်းလမ်း', thMed: 'အလယ်ကိန်း', thMin: 'အနည်းဆုံး', thMax: 'အများဆုံး', thRank: 'အဆင့်', ms: 'မီလီစက္ကန့်', slow: 'နှေးလွန်းလို့ မတိုင်ပါ',
+ timeNote: 'အချိန်က ကွန်ပျူတာ၊ ဘရောက်ဇာ နဲ့ တခြား ဖွင့်ထားတဲ့ အက်ပ်တွေပေါ် မူတည်ပြီး ပြောင်းလဲပါတယ်။ "ဘရောက်ဇာ ပါပြီးသား" ဆိုတာ JavaScript မှာ မူလကတည်းက ပါလာတဲ့ sort ပါ။',
+ timeQ: '<b>စဉ်းစားကြည့်ပါ:</b> နည်းလမ်း တူတူပဲ ဖြစ်ပေမဲ့ တိုင်းတိုင်း အချိန်က နည်းနည်းစီ ကွာပါတယ်။ နည်းလမ်း ၂ ခုရဲ့ အစက်တွေ ထပ်နေရင် "ဒါက ပိုမြန်တယ်" လို့ ပြောလို့ ရမလား? (စာရင်းအင်းပညာ အခန်း ၄ "ကံကြောင့်လား၊ တကယ့် ကွာခြားချက်လား?")',
+ predH: 'ကိန်း သန်း ၁၀၀ ဆိုရင် ဘယ်လောက် ကြာမလဲ?', predP: 'ကိန်း သန်း ၁၀၀ ကို တကယ် စီရင် အရမ်း ကြာလွန်းမယ့် နည်းလမ်းတွေ ရှိပါတယ်။ အရေအတွက် နည်းနည်းနဲ့ တိုင်းပြီး ဂရပ်ကနေ ခန့်မှန်းကြည့်ပါ။',
+ algo: 'နည်းလမ်း', pgo: 'တိုင်းပြီး ခန့်မှန်းပါ',
+ predRes: (a, b, t) => `အရေအတွက် ၂ ဆ ဖြစ်ရင် အချိန်က ခန့်မှန်းခြေ <b class="acc">${a}</b> ဆ ဖြစ်ပါတယ်။ ကိန်း သန်း ၁၀၀ ဆိုရင် ခန့်မှန်းခြေ <b class="acc">${t}</b> ကြာမယ်လို့ ခန့်မှန်းနိုင်ပါတယ်။`,
+ predQ: '<b>စဉ်းစားကြည့်ပါ:</b> ဒီခန့်မှန်းချက်က တိုင်းခဲ့တဲ့ အရေအတွက်ထက် အများကြီး ပိုကြီးတဲ့ အရေအတွက်ကို "ပြင်ပ ခန့်မှန်းခြင်း (extrapolation)" ဖြစ်ပါတယ်။ မှတ်ဉာဏ် (memory) မလောက်တော့တာ စတဲ့ ခန့်မှန်းထားသလို မဖြစ်နိုင်တဲ့ အကြောင်းရင်းတွေ ရှိသလား? (စာရင်းအင်းပညာ အခန်း ၅)',
+ xlab: 'ကိန်းအရေအတွက် (အမှတ်တစ်ခုလျှင် ×၁၀)', ylab: 'အချိန် (မီလီစက္ကန့်)',
+ foot: 'အားလုံးကို ဒီစာမျက်နှာ အတွင်းမှာပဲ တွက်ချက်ပါတယ် (တဘ် ၁ ခု၊ CPU core ၁ ခု)။ "sort နည်း ၁၂ မျိုးနဲ့ ကိန်း သန်း ၁၀၀ ကို စီခြင်း" ဗီဒီယိုကို အခြေခံထားပါတယ်။',
+ sep: ': ',
+ u: { ms: 'မီလီစက္ကန့်', s: 'စက္ကန့်', min: 'မိနစ်', h: 'နာရီ', d: 'ရက်', y: 'နှစ်' },
+ A: { bubble: 'Bubble sort', insert: 'Insertion sort', select: 'Selection sort', shell: 'Shell sort', merge: 'Merge sort', quick: 'Quick sort', heap: 'Heap sort', radix: 'Radix sort', count: 'Counting sort', builtin: 'ဘရောက်ဇာ ပါပြီးသား' },
+},
+bn: {
+ title: 'সর্টিং রেস: কোনটা সবচেয়ে দ্রুত?',
+ lead: 'সাজানোর (sort) অনেক উপায় আছে। রেসে কে কীভাবে চলে দেখো, আসল সময় মাপো, আর ১০ কোটি সংখ্যা সাজাতে কত সময় লাগবে তা অনুমান করো।',
+ raceH: 'রেস: চলাফেরা তুলনা করো', raceP: 'একই এলোমেলো বারগুলো ৯টি পদ্ধতি একসাথে সাজায়। প্রতিটি পদ্ধতি "একবার তুলনা" বা "একবার লেখা" একই গতিতে করে।',
+ n: 'বারের সংখ্যা', kind: 'ডেটা', speed: 'গতি', go: 'শুরু', reset: 'আবার করো',
+ kinds: { rnd: 'এলোমেলো', near: 'প্রায় সাজানো', rev: 'উল্টো ক্রমে', dup: 'অনেক একই সংখ্যা' },
+ cmp: 'তুলনা', wr: 'লেখা', done: 'শেষ',
+ raceNote: 'এখানে স্থান ঠিক হয় "তুলনার সংখ্যা + লেখার সংখ্যা" দিয়ে। এটা কম্পিউটারের আসল সময় থেকে একটু আলাদা (২ নম্বর অংশে মাপা হবে)।',
+ raceQ: '<b>করে দেখো:</b> ডেটা বদলে "প্রায় সাজানো" বা "উল্টো ক্রমে" করো। স্থান কীভাবে বদলায়? কোনো পদ্ধতি কি সবসময় প্রথম হয়?',
+ timeH: 'আসল সময় মাপো', timeP: 'তোমার নিজের কম্পিউটারেই মাপা হয়, প্রতিটি পদ্ধতির সাজানো শেষ করতে আসলে কত সময় লাগে। প্রতিটি পদ্ধতি কয়েকবার চালিয়ে আমরা মধ্যমা (median) দিয়ে তুলনা করি।',
+ n2: 'সংখ্যার পরিমাণ', rep: 'কতবার', tgo: 'মাপো', running: 'মাপা হচ্ছে…',
+ thAlgo: 'পদ্ধতি', thMed: 'মধ্যমা', thMin: 'সর্বনিম্ন', thMax: 'সর্বোচ্চ', thRank: 'স্থান', ms: 'মিলিসেকেন্ড', slow: 'খুব ধীর, তাই মাপা হয়নি',
+ timeNote: 'সময় বদলায় কম্পিউটার, ব্রাউজার আর একই সময়ে চলা অন্য অ্যাপের ওপর। "ব্রাউজারের নিজস্ব" মানে JavaScript-এ আগে থেকেই থাকা sort।',
+ timeQ: '<b>ভেবে দেখো:</b> একই পদ্ধতিতেও প্রতিবার মাপলে সময় একটু আলাদা হয়। দুটি পদ্ধতির বিন্দুগুলো যদি একটার ওপর আরেকটা পড়ে, তাহলে কি বলা যায় "এটা বেশি দ্রুত"? (পরিসংখ্যান, অধ্যায় ৪ "কাকতালীয়, নাকি আসল পার্থক্য?")',
+ predH: '১০ কোটি সংখ্যায় কত সময়?', predP: 'কিছু পদ্ধতিতে সত্যিই ১০ কোটি সংখ্যা সাজাতে অনেক বেশি সময় লাগবে। ছোট পরিমাণে মেপে গ্রাফ থেকে অনুমান করো।',
+ algo: 'পদ্ধতি', pgo: 'মেপে অনুমান করো',
+ predRes: (a, b, t) => `সংখ্যা দ্বিগুণ হলে সময় প্রায় <b class="acc">${a}</b> গুণ হয়। ১০ কোটি সংখ্যার জন্য প্রায় <b class="acc">${t}</b> লাগবে বলে অনুমান করা যায়।`,
+ predQ: '<b>ভেবে দেখো:</b> এই অনুমান হলো মাপা পরিসরের চেয়ে অনেক বড় পরিমাণের দিকে "বহির্বেশন (extrapolation)"। মেমোরি ফুরিয়ে যাওয়ার মতো, অনুমান না মেলার কোনো কারণ আছে কি? (পরিসংখ্যান, অধ্যায় ৫)',
+ xlab: 'সংখ্যার পরিমাণ (প্রতি দাগে ×১০)', ylab: 'সময় (মিলিসেকেন্ড)',
+ foot: 'সব হিসাব এই পেজের ভেতরেই হয় (একটি ট্যাব, একটি কোর)। "১২ ধরনের সর্ট দিয়ে ১০ কোটি সংখ্যা সাজানো" ভিডিও থেকে অনুপ্রাণিত।',
+ sep: ': ',
+ u: { ms: 'মিলিসেকেন্ড', s: 'সেকেন্ড', min: 'মিনিট', h: 'ঘণ্টা', d: 'দিন', y: 'বছর' },
+ A: { bubble: 'বাবল সর্ট', insert: 'ইনসারশন সর্ট', select: 'সিলেকশন সর্ট', shell: 'শেল সর্ট', merge: 'মার্জ সর্ট', quick: 'কুইক সর্ট', heap: 'হিপ সর্ট', radix: 'রেডিক্স সর্ট', count: 'কাউন্টিং সর্ট', builtin: 'ব্রাউজারের নিজস্ব' },
+},
+si: {
+ title: 'Sort තරඟය: වේගවත්ම ක්‍රමය කුමක්ද?',
+ lead: 'පිළිවෙළට සැකසීමට (sort) බොහෝ ක්‍රම තිබේ. තරඟයෙන් ඒවා ක්‍රියා කරන හැටි බලන්න, සැබෑ කාලය මනින්න, සහ සංඛ්‍යා මිලියන 100ක් සැකසීමට කොපමණ කාලයක් ගතවේදැයි අනුමාන කරන්න.',
+ raceH: 'තරඟය: චලනයන් සසඳන්න', raceP: 'අවුල් වූ එකම තීරු, ක්‍රම 9කින් එකවර පිළිවෙළට සකසයි. සෑම ක්‍රමයක්ම "එක් සැසඳීමක්" හෝ "එක් ලිවීමක්" එකම වේගයෙන් කරයි.',
+ n: 'තීරු ගණන', kind: 'දත්ත', speed: 'වේගය', go: 'අරඹන්න', reset: 'නැවත සකසන්න',
+ kinds: { rnd: 'අවුල් සහගත', near: 'බොහෝදුරට පිළිවෙළට', rev: 'ප්‍රතිලෝම පිළිවෙළ', dup: 'එකම අගයන් බොහෝ' },
+ cmp: 'සැසඳීම්', wr: 'ලිවීම්', done: 'අවසන්',
+ raceNote: 'මෙහි ස්ථානය තීරණය වන්නේ "සැසඳීම් ගණන + ලිවීම් ගණන" අනුවයි. එය සැබෑ පරිගණක කාලයෙන් මඳක් වෙනස් (2 කොටසේදී මනිනු ලැබේ).',
+ raceQ: '<b>උත්සාහ කරන්න:</b> දත්ත "බොහෝදුරට පිළිවෙළට" හෝ "ප්‍රතිලෝම පිළිවෙළ" ලෙස වෙනස් කරන්න. ස්ථාන වෙනස් වන්නේ කෙසේද? සෑම විටම පළමු වන ක්‍රමයක් තිබේද?',
+ timeH: 'සැබෑ කාලය මනින්න', timeP: 'ඔබේම පරිගණකයේ, එක් එක් ක්‍රමයට සැකසීම අවසන් කිරීමට සැබවින්ම ගතවන කාලය මනිනු ලැබේ. එක් එක් ක්‍රමය කිහිප වරක් ධාවනය කර මධ්‍යස්ථය (median) අනුව සසඳමු.',
+ n2: 'සංඛ්‍යා ගණන', rep: 'වාර ගණන', tgo: 'මනින්න', running: 'මනිමින්…',
+ thAlgo: 'ක්‍රමය', thMed: 'මධ්‍යස්ථය', thMin: 'අවම', thMax: 'උපරිම', thRank: 'ස්ථානය', ms: 'මිලිතත්පර', slow: 'ඉතා සෙමින් නිසා මනින්නේ නැත',
+ timeNote: 'කාලය පරිගණකය, බ්‍රවුසරය සහ එකවර ධාවනය වන වෙනත් යෙදුම් අනුව වෙනස් වේ. "බ්‍රවුසරයේම ඇති" යනු JavaScript සමඟම එන sort ක්‍රමයයි.',
+ timeQ: '<b>සිතා බලන්න:</b> එකම ක්‍රමය වුවද, මනින සෑම වරකම කාලය මඳක් වෙනස් වේ. ක්‍රම දෙකක තිත් එකිනෙක මත වැටෙන විට, "මෙය වේගවත්" යැයි කිව හැකිද? (සංඛ්‍යානය, 4 වන පරිච්ඡේදය "අහම්බයක්ද, සැබෑ වෙනසක්ද?")',
+ predH: 'මිලියන 100කට කොපමණ කාලයක්?', predP: 'සමහර ක්‍රමවලට සංඛ්‍යා මිලියන 100ක් සැබවින්ම සැකසීමට ඕනෑවට වඩා කාලයක් ගතවේ. කුඩා ප්‍රමාණවලින් මැන, ප්‍රස්ථාරයෙන් අනුමාන කරන්න.',
+ algo: 'ක්‍රමය', pgo: 'මැන අනුමාන කරන්න',
+ predRes: (a, b, t) => `ප්‍රමාණය දෙගුණ වූ විට කාලය <b class="acc">${a}</b> ගුණයක් පමණ වේ. මිලියන 100ක් සඳහා <b class="acc">${t}</b> පමණ ගතවනු ඇතැයි අනුමාන කළ හැක.`,
+ predQ: '<b>සිතා බලන්න:</b> මෙම අනුමානය, අප මැනූ පරාසයට වඩා බෙහෙවින් විශාල ප්‍රමාණයකට කරන "බහිර්වේශනයකි (extrapolation)". මතකය (memory) ප්‍රමාණවත් නොවීම වැනි, අනුමානය නිවැරදි නොවීමට හේතු තිබේද? (සංඛ්‍යානය, 5 වන පරිච්ඡේදය)',
+ xlab: 'සංඛ්‍යා ගණන (එක් එක් ලකුණ ×10)', ylab: 'කාලය (මිලිතත්පර)',
+ foot: 'සියල්ල ගණනය කරන්නේ මෙම පිටුව තුළමයි (එක් ටැබයක්, එක් core එකක්). "sort ක්‍රම 12කින් මිලියන 100ක් පිළිවෙළට සැකසීම" වීඩියෝවෙන් ආභාසය ලැබුණි.',
+ sep: ': ',
+ u: { ms: 'මිලිතත්පර', s: 'තත්පර', min: 'මිනිත්තු', h: 'පැය', d: 'දින', y: 'වසර' },
+ A: { bubble: 'Bubble sort', insert: 'Insertion sort', select: 'Selection sort', shell: 'Shell sort', merge: 'Merge sort', quick: 'Quick sort', heap: 'Heap sort', radix: 'Radix sort', count: 'Counting sort', builtin: 'බ්‍රවුසරයේම ඇති' },
+},
+id: {
+ title: 'Lomba Sorting: mana yang paling cepat?',
+ lead: 'Ada banyak cara untuk mengurutkan data (sort). Lihat cara-cara itu berlomba, ukur waktu sebenarnya, lalu perkirakan berapa lama waktu untuk mengurutkan 100 juta angka.',
+ raceH: 'Lomba: bandingkan gerakannya', raceP: 'Sembilan metode mengurutkan batang-batang acak yang sama secara bersamaan. Setiap metode melakukan "satu perbandingan" atau "satu penulisan" dengan kecepatan yang sama.',
+ n: 'Jumlah batang', kind: 'Data', speed: 'Kecepatan', go: 'Mulai', reset: 'Ulangi',
+ kinds: { rnd: 'Acak', near: 'Hampir urut', rev: 'Urutan terbalik', dup: 'Banyak angka sama' },
+ cmp: 'perbandingan', wr: 'penulisan', done: 'selesai',
+ raceNote: 'Di sini peringkat ditentukan oleh "jumlah perbandingan + jumlah penulisan". Hasilnya sedikit berbeda dari waktu nyata di komputer (diukur di bagian 2).',
+ raceQ: '<b>Coba:</b> ubah data menjadi "Hampir urut" atau "Urutan terbalik". Bagaimana peringkatnya berubah? Apakah ada metode yang selalu juara 1?',
+ timeH: 'Ukur waktu sebenarnya', timeP: 'Komputermu sendiri mengukur berapa lama setiap metode benar-benar selesai mengurutkan. Setiap metode dijalankan beberapa kali, lalu kita bandingkan mediannya.',
+ n2: 'Jumlah angka', rep: 'Pengulangan', tgo: 'Ukur', running: 'Sedang mengukur…',
+ thAlgo: 'Metode', thMed: 'Median', thMin: 'Min', thMax: 'Maks', thRank: 'Peringkat', ms: 'ms', slow: 'terlalu lambat, tidak diukur',
+ timeNote: 'Waktu bisa berubah tergantung komputer, browser, dan aplikasi lain yang sedang berjalan. "Bawaan browser" adalah fungsi sort yang sudah tersedia di JavaScript.',
+ timeQ: '<b>Pikirkan:</b> metode yang sama memerlukan waktu yang sedikit berbeda setiap kali diukur. Jika titik-titik dua metode saling tumpang tindih, bisakah kita bilang salah satunya lebih cepat? (Statistika, Bab 4 "Kebetulan atau perbedaan nyata?")',
+ predH: 'Berapa lama untuk 100 juta angka?', predP: 'Beberapa metode akan memakan waktu terlalu lama untuk 100 juta angka. Ukur dengan jumlah kecil, lalu buat perkiraan dari grafik.',
+ algo: 'Metode', pgo: 'Ukur dan perkirakan',
+ predRes: (a, b, t) => `Jika jumlah data menjadi 2 kali lipat, waktunya menjadi sekitar <b class="acc">${a}</b> kali. Untuk 100 juta angka, perkiraannya sekitar <b class="acc">${t}</b>.`,
+ predQ: '<b>Pikirkan:</b> perkiraan ini adalah "ekstrapolasi" (extrapolation) yang jauh melampaui jumlah data yang kita ukur. Mengapa hasilnya bisa meleset, misalnya karena memori tidak cukup? (Statistika, Bab 5)',
+ xlab: 'Jumlah angka (tiap garis skala ×10)', ylab: 'Waktu (ms)',
+ foot: 'Semua perhitungan dilakukan di dalam halaman ini (satu tab, satu inti prosesor). Terinspirasi dari video "Mengurutkan 100 juta angka dengan 12 jenis sort".',
+ sep: ': ',
+ u: { ms: 'ms', s: 'detik', min: 'menit', h: 'jam', d: 'hari', y: 'tahun' },
+ A: { bubble: 'Bubble sort', insert: 'Insertion sort', select: 'Selection sort', shell: 'Shell sort', merge: 'Merge sort', quick: 'Quick sort', heap: 'Heap sort', radix: 'Radix sort', count: 'Counting sort', builtin: 'Bawaan browser' },
+},
+vi: {
+ title: 'Cuộc đua sắp xếp: thuật toán nào nhanh nhất?',
+ lead: 'Có rất nhiều cách sắp xếp (sort) dữ liệu. Hãy xem chúng chạy đua, đo thời gian thực tế và dự đoán xem sắp xếp 100 triệu số sẽ mất bao lâu.',
+ raceH: 'Cuộc đua: so sánh cách sắp xếp', raceP: 'Chín phương pháp cùng lúc sắp xếp một dãy cột đã bị xáo trộn giống hệt nhau. Mỗi phương pháp thực hiện "một lần so sánh" hoặc "một lần ghi" với cùng một tốc độ.',
+ n: 'Số cột', kind: 'Dữ liệu', speed: 'Tốc độ', go: 'Bắt đầu', reset: 'Làm lại',
+ kinds: { rnd: 'Ngẫu nhiên', near: 'Gần như đã sắp xếp', rev: 'Thứ tự ngược', dup: 'Nhiều số trùng nhau' },
+ cmp: 'so sánh', wr: 'ghi', done: 'xong',
+ raceNote: 'Ở đây, thứ hạng được tính theo "số lần so sánh + số lần ghi". Kết quả này hơi khác với thời gian thực trên máy tính (sẽ đo ở phần 2).',
+ raceQ: '<b>Thử xem:</b> đổi dữ liệu sang "Gần như đã sắp xếp" hoặc "Thứ tự ngược". Thứ hạng thay đổi thế nào? Có phương pháp nào lúc nào cũng về nhất không?',
+ timeH: 'Đo thời gian thực tế', timeP: 'Máy tính của bạn sẽ đo thời gian thực tế để mỗi phương pháp sắp xếp xong. Mỗi phương pháp được chạy vài lần, rồi ta so sánh giá trị trung vị (median).',
+ n2: 'Số phần tử', rep: 'Số lần chạy', tgo: 'Đo', running: 'Đang đo…',
+ thAlgo: 'Phương pháp', thMed: 'Trung vị', thMin: 'Nhỏ nhất', thMax: 'Lớn nhất', thRank: 'Hạng', ms: 'ms', slow: 'quá chậm, không đo',
+ timeNote: 'Thời gian thay đổi tùy theo máy tính, trình duyệt và các ứng dụng khác đang chạy. "Có sẵn trong trình duyệt" là hàm sắp xếp (sort) được tích hợp sẵn trong JavaScript.',
+ timeQ: '<b>Suy nghĩ:</b> cùng một phương pháp nhưng mỗi lần đo lại cho thời gian hơi khác nhau. Nếu các chấm của hai phương pháp chồng lên nhau, ta có thể nói phương pháp nào nhanh hơn không? (Thống kê, Chương 4 "Ngẫu nhiên hay khác biệt thật sự?")',
+ predH: '100 triệu số thì mất bao lâu?', predP: 'Có những phương pháp sẽ mất quá nhiều thời gian nếu sắp xếp thật 100 triệu số. Hãy đo với số lượng nhỏ rồi dự đoán từ đồ thị.',
+ algo: 'Phương pháp', pgo: 'Đo và dự đoán',
+ predRes: (a, b, t) => `Khi số phần tử tăng gấp đôi, thời gian tăng khoảng <b class="acc">${a}</b> lần. Với 100 triệu số, dự đoán mất khoảng <b class="acc">${t}</b>.`,
+ predQ: '<b>Suy nghĩ:</b> dự đoán này là phép "ngoại suy" (extrapolation) ra xa hơn nhiều so với phạm vi đã đo. Vì sao dự đoán có thể sai, ví dụ như khi hết bộ nhớ? (Thống kê, Chương 5)',
+ xlab: 'Số phần tử (mỗi vạch ×10)', ylab: 'Thời gian (ms)',
+ foot: 'Mọi phép tính đều chạy ngay trong trang này (một tab, một nhân xử lý). Lấy cảm hứng từ video "Sắp xếp 100 triệu số bằng 12 thuật toán sắp xếp".',
+ sep: ': ',
+ u: { ms: 'ms', s: 'giây', min: 'phút', h: 'giờ', d: 'ngày', y: 'năm' },
+ A: { bubble: 'Sắp xếp nổi bọt', insert: 'Sắp xếp chèn', select: 'Sắp xếp chọn', shell: 'Shell sort', merge: 'Sắp xếp trộn', quick: 'Sắp xếp nhanh', heap: 'Sắp xếp vun đống', radix: 'Sắp xếp cơ số', count: 'Sắp xếp đếm', builtin: 'Có sẵn trong trình duyệt' },
+},
+zh: {
+ title: '排序大赛：哪种方法最快？',
+ lead: '排序的方法有很多种。先看它们比赛，再测量真实的运行时间，然后预测给1亿个数排序需要多长时间。',
+ raceH: '比赛：比较排序过程', raceP: '9种方法同时对同一组打乱的柱子进行排序。每种方法“比较1次”或“写入1次”的速度都相同。',
+ n: '柱子数', kind: '数据', speed: '速度', go: '开始', reset: '重来',
+ kinds: { rnd: '随机', near: '几乎有序', rev: '逆序', dup: '重复值多' },
+ cmp: '比较', wr: '写入', done: '完成',
+ raceNote: '这里的名次由“比较次数＋写入次数”决定，和计算机上的真实时间略有不同（第2部分会实际测量）。',
+ raceQ: '<b>试一试：</b>把数据换成“几乎有序”或“逆序”，名次会怎样变化？有没有一种方法总是第一名？',
+ timeH: '测量真实时间', timeP: '在你自己的电脑上，实际测量每种方法排完所需的时间。每种方法测量几次，用中位数来比较。',
+ n2: '个数', rep: '次数', tgo: '测量', running: '正在测量…',
+ thAlgo: '方法', thMed: '中位数', thMin: '最小', thMax: '最大', thRank: '名次', ms: '毫秒', slow: '太慢，不测量',
+ timeNote: '时间会因电脑、浏览器以及其他正在运行的程序而变化。“浏览器内置”是指JavaScript本身自带的排序（sort）。',
+ timeQ: '<b>想一想：</b>即使是同一种方法，每次测量的时间也会略有不同。当两种方法的点重叠在一起时，能说“这个更快”吗？（统计学 第4章“是偶然，还是真正的差异？”）',
+ predH: '1亿个数要多少秒？', predP: '有些方法如果真的去排1亿个数，会花太长时间。先用较小的个数测量，再根据图表来预测吧。',
+ algo: '方法', pgo: '测量并预测',
+ predRes: (a, b, t) => `个数变为2倍时，时间约变为 <b class="acc">${a}</b> 倍。给1亿个数排序，预计约需 <b class="acc">${t}</b>。`,
+ predQ: '<b>想一想：</b>这个预测是远远超出测量范围的“外推”（extrapolation）。有没有什么原因会让结果和预测不一样，比如内存不够？（统计学 第5章）',
+ xlab: '个数（每格×10）', ylab: '时间（毫秒）',
+ foot: '所有计算都在本页面内完成（1个标签页、1个计算核心）。参考了视频《用12种排序算法排列1亿个数》。',
+ sep: '：',
+ u: { ms: '毫秒', s: '秒', min: '分钟', h: '小时', d: '天', y: '年' },
+ A: { bubble: '冒泡排序', insert: '插入排序', select: '选择排序', shell: '希尔排序', merge: '归并排序', quick: '快速排序', heap: '堆排序', radix: '基数排序', count: '计数排序', builtin: '浏览器内置' },
+},
 };
 const qs = new URLSearchParams(location.search);
-let lang = qs.get('lang') || localStorage.getItem('ds-sort-lang') || (navigator.language || 'ja').slice(0, 2);
-if (!T[lang]) lang = lang === 'ja' || lang === 'easy' ? 'ja' : 'en';
+let lang = window.AI.detect();   // same language as the rest of the site (?lang=, saved choice, browser)
+if (!T[lang]) lang = 'ja';
 const L = () => T[lang];
+const RB = s => String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');   // {漢字|かんじ} → furigana
+const PL = s => String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g, '$1');                         // without furigana (SVG, title, buttons)
+const loc = () => window.AI.locale(lang);
+const num = v => v.toLocaleString(loc());
 const $ = id => document.getElementById(id);
 function texts() {
-  document.documentElement.lang = lang; document.title = L().title;
-  ['title', 'lead', 'raceH', 'raceP', 'n', 'kind', 'speed', 'raceNote', 'raceQ', 'timeH', 'timeP', 'n2', 'rep', 'timeNote', 'timeQ', 'predH', 'predP', 'algo', 'predQ', 'foot'].forEach(k => { const e = $('t_' + k); if (e) e.innerHTML = L()[k]; });
-  $('rgo').textContent = L().go; $('rreset').textContent = L().reset; $('tgo').textContent = L().tgo; $('pgo').textContent = L().pgo;
-  $('rk').innerHTML = Object.entries(L().kinds).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-  $('pa').innerHTML = ['bubble', 'insert', 'shell', 'merge', 'quick', 'heap', 'radix', 'builtin'].map(k => `<option value="${k}">${L().A[k]}</option>`).join('');
+  window.AI.apply(lang); document.title = PL(L().title);
+  ['title', 'lead', 'raceH', 'raceP', 'n', 'kind', 'speed', 'raceNote', 'raceQ', 'timeH', 'timeP', 'n2', 'rep', 'timeNote', 'timeQ', 'predH', 'predP', 'algo', 'predQ', 'foot'].forEach(k => { const e = $('t_' + k); if (e) e.innerHTML = RB(L()[k]); });
+  $('rgo').textContent = PL(L().go); $('rreset').textContent = PL(L().reset); $('tgo').textContent = PL(L().tgo); $('pgo').textContent = PL(L().pgo);
+  $('rk').innerHTML = Object.entries(L().kinds).map(([k, v]) => `<option value="${k}">${PL(v)}</option>`).join('');
+  $('pa').innerHTML = ['bubble', 'insert', 'shell', 'merge', 'quick', 'heap', 'radix', 'builtin'].map(k => `<option value="${k}">${PL(L().A[k])}</option>`).join('');
   $('home').href = `../index.html?lang=${lang}`;
 }
+$('lang').innerHTML = window.AI.LANGS.map(l => `<option value="${l[0]}">${window.AI.esc(l[1])}</option>`).join('');
 $('lang').value = lang;
-$('lang').onchange = () => { lang = $('lang').value; localStorage.setItem('ds-sort-lang', lang); texts(); resetRace(); if (lastTime) showTime(lastTime); if (lastPred) showPred(lastPred); };
+$('lang').onchange = () => { lang = $('lang').value; texts(); resetRace(); if (lastTime) showTime(lastTime); if (lastPred) showPred(lastPred); };
 
 /* ---------- 1. race: each sort is a generator of steps ---------- */
 function* bubble(a) { const n = a.length; for (let i = 0; i < n - 1; i++) { let sw = false; for (let j = 0; j < n - 1 - i; j++) { yield ['c', j, j + 1]; if (a[j] > a[j + 1]) { [a[j], a[j + 1]] = [a[j + 1], a[j]]; sw = true; yield ['s', j, j + 1]; } } if (!sw) return; } }
@@ -222,7 +447,7 @@ function draw(o) {
   for (let i = 0; i < n; i++) { const h = o.a[i] / mx * (H - 2);
     x.fillStyle = o.done ? (st.getPropertyValue('--ok').trim() || '#16a34a') : o.hl.includes(i) ? (st.getPropertyValue('--acc').trim() || '#f50') : (st.getPropertyValue('--sub').trim() || '#888');
     x.fillRect(i * bw, H - h, Math.max(1, bw - (n <= 100 ? 1 : 0)), h); }
-  $('op_' + o.k).textContent = `${L().cmp} ${o.c.toLocaleString()}　${L().wr} ${o.w.toLocaleString()}`;
+  $('op_' + o.k).textContent = `${PL(L().cmp)} ${num(o.c)}\u2003${PL(L().wr)} ${num(o.w)}`;
 }
 let place = 0;
 function frame() {
@@ -259,7 +484,7 @@ worker.onmessage = e => { pend[e.data.id](e.data); delete pend[e.data.id]; };
 const timeIt = (k, n) => new Promise(r => { const id = ++jid; pend[id] = r; worker.postMessage({ id, k, n }); });
 const N2 = new Set(['bubble', 'insert', 'select']);
 const med = v => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-const fmt = t => t < 10 ? t.toFixed(2) : t < 100 ? t.toFixed(1) : Math.round(t).toLocaleString();
+const fmt = t => t < 10 ? t.toFixed(2) : t < 100 ? t.toFixed(1) : num(Math.round(t));
 
 let lastTime = null, lastPred = null, busy = false;
 $('tgo').onclick = async () => {
@@ -277,17 +502,17 @@ function showTime({ n, res }) {
   const ok = res.filter(r => !r.slow).sort((a, b) => a.m - b.m);
   ok.forEach((r, i) => { r.rank = i + 1; });
   const rows = [...ok, ...res.filter(r => r.slow)];
-  $('tout').innerHTML = `<table class="res"><tr><th>${L().thAlgo}</th><th>${L().thRank}</th><th>${L().thMed}</th><th>${L().thMin}</th><th>${L().thMax}</th></tr>` + rows.map(r => r.slow
-    ? `<tr><td>${L().A[r.k]}</td><td class="rk">–</td><td colspan="3" style="text-align:left;color:var(--sub)">${L().slow}</td></tr>`
-    : `<tr><td>${L().A[r.k]}</td><td class="rk">${r.rank}</td><td><b>${fmt(r.m)}</b> ${L().ms}</td><td>${fmt(Math.min(...r.ts))}</td><td>${fmt(Math.max(...r.ts))}</td></tr>`).join('') + '</table>';
+  $('tout').innerHTML = `<table class="res"><tr><th>${RB(L().thAlgo)}</th><th>${RB(L().thRank)}</th><th>${RB(L().thMed)}</th><th>${RB(L().thMin)}</th><th>${RB(L().thMax)}</th></tr>` + rows.map(r => r.slow
+    ? `<tr><td>${L().A[r.k]}</td><td class="rk">–</td><td colspan="3" style="text-align:left;color:var(--sub)">${RB(L().slow)}</td></tr>`
+    : `<tr><td>${L().A[r.k]}</td><td class="rk">${r.rank}</td><td><b>${fmt(r.m)}</b> ${RB(L().ms)}</td><td>${fmt(Math.min(...r.ts))}</td><td>${fmt(Math.max(...r.ts))}</td></tr>`).join('') + '</table>';
   // dot plot of every run on a log scale
   const W = 640, rh = 26, H = ok.length * rh + 40, x0 = 120, x1 = W - 16;
   const lo = Math.log10(Math.min(...ok.flatMap(r => r.ts)) * 0.8), hi = Math.log10(Math.max(...ok.flatMap(r => r.ts)) * 1.25);
   const X = t => x0 + (Math.log10(t) - lo) / (hi - lo) * (x1 - x0);
   let s = '';
   for (let e = Math.floor(lo); e <= Math.ceil(hi); e++) for (const m of [1, 2, 5]) { const t = m * 10 ** e; if (Math.log10(t) < lo || Math.log10(t) > hi) continue; s += `<line class="gl" x1="${X(t)}" x2="${X(t)}" y1="8" y2="${H - 30}"/><text x="${X(t)}" y="${H - 17}" text-anchor="middle">${fmt(t)}</text>`; }
-  ok.forEach((r, i) => { const y = 20 + i * rh; s += `<text x="${x0 - 8}" y="${y + 4}" text-anchor="end">${L().A[r.k]}</text>` + r.ts.map((t, j) => `<circle class="dt" cx="${X(t)}" cy="${y + (j % 3 - 1) * 4}" r="4"/>`).join('') + `<line class="md" x1="${X(r.m)}" x2="${X(r.m)}" y1="${y - 9}" y2="${y + 9}"/>`; });
-  $('tplot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px">${s}<text x="${W - 16}" y="${H - 1}" text-anchor="end">${L().ylab}</text></svg>`;
+  ok.forEach((r, i) => { const y = 20 + i * rh; s += `<text x="${x0 - 8}" y="${y + 4}" text-anchor="end">${PL(L().A[r.k])}</text>` + r.ts.map((t, j) => `<circle class="dt" cx="${X(t)}" cy="${y + (j % 3 - 1) * 4}" r="4"/>`).join('') + `<line class="md" x1="${X(r.m)}" x2="${X(r.m)}" y1="${y - 9}" y2="${y + 9}"/>`; });
+  $('tplot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px">${s}<text x="${W - 16}" y="${H - 1}" text-anchor="end">${PL(L().ylab)}</text></svg>`;
 }
 
 $('pgo').onclick = async () => {
@@ -306,16 +531,16 @@ function showPred({ k, pts }) {
   const lx0 = Math.log10(pts[0][0]) - 0.2, lx1 = 8.2, ly0 = Math.min(...ys, Math.log10(pts[0][1])) - 0.3, ly1 = Math.log10(tpred) + 0.4;
   const X = l => x0 + (l - lx0) / (lx1 - lx0) * (x1 - x0), Y = l => y0 - (l - ly0) / (ly1 - ly0) * (y0 - y1);
   let s = `<line class="ax" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}"/><line class="ax" x1="${x0}" x2="${x0}" y1="${y1}" y2="${y0}"/>`;
-  for (let e = Math.ceil(lx0); e <= 8; e++) s += `<line class="gl" x1="${X(e)}" x2="${X(e)}" y1="${y1}" y2="${y0}"/><text x="${X(e)}" y="${y0 + 14}" text-anchor="middle">${(10 ** e).toLocaleString()}</text>`;
+  for (let e = Math.ceil(lx0); e <= 8; e++) s += `<line class="gl" x1="${X(e)}" x2="${X(e)}" y1="${y1}" y2="${y0}"/><text x="${X(e)}" y="${y0 + 14}" text-anchor="middle">${num(10 ** e)}</text>`;
   const u = L().u;
   for (const [ms, lb] of [[1, '1 ' + u.ms], [1000, '1 ' + u.s], [60000, '1 ' + u.min], [3600000, '1 ' + u.h], [86400000, '1 ' + u.d], [31557600000, '1 ' + u.y], [3155760000000, '100 ' + u.y]]) { const e = Math.log10(ms); if (e < ly0 || e > ly1) continue;
     s += `<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(e)}" y2="${Y(e)}"/><text x="${x0 - 4}" y="${Y(e) + 4}" text-anchor="end">${lb}</text>`; }
   s += `<line class="fit" x1="${X(lx0)}" y1="${Y(a + b * lx0)}" x2="${X(8)}" y2="${Y(a + b * 8)}"/>`;
   s += pts.map(p => `<circle class="pt" cx="${X(Math.log10(p[0]))}" cy="${Y(Math.log10(p[1]))}" r="5"/>`).join('');
   s += `<circle cx="${X(8)}" cy="${Y(a + b * 8)}" r="7" fill="none" stroke="var(--acc)" stroke-width="3"/><text x="${X(8) - 10}" y="${Y(a + b * 8) - 10}" text-anchor="end" style="fill:var(--acc);font-weight:700">1億 / 100M?</text>`;
-  s += `<text x="${x1}" y="${H - 2}" text-anchor="end">${L().xlab}</text>`;
+  s += `<text x="${x1}" y="${H - 2}" text-anchor="end">${PL(L().xlab)}</text>`;
   $('pplot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px">${s}</svg>`;
-  $('pout').innerHTML = `${L().A[k]}：` + L().predRes((2 ** b).toFixed(1), b, human(tpred));
+  $('pout').innerHTML = RB(L().A[k] + L().sep + L().predRes((2 ** b).toFixed(1), b, human(tpred)));
 }
 function human(ms) {
   const u = L().u, s = ms / 1000;

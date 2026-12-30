@@ -15,7 +15,9 @@
     "codeDesc": "Code theo chủ đề dùng dữ liệu trước đây của trò chơi, kèm hình kết quả. Sao chép và dùng ngay.",
     "keibaTitle": "Tài liệu trước đây: phân tích dữ liệu với đua ngựa",
     "statsTitle": "Thống kê cùng xe bán đồ ăn",
-    "statsDesc": "Học trung bình, độ phân tán và phân phối với dữ liệu một năm của cửa hàng."
+    "statsDesc": "Học trung bình, độ phân tán và phân phối với dữ liệu một năm của cửa hàng.",
+    "sortTitle": "Cuộc đua sắp xếp",
+    "sortDesc": "Cho 9 thuật toán sắp xếp chạy đua, đo thời gian thật và dự đoán thời gian cho 100 triệu số."
   },
   "sessions": [
     "Kiến thức cơ bản về đua ngựa và làm quen với dữ liệu",
