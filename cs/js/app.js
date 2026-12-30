@@ -129,7 +129,8 @@
 
   async function page(u) {
     const l = contentLang();
-    const [doc] = await Promise.all([text(u.id, l), ...(u.w || []).map(w => script(`js/w/${w}.js?v=${V}`))]);
+    const pre = text(u.id, l); for (const w of u.w || []) await script(`js/w/${w}.js?v=${V}`); /* 書いた順に読みこむ */
+    const doc = await pre;
     const tech = u.kind === 'tech';
     const ctx = { sec: 0, toc: [], items: [], tryNo: 0, quizNo: 0, onProg: () => bar() };
     const barI = h('i'); const barT = h('span', { class: 'bt' });
