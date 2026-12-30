@@ -179,7 +179,7 @@
     }));
     const tech = h('section', { class: 'techs', id: 'tech' }, h('h2', {}, T('techTitle')), h('p', { class: 'ld' }, T('techLead')),
       ...TECH_GROUPS.map(g => { const it = TECH.filter(x => x.g === g); return it.length ? h('div', { class: 'tg' }, h('h3', {}, ui.groups[g]), h('div', { class: 'tcards' }, ...it.map(x => h('a', { class: 'tc' + ((P[x.id] || {}).p === 100 ? ' read' : ''), href: '#/' + x.id }, h('b', { html: inline(ui.t[x.id]) }), h('p', { html: inline(ui.d[x.id]) }), h('small', {}, ...(x.uses || []).map(u => h('span', { class: 'uchip', html: inline(ui.t[u]) }))))))) : null; }));
-    hero.querySelector('.row').append(h('a', { class: 'btn', href: '#/review' }, T('rvTitle')));
+    hero.querySelector('.row').append(h('a', { class: 'btn', href: '#/review' }, T('rvTitle')), h('a', { class: 'btn', href: '#/words' }, T('wdTitle')));
     main.replaceChildren(hero, layers, tech);
   }
 
@@ -222,11 +222,29 @@
     top();
   }
 
+  /* ---- 用語集：記事の :::term を集めた terms.json（tools/cs_terms.mjs が作る）を、さがしながら読む ---- */
+  let WORDS = {};
+  async function words() {
+    const l = contentLang(); WORDS[l] = WORDS[l] || await (await fetch(`text/${l}/terms.json?v=${V}`)).json(); const W = WORDS[l]; let q = '', g = '', en = false, hide = false;
+    document.title = A.plain(T('wdTitle')) + ' | ' + A.plain(ui.title); const list = h('dl', { class: 'wds' }), n = h('p', { class: 'lbl', 'aria-live': 'polite' });
+    const opt = (v, x) => h('option', { value: v }, A.plain(x)), sel = h('select', { class: 'in', 'aria-label': T('wdWhere'), onchange: () => { g = sel.value; draw(); } }, opt('', T('wdAll')), ...PARTS.map((p, i) => opt(p.id, `${T('part', { n: i + 1 })}　${ui.parts[p.id].t}`)), opt('tech', T('techTitle')));
+    const inp = h('input', { type: 'search', class: 'in', placeholder: T('wdFind'), 'aria-label': T('wdFind'), autocomplete: 'off', oninput: () => { q = norm(inp.value); draw(); } });
+    const tog = (k, f) => { const b = btn(T(k), () => { const v = f(); b.classList.toggle('on', v); b.setAttribute('aria-pressed', String(v)); draw(); }, 'sm'); b.setAttribute('aria-pressed', 'false'); return b; };
+    main.replaceChildren(h('div', { class: 'lhead' }, h('a', { class: 'back', href: '#/' }, T('back'))), h('div', { class: 'art' }, h('h1', {}, T('wdTitle')), h('p', { class: 'lead' }, T('wdLead', { n: W.length })), h('div', { class: 'row wdf' }, inp, sel), h('div', { class: 'row' }, tog('wdAbc', () => (en = !en)), tog('wdHide', () => (hide = !hide))), n, list));
+    function draw() {
+      let L = W.filter(([a, b, d, u]) => (!g || (g === 'tech' ? TECH.some(x => x.id === u) : (UNITS.find(x => x.id === u) || {}).part === g)) && (!q || norm(a + ' ' + b).includes(q) || norm(A.plain(d)).includes(q)));
+      if (q) L = L.map((x, i) => [x, i]).sort((x, y) => (norm(y[0][0] + ' ' + y[0][1]).includes(q) - norm(x[0][0] + ' ' + x[0][1]).includes(q)) || x[1] - y[1]).map(x => x[0]); else if (en) L = [...L].sort((x, y) => x[1].localeCompare(y[1], 'en', { sensitivity: 'base' }));
+      n.textContent = L.length ? T('wdN', { n: L.length }) : T('wdNone');
+      list.replaceChildren(...L.map(([a, b, d, u]) => { const dd = h('p', { html: inline(d) }), box = h('div', { class: 'wd' }, h('dt', {}, h('b', { html: inline(a) }), h('span', { class: 'en', lang: 'en' }, b)), h('dd', {}, hide ? null : dd, h('a', { href: '#/' + u, html: inline(ui.t[u]) }))); if (hide) { const b2 = btn(T('wdShow'), () => b2.replaceWith(dd), 'sm'); box.lastChild.prepend(b2); } return box; }));
+    }
+    draw();
+  }
+
   async function route(first) {
     const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     try {
       const u = byId(id);
-      if (u) { P._last = id; save(); await page(u); } else if (id === 'review') await review(); else home();
+      if (u) { P._last = id; save(); await page(u); } else if (id === 'review') await review(); else if (id === 'words') await words(); else home();
     } catch (e) {
       main.replaceChildren(h('p', { class: 'ng' }, T('loadErr')), btn(T('retry'), () => route()));
       if (window.CS.onError) window.CS.onError(e);

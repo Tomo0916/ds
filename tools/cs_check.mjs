@@ -93,4 +93,5 @@ for (const u of [null, ...all]) {
   const tk = main.querySelectorAll('.tasks li').length, dn = main.querySelectorAll('.tasks li.done').length; console.log(`${u.id}: 課題 ${dn}/${tk}（でたらめ操作で達成した数） 図と体験 ${main.querySelectorAll('.stage').length} 問題 ${main.querySelectorAll('.quiz').length}`);
   w.close();
 }
+try { execFileSync('node', [path.join(path.dirname(fileURLToPath(import.meta.url)), 'cs_terms.mjs'), '--check'], { encoding: 'utf8' }); } catch (e) { E('terms', (e.stdout || e.message).trim()); }
 console.log('正解の位置（画面）', pos.join('/')); console.log(err ? `エラー ${err}、注意 ${warn}` : `エラーなし、注意 ${warn}`); process.exit(err ? 1 : 0);
