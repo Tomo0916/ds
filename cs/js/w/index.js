@@ -26,7 +26,7 @@
       if (x.up !== undefined) root = { k: [x.up], c: [root, x.right], split: true };
       return true;
     }
-    function init() { r = rng(5); root = { leaf: true, k: [] }; n = 0; [20, 45, 70].forEach(put1); msg.textContent = ''; clear(); draw(); }
+    function init() { r = rng(5); root = { leaf: true, k: [] }; n = 0; [20, 45, 70, 10, 60].forEach(put1); msg.textContent = ''; clear(); draw(); }
     const val = () => { const v = Math.round(+inp.value); return v >= 1 && v <= 99 ? v : null; };
     function insert(v) {
       clear(); if (n >= 24) { msg.textContent = t('full'); return draw(); } const lv = height(), lf = leaves().length;

@@ -6,9 +6,9 @@
     const g = svg(720, 270, { 'aria-label': t('title') });
     const col = [[120, 'you', 'bxa'], [370, 'ld', 'bxb'], [610, 'fo', 'bx']];
     col.forEach(([x, k, c]) => g.append(box(x - 80, 12, 160, 36, c, 8), txt(x, 36, t(k), 'm s b'), line(x, 48, x, 258, 'lns')));
-    const m = (x1, y1, x2, y2, k, c, f) => g.append(arrow(x1, y1, x2, y2, c, f), txt((x1 + x2) / 2, Math.min(y1, y2) - 6, t(k), 'm s'));
+    const m = (x1, y1, x2, y2, k, c, f, x) => g.append(arrow(x1, y1, x2, y2, c, f), txt(x || (x1 + x2) / 2, Math.min(y1, y2) - 6, t(k), 'm s'));
     m(124, 84, 366, 84, 'a1', 'lna', 'fa'); m(366, 118, 124, 118, 'a2', 'lnb', 'fb');
-    m(124, 164, 606, 164, 'a3', 'lna', 'fa'); m(606, 200, 124, 200, 'a4', 'lnr', 'fr');
+    m(124, 164, 606, 164, 'a3', 'lna', 'fa', 246); m(606, 200, 124, 200, 'a4', 'lnr', 'fr', 246);
     g.append(arrow(374, 128, 606, 238, 'lnb dash', 'fb'), txt(500, 244, t('a5'), 'm s'));
     el.append(g);
   });
@@ -56,7 +56,7 @@
       if (cut) g.append(s('rect', { x: X(1) + 118, y: 8, width: 36, height: 32, style: 'fill:var(--card)' }), txt(X(1) + 136, 31, '✕', 'm b r l'), line(X(1) + 136, 44, X(1) + 136, 240, 'lnr dash'));
       N.forEach((n, i) => {
         const e = s('g', { 'data-hit': 1, role: 'button', tabindex: 0, 'aria-label': t(n.up ? 'tip1' : 'tip0', { n: i + 1 }), style: 'cursor:pointer', onclick: () => flip(i), onkeydown: q => { if (q.key === 'Enter' || q.key === ' ') { q.preventDefault(); flip(i); } } });
-        e.append(box(X(i), 44, W, 194, !n.up ? 'bxs' : n.lead ? 'bxa' : 'bx', 8), txt(X(i) + W / 2, 68, t('node', { n: i + 1 }), 'm b' + (n.up ? '' : ' g')), txt(X(i) + W / 2, 90, n.up ? (n.lead ? t('ldr') : t('fol')) : t('off'), 'm s' + (n.lead ? ' b' : '') + (n.up ? '' : ' g')), txt(X(i) + W / 2, 110, t('term', { n: n.term }), 'm s g'));
+        e.append(box(X(i), 44, W, 194, !n.up ? 'bxs' : n.lead ? 'bxa' : 'bx', 8), txt(X(i) + W / 2, 68, t('node', { n: i + 1 }), 'm b'), txt(X(i) + W / 2, 90, n.up ? (n.lead ? t('ldr') : t('fol')) : t('off'), 'm s' + (n.lead ? ' b' : '') + ''), txt(X(i) + W / 2, 110, t('term', { n: n.term }), 'm s'));
         n.log.forEach((q, k) => { const x = X(i) + 10 + k % 4 * 29, y = 124 + Math.floor(k / 4) * 50, ok = k < n.com; e.append(box(x, y, 25, 40, n.up ? (ok ? 'bxg' : 'bx') : 'bxs', 4), txt(x + 12.5, y + 18, q.v, 'm mono b s'), txt(x + 12.5, y + 34, ok ? '✓' : '？', 'm s')); });
         g.append(e);
       });
