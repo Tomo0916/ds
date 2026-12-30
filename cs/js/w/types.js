@@ -23,7 +23,7 @@
     draw();
   });
 
-  const L = (v, ty) => ({ v, ty }), N = (v, l, r, ans, why, x) => ({ v, l, r, ans, why, x });
+  const L = (v, ty) => ({ v, ty }), N = (v, l, r, ans, why, src) => ({ v, l, r, ans, why, src });
   const EX = [
     ['price * count > 3000', () => N('>', N('*', L('price', 'int'), L('count', 'int'), 'int', 'mul', 'price * count'), L('3000', 'int'), 'bool', 'cmp', 'price * count > 3000')],
     ['price * rate + count', () => N('+', N('*', L('price', 'int'), L('rate', 'float'), 'float', 'mulf', 'price * rate'), L('count', 'int'), 'float', 'addf', 'price * rate + count')],
@@ -43,7 +43,7 @@
       const W = 118, X = n => 280 + (n.x - (x - 1) / 2) * W, Y = n => 34 + n.d * 84, g = svg(560, 34 + D * 84 + 46, { 'aria-label': t('aria', { x: EX[k][0] }) }), nm = y => y === 'err' ? t('err') : y;
       P.forEach(n => [n.l, n.r].forEach(c => { if (c) g.append(line(X(n), Y(n) + 18, X(c), Y(c) - 18, 'ln')); }));
       P.forEach(n => { const w = Math.max(56, String(n.v).length * 9 + 22); g.append(box(X(n) - w / 2, Y(n) - 18, w, 36, n === cur ? 'bx bxa' : n.ty === 'err' ? 'bx bxr' : 'bx'), txt(X(n), Y(n) + 5, n.v, 'm mono b')); if (n.ty) g.append(txt(X(n), Y(n) + 34, nm(n.ty), 'm mono s ' + (n.ty === 'err' ? 'r' : 'ac'))); });
-      view.replaceChildren(g); ask.innerHTML = cur ? t.html('ask', { x: '`' + cur.x + '`' }) : '';
+      view.replaceChildren(g); ask.innerHTML = cur ? t.html('ask', { x: '`' + cur.src + '`' }) : '';
       opts.replaceChildren(...(cur ? ['int', 'float', 'str', 'bool', 'err'].map(o => btn(`<span class="mono">${nm(o)}</span>`, () => {
         if (o !== cur.ans) { msg.innerHTML = `<b class="ng">${t('ng')}</b> ${t(cur.ans === 'err' ? 'h2' : 'h')}`; return; }
         cur.ty = cur.ans; todo.shift(); let m = `<b class="ok">${t('ok')}</b> ${t('r_' + cur.why)}`;
