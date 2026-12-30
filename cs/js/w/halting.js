@@ -24,8 +24,8 @@
     const PATH = { y: [0, 1, 2, 3, 2, 3], n: [0, 1, 4] };
     function draw() {
       const P = a ? PATH[a] : [], cur = a ? P[Math.min(i, P.length - 1)] : -1, end = a && i >= P.length - 1;
-      out.replaceChildren(h('div', { class: 'codeb', style: 'margin:.4em 0' }, h('pre', {}, h('code', {}, ...L.map((x, k) => h('span', { style: `display:block;padding:1px 10px;${k === cur ? 'background:var(--accsoft);font-weight:700' : ''}` }, x))))),
-        a && !end ? h('div', { class: 'row' }, btn(t('next'), () => { i++; draw(); }, 'primary')) : null);
+      out.replaceChildren(h('div', { class: 'codeb', style: 'margin:.4em 0' }, h('pre', {}, h('code', {}, ...L.map((x, k) => h('span', { style: `display:block;padding:1px 10px;${k === cur ? 'background:#ff4f0088;font-weight:700' : ''}` }, x))))),
+        a && !end ? h('div', { class: 'row' }, btn(t('next'), () => { i++; draw(); }, 'primary')) : '');
       if (!a) msg.textContent = t('start'); else if (!end) { msg.className = 'msg'; msg.textContent = t('at' + cur + (cur === 1 ? a : '')); } else { msg.className = 'msg ng'; msg.textContent = t('end' + a); api.done(a === 'y' ? 0 : 1); }
     }
     const pk = pick([['y', t('y')], ['n', t('n')]], null, v => { a = v; i = 0; draw(); });

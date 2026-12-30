@@ -72,7 +72,8 @@ for (const u of [null, ...all]) {
   const main = w.document.getElementById('main'); if (!main.textContent.trim()) E(id, '画面が空');
   if (!u) { const n = main.querySelectorAll('.uc,.tc').length; console.log(`home: カード ${n}`); w.close(); continue; }
   let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-  const bad = () => /\bNaN\b|undefined|\bnull\b|\[object|Infinity/.exec([...main.querySelectorAll('.stage')].map(x => (x.querySelector('.vv') ? '' : x.textContent) + ' ' + [...x.querySelectorAll('svg *')].map(e => [...e.attributes].map(a => a.value).join(' ')).join(' ')).join(' '));
+  const texts = x => { const o = [], it = w.document.createTreeWalker(x, 4); while (it.nextNode()) o.push(it.currentNode.data); return o.join(' '); };
+  const bad = () => /\bNaN\b|undefined|\bnull\b|\[object|Infinity/.exec([...main.querySelectorAll('.stage')].map(x => (x.querySelector('.vv') ? '' : texts(x)) + ' ' + [...x.querySelectorAll('svg *')].map(e => [...e.attributes].map(a => a.value).join(' ')).join(' ')).join(' '));
   if (bad()) E(id, `はじめから ${bad()[0]}`);
   main.querySelectorAll('.stage svg').forEach(g => { const [, , W0, H0] = g.getAttribute('viewBox').split(' ').map(Number); g.querySelectorAll('text').forEach(x => { const X = +x.getAttribute('x'), Y = +x.getAttribute('y'); if (x.closest('[transform]')) return; const c = x.getAttribute('class') || ''; const fs = c.includes('xl') ? 22 : /\bl\b/.test(c) ? 17 : /\bs\b/.test(c) ? 12 : 14; const len = [...x.textContent].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2000 ? 1 : .56), 0) * fs; const l = /\bm\b/.test(c) ? X - len / 2 : /\be\b/.test(c) ? X - len : X; if (l < -3 || l + len > W0 + 3 || Y > H0 + 2 || Y < fs * .7 - 2) W(id, `図の文字がはみ出す？「${x.textContent}」 (${Math.round(l)}〜${Math.round(l + len)} / ${W0}, y=${Y}/${H0})`); }); });
   for (let k = 0; k < 400; k++) {
