@@ -55,6 +55,6 @@
     const arc = (a, b, c, f, up) => { const x1 = X(a) + 27, x2 = X(b) + 27, y = up ? 66 : 128, q = up ? 66 - 14 - Math.abs(a - b) * 9 : 128 + 14 + Math.abs(a - b) * 9; g.append(path(`M${x1} ${y}Q${(x1 + x2) / 2} ${q} ${x2} ${y}`, c, { fill: 'none' }), s('circle', { cx: x2, cy: y, r: 4, class: f })); };
     arc(0, 3, 'lna', 'fa', true); arc(3, 6, 'lna', 'fa', true); [[1, 0], [1, 3], [2, 0], [2, 3], [4, 3], [4, 6], [5, 3], [5, 6]].forEach(([b, a]) => arc(a, b, 'lnb', 'fb', false));
     [...T].forEach((c, i) => g.append(box(X(i), 66, 54, 62, c === 'I' ? 'bxk' : c === 'P' ? 'bxa' : 'bxb', 6), txt(X(i) + 27, 104, c, 'm b l' + (c === 'I' ? ' inv' : ''))));
-    g.append(txt(6, 200, t('time'), 's')); el.append(g);
+    el.append(g, h('p', { class: 'lbl' }, t('time')));
   });
 })();
