@@ -1,7 +1,7 @@
 /* toc.js — 単元の並び。from: もとになった発想（単元のid）。w: 読みこむ js/w/<名前>.js（common はいつも読む）。ok:0 は準備中。
  * V はキャッシュ対策の番号（公開のたびに index.html の ?v= と一緒に上げる） */
 window.CS_TOC = {
-  V: 11,
+  V: 12,
   LANGS: ['ja'],
   PARTS: [{ id: 'start' }, { id: 'hide' }, { id: 'check' }, { id: 'who' }, { id: 'net' }, { id: 'prog' }, { id: 'notice' }, { id: 'org' }],
   PAGES: [{ id: 'exam' }],
@@ -64,14 +64,14 @@ window.CS_TOC = {
     { id: 'intel', part: 'notice', from: ['steps', 'vuln'], w: ['intel'] },
     { id: 'respond', part: 'notice', from: ['log', 'vuln'], w: ['respond'] },
     { id: 'forensic', part: 'notice', from: ['hash', 'log'], w: ['sha', 'forensic'] },
-    { id: 'risk', part: 'org', from: ['protect'], ok: 0 },
-    { id: 'isms', part: 'org', from: ['risk'], ok: 0 },
-    { id: 'people', part: 'org', from: ['rights', 'isms'], ok: 0 },
-    { id: 'spare', part: 'org', from: ['protect'], ok: 0 },
-    { id: 'law', part: 'org', from: ['protect'], ok: 0 },
-    { id: 'orgs', part: 'org', from: ['respond', 'law'], ok: 0 },
-    { id: 'judge', part: 'org', from: ['build', 'leak'], ok: 0 },
-    { id: 'service', part: 'org', from: ['spare'], ok: 0 },
-    { id: 'audit', part: 'org', from: ['isms', 'log'], ok: 0 }
+    { id: 'risk', part: 'org', from: ['protect'], w: ['risk'] },
+    { id: 'isms', part: 'org', from: ['risk'], w: ['isms'] },
+    { id: 'people', part: 'org', from: ['rights', 'isms'], w: ['people'] },
+    { id: 'spare', part: 'org', from: ['protect'], w: ['spare'] },
+    { id: 'law', part: 'org', from: ['protect'] },
+    { id: 'orgs', part: 'org', from: ['respond', 'law'], w: ['orgs'] },
+    { id: 'judge', part: 'org', from: ['build', 'leak'], w: ['judge'] },
+    { id: 'service', part: 'org', from: ['spare'], w: ['service'] },
+    { id: 'audit', part: 'org', from: ['isms', 'log'], w: ['audit'] }
   ]
 };
