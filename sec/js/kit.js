@@ -45,8 +45,9 @@ window.CS = (() => {
   function slider(label, min, max, step, value, fmt, on) {
     const out = h('output', { class: 'mono' }, fmt(value));
     const inp = h('input', { type: 'range', min, max, step, value, 'aria-label': label });
-    inp.addEventListener('input', () => { out.textContent = fmt(+inp.value); on(+inp.value); });
-    return { el: h('label', { class: 'sl' }, h('span', { html: inline(label) }), inp, out), get v() { return +inp.value; }, set(x) { inp.value = x; out.textContent = fmt(x); on(+inp.value); } };
+    const val = () => min + Math.round((+inp.value - min) / step) * step;
+    inp.addEventListener('input', () => { out.textContent = fmt(val()); on(val()); });
+    return { el: h('label', { class: 'sl' }, h('span', { html: inline(label) }), inp, out), get v() { return val(); }, set(x) { inp.value = x; out.textContent = fmt(x); on(+inp.value); } };
   }
   /* 切り替えボタン（どれか1つを選ぶ） */
   function pick(items, value, on) {

@@ -191,12 +191,13 @@
     PARTS.forEach((p, pi) => { const us = UNITS.filter(u => u.part === p.id); const used = {}; let rows = 0; us.forEach(u => { let r = 0; while (used[depth[u.id] + ':' + r]) r++; used[depth[u.id] + ':' + r] = 1; rows = Math.max(rows, r + 1); pos[u.id] = [10 + depth[u.id] * CW, y + 30 + r * RH]; }); lanes.push([y, 30 + rows * RH + 6, pi, p]); y += 30 + rows * RH + 18; });
     const W = Math.max(...Object.values(pos).map(p => p[0])) + NW + 14, H = y;
     const g = svg(W, H, { 'aria-label': T('mapT'), style: `width:${W}px;height:${H}px;max-height:none` });
-    lanes.forEach(([ly, lh, pi, p]) => g.append(s('rect', { x: 0, y: ly, width: W, height: lh, rx: 12, class: 'lane' }), txt(12, ly + 20, `${T('part', { n: pi })}　${A.plain(ui.parts[p.id].t)}`, 's b')));
+    const labs = [], lab = e => { labs.push(e); return e; };
+    lanes.forEach(([ly, lh, pi, p]) => g.append(s('rect', { x: 0, y: ly, width: W, height: lh, rx: 12, class: 'lane' }), lab(txt(12, ly + 20, `${T('part', { n: pi })}　${A.plain(ui.parts[p.id].t)}`, 's b'))));
     const E = []; UNITS.forEach(u => (u.from || []).forEach(f => { const [x1, y1] = pos[f], [x2, y2] = pos[u.id]; const a = x1 + NW, b = x2, my = y1 + NH / 2, ny = y2 + NH / 2, k = Math.max(24, (b - a) / 2); const e = s('path', { d: `M${a},${my} C${a + k},${my} ${b - k},${ny} ${b},${ny}`, class: 'edge' }); E.push([f, u.id, e]); g.append(e); }));
     const N = {}; UNITS.forEach(u => { const [x, yy] = pos[u.id]; const lab = A.plain(ui.m[u.id] || ui.t[u.id]); const cut = lab.length > 10 ? [lab.slice(0, lab.length > 20 ? 10 : Math.ceil(lab.length / 2)), lab.slice(lab.length > 20 ? 10 : Math.ceil(lab.length / 2))] : [lab];
       const n = s('g', { class: 'node' + (isReady(u.id) ? '' : ' off'), 'data-hit': 1, role: 'button', tabindex: 0, 'aria-label': lab }, s('rect', { x, y: yy, width: NW, height: NH, rx: 9 }), txt(x + 9, yy + 14, String(unitNo(u.id)), 'nn'), ...cut.map((c, i) => txt(x + NW / 2, yy + (cut.length > 1 ? 21 + i * 16 : 29), c, 'm nt2')));
       n.addEventListener('click', () => pickN(u.id)); n.addEventListener('keydown', z => { if (z.key === 'Enter' || z.key === ' ') { z.preventDefault(); pickN(u.id); } }); N[u.id] = n; g.append(n); });
-    const info = h('section', { class: 'trace', 'aria-live': 'polite' }); const sc = h('div', { class: 'mapsc', tabindex: 0 }, g);
+    const info = h('section', { class: 'trace', 'aria-live': 'polite' }); const sc = h('div', { class: 'mapsc', tabindex: 0 }, g); sc.addEventListener('scroll', () => labs.forEach(e => e.setAttribute('x', 12 + sc.scrollLeft)));
     function pickN(id) {
       const ch = chainTo(id), on = new Set(ch.map(u => u.id));
       UNITS.forEach(u => { N[u.id].classList.toggle('on', on.has(u.id)); N[u.id].classList.toggle('sel', u.id === id); N[u.id].classList.toggle('dim', !on.has(u.id)); });
