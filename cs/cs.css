@@ -7,6 +7,7 @@ main:focus{outline:0}
 .lead{font-size:18px;color:var(--sub);margin:0 0 14px}
 .kick{font-size:13px;font-weight:700;color:var(--acctext);letter-spacing:.06em;margin:0 0 4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.row .row{margin:0}
 .ok{color:var(--ok)}.ng{color:var(--ng)}.sub{color:var(--sub)}
 code{font-family:var(--mono);font-size:.9em;background:var(--soft);border-radius:5px;padding:1px 5px}
 .btn.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
