@@ -2,8 +2,8 @@
 (() => {
   const { add, h, svg, s, txt, box, line, slider, btn, rng } = window.CS;
   add('bf16', (el, t) => {
-    const g = svg(720, 196, { 'aria-label': `${t('f32')} / ${t('bf')} / ${t('f16')}` });
-    const u = 16.4, row = (y, name, e, m) => {
+    const g = svg(480, 196, { 'aria-label': `${t('f32')} / ${t('bf')} / ${t('f16')}` });
+    const u = 14.95, row = (y, name, e, m) => {
       g.append(txt(0, y, name, 'b'));
       let x = 0;
       for (const [n, c, l] of [[1, 'bxk', ''], [e, 'bxa', t('e')], [m, 'bxb', t('m')]]) { g.append(box(x, y + 8, n * u - 2, 28, c, 4)); if (l) g.append(txt(x + n * u / 2 - 1, y + 27, n >= 7 || e === 8 ? `${l} ${n}` : `${l} ${n}`, 'm s')); x += n * u; }
@@ -24,10 +24,10 @@
       for (let i = 0; i < N; i += G) sc.push(Math.max(...w.slice(i, i + G).map(Math.abs)) / q);
       const back = w.map((x, i) => Math.round(x / sc[Math.floor(i / G)]) * sc[Math.floor(i / G)]);
       const err = w.reduce((a, x, i) => a + Math.abs(x - back[i]), 0) / N, dot = v => v.reduce((a, x, i) => a + x * inp[i], 0);
-      const top = out ? 3.4 : 1.1, H = 260, Y = v => H / 2 - v / top * (H / 2 - 8), X = i => 24 + i * 29, g = svg(720, H, { 'aria-label': t('err') + ' ' + err.toFixed(3) });
-      sc.forEach((c, k) => { const x0 = X(k * G) - 14, x1 = X((k + 1) * G - 1) + 14; if (q <= 31) for (let n = -q; n <= q; n++) if (Math.abs(n * c) <= top) g.append(line(x0, Y(n * c), x1, Y(n * c), 'lns')); if (k) g.append(line(x0 - .5, 0, x0 - .5, H, 'ln dash')); });
-      if (q > 31) g.append(s('rect', { x: 10, y: 4, width: 696, height: H - 8, class: 'fx', rx: 6 }));
-      w.forEach((x, i) => g.append(line(X(i), Y(x), X(i), Y(back[i]), 'lnr'), s('circle', { cx: X(i), cy: Y(x), r: 4.5, class: 'fk' }), s('rect', { x: X(i) - 6, y: Y(back[i]) - 1.5, width: 12, height: 3, class: 'fr' })));
+      const top = out ? 3.4 : 1.1, H = 260, Y = v => H / 2 - v / top * (H / 2 - 8), X = i => 16 + i * 19.4, g = svg(480, H, { 'aria-label': t('err') + ' ' + err.toFixed(3) });
+      sc.forEach((c, k) => { const x0 = X(k * G) - 9, x1 = X((k + 1) * G - 1) + 9; if (q <= 31) for (let n = -q; n <= q; n++) if (Math.abs(n * c) <= top) g.append(line(x0, Y(n * c), x1, Y(n * c), 'lns')); if (k) g.append(line(x0 - .5, 0, x0 - .5, H, 'ln dash')); });
+      if (q > 31) g.append(s('rect', { x: 5, y: 4, width: 470, height: H - 8, class: 'fx', rx: 6 }));
+      w.forEach((x, i) => g.append(line(X(i), Y(x), X(i), Y(back[i]), 'lnr'), s('circle', { cx: X(i), cy: Y(x), r: 4.5, class: 'fk' }), s('rect', { x: X(i) - 5, y: Y(back[i]) - 1.5, width: 10, height: 3, class: 'fr' })));
       const bytes = N * b / 8 + sc.length * 4;
       view.replaceChildren(g, h('p', { class: 'read' }, h('span', {}, t('err'), h('b', {}, err.toFixed(3))), h('span', {}, t('scale'), h('b', {}, sc.map(c => c.toFixed(3)).join(' / ')))), h('p', { class: 'msg' }, t('sum', { a: dot(w).toFixed(2), b: dot(back).toFixed(2) }).replace(/-/g, '−')), h('p', { class: 'lbl' }, t('size', { n: bytes })));
       if (!u) return; seen.add(b); if (b === 2 && !out) api.done(0); if (b === 4 && out && !grp) api.done(1); if (b === 4 && out && grp) api.done(2);

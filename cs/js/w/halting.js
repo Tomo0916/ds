@@ -8,8 +8,8 @@
     function run() {
       const n = Math.round(+inp.value); if (!(n >= 1 && n <= 99999)) { msg.textContent = t('range'); return; }
       const a = [n]; let x = n; while (x !== 1) { x = x % 2 ? 3 * x + 1 : x / 2; a.push(x); }
-      const k = a.length - 1, m = Math.max(...a), g = svg(720, 230, { 'aria-label': t('res', { n, k, m: f(m) }) }), X = i => 60 + (k ? i / k : 0) * 640, Y = v => 200 - v / m * 170;
-      g.append(line(60, 200, 700, 200, 'lns'), line(60, 30, 700, 30, 'lns dash'), txt(52, 35, f(m), 'e s'), txt(52, 205, '0', 'e s'), txt(700, 222, t('ax', { k }), 'e s'), path(a.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(''), 'lna', { fill: 'none' }));
+      const k = a.length - 1, m = Math.max(...a), g = svg(480, 230, { 'aria-label': t('res', { n, k, m: f(m) }) }), X = i => 50 + (k ? i / k : 0) * 420, Y = v => 200 - v / m * 170;
+      g.append(line(50, 200, 470, 200, 'lns'), line(50, 30, 470, 30, 'lns dash'), txt(45, 35, f(m), 'e s'), txt(45, 205, '0', 'e s'), txt(470, 222, t('ax', { k }), 'e s'), path(a.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(''), 'lna', { fill: 'none' }));
       if (k <= 40) a.forEach((v, i) => g.append(s('circle', { cx: X(i), cy: Y(v), r: 4, class: 'fa' })));
       out.replaceChildren(g, h('p', { class: 'mono', style: 'font-size:.85em;overflow-wrap:anywhere;margin:.3em 0' }, a.slice(0, 24).join(' → ') + (a.length > 24 ? ' → …' : '')));
       msg.textContent = t('res', { n, k, m: f(m) }); if (n === 27) api.done(0); else if (k >= 100) api.done(1);
@@ -39,9 +39,9 @@
     function init() { T = M[n].split('_').flatMap(x => [x.slice(0, 3), x.slice(3)]).map(x => [+x[0], x[1] === 'R' ? 1 : -1, x[2] === 'H' ? -1 : x.charCodeAt(2) - 65]); tape = new Uint8Array(2 * S); p = S; st = 0; k = 0; draw(); }
     function go(m) { let q = st, x = p, c = k; const E = c + m; while (q >= 0 && c < E) { const r = T[q * 2 + tape[x]]; tape[x] = r[0]; x += r[1]; q = r[2]; c++; } st = q; p = x; k = c; if (st < 0) { if (n === 3) api.done(0); if (n === 5) api.done(1); } draw(); }
     function draw() {
-      const g = svg(720, 128, { 'aria-label': t('aria', { k: f(k) }) }), w = 30, C = 23, a = p - 11;
-      for (let i = 0; i < C; i++) { const v = tape[a + i] || 0; g.append(box(15 + i * w, 56, w - 2, 40, i === 11 ? 'bxa' : v ? 'bxb' : 'bx', 4), txt(15 + i * w + 14, 82, v, 'm mono' + (v ? ' b' : ''))); }
-      g.append(s('polygon', { points: '350,52 370,52 360,58', class: 'fa' }), box(326, 12, 68, 34, st < 0 ? 'bxk' : 'bxa', 6), txt(360, 35, st < 0 ? t('halt') : t('state', { s: 'ABCDE'[st] }), 'm b s' + (st < 0 ? ' inv' : '')));
+      const g = svg(480, 128, { 'aria-label': t('aria', { k: f(k) }) }), w = 30, C = 15, a = p - 7;
+      for (let i = 0; i < C; i++) { const v = tape[a + i] || 0; g.append(box(15 + i * w, 56, w - 2, 40, i === 7 ? 'bxa' : v ? 'bxb' : 'bx', 4), txt(15 + i * w + 14, 82, v, 'm mono' + (v ? ' b' : ''))); }
+      g.append(s('polygon', { points: '229,52 249,52 239,58', class: 'fa' }), box(205, 12, 68, 34, st < 0 ? 'bxk' : 'bxa', 6), txt(239, 35, st < 0 ? t('halt') : t('state', { s: 'ABCDE'[st] }), 'm b s' + (st < 0 ? ' inv' : '')));
       g.append(txt(15, 118, t('tape'), 's'));
       const rows = Array.from({ length: n }, (_, q) => h('tr', { class: q === st ? 'on' : '' }, h('th', {}, 'ABCDE'[q]), ...[0, 1].map(v => { const r = T[q * 2 + v]; return h('td', { style: q === st && (tape[p] || 0) === v ? 'background:var(--accsoft);font-weight:700' : '' }, t('rule', { w: r[0], d: t(r[1] > 0 ? 'rt' : 'lt'), s: r[2] < 0 ? t('halt') : 'ABCDE'[r[2]] })); })));
       out.replaceChildren(g, h('p', { class: 'read' }, h('span', {}, t('steps'), h('b', {}, f(k))), h('span', {}, t('ones'), h('b', {}, f(tape.reduce((x, y) => x + y, 0))))), h('div', { class: 'scroll' }, h('table', { class: 't' }, h('tr', {}, h('th', {}, t('st')), h('th', {}, t('r0')), h('th', {}, t('r1'))), ...rows)));

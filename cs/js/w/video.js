@@ -28,8 +28,8 @@
     const fr = x => F[x] || (F[x] = (fn => Array.from({ length: N }, (_, f) => frame(fn, f)))(KIND[x]()));
     const run = (x, q) => { const key = x + q; if (!C[key]) { let p = null; C[key] = fr(x).map(c => { const r = enc(c, p, q, 60); p = r.px; return r; }); } return C[key]; };
     function draw(u) {
-      const R = run(k, m), base = run(k, 0), tot = a => a.reduce((x, y) => x + y.bytes, 0), mx = Math.max(...base.map(r => r.bytes), ...R.map(r => r.bytes)), g = svg(720, 190, { 'aria-label': t('res', { b: tot(R), a: tot(base), p: Math.round(tot(R) / tot(base) * 100) }) }), w = 90;
-      R.forEach((r, i) => { const hh = r.bytes / mx * 120; g.append(box(i * w + 8, 150 - hh, w - 16, hh, m && i ? 'bxb' : 'bxa', 3), txt(i * w + w / 2, 142 - hh, r.bytes, 'm mono s'), txt(i * w + w / 2, 172, t('f', { n: i + 1 }), 'm s')); }); g.append(line(0, 150, 720, 150, 'lns'));
+      const R = run(k, m), base = run(k, 0), tot = a => a.reduce((x, y) => x + y.bytes, 0), mx = Math.max(...base.map(r => r.bytes), ...R.map(r => r.bytes)), g = svg(480, 190, { 'aria-label': t('res', { b: tot(R), a: tot(base), p: Math.round(tot(R) / tot(base) * 100) }) }), w = 60;
+      R.forEach((r, i) => { const hh = r.bytes / mx * 120; g.append(box(i * w + 5, 150 - hh, w - 10, hh, m && i ? 'bxb' : 'bxa', 3), txt(i * w + w / 2, 142 - hh, r.bytes, 'm mono s'), txt(i * w + w / 2, 172, t('f', { n: i + 1 }), 'm s')); }); g.append(line(0, 150, 480, 150, 'lns'));
       out.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:repeat(8,1fr);gap:4px' }, ...R.map((r, i) => J.img(r.px.map(Math.round), W, H, t('f', { n: i + 1 })))), g);
       msg.textContent = t('res', { b: tot(R), a: tot(base), p: Math.round(tot(R) / tot(base) * 100) });
       if (!u) return; seen[k + m] = 1; if (seen.still1) api.done(0); if (seen.pan1 && seen.pan2) api.done(1); if (seen.conf2) api.done(2);
@@ -51,10 +51,10 @@
   });
 
   add('ipb', (el, t) => {
-    const g = svg(720, 210, { 'aria-label': t('title') }), T = 'IBBPBBPI', w = 88, X = i => 12 + i * w;
-    const arc = (a, b, c, f, up) => { const x1 = X(a) + 36, x2 = X(b) + 36, y = up ? 66 : 128, q = up ? 66 - 14 - Math.abs(a - b) * 9 : 128 + 14 + Math.abs(a - b) * 9; g.append(path(`M${x1} ${y}Q${(x1 + x2) / 2} ${q} ${x2} ${y}`, c, { fill: 'none' }), s('circle', { cx: x2, cy: y, r: 4, class: f })); };
+    const g = svg(480, 210, { 'aria-label': t('title') }), T = 'IBBPBBPI', w = 59, X = i => 6 + i * w;
+    const arc = (a, b, c, f, up) => { const x1 = X(a) + 27, x2 = X(b) + 27, y = up ? 66 : 128, q = up ? 66 - 14 - Math.abs(a - b) * 9 : 128 + 14 + Math.abs(a - b) * 9; g.append(path(`M${x1} ${y}Q${(x1 + x2) / 2} ${q} ${x2} ${y}`, c, { fill: 'none' }), s('circle', { cx: x2, cy: y, r: 4, class: f })); };
     arc(0, 3, 'lna', 'fa', true); arc(3, 6, 'lna', 'fa', true); [[1, 0], [1, 3], [2, 0], [2, 3], [4, 3], [4, 6], [5, 3], [5, 6]].forEach(([b, a]) => arc(a, b, 'lnb', 'fb', false));
-    [...T].forEach((c, i) => g.append(box(X(i), 66, 72, 62, c === 'I' ? 'bxk' : c === 'P' ? 'bxa' : 'bxb', 6), txt(X(i) + 36, 104, c, 'm b l' + (c === 'I' ? ' inv' : ''))));
-    g.append(txt(12, 200, t('time'), 's')); el.append(g);
+    [...T].forEach((c, i) => g.append(box(X(i), 66, 54, 62, c === 'I' ? 'bxk' : c === 'P' ? 'bxa' : 'bxb', 6), txt(X(i) + 27, 104, c, 'm b l' + (c === 'I' ? ' inv' : ''))));
+    g.append(txt(6, 200, t('time'), 's')); el.append(g);
   });
 })();
