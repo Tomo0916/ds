@@ -4,7 +4,7 @@
   const f = v => v.toLocaleString('en-US');
 
   add('lcg', (el, t, api) => {
-    const M = 16; let a = 3, c = 2, x = 1; const out = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite' });
+    const M = 16; let a = 3, c = 4, x = 1; const out = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite' });
     function draw() {
       const g = svg(720, 360, { 'aria-label': t('aria') }), P = i => [180 + 145 * Math.sin(i / M * 2 * Math.PI), 180 - 145 * Math.cos(i / M * 2 * Math.PI)], seq = [x]; const seen = { [x]: 0 }; let v = x, n = 0;
       for (;;) { v = (a * v + c) % M; n++; if (seen[v] !== undefined) { seq.push(v); break; } seen[v] = n; seq.push(v); } const cyc = n - seen[v];

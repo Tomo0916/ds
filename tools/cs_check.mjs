@@ -12,7 +12,7 @@ const rd = f => fs.readFileSync(path.join(cs, f), 'utf8');
 await import(pathToFileURL(path.join(cs, 'js/parse.js')));
 const { parse } = globalThis.CSParse;
 const win = {}; new Function('window', rd('js/toc.js'))(win); const TOC = win.CS_TOC;
-let err = 0, warn = 0; const E = (id, m) => { err++; console.log(`✗ ${id}: ${m}`); }, W = (id, m) => { warn++; console.log(`△ ${id}: ${m}`); };
+let err = 0, warn = 0; const said = new Set(); const E = (id, m) => { err++; if (said.has(id + m)) return; said.add(id + m); console.log(`✗ ${id}: ${m}`); }, W = (id, m) => { warn++; console.log(`△ ${id}: ${m}`); };
 const only = process.argv.slice(2).filter(a => !a.startsWith('-'));
 const all = [...TOC.UNITS, ...TOC.TECH]; const ids = all.map(u => u.id);
 const walk = (bs, f) => bs.forEach(b => { f(b); if (b.blocks) walk(b.blocks, f); });
