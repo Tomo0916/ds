@@ -196,7 +196,7 @@
     /* 選んだ言語の本文がまだ無いときは、ほかの教材と共通の言語設定を書きかえない */
     if (LANGS.includes(lang)) A.apply(lang); else document.documentElement.lang = 'ja';
     const hm = document.getElementById('home'); hm.innerHTML = inline(ui.home);
-    document.getElementById('foot').innerHTML = inline(ui.foot);
+    document.getElementById('foot').innerHTML = ui.foot;
     await route(first);
   }
   if (LANGS.length > 1) {
@@ -204,6 +204,7 @@
     A.LANGS.filter(l => LANGS.includes(l[0])).forEach(l => sel.append(h('option', { value: l[0] }, l[1])));
     sel.value = contentLang(); sel.onchange = () => { lang = sel.value; start(true); };
   }
+  if (/[?&]qa\b/.test(location.search)) document.body.classList.add('qa');
   window.addEventListener('hashchange', () => route());
   window.CS.ready = start(true);
 })();

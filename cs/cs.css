@@ -1,5 +1,6 @@
 /* コンピュータサイエンスの基礎：ds の共通スタイル（assets/style.css）の上に重ねる */
 :root{--blue:light-dark(#1d4ed8,#7aa2ff);--bluesoft:light-dark(#e3ebff,#1b2747);--soft:light-dark(#f1f2f4,#26282c);--okbg:light-dark(#e6f5ec,#123222);--ngbg:light-dark(#fdeceb,#3a1a18);--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--on:#ffb300;--ink2:light-dark(#111214,#eceef0)}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .wrap{max-width:820px;zoom:var(--zoom,1)}
 main:focus{outline:0}
@@ -112,3 +113,5 @@ body.v-right #board{display:block;right:0;border-left:3px solid var(--rule)}body
 @media (max-width:700px){.layer{grid-template-columns:1fr;gap:12px}.layer .lt{position:static}.try{padding:16px 14px;margin-left:-6px;margin-right:-6px}.cfig{padding:10px}.art{font-size:16.5px}.sw{font-size:19px;min-width:0;min-height:48px}.bitrow{gap:4px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.lhead,.top,.pn,.rel,.cp{display:none}.try,.cfig,.codeb{break-inside:avoid}}
+/* 点検用：URL に ?qa を付けると、図と体験だけを段組みで並べる */
+body.qa .wrap{max-width:none}body.qa .art{columns:3;column-gap:16px}body.qa .art>*:not(.try):not(.cfig){display:none}body.qa .try,body.qa .cfig{break-inside:avoid;margin:0 0 14px;padding:12px}body.qa .top,body.qa footer,body.qa .pn,body.qa .lhead{display:none}
