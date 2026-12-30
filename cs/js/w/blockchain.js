@@ -34,3 +34,19 @@
     for (let i = 0; i < N; i++) { while (true) { hs[i] = val(i); if (ok(i)) break; nc[i]++; } } wrap.setAttribute('role', 'group'); cards.forEach(c => wrap.append(c.el)); el.append(sl.el, wrap, h('div', { class: 'row' }, ba), msg, info); draw();
   });
 })();
+
+/* 追いつけるか、競争する */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('chase', (el, t, api) => {
+    let q = .1, z = 6, sd = 1; const view = h('div'), seen = {}, th = (q, z) => { if (q >= .5) return 1; const l = z * q / (1 - q); let o = 1, f = Math.exp(-l); for (let k = 0; k <= z; k++) { if (k) f *= l / k; o -= f * (1 - (q / (1 - q)) ** (z - k)); } return Math.max(0, o); };
+    el.append(slider(t('q'), 5, 60, 5, 10, v => v + '%', v => { q = v / 100; draw(); }).el, slider(t('z'), 1, 10, 1, z, v => t('zk', { n: v }), v => { z = v; draw(); }).el, h('div', { class: 'row' }, btn(t('again'), () => { sd++; draw(); }, 'sm')), view);
+    function draw() {
+      const r = rng(sd * 97 + 3), S = svg(720, 210, { 'aria-label': t('aria') }), X = i => 40 + i * 6.7, Y = v => 30 + Math.max(0, Math.min(24, v)) * 7; let win = 0; [0, 5, 10, 15, 20].forEach(v => S.append(line(40, Y(v), 716, Y(v), v ? 'lns' : 'ln'), txt(34, Y(v) + 5, v, 'e s mono')));
+      for (let g = 0; g < 200; g++) { let a = 0, hn = 0; while (hn < z) r() < q ? a++ : hn++; let d = z - a; const P = [[0, Math.max(0, d)]]; let i = 0; while (d > 0 && i < 100 && d < 40) { d += r() < q ? -1 : 1; P.push([++i, d]); } if (d <= 0) win++; if (g < 40) { const p = path('M' + P.map(([x, y]) => `${X(x)},${Y(y)}`).join('L'), 'ln ' + (d <= 0 ? 'lnr' : 'lnb')); p.style.opacity = d <= 0 ? .8 : .35; p.style.strokeWidth = 1.6; S.append(p); if (d <= 0) S.append(s('circle', { cx: X(i), cy: Y(0), r: 4, style: 'fill:var(--ng)' })); } }
+      S.append(txt(40, 18, t('ay'), 's'), txt(716, 206, t('ax'), 'e s')); const p = th(q, z) * 100; if (q === .1 && z >= 6) seen.a = 1; if (q <= .1 && p < .1) api.done(0); if (q >= .55) api.done(1); view.replaceChildren(h('div', { class: 'read' }, rd(t('win'), t('of', { n: win }), win > 10 ? 'ng' : 'ok'), rd(t('th'), p < .01 ? t('tiny') : p.toFixed(p < 1 ? 2 : 1) + '%', p > 1 ? 'ng' : 'ok')), S, msg(t(q > .5 ? 's2' : q === .5 ? 's3' : p < 1 ? 's0' : 's1')));
+    }
+    draw();
+  });
+})();

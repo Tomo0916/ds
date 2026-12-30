@@ -35,3 +35,19 @@
     draw();
   });
 })();
+
+/* どの機械に入るか、どれくらい速いか */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('modelfit', (el, t, api) => {
+    const PN = [10, 30, 80, 140, 320, 700, 4050], BT = [32, 16, 8, 4], DV = [['d0', 6, 60], ['d1', 12, 100], ['d2', 22, 1000], ['d3', 76, 3000]]; let i = 2, b = 1; const view = h('div');
+    el.append(slider(t('p'), 0, 6, 1, i, v => t('pk', { n: PN[v] }), v => { i = v; draw(); }).el, h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('b')), pick(BT.map((x, k) => [k, t('bit', { n: x })]), 1, v => { b = v; draw(); }).el), view);
+    function draw() {
+      const gb = PN[i] / 10 * BT[b] / 8, ok = DV.map(d => gb <= d[1]), S = svg(480, 196, { 'aria-label': t('aria') }), W = v => Math.max(3, Math.min(1, Math.log10(v + 1) / Math.log10(200)) * 300); S.append(line(130 + W(gb), 4, 130 + W(gb), 172, 'ln lna'), txt(Math.min(440, Math.max(130, 130 + W(gb))), 192, t('gb', { n: gb >= 10 ? Math.round(gb) : gb.toFixed(1) }), 'm s b')); DV.forEach((d, k) => { const y = 6 + k * 42; S.append(txt(4, y + 21, t(d[0]), 's b'), s('rect', { x: 130, y: y + 3, width: W(d[1]), height: 28, rx: 5, style: `fill:var(${ok[k] ? '--okbg' : '--ngbg'});stroke:var(${ok[k] ? '--ok' : '--ng'})` }), txt(138, y + 22, ok[k] ? t('sp', { n: d[2] / gb >= 10 ? Math.round(d[2] / gb) : (d[2] / gb).toFixed(1) }) : t('no'), 's')); });
+      if (PN[i] === 80 && b === 3) api.done(0); if (PN[i] === 700 && ok[3]) api.done(1);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('sz'), t('gb', { n: gb >= 10 ? Math.round(gb) : gb.toFixed(1) })), rd(t('fit'), `${ok.filter(Boolean).length} / 4`, ok.some(Boolean) ? 'ok' : 'ng')), S, msg(t(!ok.some(Boolean) ? 's2' : b === 3 ? 's1' : 's0')));
+    }
+    draw();
+  });
+})();

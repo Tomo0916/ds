@@ -21,3 +21,19 @@
     el.append(h('p', { class: 'lbl' }, t('text')), it, h('p', { class: 'lbl' }, t('word')), iw, pick([['naive', t('naive')], ['skip', t('skip')]], mode, v => { mode = v; init(); }).el, h('div', { class: 'row' }, b1, b2, btn(t('reset'), init, 'sm')), view, m, tab, info); init();
   });
 })();
+
+/* 接尾辞配列で探す */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('suffix', (el, t, api) => {
+    const TX = ['banana', 'すもももももももものうち', 'GATTACAGATTACCA']; let k = 0, q = 'an'; const view = h('div'), inp = h('input', { class: 'in', type: 'text', value: q, maxlength: 8, 'aria-label': t('q'), oninput: () => { q = inp.value; draw(); } });
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('tx')), pick(TX.map((x, i) => [i, x]), 0, v => { k = v; q = ['an', 'もも', 'ATTAC'][v]; inp.value = q; draw(); }).el), h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('q')), inp), view);
+    function draw() {
+      const T = TX[k], O = Array.from({ length: T.length }, (_, i) => i).sort((a, b) => T.slice(a) < T.slice(b) ? -1 : 1), hit = O.map(i => q && T.startsWith(q, i)), S = new Map(); let lo = 0, hi = O.length; if (q) while (lo < hi) { const m = (lo + hi) >> 1; S.set(m, S.size + 1); if (T.slice(O[m], O[m] + q.length) < q) lo = m + 1; else hi = m; } const c = hit.filter(Boolean).length; if (c >= 2 && q !== 'an') api.done(0); if (q && !c) api.done(1);
+      const G = svg(480, 8 + O.length * 24, { 'aria-label': t('aria') }); O.forEach((i, r) => { const y = 4 + r * 24; if (hit[r]) G.append(s('rect', { x: 60, y, width: 414, height: 22, rx: 4, style: 'fill:var(--okbg);stroke:var(--ok)' })); if (S.has(r)) G.append(s('circle', { cx: 40, cy: y + 11, r: 10, style: 'fill:var(--acc)' }), txt(40, y + 16, S.get(r), 'm s b', { style: 'fill:#16181d' })); G.append(txt(100, y + 16, t('at', { n: i + 1 }), 'e s mono'), txt(112, y + 16, T.slice(i), 'mono' + (hit[r] ? ' b' : ''))); });
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('look'), t('times', { n: S.size })), rd(t('found'), t('pl', { n: c }), c ? 'ok' : '')), G, msg(!q ? t('s2') : c ? t('s0', { l: O.filter((_, r) => hit[r]).map(i => i + 1).sort((a, b) => a - b).join('、') }) : t('s1')));
+    }
+    draw();
+  });
+})();

@@ -27,3 +27,21 @@
     el.append(pick([['rc', t('rc')], ['gc', t('gc')]], mode, v => { mode = v; init(); }).el, out, row, msg); init();
   });
 })();
+
+/* 止まる時間と、1枚の絵 */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m);
+  add('gcpause', (el, t, api) => {
+    const LV = [1e5, 3e5, 1e6, 3e6]; let m = 0, i = 2; const view = h('div'), seen = {};
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('how')), pick([0, 1, 2].map(k => [k, t('m' + k)]), 0, v => { m = v; draw(); }).el), slider(t('live'), 0, 3, 1, i, v => t('k', { n: LV[v] / 1e4 }), v => { i = v; draw(); }).el, view);
+    function draw() {
+      const full = LV[i] / 1e6 * 89, F = Array.from({ length: 60 }, () => [8, 0]); if (m === 0) { F[20][1] = full; } if (m === 1) { for (let k = 5; k < 60; k += 10) F[k][1] = 3; F[45][1] = full; } if (m === 2) { const per = Math.min(7, full * 1.4 / 40 + .6), k = Math.ceil(full * 1.4 / per); for (let j = 4; j < Math.min(60, 4 + k); j++) F[j][1] = per; }
+      const S = svg(720, 210, { 'aria-label': t('aria') }), Y = v => 180 - Math.min(v, 60) * 2.6; F.forEach(([a, b], k) => { const x = 40 + k * 11.2; S.append(s('rect', { x, y: Y(a), width: 8.6, height: 180 - Y(a), style: 'fill:var(--blue);opacity:.45' })); if (b) S.append(s('rect', { x, y: Y(a + b), width: 8.6, height: Y(a) - Y(a + b), style: `fill:var(${a + b > 16.7 ? '--ng' : '--acc'})` })); if (a + b > 60) S.append(txt(x + 14, 34, t('ms', { n: Math.round(a + b) }), 's b')); });
+      S.append(line(36, Y(16.7), 716, Y(16.7), 'ln dash'), txt(34, Y(16.7) + 4, '16.7', 'e s mono'), line(36, 180, 716, 180, 'ln'), txt(40, 202, t('ax'), 's')); const mx = Math.max(...F.map(f => f[0] + f[1])), sum = F.reduce((a, f) => a + f[1], 0), bad = Math.max(0, ...F.map(f => Math.ceil((f[0] + f[1]) / 16.7) - 1));
+      seen[m] = 1; if (m === 0 && bad >= 5) api.done(0); if (m === 2 && i >= 2) api.done(1); if (m === 0 && i < 2) seen.s = 1;
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('mx'), t('ms', { n: mx.toFixed(0) }), bad ? 'ng' : 'ok'), rd(t('drop'), t('fr', { n: bad }), bad ? 'ng' : 'ok'), rd(t('sum'), t('ms', { n: sum.toFixed(0) }))), S, msg(t(m === 0 ? bad ? 's0' : 's3' : m === 1 ? 's1' : 's2')));
+    }
+    draw();
+  });
+})();
