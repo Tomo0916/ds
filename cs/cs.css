@@ -131,3 +131,5 @@ body.qa .wrap{max-width:none}body.qa .art{columns:3;column-gap:16px}body.qa .art
 .rvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin:18px 0}
 .rvb{font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px}.rvb:hover:not(:disabled){border-color:var(--line)}.rvb:disabled{opacity:.5;cursor:default}.rvb b,.rvb small{display:block}.rvb b{font-size:17px;line-height:1.5}.rvb small{font-size:14px;color:var(--sub);line-height:1.6}
 .rvs{margin:14px 0 4px;font-size:15px}
+.wdf .in{flex:1 1 240px;min-width:0}
+.wds{margin:12px 0;display:grid;gap:8px}.wd{background:var(--card);border-radius:14px;padding:13px 16px}.wd dt b{font-size:18px;margin-right:10px}.wd .en{font-size:15px;color:var(--sub)}.wd dd{margin:4px 0 0}.wd dd p{margin:0 0 4px;font-size:16px;line-height:1.75}.wd dd a{font-size:14px}

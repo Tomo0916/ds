@@ -34,7 +34,7 @@
 
   add('dma', (el, t) => {
     const g = svg(700, 230, { 'aria-label': t('cap') }), seg = (x, y, w, c, k) => g.append(box(x, y, w, 30, 'bx ' + c, 4), txt(x + w / 2, y + 20, t(k), 'm s'));
-    g.append(txt(10, 18, t('a'), 'b'), txt(10, 50, t('cpu'), 's'), txt(10, 110, t('b'), 'b'), txt(10, 142, t('cpu'), 's'), txt(10, 190, t('dma'), 's')); seg(100, 30, 80, 'bxb', 'w'); for (let i = 0; i < 6; i++) g.append(box(180 + i * 62, 30, 60, 30, 'bx bxa', 4)); g.append(txt(366, 50, t('c'), 'm b')); seg(554, 30, 136, 'bxb', 'w');
+    g.append(txt(10, 18, t('a'), 'b'), txt(10, 50, t('cpu'), 's'), txt(10, 110, t('b'), 'b'), txt(10, 142, t('cpu'), 's'), txt(10, 190, t('dma'), 's')); seg(100, 30, 80, 'bxb', 'w'); for (let i = 0; i < 6; i++) g.append(box(180 + i * 62, 30, 60, 30, 'bx bxa', 4)); g.append(txt(366, 78, t('c'), 'm s')); seg(554, 30, 136, 'bxb', 'w');
     seg(100, 122, 80, 'bxb', 'w'); seg(180, 122, 56, 'bxa', 'o'); seg(236, 122, 318, 'bxb', 'w'); seg(554, 122, 70, 'bxa', 'i'); seg(624, 122, 66, 'bxb', 'w'); seg(236, 170, 318, 'bxg', 't'); g.append(line(236, 152, 236, 170, 'ln'), line(554, 170, 554, 152, 'ln')); el.append(g);
   });
 
