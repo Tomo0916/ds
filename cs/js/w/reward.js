@@ -1,0 +1,34 @@
+/* 講座「ごほうびから学ぶ：正解を教えない学び方」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, slider, pick, btn } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
+
+  /* # は壁、S は始め、a は 2点、b は 10点 */
+  add('qmaze', (el, t, api) => {
+    const M = ['.a.#...', '.#...#.', 'S..#..b', '.#...#.', '...#...'], W = 7, H = 5, D = [[0, -1], [1, 0], [0, 1], [-1, 0]], at = (x, y) => x < 0 || y < 0 || x >= W || y >= H ? '#' : M[y][x], S0 = 2 * W; let e = 0, g = .9, Q, n, tr, zone = {}; const view = h('div');
+    const go = (p, a) => { const x = p % W + D[a][0], y = Math.floor(p / W) + D[a][1]; return at(x, y) === '#' ? p : y * W + x; }, ch = p => M[Math.floor(p / W)][p % W], top = p => { const m = Math.max(...Q[p]), B = [0, 1, 2, 3].filter(a => Q[p][a] === m); return B[Math.floor(Math.random() * B.length)]; };
+    const reset = () => { Q = Array.from({ length: W * H }, () => [0, 0, 0, 0]); n = 0; tr = [S0]; }, ep = () => { const R = Math.random() < e; let p = S0; tr = [p]; for (let k = 0; k < 400; k++) { const a = R ? Math.floor(Math.random() * 4) : top(p), q = go(p, a), c = ch(q), r = c === 'a' ? 2 : c === 'b' ? 10 : 0; Q[p][a] += .5 * (r + (r ? 0 : g * Math.max(...Q[q])) - Q[p][a]); p = q; tr.push(p); if (r) break; } n++; };
+    /* 覚えたとおりに進む（でたらめなし） */
+    const follow = () => { let p = S0; for (let k = 1; k < 40; k++) { const m = Math.max(...Q[p]); if (m <= 0) return [0]; p = go(p, Q[p].indexOf(m)); const c = ch(p); if (c === 'a') return [2, k]; if (c === 'b') return [10, k]; } return [0]; };
+    reset(); el.append(slider(t('e'), 0, 60, 10, 0, v => t('pc', { n: v }), v => { e = v / 100; draw(); }).el, slider(t('g'), .5, .95, .05, g, v => t('x', { n: (+v).toFixed(2) }), v => { g = +v; draw(); }).el, h('div', { class: 'row' }, btn(t('one'), () => { ep(); draw(1); }), btn(t('many'), () => { for (let i = 0; i < 100; i++) ep(); draw(100); }, 'primary'), btn(t('zero'), () => { reset(); zone = {}; draw(); }, 'sm')), view);
+    function draw(u) {
+      const G = svg(480, 346, { 'aria-label': t('aria') }), Z = 68, mx = Math.max(.01, ...Q.flat()), f = follow(); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = y * W + x, c = M[y][x], v = Math.max(...Q[p]), X = 3 + x * Z, Y = 3 + y * Z; G.append(s('rect', { x: X, y: Y, width: Z - 3, height: Z - 3, rx: 7, style: c === '#' ? 'fill:var(--ink);opacity:.35' : c === 'a' || c === 'b' ? 'fill:var(--okbg);stroke:var(--ok);stroke-width:2' : `fill:color-mix(in srgb,var(--acc) ${Math.round(v / mx * 75)}%,var(--soft))` })); if (c === 'a' || c === 'b') G.append(txt(X + 32, Y + 41, c === 'a' ? '2' : '10', (c === 'b' ? 'xl' : 'l') + ' m b g')); else if (c !== '#' && v > .005) { const a = Q[p].indexOf(v); G.append(txt(X + 32, Y + 34, '↑→↓←'[a], 'm b l'), txt(X + 32, Y + 54, v.toFixed(1), 'm mono s')); } }
+      const C = p => [3 + (p % W) * Z + 32, 3 + Math.floor(p / W) * Z + 32], q = path('M' + tr.slice(-60).map(p => C(p).join(' ')).join('L'), 'ln lnb'); q.style.cssText = 'fill:none;stroke-width:3;opacity:.55'; G.append(q); const [cx, cy] = C(n ? tr[tr.length - 1] : S0); G.append(s('circle', { cx, cy: cy + (n ? 20 : 0), r: 9, class: 'fb' }));
+      view.replaceChildren(G, h('div', { class: 'read' }, rd(t('n'), t('kai', { n })), rd(t('now'), f[0] ? t('r' + f[0], { n: f[1] }) : t('r0'), f[0] === 10 ? 'ok' : '')), msg(t(!f[0] ? 's0' : f[0] === 10 ? 's2' : zone.k && g < .75 ? 's3' : e ? 's1b' : 's1'))); if (!u) return; if (f[0] === 2 && !e && n >= 100 && !zone.k) api.done(0); if (f[0] === 10) { zone.k = 1; api.done(1); } if (u === 100 && f[0] === 2 && zone.k && g < .75) api.done(2);
+    }
+    draw();
+  });
+
+  add('cleanbot', (el, t, api) => {
+    const N = 5, S = N * 32, G = .9; let w = 0, P, pos, d, got, L; const view = h('div'), cnt = m => { let c = 0; for (let i = 0; i < N; i++) c += m >> i & 1; return c; };
+    const step = (p, m, a) => { let q = p, k = m; if (a === 1) q = Math.max(0, p - 1); if (a === 2) q = Math.min(N - 1, p + 1); if (a === 3) k = m & ~(1 << p); if (a === 4) k = m | (1 << p); const suck = a === 3 && m >> p & 1, dump = a === 4 && !(m >> p & 1), mv = q !== p; return [q, k, w === 0 ? (suck ? 1 : 0) : w === 1 ? (mv ? 1 : 0) : w === 2 ? -cnt(k) : (suck ? 1 : 0) - (dump ? 2 : 0)]; };
+    /* ごほうびの合計が最大になる動きを、後ろから計算する（価値反復） */
+    const solve = () => { let V = new Float64Array(S); const q = (p, m, a) => { const [x, k, r] = step(p, m, a); return r + G * V[x * 32 + k]; }; for (let i = 0; i < 220; i++) { const U = new Float64Array(S); for (let p = 0; p < N; p++) for (let m = 0; m < 32; m++) U[p * 32 + m] = Math.max(...[0, 1, 2, 3, 4].map(a => q(p, m, a))); V = U; } P = Array.from({ length: S }, (_, i) => { const v = [0, 1, 2, 3, 4].map(a => q(Math.floor(i / 32), i % 32, a)), b = Math.max(...v); return v.findIndex(x => x > b - 1e-7); }); }, init = () => { pos = 0; d = 0b11010; got = 0; L = []; }, act = () => { const a = P[pos * 32 + d], [x, k, r] = step(pos, d, a); pos = x; d = k; got += r; L.push(a); };
+    solve(); init(); el.append(row(t('w'), pick([0, 1, 2, 3].map(i => [i, t('w' + i)]), w, v => { w = +v; solve(); init(); draw(); }).el), h('div', { class: 'row' }, btn(t('one'), () => { act(); draw(1); }), btn(t('many'), () => { for (let i = 0; i < 20; i++) act(); draw(1); }, 'primary'), btn(t('zero'), () => { init(); draw(); }, 'sm')), view);
+    function draw(u) {
+      const g = svg(480, 120, { 'aria-label': t('aria') }); for (let i = 0; i < N; i++) { const x = 4 + i * 95; g.append(s('rect', { x, y: 6, width: 91, height: 108, rx: 8, style: `fill:var(${d >> i & 1 ? '--ngbg' : '--soft'});stroke:var(--line)` })); if (d >> i & 1) [[18, 26], [36, 18], [56, 28], [72, 19], [45, 36]].forEach(([a, b]) => g.append(s('circle', { cx: x + a, cy: b, r: 4.5, style: 'fill:var(--ng)' }))); if (i === pos) g.append(s('rect', { x: x + 21, y: 60, width: 49, height: 38, rx: 16, style: 'fill:var(--blue)' }), s('circle', { cx: x + 36, cy: 76, r: 4, style: 'fill:#fff' }), s('circle', { cx: x + 55, cy: 76, r: 4, style: 'fill:#fff' })); }
+      const dumps = L.filter(a => a === 4).length, M = !L.length ? 's' : w === 1 ? 's1' : dumps ? 's0' : !d ? 's2' : w === 0 ? 's0b' : 's2b'; view.replaceChildren(g, h('div', { class: 'read' }, rd(t('dirt'), t('ko', { n: cnt(d) }), d ? 'ng' : 'ok'), rd(t('got'), t('ten', { n: got < 0 ? '−' + -got : got }))), h('p', {}, h('span', { class: 'lbl' }, t('log') + '：'), h('span', { class: 'mono' }, L.slice(-24).map(a => t('a' + a)).join(' '))), msg(t(M))); if (!u) return; if (w === 0 && dumps >= 2) api.done(0); if (!d && !dumps && L.slice(-3).length === 3 && L.slice(-3).every(a => a === 0)) api.done(1);
+    }
+    draw();
+  });
+})();
