@@ -40,12 +40,12 @@
     for (; i < L.length; i++) {
       const l = L[i];
       let m;
-      if ((m = /^:::(\w+)\s*(.*)$/.exec(l))) {
+      if ((m = /^(:{3,})(\w+)\s*(.*)$/.exec(l))) { /* 中に :::code などを入れたいときは、外側を ::::deep … :::: と書く */
         flush();
         const body = []; const at = i + 1; i++;
-        while (i < L.length && L[i].trim() !== ':::') body.push(L[i++]);
-        if (i >= L.length) throw new Error(`${at}行目の :::${m[1]} が閉じていません`);
-        blocks.push(block(m[1], m[2].trim(), body, at));
+        while (i < L.length && L[i].trim() !== m[1]) body.push(L[i++]);
+        if (i >= L.length) throw new Error(`${at}行目の ${m[1]}${m[2]} が閉じていません`);
+        blocks.push(block(m[2], m[3].trim(), body, at));
       } else if ((m = /^(##|###) (.*)$/.exec(l))) { flush(); blocks.push({ t: m[1] === '##' ? 'h2' : 'h3', x: m[2] }); }
       else if (/^- /.test(l) || /^\d+\. /.test(l)) {
         flush(); const ol = /^\d/.test(l); const items = [];
