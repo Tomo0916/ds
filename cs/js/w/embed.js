@@ -21,7 +21,7 @@
 
   add('cosine', (el, t, api) => {
     let a = 25, l = 1; const view = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.5em' }); el.append(slider(t('deg'), 0, 180, 5, a, v => v + '°', v => { a = v; draw(true); }).el, slider(t('len'), .3, 1.5, .1, l, v => v.toFixed(1), v => { l = v; draw(true); }).el, view, msg); let l0 = null;
-    function draw(u) { const g = svg(520, 220, { 'aria-label': t('aria') }), O = [250, 190], c = Math.cos(a * Math.PI / 180), y = Math.sin(a * Math.PI / 180); g.append(line(40, 190, 480, 190, 'ln lns'), arrow(O[0], O[1], O[0] + 130, O[1], 'ln lnb', 'fb'), arrow(O[0], O[1], O[0] + 130 * l * c, O[1] - 115 * l * y, 'ln lna', 'fa'), txt(O[0] + 140, O[1] + 18, 'A', 'b'), txt(O[0] + 145 * l * c, O[1] - 128 * l * y + 5, 'B', 'b m')); view.replaceChildren(g, h('div', { class: 'read' }, h('span', {}, t('cos') + ' ', h('b', {}, c.toFixed(2).replace('-', '−')))));
+    function draw(u) { const g = svg(520, 180, { 'aria-label': t('aria') }), O = [250, 150], c = Math.cos(a * Math.PI / 180), y = Math.sin(a * Math.PI / 180); g.append(line(40, 150, 480, 150, 'ln lns'), arrow(O[0], O[1], O[0] + 85, O[1], 'ln lnb', 'fb'), arrow(O[0], O[1], O[0] + 85 * l * c, O[1] - 85 * l * y, 'ln lna', 'fa'), txt(O[0] + 85, O[1] + 20, 'A', 'b'), txt(O[0] + (85 * l + 13) * c, O[1] - (85 * l + 13) * y + (y < .3 ? -4 : 5), 'B', 'b m')); view.replaceChildren(g, h('div', { class: 'read' }, h('span', {}, t('cos') + ' ', h('b', {}, c.toFixed(2).replace('-', '−')))));
       msg.innerHTML = t.html(c > .7 ? 'm1' : c > .2 ? 'm2' : c > -.2 ? 'm3' : 'm4'); if (!u) return; if (a === 90) api.done(0); if (l0 !== null && l0 !== l) api.done(1); l0 = l; }
     draw();
   });
