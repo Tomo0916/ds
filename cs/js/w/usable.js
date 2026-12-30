@@ -22,7 +22,7 @@
     const stop = () => { clearInterval(tm); tm = null; }, go = () => { stop(); const T = d * 1000, a = now(), my = ++run; if (f) bar(0); tm = setInterval(() => { const p = (now() - a) / T; if (my !== run) return; if (!el.isConnected) return stop(); if (p >= 1) { stop(); out.replaceChildren(h('b', { class: 'ok' }, '✓ ' + t('done', { n: d }))); S.add(d + ',' + f); if ([0, 1].some(x => S.has('0.1,' + x)) && [0, 1].some(x => S.has('1,' + x))) api.done(0); if (S.has('4,0') && S.has('4,1')) api.done(1); } else if (f) bar(p); }, 40); };
     const bar = p => out.replaceChildren(h('div', {}, t('wait', { n: Math.round(p * 100) })), h('div', { style: 'height:12px;border-radius:6px;background:var(--soft);margin-top:8px;overflow:hidden' }, h('div', { style: `height:100%;width:${p * 100}%;background:var(--acc)` })));
     const say = () => { note.textContent = t(d === .1 ? 'm0' : d === 1 ? 'm1' : 'm2'); }, rst = () => { run++; stop(); out.replaceChildren(t('idle')); say(); };
-    el.append(row(t('d'), pick([.1, 1, 4].map(v => [v, t('sec', { n: v })]), 1, v => { d = +v; rst(); }).el), row(t('f'), pick([[0, t('f0')], [1, t('f1')]], 0, v => { f = +v; rst(); }).el), h('div', { class: 'row' }, btn(t('go'), go, 'pri')), out, note); say();
+    el.append(row(t('d'), pick([.1, 1, 4].map(v => [v, t('sec', { n: v })]), 1, v => { d = +v; rst(); }).el), row(t('f'), pick([[0, t('f0')], [1, t('f1')]], 0, v => { f = +v; rst(); }).el), h('div', { class: 'row' }, btn(t('go'), go, 'primary')), out, note); say();
   });
 
   add('contrastlab', (el, t, api) => {
