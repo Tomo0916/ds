@@ -38,7 +38,7 @@
       found = x.k.includes(v) ? v : null; msg.textContent = t(found === null ? 'no' : 'yes', { v, p: path.length, a: leaves().length }); if (found !== null) api.done(2); draw();
     }
     function draw() {
-      const K = 30, G = 16, L = leaves(), W = Math.max(720, L.reduce((a, x) => a + Math.max(1, x.k.length) * K + G, 0) + 20), d = height(), H = d * 92, g = svg(W, H + 6, { 'aria-label': t('aria', { n, d }) });
+      const K = 30, G = 16, L = leaves(), W = Math.max(480, L.reduce((a, x) => a + Math.max(1, x.k.length) * K + G, 0) + 20), d = height(), H = d * 92, g = svg(W, H + 6, { 'aria-label': t('aria', { n, d }) });
       const tot = L.reduce((a, x) => a + Math.max(1, x.k.length) * K + G, 0) - G; let x0 = (W - tot) / 2;
       L.forEach(x => { x.w = Math.max(1, x.k.length) * K; x.x = x0; x.y = (d - 1) * 92 + 26; x0 += x.w + G; });
       (function pos(x, lv) { if (x.leaf) return; x.c.forEach(c => pos(c, lv + 1)); const a = x.c[0], b = x.c[x.c.length - 1]; x.w = x.k.length * K; x.x = (a.x + b.x + b.w) / 2 - x.w / 2; x.y = lv * 92 + 26; })(root, 0);

@@ -4,7 +4,7 @@
 
   /* 2段階と10段階に同じノイズを加えて送る */
   add('noise', (el, t, api) => {
-    const W = 720, H = 250, N = 12, VMAX = 3.3;
+    const W = 480, H = 250, N = 12, VMAX = 3.3;
     let amp = 0.1, run = 0;
     const out = h('div');
     const sl = slider(t('noise'), 0, 2.4, 0.05, amp, v => `±${v.toFixed(2)}V`, v => { amp = v; });
@@ -47,9 +47,9 @@
     el.append(sl.el, out);
     let touched = false;
     function draw(b) {
-      const n = 2 ** b, cols = Math.min(32, 2 ** Math.ceil(b / 2 + (b > 4 ? .5 : 0))), rows = n / cols, c = 640 / 32;
-      const size = b <= 4 ? 34 : b <= 6 ? 24 : 18;
-      const W = 640, x0 = (W - cols * size) / 2;
+      const n = 2 ** b, cols = Math.min(32, 2 ** Math.ceil(b / 2 + (b > 4 ? .5 : 0))), rows = n / cols;
+      const size = b <= 4 ? 34 : b <= 6 ? 24 : 15;
+      const W = 480, x0 = (W - cols * size) / 2;
       const g = svg(W, rows * size + 4, { 'aria-label': t('n', { b, n }) });
       for (let i = 0; i < n; i++) g.append(box(x0 + (i % cols) * size + 1, Math.floor(i / cols) * size + 1, size - 3, size - 3, i < n / 2 ? 'bxs' : 'bxa', 3));
       const kids = [h('p', { style: 'font-size:20px;margin:8px 0' }, h('b', {}, t('n', { b, n }))), g];
@@ -62,17 +62,17 @@
   });
 
   add('place', (el, t) => {
-    const W = 720, g = svg(W, 230, { 'aria-label': `${t('dec')} ${t('sumd')} / ${t('bin')} ${t('sumb')}` });
+    const W = 480, g = svg(W, 270, { 'aria-label': `${t('dec')} ${t('sumd')} / ${t('bin')} ${t('sumb')}` });
     const row = (y, title, ds, ws, sum, on) => {
-      g.append(txt(0, y + 40, title, 'b'));
+      g.append(txt(0, y + 44, title, 'b'));
       ds.forEach((d, i) => {
-        const x = 200 + (4 - ds.length + i) * 82;
+        const x = 98 + (4 - ds.length + i) * 80;
         g.append(txt(x + 34, y + 10, '×' + ws[i], 'm s'), box(x, y + 16, 68, 44, on(d) ? 'bxa' : 'bxs'), txt(x + 34, y + 46, d, 'm xl mono b'));
       });
-      g.append(txt(200 + 4 * 82 + 176, y + 44, sum, 'e mono'));
+      g.append(txt(404, y + 86, sum, 'e mono'));
     };
     row(4, t('dec'), ['3', '4', '5'], [100, 10, 1], t('sumd'), () => true);
-    row(120, t('bin'), ['1', '1', '0', '1'], [8, 4, 2, 1], t('sumb'), d => d === '1');
+    row(144, t('bin'), ['1', '1', '0', '1'], [8, 4, 2, 1], t('sumb'), d => d === '1');
     el.append(g);
   });
 
