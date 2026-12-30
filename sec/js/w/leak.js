@@ -8,7 +8,7 @@
       const i = got.length; if (i >= 4) { const ok = got === PIN; st.replaceChildren(h('div', { class: 'pre big' }, got)); m.set(ok ? t('ok', { n }) : t('constm'), ok ? 'ok' : ''); if (ok && !cst) api.done(0); return; }
       const r = rng(17 + i), T = Array.from({ length: 10 }, (_, d) => 20 + (cst ? 40 : i * 10 + (got === PIN.slice(0, i) && String(d) === PIN[i] ? 12 : 0)) + Math.round(r() * 3)); n += 10;
       st.replaceChildren(h('p', { class: 'lbl' }, t('pick', { i: i + 1 }) + '　' + got + '＿'.repeat(4 - i)), h('div', { style: 'display:grid;gap:4px' }, ...T.map((v, d) => h('button', { type: 'button', class: 'mono', style: 'display:grid;grid-template-columns:28px minmax(0,1fr) 60px;gap:10px;align-items:center;border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:30px;text-align:left', 'aria-label': `${d}: ${v}`, onclick: () => { got += d; draw(); } }, h('b', {}, d), h('span', { style: `height:16px;border-radius:4px;background:var(--acc);width:${v / 75 * 100}%` }), h('small', {}, v + ' µs')))));
-      if (cst) { m.set(t('constm'), 'ok'); api.done(1); } else m.set('');
+      if (cst) { m.set(t('constm'), 'ok'); api.done(1); } else m.set(got === PIN.slice(0, i) ? '' : t('lost'), 'ng');
     }
   });
   add('power', (el, t, api) => {
