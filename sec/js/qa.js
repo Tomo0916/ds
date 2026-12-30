@@ -25,7 +25,7 @@
     return out;
   }
   window.CS.qa = async () => {
-    document.body.classList.add('qa'); if (q.get('cols')) document.documentElement.style.setProperty('--qacols', q.get('cols')); const v = q.get('qa'); if (!v) return; const U = window.CS_TOC.UNITS, ids = v === 'all' ? U.map(u => u.id) : v.split(','), hold = document.createElement('article'), log = document.createElement('pre'); hold.className = 'art'; log.id = 'qalog'; log.style.cssText = 'font-size:14px;white-space:pre-wrap;margin:0 0 12px'; main.before(log, hold); const N = +q.get('play') || 0, rows = [];
+    document.body.classList.add('qa'); if (q.get('cols')) document.documentElement.style.setProperty('--qacols', q.get('cols')); const v = q.get('qa'); if (!v) return; const U = window.CS_TOC.UNITS, ids = v === 'all' ? U.map(u => u.id) : v.split(','), hold = document.createElement('article'), log = document.createElement('pre'); hold.className = 'art'; hold.setAttribute('aria-hidden', 'true'); main.setAttribute('aria-hidden', 'true'); log.id = 'qalog'; log.style.cssText = 'font-size:14px;white-space:pre-wrap;margin:0 0 12px'; main.before(log, hold); const N = +q.get('play') || 0, rows = [];
     for (const id of ids) {
       location.hash = '#/' + id; for (let i = 0; i < 200 && !(main.querySelector('h1 .no') && location.hash === '#/' + id && main.querySelector('.no').textContent === String(U.findIndex(u => u.id === id) + 1)); i++) await wait(20);
       await wait(30); const S = [...main.querySelectorAll('.try, .cfig')]; for (const [i, b] of S.entries()) { const bad = measure(b), st = b.querySelector('.stage'); for (let k = 0; k < N; k++) { play(st); if (k % 3 === 2) for (const x of measure(b)) bad.add(x); } if (N) await wait(0); for (const x of bad) rows.push(`${id} ${i + 1}：${x}`); }

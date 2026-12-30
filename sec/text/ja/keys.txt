@@ -141,6 +141,6 @@ DEK・KEK | Data / Key Encryption Key | データを守る鍵と、鍵を守る�
 
 :::src
 - [NIST SP 800-57 Part 1：鍵管理の推奨事項](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final)
-- [NIST SP 800-88：媒体のデータ消去（暗号化消去を含む）](https://csrc.nist.gov/pubs/sp/800/88/r1/final)
+- [NIST SP 800-88 Rev.2：媒体のデータ消去（暗号化消去を含む、2025年）](https://csrc.nist.gov/pubs/sp/800/88/r2/final)
 - [Hardware security module（歴史の解説）](https://en.wikipedia.org/wiki/Hardware_security_module)
 :::
