@@ -64,12 +64,12 @@
       /* 索引でとびこめる範囲：左の列から順に、= なら次の列も使える。範囲の条件で止まる */
       const seek = ord === 'cp' ? [x => x.c === 'B', () => true, x => x.c === 'B' && x.p >= 80][q] : [() => true, x => x.p >= 80, x => x.p >= 80][q];
       const rd = S.filter(seek).length, hit = S.filter(Q[q]).length;
-      const g = svg(720, 232, { 'aria-label': t('res', { r: rd, h: hit, a: S.length }) }), w = 28, x0 = 40;
+      const g = svg(480, 252, { 'aria-label': t('res', { r: rd, h: hit, a: S.length }) }), w = 18, x0 = 42;
       g.append(txt(x0 - 6, 80, t(ord === 'cp' ? 'cls' : 'pt'), 'e s'), txt(x0 - 6, 108, t(ord === 'cp' ? 'pt' : 'cls'), 'e s'));
-      S.forEach((x, i) => { const on = seek(x), ok = Q[q](x); g.append(box(x0 + i * w, 60, w - 3, 62, on ? (ok ? 'bxg' : 'bxa') : 'bxs', 4)); const a = [x.c, x.p]; if (ord === 'pc') a.reverse(); g.append(txt(x0 + i * w + 12.5, 80, a[0], 'm mono s'), txt(x0 + i * w + 12.5, 108, a[1], 'm mono s')); });
+      S.forEach((x, i) => { const on = seek(x), ok = Q[q](x); g.append(box(x0 + i * w, 60, w - 2.5, 62, on ? (ok ? 'bxg' : 'bxa') : 'bxs', 4)); const a = [x.c, x.p]; if (ord === 'pc') a.reverse(); g.append(txt(x0 + i * w + 7.7, 80, a[0], 'm mono s', { style: 'font-size:11px' }), txt(x0 + i * w + 7.7, 108, a[1], 'm mono s', { style: 'font-size:11px' })); });
       const f = S.findIndex(seek), l = S.length - 1 - [...S].reverse().findIndex(seek);
       if (f >= 0) g.append(line(x0 + f * w, 142, x0 + l * w + w - 3, 142, 'lna'), txt((x0 * 2 + (f + l + 1) * w) / 2, 164, t('read', { n: rd }), 'm s b'));
-      g.append(box(x0, 192, 16, 16, 'bxg', 3), txt(x0 + 22, 205, t('l1'), 's'), box(x0 + 210, 192, 16, 16, 'bxa', 3), txt(x0 + 232, 205, t('l2'), 's'), box(x0 + 440, 192, 16, 16, 'bxs', 3), txt(x0 + 462, 205, t('l3'), 's'));
+      g.append(box(x0, 192, 16, 16, 'bxg', 3), txt(x0 + 22, 205, t('l1'), 's'), box(x0 + 210, 192, 16, 16, 'bxa', 3), txt(x0 + 232, 205, t('l2'), 's'), box(x0, 220, 16, 16, 'bxs', 3), txt(x0 + 22, 233, t('l3'), 's'));
       out.replaceChildren(g); msg.textContent = t('res', { r: rd, h: hit, a: S.length });
       if (rd === S.length) api.done(0); if (q === 2 && rd === hit) api.done(1);
     }

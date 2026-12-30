@@ -11,10 +11,10 @@
     ];
     let p = 0, k = 0; const code = h('div', { style: 'font-family:var(--mono);line-height:1.9;border-left:3px solid var(--rule);padding-left:10px;margin:12px 0' }), view = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }), bn = btn(t('next'), () => { if (k < P[p].c.length) k++; if (k === P[p].c.length) { if (p < 2) api.done(p); if (p === 3) api.done(2); } draw(); }, 'primary');
     function draw() {
-      const Q = P[p], S = k ? Q.s[k - 1] : null, g = svg(720, 230, { 'aria-label': t('aria', { k }) }); code.replaceChildren(...Q.c.map((c, i) => h('div', { style: 'padding:0 10px;border-radius:6px;' + (i === k - 1 ? 'background:var(--accsoft);color:var(--acctext);font-weight:700' : i >= k ? 'opacity:.45' : '') }, c)));
-      g.append(txt(60, 18, t('name'), 'm s'), txt(270, 18, t('obj'), 's'));
+      const Q = P[p], S = k ? Q.s[k - 1] : null, g = svg(480, 230, { 'aria-label': t('aria', { k }) }); code.replaceChildren(...Q.c.map((c, i) => h('div', { style: 'padding:0 10px;border-radius:6px;' + (i === k - 1 ? 'background:var(--accsoft);color:var(--acctext);font-weight:700' : i >= k ? 'opacity:.45' : '') }, c)));
+      g.append(txt(60, 18, t('name'), 'm s'), txt(176, 18, t('obj'), 's'));
       if (S) {
-        const Y = { 1: 40, 2: 140, 3: 40, 4: 140 }, X = { 1: 250, 2: 250, 3: 520, 4: 520 }, W = 48, hot = x => S.w.includes(x);
+        const Y = { 1: 40, 2: 140, 3: 40, 4: 140 }, X = { 1: 170, 2: 170, 3: 332, 4: 332 }, W = 48, hot = x => S.w.includes(x);
         Object.entries(S.n).forEach(([n, r]) => { const y = n === 'a' ? 62 : 162; g.append(arrow(92, y, X[r] - 4, Y[r] + 24 + (Y[r] + 24 === y ? 0 : n === 'a' ? -8 : 8), hot(n) ? 'lna' : 'ln', hot(n) ? 'fa' : 'fk')); });
         Object.entries(S.o).forEach(([r, v]) => { r = +r; const A = Array.isArray(v) ? v : [v]; A.forEach((x, i) => { const bx = X[r] + i * W; g.append(box(bx, Y[r], W, 48, hot(r) ? 'bxa' : 'bxb', Array.isArray(v) ? 0 : 24)); if (x && x.r) g.append(s('circle', { cx: bx + W / 2, cy: Y[r] + 24, r: 5, class: 'fk' })); else g.append(txt(bx + W / 2, Y[r] + 31, x, 'm b mono', { style: 'font-size:18px' })); }); });
         Object.entries(S.o).forEach(([r, v]) => { if (Array.isArray(v)) v.forEach((x, i) => { if (x && x.r) g.append(arrow(X[r] + i * W + W / 2, Y[r] + 24, X[x.r] - 4, Y[x.r] + 24 + (r === '1' ? -9 : 9), 'ln')); }); });
@@ -38,10 +38,10 @@
     ];
     let k = 0; const view = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:5.1em' }), bn = btn(t('next'), () => { if (k < S.length - 1) k++; if (k === 3) api.done(0); if (k === 4) api.done(1); draw(); }, 'primary');
     function draw() {
-      const Q = S[k], a0 = 1000, g = svg(720, 270, { 'aria-label': t('aria', { a: a0 - Q.sp * 8 + 8 }) });
-      for (let i = 0; i < 6; i++) { const y = 16 + i * 40, r = Q.r[i], on = i < Q.sp; g.append(txt(150, y + 26, a0 - i * 8, 'e mono s')); g.append(box(160, y, 230, 40, r && r[3] ? 'bxa' : on ? r[2] === 'main' ? 'bxg' : 'bxb' : 'bxs', 0)); if (r) { g.append(txt(174, y + 26, r[0], on ? '' : 's', on ? {} : { opacity: .55 })); g.append(txt(376, y + 26, r[1], 'e mono b', on ? {} : { opacity: .45 })); } else g.append(txt(174, y + 26, F, 's', { opacity: .55 })); }
-      const y = 16 + Q.sp * 40; g.append(line(152, y, 398, y, 'lna', { }), arrow(470, y, 402, y, 'lna', 'fa'), txt(478, y + 6, t('sp'), 'b ac'));
-      const grp = []; Q.r.slice(0, Q.sp).forEach((r, i) => { const l = grp[grp.length - 1]; if (l && l[0] === r[2]) l[2] = i; else grp.push([r[2], i, i]); }); grp.forEach(([f, i, j]) => { const y0 = 20 + i * 40, y1 = 12 + (j + 1) * 40, ym = i === j ? y0 + 16 : (y0 + y1) / 2; g.append(line(560, y0, 560, y1, f === 'main' ? 'lng' : 'lnb'), txt(572, ym + 5, t('fr', { f }), 's')); });
+      const Q = S[k], a0 = 1000, g = svg(480, 270, { 'aria-label': t('aria', { a: a0 - Q.sp * 8 + 8 }) });
+      for (let i = 0; i < 6; i++) { const y = 16 + i * 40, r = Q.r[i], on = i < Q.sp; g.append(txt(46, y + 26, a0 - i * 8, 'e mono s')); g.append(box(54, y, 196, 40, r && r[3] ? 'bxa' : on ? r[2] === 'main' ? 'bxg' : 'bxb' : 'bxs', 0)); if (r) { g.append(txt(66, y + 26, r[0], on ? '' : 's', on ? {} : { opacity: .55 })); g.append(txt(240, y + 26, r[1], 'e mono b', on ? {} : { opacity: .45 })); } else g.append(txt(66, y + 26, F, 's', { opacity: .55 })); }
+      const y = 16 + Q.sp * 40; g.append(line(48, y, 256, y, 'lna', { }), arrow(300, y, 260, y, 'lna', 'fa'), txt(306, y + 6, t('sp'), 'b ac'));
+      const grp = []; Q.r.slice(0, Q.sp).forEach((r, i) => { const l = grp[grp.length - 1]; if (l && l[0] === r[2]) l[2] = i; else grp.push([r[2], i, i]); }); grp.forEach(([f, i, j]) => { const y0 = 20 + i * 40, y1 = 12 + (j + 1) * 40, ym = i === j ? y0 + 16 : (y0 + y1) / 2; g.append(line(352, y0, 352, y1, f === 'main' ? 'lng' : 'lnb'), txt(360, ym + 5, t('fr', { f }), 's')); });
       view.replaceChildren(g); msg.textContent = t(Q.m); bn.disabled = k === S.length - 1;
     }
     el.append(h('div', { class: 'row' }, bn, btn(t('reset'), () => { k = 0; draw(); }, 'sm')), view, msg); draw();
