@@ -113,6 +113,8 @@ for (const u of [null, ...all]) {
     } } console.log(`links: 画面 ${ln}`); w.close(); continue; }
   let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const bad = () => /\bNaN\b|undefined|\bnull\b|\[object|Infinity/.exec([...main.querySelectorAll('.stage')].map(x => (x.querySelector('.vv') ? '' : x.textContent) + ' ' + [...x.querySelectorAll('svg *')].map(e => [...e.attributes].map(a => a.value).join(' ')).join(' ')).join(' '));
+  const raw = () => /(?<!\*)\*\*(?!\*)|\]\]|\[\[/.exec([...main.querySelectorAll('p, li, td, th, h1, h2, h3, figcaption, button, .bxn')].filter(x => !x.closest('code, pre, .mono')).map(x => [...x.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join(' ')).join('\n'));
+  if (raw()) E(id, `書式の記号がそのまま出ている（${raw().input.slice(Math.max(0, raw().index - 12), raw().index + 14)}）`);
   if (bad()) E(id, `はじめから ${bad()[0]}`);
   /* 図の文字：はみ出しと重なり。FS は sec.css の、広い画面とせまい画面の文字の大きさ */
   const FS = nar => (g, c) => { const k = nar && c0(g, 'wl') ? 1 : nar && c0(g, 'wm') ? 2 : 0; return /\bxl\b/.test(c) ? [22, 26, 23][k] : /\bl\b/.test(c) ? 17 : /\bs2\b/.test(c) ? [13, 18.5, 15.5][k] : /\bs\b/.test(c) ? [12, 18.5, 15.5][k] : [14, 20, 16.5][k]; }, c0 = (g, x) => (g.getAttribute('class') || '').split(' ').includes(x);

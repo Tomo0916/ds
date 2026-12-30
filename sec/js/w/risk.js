@@ -1,7 +1,7 @@
 (() => {
   const { add, h, say, slider, pick } = window.CS;
   add('ale', (el, t, api) => {
-    const AV = [500, 1000, 2000, 5000, 10000], EF = [.1, .25, .5, .75, 1], AR = [.05, .1, .2, .5, 1, 2], CO = [10, 30, 50, 100, 200, 500], CU = [.2, .5, .8, .9]; const v = [2, 2, 2, 2, 2]; let ready = 0; const y = n => t('yen', { n: n.toLocaleString('en-US') }), o = h('div', { class: 'scroll' }), m = say();
+    const AV = [500, 1000, 2000, 5000, 8000], EF = [.1, .25, .5, .75, 1], AR = [.05, .1, .2, .5, 1, 2], CO = [10, 30, 50, 100, 200, 500], CU = [.2, .5, .8, .9]; const v = [2, 2, 2, 2, 2]; let ready = 0; const y = n => t('yen', { n: n.toLocaleString('en-US') }), o = h('div', { class: 'scroll' }), m = say();
     const S = [['av', AV, x => y(x)], ['ef', EF, x => x * 100 + '%'], ['aro', AR, x => x >= 1 ? t('y1', { n: x }) : t('yn', { n: Math.round(1 / x) })], ['cost', CO, x => y(x)], ['cut', CU, x => x * 100 + '%']]; S.forEach(([k, A, f], i) => el.append(slider(t(k), 0, A.length - 1, 1, v[i], n => f(A[n]), n => { v[i] = n; draw(); }).el)); el.append(o, m.el); ready = 1; draw();
     function draw() { if (!ready) return; const r = x => Math.round(x * 10) / 10, sle = AV[v[0]] * EF[v[1]], a = sle * AR[v[2]], b = a * (1 - CU[v[4]]), net = r(a - b - CO[v[3]]); o.replaceChildren(h('table', { class: 't' }, ...[['sle', r(sle)], ['ale', r(a)], ['ale2', r(b)], ['net', net]].map(([k, x]) => h('tr', {}, h('th', {}, t(k)), h('td', { class: 'mono' }, (k === 'net' && x > 0 ? '+' : '') + y(x)))))); m.set(t(net > 0 ? 'gain' : 'loss', { n: Math.abs(net).toLocaleString('en-US') }), net > 0 ? 'ok' : 'ng'); api.done(net > 0 ? 0 : 1); }
   });
