@@ -1,7 +1,7 @@
 /* toc.js — 単元の並び。from: もとになった発想（単元のid）。w: 読みこむ js/w/<名前>.js（common はいつも読む）。ok:0 は準備中。
  * V はキャッシュ対策の番号（公開のたびに index.html の ?v= と一緒に上げる） */
 window.CS_TOC = {
-  V: 8,
+  V: 9,
   LANGS: ['ja'],
   PARTS: [{ id: 'start' }, { id: 'hide' }, { id: 'check' }, { id: 'who' }, { id: 'net' }, { id: 'prog' }, { id: 'notice' }, { id: 'org' }],
   PAGES: [{ id: 'exam' }],
@@ -57,8 +57,8 @@ window.CS_TOC = {
     { id: 'cloud', part: 'prog', from: ['rights', 'csrf'], w: ['cloud'] },
     { id: 'ai', part: 'prog', from: ['inject'], w: ['ai'] },
     { id: 'iot', part: 'prog', from: ['firewall', 'leak'], w: ['iot'] },
-    { id: 'steps', part: 'notice', from: ['malware', 'password'], ok: 0 },
-    { id: 'detect', part: 'notice', from: ['firewall', 'malware'], ok: 0 },
+    { id: 'steps', part: 'notice', from: ['malware', 'password'], w: ['steps'] },
+    { id: 'detect', part: 'notice', from: ['firewall', 'malware'], w: ['detect'] },
     { id: 'log', part: 'notice', from: ['detect', 'netops'], ok: 0 },
     { id: 'vuln', part: 'notice', from: ['build'], ok: 0 },
     { id: 'intel', part: 'notice', from: ['steps', 'vuln'], ok: 0 },

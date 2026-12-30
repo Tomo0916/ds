@@ -163,7 +163,7 @@
     const to = unit ? next(u.id) : [];
     const relBox = to.length ? h('section', { class: 'rel' }, h('h3', {}, T('to')), h('ul', { class: 'tol' }, ...to.map(o => h('li', {}, chip(o.id), ui.e[u.id + '>' + o.id] ? h('p', { html: inline(ui.e[u.id + '>' + o.id]) }) : null)))) : null;
     main.replaceChildren(
-      h('div', { class: 'lhead' }, h('a', { class: 'back', href: '#/' }, T('back')), h('div', { class: 'pbar', 'aria-hidden': 'true' }, barI), barT, unit ? h('a', { class: 'back', href: '#/map/' + u.id }, T('toMap')) : null),
+      h('div', { class: 'lhead' }, h('a', { class: 'back', href: '#/' }, T('back')), h('div', { class: 'pbar', 'aria-hidden': 'true' }, barI), barT, unit ? h('a', { class: 'back', href: '#/links/' + u.id }, T('toLinks')) : null, unit ? h('a', { class: 'back', href: '#/map/' + u.id }, T('toMap')) : null),
       put(h('article', { class: 'art' }), [head, ...body, relBox]), nav);
     bar();
     document.title = A.plain(doc.meta.title) + ' | ' + A.plain(ui.title);
@@ -175,7 +175,7 @@
     document.title = A.plain(ui.title);
     const last = P._last && isReady(P._last) ? P._last : null;
     const hero = h('header', { class: 'hh' }, h('h1', { html: inline(ui.title) }), h('p', { class: 'lead', html: inline(ui.lead) }),
-      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/' + (last || ready[0].id), html: last ? T('resume', { t: inline(ui.t[last]) }) : T('start') }), h('a', { class: 'btn', href: '#/map' }, T('mapBtn')), h('a', { class: 'btn', href: '#/index' }, T('idxBtn')), h('a', { class: 'btn', href: '#/exam' }, T('examBtn'))));
+      h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/' + (last || ready[0].id), html: last ? T('resume', { t: inline(ui.t[last]) }) : T('start') }), h('a', { class: 'btn', href: '#/links' }, T('linkBtn')), h('a', { class: 'btn', href: '#/map' }, T('mapBtn')), h('a', { class: 'btn', href: '#/index' }, T('idxBtn')), h('a', { class: 'btn', href: '#/exam' }, T('examBtn'))));
     const layers = h('div', { class: 'layers' }, ...PARTS.map((p, i) => h('section', { class: 'layer', id: 'part-' + p.id },
       h('div', { class: 'lt' }, h('p', { class: 'kick' }, T('part', { n: i })), h('h2', { html: inline(ui.parts[p.id].t) }), h('p', { class: 'ld', html: inline(ui.parts[p.id].d) })),
       h('div', { class: 'ul' }, ...UNITS.filter(u => u.part === p.id).map(u => h(isReady(u.id) ? 'a' : 'div', { class: 'uc' + (isReady(u.id) ? '' : ' off'), href: isReady(u.id) ? '#/' + u.id : null }, ring(u.id), h('span', { class: 'ux' }, h('b', { html: inline(ui.t[u.id]) }), h('small', { html: inline(ui.x[u.id] || '') + (isReady(u.id) ? '' : `　<em>${T('soon')}</em>`) }))))))));
@@ -222,11 +222,19 @@
     main.replaceChildren(h('div', { class: 'lhead' }, h('a', { class: 'back', href: '#/' }, T('back'))), h('header', { class: 'hh' }, h('h1', {}, T('idxT')), h('p', { class: 'lead', html: inline(ui.idxLead) }), h('p', { class: 'ld', html: T('idxCount', { n, ok }) })), h('div', { class: 'idq' }, q), none, box);
   }
 
+  /* ---- 知識のつながり（js/links.js） ---- */
+  let linkData;
+  async function links(sub) {
+    await script(`js/links.js?v=${V}`);
+    if (!linkData) { const r = await fetch(`text/${contentLang()}/links.txt?v=${V}`); if (!r.ok) throw new Error('links.txt'); linkData = window.CS.links.read(await r.text()); }
+    window.CS.links.view({ main, UNITS, PARTS, ui, T, A, isReady, unitNo, sub, data: linkData });
+  }
+
   async function route(first) {
     const raw = decodeURIComponent(location.hash.replace(/^#\/?/, '')); const [id, sub] = raw.split('/');
     try {
       const u = byId(id);
-      if (id === 'map') map(sub); else if (id === 'index') index();
+      if (id === 'map') map(sub); else if (id === 'index') index(); else if (id === 'links') await links(sub);
       else if (u && isReady(id)) { if (UNITS.includes(u)) { P._last = id; save(); } await page(u); } else home();
     } catch (e) {
       main.replaceChildren(h('p', { class: 'ng' }, T('loadErr')), btn(T('retry'), () => route()));
@@ -247,6 +255,7 @@
     sel.value = contentLang(); sel.onchange = () => { lang = sel.value; start(true); };
   }
   if (/[?&]qa\b/.test(location.search)) document.body.classList.add('qa');
+  const qw = /[?&]w=(\d+)/.exec(location.search); if (qw) document.querySelector('.wrap').style.maxWidth = qw[1] + 'px'; /* 点検用：幅をしぼって見る */
   window.addEventListener('hashchange', () => route());
   window.CS.ready = start(true);
 })();

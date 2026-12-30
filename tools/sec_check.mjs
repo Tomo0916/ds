@@ -3,7 +3,8 @@
  * jsdom が必要（リポジトリには入れない）。JSDOM=/path/to/node_modules/jsdom で場所を指定できる。
  * 見ること：本文の書式／問題の正解と解説／リンク先／体験ツールの文言の抜け／
  *   ボタンをでたらめに押してもエラーが出ないこと／Python のコードと実行結果が一致すること／
- *   js/scope.js の用語（公式の出題範囲）が、割り当てた単元の本文に出てくること */
+ *   js/scope.js の用語（公式の出題範囲）が、割り当てた単元の本文に出てくること／
+ *   text/ja/links.txt（知識のつながり）が、本文のリンクか発想の地図の線に基づいていて、もれも、つながりの無い単元もないこと */
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { execFileSync } from 'child_process'; import { fileURLToPath, pathToFileURL } from 'url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cs = path.join(root, 'sec');
@@ -16,7 +17,7 @@ const win = {}; new Function('window', rd('js/toc.js'))(win); const TOC = win.CS
 let err = 0, warn = 0; const E = (id, m) => { err++; console.log(`✗ ${id}: ${m}`); }, W = (id, m) => { warn++; console.log(`△ ${id}: ${m}`); };
 const only = process.argv.slice(2).filter(a => !a.startsWith('-'));
 new Function('window', rd('js/scope.js'))(win); const SCOPE = win.SEC_SCOPE;
-const all = [...TOC.UNITS.filter(u => u.ok !== 0), ...TOC.PAGES]; const ids = [...TOC.UNITS, ...TOC.PAGES, { id: 'index' }, { id: 'map' }].map(u => u.id), readyIds = all.map(u => u.id);
+const all = [...TOC.UNITS.filter(u => u.ok !== 0), ...TOC.PAGES]; const ids = [...TOC.UNITS, ...TOC.PAGES, { id: 'index' }, { id: 'map' }, { id: 'links' }].map(u => u.id), readyIds = all.map(u => u.id);
 const walk = (bs, f) => bs.forEach(b => { f(b); if (b.blocks) walk(b.blocks, f); });
 const structure = d => { const r = []; walk(d.blocks, b => r.push(b.t + (b.name ? ':' + b.name + ':' + Object.keys(b.s).sort() : '') + (b.t === 'quiz' ? `:${b.opts.length}:${b.a}` : '') + (b.items ? ':' + b.items.length : '') + (b.t === 'table' ? ':' + b.rows.map(r => r.length) : ''))); return r; };
 
@@ -61,11 +62,35 @@ for (const lang of TOC.LANGS) {
   console.log(`${lang}: 選択問題 ${quizN}、正解が目立って長い ${longest}`);
 }
 
+/* 知識のつながり */
+{
+  const g = { CS: {} }; new Function('window', rd('js/links.js'))(g); const { L, C, skip } = g.CS.links.read(rd('text/ja/links.txt')); const U = new Set(TOC.UNITS.map(u => u.id)), K = ['part', 'need', 'atk', 'def', 'same', 'rule', 'grow', 'cs'];
+  const key = (a, b) => [a, b].sort().join('–'), map = new Set(TOC.UNITS.flatMap(u => (u.from || []).map(f => key(f, u.id)))), txt = new Map(), body = {};
+  TOC.UNITS.filter(u => u.ok !== 0).forEach(u => { body[u.id] = rd(`text/ja/${u.id}.txt`); for (const m of body[u.id].matchAll(/\[\[([\w-]+)\|/g)) if (U.has(m[1]) && m[1] !== u.id) txt.set(key(u.id, m[1]), [u.id, m[1]]); });
+  const csw = {}; new Function('window', fs.readFileSync(path.join(root, 'cs/js/toc.js'), 'utf8'))(csw); const csIds = new Set([...csw.CS_TOC.UNITS, ...(csw.CS_TOC.TECH || [])].filter(u => u.ok !== 0).map(u => u.id)), csUi = JSON.parse(fs.readFileSync(path.join(root, 'cs/text/ja/ui.json'), 'utf8'));
+  const seen = new Set(), deg = {}, at = x => `links.txt ${x.at}行目`;
+  for (const x of L) {
+    if (!K.includes(x.k)) E('links', `${at(x)}：知らない種類 ${x.k}`); if (!x.why) E('links', `${at(x)}：理由が無い`); else if (x.why.length > 46) W('links', `${at(x)}：理由が長い（${x.why.length}字）`);
+    if (!U.has(x.a)) { E('links', `${at(x)}：単元が無い ${x.a}`); continue; } deg[x.a] = 1;
+    if (x.k === 'cs') {
+      if (!csIds.has(x.b)) { E('links', `${at(x)}：cs/ に単元が無い ${x.b}`); continue; } if (!C[x.b]) E('links', `cs の名前が無い: ${x.b}`); else if (csUi.t && csUi.t[x.b] && csUi.t[x.b] !== C[x.b]) W('links', `cs の名前が変わった: ${x.b} ${csUi.t[x.b]}`);
+      if (!x.w) E('links', `${at(x)}：両方に出てくる言葉が無い`); else { if (body[x.a] && !body[x.a].includes(x.w)) E('links', `${at(x)}：「${x.w}」が ${x.a} の本文に無い`); if (!fs.readFileSync(path.join(root, `cs/text/ja/${x.b}.txt`), 'utf8').includes(x.w)) E('links', `${at(x)}：「${x.w}」が cs/${x.b} の本文に無い`); }
+      continue;
+    }
+    if (!U.has(x.b)) { E('links', `${at(x)}：単元が無い ${x.b}`); continue; } deg[x.b] = 1; const k = key(x.a, x.b);
+    if (seen.has(k)) E('links', `${at(x)}：同じ組が2回 ${k}`); seen.add(k); if (!txt.has(k) && !map.has(k)) E('links', `${at(x)}：本文のリンクにも地図にも無い組 ${k}`);
+  }
+  const sk = new Set(skip.map(([a, b]) => key(a, b))); sk.forEach(k => { if (seen.has(k)) E('links', `skip と両方にある ${k}`); });
+  txt.forEach(([a, b], k) => { if (!seen.has(k) && !map.has(k) && !sk.has(k)) E('links', `本文にリンクがあるのに、つながりに無い組：${a} → ${b}`); });
+  TOC.UNITS.forEach(u => { (u.from || []).forEach(f => { deg[f] = 1; deg[u.id] = 1; }); }); TOC.UNITS.forEach(u => { if (!deg[u.id]) E('links', `つながりが1本も無い単元 ${u.id}`); });
+  console.log(`つながり: 書いた組 ${seen.size}、地図だけの組 ${[...map].filter(k => !seen.has(k)).length}、基礎への線 ${L.filter(x => x.k === 'cs').length}、本文のリンクの組 ${txt.size}`);
+}
+
 /* 画面を作って動かす */
 const pos = [0, 0, 0, 0, 0];
 const lang = 'ja';
 for (const u of [null, ...all]) {
-  if (only.length && (!u || !only.includes(u.id))) continue;
+  if (only.length && !only.includes(u ? u.id : 'home')) continue;
   const vc = new VirtualConsole(); const id = u ? u.id : 'home'; vc.on('jsdomError', e => { if (!/scrollTo|scrollIntoView|getContext|Not implemented/.test(e.message)) E(id, (e.detail && e.detail.stack || e.stack || e.message).split('\n').slice(0, 3).join(' | ')); }); vc.on('error', m => E(id, String(m)));
   const dom = new JSDOM(rd('index.html').replace(/<link[^>]*>/g, '').replace(/<script[\s\S]*?<\/script>/g, ''), { url: `https://x.test/ds/cs/?lang=${lang}#/${u ? u.id : ''}`, runScripts: 'outside-only', virtualConsole: vc, pretendToBeVisual: true });
   const w = dom.window; w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
@@ -76,7 +101,16 @@ for (const u of [null, ...all]) {
   const used = new Set(); if (u) { const o = w.CS.add; w.CS.add = (n, f) => o(n, (el, t, api) => { const tt = (k, v) => { used.add(n + '.' + k); return t(k, v); }; Object.assign(tt, { has: k => { used.add(n + '.' + k); return t.has(k); }, list: k => { used.add(n + '.' + k); return t.list(k); }, html: (k, v) => { used.add(n + '.' + k); return t.html(k, v); } }); f(el, tt, api); }); }
   w.eval(rd('js/app.js')); await w.CS.ready; await new Promise(r => setTimeout(r, 10));
   const main = w.document.getElementById('main'); if (!main.textContent.trim()) E(id, '画面が空');
-  if (!u) { const n = main.querySelectorAll('.uc').length; console.log(`home: カード ${n}`); for (const r of ['map', 'map/tls', 'index']) { w.location.hash = '#/' + r; await new Promise(z => setTimeout(z, 30)); console.log(r, main.querySelectorAll('.node').length, main.querySelectorAll('.tracel li').length, main.querySelectorAll('.idl a').length); } w.close(); continue; }
+  if (!u) { const n = main.querySelectorAll('.uc').length; console.log(`home: カード ${n}`); for (const r of ['map', 'map/tls', 'index']) { w.location.hash = '#/' + r; await new Promise(z => setTimeout(z, 30)); console.log(r, main.querySelectorAll('.node').length, main.querySelectorAll('.tracel li').length, main.querySelectorAll('.idl a').length); }
+    /* つながりの画面：全体、各部、全単元 */
+    let ln = 0; for (const width of [390, 1280]) { w.innerWidth = width; for (const r of ['', '@cs', ...TOC.PARTS.map(p => '@' + p.id), ...TOC.UNITS.map(u => u.id)]) {
+      w.location.hash = '#/links/' + r; await new Promise(z => setTimeout(z, 12)); ln++; const h = main.innerHTML; if (/NaN|undefined|\[object|\[[a-z]\w+\]/.test(h)) E('links/' + r, 'おかしな値 ' + /.{20}(NaN|undefined|\[object|\[[a-z]\w+\]).{20}/.exec(h)[0]);
+      const v = main.querySelector('svg'); if (!v) { E('links/' + r, '図が無い'); continue; } const [, , W0, H0] = v.getAttribute('viewBox').split(' ').map(Number);
+      v.querySelectorAll('text').forEach(x => { const X = +x.getAttribute('x'), n = [...x.textContent].reduce((a, c) => a + (c.charCodeAt(0) > 0x2000 ? 12.5 : 7.4), 0); if (X - n / 2 < -1 || X + n / 2 > W0 + 1 || +x.getAttribute('y') > H0) E('links/' + r, `文字が図からはみ出す(${width}): ${x.textContent}`); });
+      v.querySelectorAll('.en').forEach(e => { const b = +e.querySelector('rect').getAttribute('width'); e.querySelectorAll('text').forEach(x => { const n = [...x.textContent].reduce((a, c) => a + (c.charCodeAt(0) > 0x2000 ? 12.5 : 7.4), 0); if (n > b - 4) E('links/' + r, `箱に入らない(${width}): ${x.textContent}`); }); });
+      if (r && r[0] !== '@' && !main.querySelectorAll('.lrel').length) E('links/' + r, 'つながりの行が無い');
+      main.querySelectorAll('a[href^="#/"]').forEach(a => { const t = a.getAttribute('href').slice(2).replace(/^links\/?/, ''); if (t && t[0] !== '@' && !ids.includes(t)) E('links/' + r, '行き先が無い ' + t); });
+    } } console.log(`links: 画面 ${ln}`); w.close(); continue; }
   let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const bad = () => /\bNaN\b|undefined|\bnull\b|\[object|Infinity/.exec([...main.querySelectorAll('.stage')].map(x => (x.querySelector('.vv') ? '' : x.textContent) + ' ' + [...x.querySelectorAll('svg *')].map(e => [...e.attributes].map(a => a.value).join(' ')).join(' ')).join(' '));
   if (bad()) E(id, `はじめから ${bad()[0]}`);
