@@ -2,7 +2,7 @@
 (() => {
   const { add, h, s, svg, txt, line, path, pick, slider } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
-  const gl = (x1, y1, x2, y2) => s('line', { x1, y1, x2, y2, style: 'stroke:var(--line);stroke-width:1' });
+  const gl = (x1, y1, x2, y2) => s('line', { x1, y1, x2, y2, class: 'lns' });
 
   add('clockhist', (el, t, api) => {
     const P = [[1978, 10], [1982, 12], [1985, 33], [1989, 50], [1993, 66], [1997, 233], [2000, 1000], [2005, 3800], [2024, 6200]], view = h('div'); let y = 1993; const E = v => 33 * Math.pow(3800 / 33, (v - 1985) / 20), A = v => { let r = P[0][1]; P.forEach(p => { if (p[0] <= v) r = p[1]; }); return r; }, nm = v => v < 1000 ? t('mhz', { n: Math.round(v) }) : t('ghz', { n: v < 1e4 ? (v / 1000).toFixed(1) : Math.round(v / 1000) });

@@ -4,7 +4,7 @@
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
   const poly = (p, st) => s('polyline', { points: p.map(([a, b]) => a.toFixed(1) + ',' + b.toFixed(1)).join(' '), style: `fill:none;stroke-linejoin:round;${st}` });
 
-  const grid = (x, y) => s('line', { x1: 44, x2: x, y1: y, y2: y, style: 'stroke:var(--line);stroke-width:1' });
+  const grid = (x, y) => s('line', { x1: 44, x2: x, y1: y, y2: y, class: 'lns' });
 
   /* 1台：[時刻, 階] の呼び出しを、決まりに従って回る */
   function one(R, st, rule) {
