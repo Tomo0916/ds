@@ -17,10 +17,10 @@
       const back = last && Object.keys(f).some(n => f[n] !== last.f[n] && seen.has(f[n])), ch = last ? Object.keys(f).filter(n => f[n] !== last.f[n]).length : 0; if (!seen.has(tr)) nw.push(tr); const id = commit(tr, last && last.id, 'commit ' + (C.length + 1), C.length); nw.push(id); nw.forEach(x => seen.set(x, 1)); C.push({ id, tr, f, nw }); if (C.length > 4) C.shift(); grew = nw.length; note = ''; draw(); if (u && ch === 1 && !back) api.done(0); if (u && back) api.done(1);
     }
     function draw() {
-      const g = svg(720, 288, { 'aria-label': t('cnt', { n: seen.size, k: grew }) }), W = 180;
-      C.forEach((c, i) => { const x = i * W, now = i === C.length - 1, k = id => now && c.nw.includes(id) ? 'bxa' : 'bxs'; if (i) g.append(arrow(x + 4, 38, x - 22, 38, 'ln')); g.append(box(x + 6, 10, 150, 54, now ? 'bxk' : 'bx', 27), txt(x + 81, 32, t('c'), 'm s', now ? { class: 'm s inv' } : {}), txt(x + 81, 52, sh(c.id), 'm mono b' + (now ? ' inv' : '')));
-        g.append(line(x + 81, 64, x + 81, 84, 'ln'), box(x + 16, 84, 130, 40, k(c.tr), 6), txt(x + 81, 101, 'tree', 'm s', { style: 'font-size:11px' }), txt(x + 81, 118, sh(c.tr), 'm mono b', { style: 'font-size:13px' }));
-        Object.keys(c.f).forEach((n, j) => { const y = 140 + j * 48; g.append(path(`M${x + 28} 124V${y + 20}H${x + 38}`, 'lns'), box(x + 38, y, 118, 40, k(c.f[n]), 6), txt(x + 97, y + 17, n, 'm s', { style: 'font-size:11px' }), txt(x + 97, y + 34, sh(c.f[n]), 'm mono b', { style: 'font-size:13px' })); }); });
+      const g = svg(480, 288, { 'aria-label': t('cnt', { n: seen.size, k: grew }) }), W = 120;
+      C.forEach((c, i) => { const x = i * W, now = i === C.length - 1, k = id => now && c.nw.includes(id) ? 'bxa' : 'bxs'; if (i) g.append(arrow(x + 5, 38, x - 6, 38, 'ln')); g.append(box(x + 6, 10, 106, 54, now ? 'bxk' : 'bx', 27), txt(x + 59, 32, t('c'), 'm s', now ? { class: 'm s inv' } : {}), txt(x + 59, 52, sh(c.id), 'm mono b' + (now ? ' inv' : '')));
+        g.append(line(x + 59, 64, x + 59, 84, 'ln'), box(x + 10, 84, 98, 40, k(c.tr), 6), txt(x + 59, 101, 'tree', 'm s', { style: 'font-size:11px' }), txt(x + 59, 118, sh(c.tr), 'm mono b', { style: 'font-size:13px' }));
+        Object.keys(c.f).forEach((n, j) => { const y = 140 + j * 48; g.append(path(`M${x + 16} 124V${y + 20}H${x + 24}`, 'lns'), box(x + 24, y, 90, 40, k(c.f[n]), 6), txt(x + 69, y + 17, n, 'm s', { style: 'font-size:11px' }), txt(x + 69, y + 34, sh(c.f[n]), 'm mono b', { style: 'font-size:13px' })); }); });
       m.textContent = note; view.replaceChildren(g, h('p', { class: 'lbl', style: 'display:flex;gap:18px;flex-wrap:wrap' }, h('span', {}, h('span', { style: 'color:var(--acc)' }, '■ '), t('new')), h('span', {}, h('span', { style: 'color:var(--rule)' }, '■ '), t('old'))), h('p', { class: 'msg' }, t('cnt', { n: seen.size, k: grew })));
     }
     init();
@@ -40,9 +40,9 @@
     function merge() { const a = B.main, f = B.feature; if (anc(f, a)) msg = t.html('mx'); else if (anc(a, f)) { B.main = f; msg = t.html('mf'); api.done(0); } else { C.push({ p: [a, f], b: 'main' }); B.main = C.length - 1; msg = t.html('mm'); api.done(1); } cur = 'main'; draw(); }
     function init() { C = [{ p: [], b: 'main' }, { p: [0], b: 'main' }]; B = { main: 1 }; cur = 'main'; msg = t.html('m0'); draw(); }
     function draw() {
-      const g = svg(720, 210, { 'aria-label': `main: ${B.main + 1}${B.feature !== undefined ? ` / feature: ${B.feature + 1}` : ''}` }), X = i => 36 + i * 58, Y = c => c.b === 'main' ? 70 : 140;
-      C.forEach((c, i) => c.p.forEach(p => g.append(path(`M${X(i)} ${Y(c)}C${X(i) - 30} ${Y(c)} ${X(p) + 30} ${Y(C[p])} ${X(p)} ${Y(C[p])}`, 'ln', { style: 'stroke-width:2.5' })))); C.forEach((c, i) => g.append(s('circle', { cx: X(i), cy: Y(c), r: 17, class: c.p.length > 1 ? 'bxg' : c.b === 'main' ? 'bxa' : 'bxb' }), txt(X(i), Y(c) + 5, i + 1, 'm b mono')));
-      Object.keys(B).forEach(b => { const c = C[B[b]], up = b === 'main', x = Math.min(X(B[b]), 670), y = up ? Y(c) - 58 : Y(c) + 30, w = up ? 54 : 78; g.append(box(x - w / 2, y, w, 26, b === cur ? 'bxk' : 'bx', 6), txt(x, y + 18, b, 'm b mono' + (b === cur ? ' inv' : ''), { style: 'font-size:13px' }), line(x, up ? y + 26 : y, X(B[b]), up ? Y(c) - 18 : Y(c) + 18, 'ln')); });
+      const g = svg(480, 210, { 'aria-label': `main: ${B.main + 1}${B.feature !== undefined ? ` / feature: ${B.feature + 1}` : ''}` }), X = i => 26 + i * 42.8, Y = c => c.b === 'main' ? 70 : 140;
+      C.forEach((c, i) => c.p.forEach(p => g.append(path(`M${X(i)} ${Y(c)}C${X(i) - 21} ${Y(c)} ${X(p) + 21} ${Y(C[p])} ${X(p)} ${Y(C[p])}`, 'ln', { style: 'stroke-width:2.5' })))); C.forEach((c, i) => g.append(s('circle', { cx: X(i), cy: Y(c), r: 15, class: c.p.length > 1 ? 'bxg' : c.b === 'main' ? 'bxa' : 'bxb' }), txt(X(i), Y(c) + 5, i + 1, 'm b mono')));
+      Object.keys(B).forEach(b => { const c = C[B[b]], up = b === 'main', x = Math.min(X(B[b]), 438), y = up ? Y(c) - 58 : Y(c) + 30, w = up ? 54 : 78; g.append(box(x - w / 2, y, w, 26, b === cur ? 'bxk' : 'bx', 6), txt(x, y + 18, b, 'm b mono' + (b === cur ? ' inv' : ''), { style: 'font-size:13px' }), line(x, up ? y + 26 : y, X(B[b]), up ? Y(c) - 18 : Y(c) + 18, 'ln')); });
       view.replaceChildren(g); m.innerHTML = msg; const has = B.feature !== undefined; bs.n.disabled = has; bs.g.disabled = bs.s.disabled = !has; bs.c.disabled = C.length >= 11; bs.s.textContent = t('sw', { b: cur === 'main' ? 'feature' : 'main' });
     }
     init();
