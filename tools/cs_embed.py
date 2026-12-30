@@ -24,7 +24,7 @@ for f in sorted(glob.glob(ROOT + '/text/ja/*.txt')):
     if i == 'embed': continue
     s = open(f, encoding='utf8').read(); s = re.sub(r':::(code|out|src|more)[\s\S]*?\n:::', '', s); s = re.sub(r'\[\[\w+\|([^\]]+)\]\]', r'\1', s); s = re.sub(r'\]\([^)]*\)|(?m:^\w+: )|\{\w+\}', '', s)
     docs[i] = [p for p in (words(p) for p in re.split(r'\n\s*\n|\n(?=- |\d\. |\* |! )', s)) if len(p) > 2]
-P = [p for d in docs.values() for p in d]; cnt = collections.Counter(w for p in P for w in set(p)); V = [w for w, n in cnt.most_common() if n >= 5][:820]; ix = {w: i for i, w in enumerate(V)}
+P = [p for d in docs.values() for p in d]; cnt = collections.Counter(w for p in P for w in set(p)); V = [w for w, n in cnt.most_common() if n >= 5][:1500]; ix = {w: i for i, w in enumerate(V)}
 C = np.zeros((len(V), len(V)))
 for p in P:
     s = [ix[w] for w in p if w in ix]
