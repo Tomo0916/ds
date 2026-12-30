@@ -205,7 +205,7 @@
     A.LANGS.filter(l => LANGS.includes(l[0])).forEach(l => sel.append(h('option', { value: l[0] }, l[1])));
     sel.value = contentLang(); sel.onchange = () => { lang = sel.value; start(true); };
   }
-  if (/[?&]qa\b/.test(location.search)) document.body.classList.add('qa');
+  if (/[?&]qa\b/.test(location.search)) { document.body.classList.add('qa'); main.setAttribute('aria-hidden', 'true'); }
   window.addEventListener('hashchange', () => route());
   window.CS.ready = start(true);
 })();
