@@ -29,7 +29,7 @@
     function draw() {
       const g = svg(720, 300, { 'aria-label': t('aria', { p: (A[goal] ** 2 * 100).toFixed(1) }) }), m = A.reduce((x, y) => x + y) / N, w = 42, Y = 150; g.append(line(20, Y, 704, Y, 'ln'));
       A.forEach((v, i) => { const x = 24 + i * w, hh = Math.abs(v) * 122; g.append(box(x + 4, v >= 0 ? Y - hh : Y, w - 8, Math.max(1, hh), i === goal ? 'bxa' : 'bxb', 3), txt(x + w / 2, 292, i, 'm mono s' + (i === goal ? ' b' : ''))); });
-      g.append(line(20, Y - m * 122, 704, Y - m * 122, 'lng dash'), txt(704, Y - m * 122 - 6 < 14 ? 14 : 20, t('mean'), 'e s')); out.replaceChildren(g);
+      g.append(line(20, Y - m * 122, 704, Y - m * 122, 'lng dash'), txt(704, Math.max(14, Math.min(276, Y - m * 122 - 8)), t('mean'), 'e s')); out.replaceChildren(g);
       row.replaceChildren(btn(t(st ? 'b2' : 'b1'), step, 'primary'), btn(t('reset'), init, 'sm')); info.replaceChildren(h('span', {}, t('p'), h('b', {}, (A[goal] ** 2 * 100).toFixed(1) + '%')), h('span', {}, t('k'), h('b', {}, String(k))));
     }
     const info = h('p', { class: 'read' }); el.append(out, info, row, msg); init();
