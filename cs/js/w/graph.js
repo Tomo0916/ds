@@ -18,7 +18,7 @@
     if (!seen.has(G)) return { ord, path: null }; const path = []; for (let x = G; x !== -1; x = P[x]) path.unshift(x); return { ord, path, cost: path.slice(1).reduce((a, i) => a + cost(i), 0) };
   }
   add('maze', (el, t, api) => {
-    let mk = 'map1', g, m = 'bfs', pen = '#', tm = null; const seen = {}, cells = [], msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:1.8em' }), W = 30, v = svg(C * W, R * W, { 'aria-label': t('map1') }), over = s('g');
+    let mk = 'map1', g, m = 'bfs', pen = '#', tm = null; const seen = {}, cells = [], msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:1.8em' }), W = 30, v = svg(C * W, R * W, { 'data-fit': 1, 'aria-label': t('map1') }), over = s('g');
     for (let i = 0; i < R * C; i++) { const e = s('rect', { x: (i % C) * W + .7, y: (i / C | 0) * W + .7, width: W - 1.4, height: W - 1.4, rx: 3 }); e.addEventListener('pointerdown', () => paint(i)); cells.push(e); v.append(e); } v.append(over); v.style.cursor = 'crosshair';
     const load = k => { mk = k; g = MAPS[k].join('').slice(0, R * C).split('').slice(0, R * C); g = MAPS[k].flatMap(r => r.slice(0, C).split('')); g[S] = g[G] = '.'; reset(); };
     const stop = () => { clearInterval(tm); tm = null; }, reset = () => { stop(); msg.textContent = t('hint'); draw([], null); };
