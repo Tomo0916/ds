@@ -111,7 +111,10 @@ body.v-right #board{display:block;right:0;border-left:3px solid var(--rule)}body
 .vpanel{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.15);width:max-content;font-size:14px}body.v-left .vpanel{right:auto;left:0}
 .vrow{display:flex;align-items:center;gap:6px;margin:6px 0}.vrow>span{width:3em;color:var(--sub);font-weight:700}.vrow button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}.vrow button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}.vrow input[type=range]{width:120px}#vz{min-width:3.2em;text-align:center}
 @media (max-width:899px){.vhold{display:none}body.v-right,body.v-left{padding:0}#board{display:none!important}.wrap{zoom:1}}
-@media (max-width:700px){.layer{grid-template-columns:1fr;gap:12px}.layer .lt{position:static}.try{padding:16px 14px;margin-left:-6px;margin-right:-6px}.cfig{padding:10px}.art{font-size:16.5px}.sw{font-size:19px;min-width:0;min-height:48px}.bitrow{gap:4px}}
+/* せまい画面：横に長い図の文字を大きくする（wl は幅600以上、wm は460以上の図） */
+.stage svg .halo{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.cfig .stage svg .halo{stroke:var(--cfigbg,light-dark(#f6f7f8,#16181b))}
+@media (max-width:700px){.stage svg.wl text{font-size:20px}.stage svg.wl .s2,.stage svg.wl .s{font-size:18.5px}.stage svg.wl .xl{font-size:26px}.stage svg.wm text{font-size:16.5px}.stage svg.wm .s2,.stage svg.wm .s{font-size:15.5px}.stage svg.wm .xl{font-size:23px}.stage svg.ws .s{font-size:13px}}
+@media (max-width:700px){.layer{grid-template-columns:1fr;gap:12px}.layer .lt{position:static}.try{padding:16px 12px;margin-left:-12px;margin-right:-12px}.cfig{padding:12px 10px;margin-left:-8px;margin-right:-8px;width:auto;max-width:none}.art{font-size:16.5px}.sw{font-size:19px;min-width:0;min-height:48px}.bitrow{gap:4px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.lhead,.top,.pn,.rel,.cp{display:none}.try,.cfig,.codeb{break-inside:avoid}}
 /* 点検用：URL に ?qa を付けると、図と体験だけを段組みで並べる */
@@ -119,7 +122,7 @@ body.qa .wrap{max-width:none}body.qa .art{columns:var(--qacols,3);column-gap:16p
 .stage input.in{width:9em;font-family:var(--mono);font-size:18px}
 .stage .lbl{margin:10px 0 6px}
 .t tr:has(td) th{border-bottom:1px solid var(--rule)}
-.stage .btn{flex:none}
+.stage .btn{flex:0 1 auto;min-width:0;max-width:100%;padding-top:6px;padding-bottom:6px;line-height:1.5;text-align:left}
 .stage input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);margin:0}
 .t code{white-space:pre}
 
