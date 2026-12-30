@@ -28,11 +28,11 @@
     }
     function end() { op = null; if (++runs >= 3) api.done(2); }
     function draw() {
-      const g = svg(720, 330, { 'aria-label': t('aria', { n: A.length, v: A[0] }) }), P = i => { const d = Math.floor(Math.log2(i + 1)), q = i + 1 - (1 << d), w = 700 / (1 << d); return [10 + w * (q + .5), 28 + d * 62]; };
+      const g = svg(480, 330, { 'aria-label': t('aria', { n: A.length, v: A[0] }) }), P = i => { const d = Math.floor(Math.log2(i + 1)), q = i + 1 - (1 << d), w = 472 / (1 << d); return [4 + w * (q + .5), 28 + d * 62]; };
       const cur = op ? op.i : -1, near = i => op && (op.d === 'up' ? i === (cur - 1) >> 1 && cur > 0 : i === 2 * cur + 1 || i === 2 * cur + 2), cls = i => i === cur ? 'bxa' : near(i) ? 'bxb' : 'bx';
       A.forEach((v, i) => { if (i) { const [x, y] = P(i), [u, w] = P((i - 1) >> 1); g.append(line(u, w, x, y, (i === cur && near((i - 1) >> 1)) || ((i - 1) >> 1 === cur && near(i)) ? 'lna' : 'ln')); } });
-      A.forEach((v, i) => { const [x, y] = P(i); g.append(s('circle', { cx: x, cy: y, r: 20, class: cls(i) }), txt(x, y + 6, v, 'm b mono')); });
-      g.append(txt(6, 262, t('arr'), 's')); A.forEach((v, i) => g.append(box(6 + i * 47, 272, 47, 34, cls(i), 0), txt(29.5 + i * 47, 295, v, 'm b mono'), txt(29.5 + i * 47, 323, i + 1, 'm s mono')));
+      A.forEach((v, i) => { const [x, y] = P(i); g.append(s('circle', { cx: x, cy: y, r: 19, class: cls(i) }), txt(x, y + 6, v, 'm b mono')); });
+      g.append(txt(6, 262, t('arr'), 's')); A.forEach((v, i) => g.append(box(3 + i * 31.6, 272, 31.6, 34, cls(i), 0), txt(18.8 + i * 31.6, 295, v, 'm b mono'), txt(18.8 + i * 31.6, 323, i + 1, 'm s mono')));
       view.replaceChildren(g); m.textContent = msg; g0.textContent = got.length ? t('got', { l: got.join('、') }) : ''; bs.disabled = !op; bi.disabled = bp.disabled = !!op;
     }
     init();
@@ -42,9 +42,9 @@
     function init() { const r = rng(sd++); D = Array.from({ length: N }, () => 1 + Math.floor(r() * 99999)); if (mode === 'asc') D.sort((a, b) => a - b); n = 0; H = []; ch = []; draw(); }
     function see(c) { while (c-- && n < N) { const v = D[n++]; if (H.length < K) H.push(v); else if (v > H[0]) { H[0] = v; ch.push(n); } H.sort((a, b) => a - b); } if (n === N) { if (mode === 'rnd') { if (ch.length < 50) api.done(0); } else if (ch.length > N - 50) api.done(1); } draw(); }
     function draw() {
-      const g = svg(720, 150, { 'aria-label': t('aria', { n, c: ch.length }) }), X = i => 10 + i * .7;
+      const g = svg(480, 150, { 'aria-label': t('aria', { n, c: ch.length }) }), X = i => 10 + i * .46;
       g.append(txt(10, 16, t('top'), 's')); for (let i = 0; i < K; i++) g.append(box(10 + i * 92, 24, 86, 32, i === 0 && H.length ? 'bxa' : 'bx', 4), txt(53 + i * 92, 45, H[i] === undefined ? '—' : H[i].toLocaleString('en'), 'm b mono'));
-      g.append(txt(10, 86, t('ax'), 's'), box(10, 94, 700, 30, 'bxs', 0), s('rect', { x: 10, y: 94, width: n * .7, height: 30, class: 'fb', opacity: .15 }));
+      g.append(txt(10, 86, t('ax'), 's'), box(10, 94, 460, 30, 'bxs', 0), s('rect', { x: 10, y: 94, width: n * .46, height: 30, class: 'fb', opacity: .15 }));
       if (ch.length) g.append(s('path', { d: ch.map(i => `M${X(i).toFixed(1)} 94V124`).join(''), class: 'lna', style: 'stroke-width:' + (ch.length > 300 ? .7 : 1.6) })); [0, 250, 500, 750, 1000].forEach(i => g.append(txt(X(i), 142, i, (i ? i === N ? 'e' : 'm' : '') + ' s mono')));
       info.replaceChildren(...[['seen', n], ['chg', ch.length], ['bar', H.length === K ? H[0].toLocaleString('en') : '—']].map(([a, b]) => h('span', {}, t(a), h('b', {}, String(b))))); view.replaceChildren(g);
     }
