@@ -10,7 +10,7 @@
     }
   });
   add('impact', (el, t, api) => {
-    const P = [[130, 40], [130, 130], [390, 130], [60, 225], [260, 225], [440, 225]], D = [[0, 1], [1, 3], [1, 4], [2, 4], [0, 3]]; let x = -1; const o = h('div'), m = say(), c = h('div', { class: 'row' }); const bs = P.map((_, i) => btn(t('n' + i), () => { x = i; draw(); }, 'sm')); c.append(...bs); el.append(o, c, m.el); draw();
+    const P = [[120, 40], [218, 130], [420, 130], [60, 225], [260, 225], [440, 225]], D = [[0, 1], [1, 3], [1, 4], [2, 4], [0, 3]]; let x = -1; const o = h('div'), m = say(), c = h('div', { class: 'row' }); const bs = P.map((_, i) => btn(t('n' + i), () => { x = i; draw(); }, 'sm')); c.append(...bs); el.append(o, c, m.el); draw();
     function hits(i) { const S = new Set([i]); let g = 1; while (g) { g = 0; for (const [u, d] of D) if (S.has(d) && !S.has(u)) { S.add(u); g = 1; } } return S; }
     function draw() {
       const S = x < 0 ? new Set() : hits(x), G = svg(520, 262, { 'aria-label': P.map((_, i) => t('n' + i)).join('、') }); for (const [u, d] of D) G.append(line(P[u][0], P[u][1] + 18, P[d][0], P[d][1] - 18, S.has(u) && S.has(d) ? 'lnr' : 'ln'));

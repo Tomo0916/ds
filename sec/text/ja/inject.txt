@@ -164,7 +164,7 @@ OSコマンド | OS command | OSへの命令。
 
 :::src
 - [IPA：安全なウェブサイトの作り方](https://www.ipa.go.jp/security/vuln/websecurity/about.html)
-- [IPA：安全なSQLの呼び出し方](https://www.ipa.go.jp/security/vuln/websecurity/sql.html)
+- [IPA：安全なウェブサイトの作り方「1.1 SQLインジェクション」](https://www.ipa.go.jp/security/vuln/websecurity/sql.html)
 - [OWASP：Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)
-- [Phrack 54：NT Web Technology Vulnerabilities（1998年）](http://phrack.org/issues/54/8.html)
+- [eSecurity Planet：How Was SQL Injection Discovered?](https://www.esecurityplanet.com/networks/how-was-sql-injection-discovered/)
 :::

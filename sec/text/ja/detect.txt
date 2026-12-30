@@ -147,6 +147,6 @@ NIDS / HIDS | Network-based / Host-based IDS | 網を見る／1台の機械を�
 
 :::src
 - [D. Denning：An Intrusion-Detection Model（1987年）](https://faculty.nps.edu/dedennin/publications/IDS%20model.pdf)
-- [S. Axelsson：The Base-Rate Fallacy and its Implications for the Difficulty of Intrusion Detection](https://www.profsandhu.com/cs6393_s20/p186-axelsson.pdf)
+- [S. Axelsson：The Base-Rate Fallacy and the Difficulty of Intrusion Detection（2000年）](https://www.profsandhu.com/cs6393_s20/p186-axelsson.pdf)
 - [NIST SP 800-94：IDPSの指針（2007年）](https://csrc.nist.gov/pubs/sp/800/94/final)
 :::

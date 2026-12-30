@@ -156,6 +156,6 @@ FMEA | Failure Mode and Effects Analysis | 故障の形と、影響の分析。
 
 :::src
 - [NIST SP 800-34 Rev.1：情報システムの緊急時の計画の指針（2010年）](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)
-- [内閣府：事業継続ガイドライン](https://www.bousai.go.jp/kyoiku/kigyou/keizoku/sk_04.html)
+- [内閣府：事業継続ガイドライン（令和5年3月、PDF）](https://www.bousai.go.jp/kyoiku/kigyou/pdf/guideline202303.pdf)
 - [ISO/IEC 27031：事業継続のためのICTの備え](https://www.iso.org/standard/27031)
 :::
