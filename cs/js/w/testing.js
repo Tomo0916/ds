@@ -25,3 +25,22 @@
     init();
   });
 })();
+
+/* こわれる入力を、小さくする（差分デバッグ） */
+(() => {
+  const { add, h, s, svg, line, btn } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v));
+  add('shrink', (el, t, api) => {
+    const I = t('items').split('/'), bad = S => S.has(4) && S.has(11), full = () => new Set(I.map((_, i) => i)); let S = full(), n = 0, log = null, m = 'm0', k = 0; const view = h('div');
+    const ddmin = () => { let A = I.map((_, i) => i), g = 2; log = []; const go = B => { const X = new Set(B), r = bad(X); log.push([X, r]); return r; }; while (A.length > 1) { const z = Math.ceil(A.length / g), P = []; for (let i = 0; i < A.length; i += z) P.push(A.slice(i, i + z)); let hit = null; for (const p of P) if (go(p)) { hit = [p, 2]; break; } if (!hit && P.length > 2) for (const p of P) { const c = A.filter(x => !p.includes(x)); if (go(c)) { hit = [c, Math.max(g - 1, 2)]; break; } } if (hit) { A = hit[0]; g = hit[1]; } else if (g < A.length) g = Math.min(A.length, g * 2); else break; } S = new Set(A); k = log.length; m = 'm4'; };
+    el.append(h('div', { class: 'row' }, btn(t('auto'), () => { ddmin(); api.done(1); draw(); }, 'primary'), btn(t('re'), () => { S = full(); n = 0; log = null; m = 'm0'; draw(); }, 'sm')), view);
+    function draw() {
+      const b = bad(S), W = 480 / I.length;
+      const L = h('div', { role: 'group', 'aria-label': t('aria'), style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:6px;margin:10px 0' }, ...I.map((x, i) => h('button', { type: 'button', 'aria-pressed': 'false', style: `font:inherit;font-size:14px;text-align:left;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);cursor:pointer;color:var(--ink);background:var(--card);${S.has(i) ? '' : 'opacity:.38;text-decoration:line-through'}`, onclick: () => { const del = S.has(i); if (del) S.delete(i); else S.add(i); n++; log = null; const q = bad(S); m = q && S.size === 2 ? 'm3' : q ? (del ? 'm1' : 'm0') : 'm2'; if (q && S.size === 2) api.done(0); draw(); } }, x)));
+      const kids = [L, h('div', { class: 'read' }, rd(t('st'), t(b ? 'bad' : 'good'), b ? 'ng' : 'ok'), rd(t('n'), t('ko', { n: S.size })), rd(t('c'), t('kai', { n: log ? k : n }))), h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, t(m, { k }))];
+      if (log) { const H = 13, g = svg(480, log.length * H + 4, { 'aria-label': t('log') }); log.forEach(([X, r], y) => I.forEach((_, i) => g.append(s('rect', { x: i * W + 1, y: y * H + 2, width: W - 3, height: H - 3, rx: 2, style: `fill:var(${X.has(i) ? (r ? '--ng' : '--blue') : '--soft'})` })))); kids.push(h('p', { class: 'lbl', style: 'margin:.4em 0' }, t('log')), g); }
+      view.replaceChildren(...kids);
+    }
+    draw();
+  });
+})();
