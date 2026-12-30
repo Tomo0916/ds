@@ -18,7 +18,7 @@ window.CS.links = (() => {
     UNITS.forEach(u => (u.from || []).forEach(f => { const o = has.get([f, u.id].sort().join('>')); if (o) o.next = [f, u.id]; else R.push({ a: f, k: 'grow', b: u.id, why: e[f + '>' + u.id] || '' }); }));
     return R;
   }
-  const wrap = (x, n) => { if (x.length <= n) return [x]; const m = Math.ceil(x.length / 2); let c = Math.min(n, m + 1); const p = [...x].map((ch, i) => 'をにのがはで、・と'.includes(ch) ? i + 1 : 0).filter(i => i && i <= n && x.length - i <= n); if (p.length) c = p.reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a); return [x.slice(0, c), x.slice(c, c + n)]; };
+  const wrap = (x, n) => { if (x.length <= n) return [x]; const m = Math.ceil(x.length / 2); let c = Math.min(n, m + 1); const p = [...x].map((ch, i) => 'をにのがはもで、・と'.includes(ch) && !'をにのがはもで、・'.includes(x[i + 1]) ? i + 1 : 0).filter(i => i && i <= n && x.length - i <= n); if (p.length) c = p.reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a); return [x.slice(0, c), x.slice(c, c + n)]; };
 
   function view(o) {
     const { main, UNITS, PARTS, ui, T, A, isReady, unitNo, sub, data } = o, { L, C } = data, all = merge(L, UNITS, ui.e);
@@ -31,7 +31,7 @@ window.CS.links = (() => {
     function net(focus, kind) {
       const W = wide ? 960 : 360, H = wide ? 560 : 660, g = svg(W, H, { class: 'net', 'aria-label': T('linksT') });
       const at = wide ? [[480, 40], [170, 130], [480, 170], [790, 130], [130, 330], [390, 370], [650, 370], [850, 330]] : [[180, 26], [92, 122], [268, 122], [92, 272], [268, 272], [92, 432], [268, 432], [92, 580]], csAt = wide ? [480, 510] : [268, 580], pos = {};
-      const ringR = n => n < 2 ? 0 : Math.max(24, n * (wide ? 4.6 : 4.1));
+      const ringR = n => n < 2 ? 0 : Math.max(wide ? 44 : 41, n * (wide ? 4.6 : 3.8));
       const clus = (ids, [cx, cy]) => { const R = ringR(ids.length); ids.forEach((id, i) => { const a = -Math.PI / 2 + i / ids.length * 2 * Math.PI; pos[id] = [cx + R * Math.cos(a), cy + R * Math.sin(a)]; }); return R; };
       const box = PARTS.map((p, i) => { const us = UNITS.filter(u => u.part === p.id).map(u => u.id); return { id: p.id, us, c: at[i], R: clus(us, at[i]), t: ui.parts[p.id].t, n: i }; });
       const cr = clus(csIds.map(x => 'cs:' + x), csAt); box.push({ id: 'cs', us: [], c: csAt, R: cr, t: T('csName'), n: null });
@@ -84,10 +84,10 @@ window.CS.links = (() => {
       R.forEach((v, i) => N.push(node(v, i % 2 ? W - bw - 1 - (wide ? 90 : 0) : 1 + (wide ? 90 : 0), y2 + Math.floor(i / 2) * (bh + gap), 'd')));
       const cl = wrap(name(id), wide ? 9 : 4).length > 1 && !wide ? name(id).match(/.{1,4}/g) : wrap(name(id), 9), ch = Math.max(56, cl.length * 16 + 22);
       g.append(...N, s('rect', { x: W / 2 - cw / 2, y: cy - ch / 2, width: cw, height: ch, rx: 11, class: 'ec' }), ...cl.map((l, i) => txt(W / 2, cy + 5 - (cl.length - 1) * 8 + i * 16, l, 'm b inv')));
-      if (B.length) g.append(txt(1 + bw / 2, 15, T('zBefore').replace(/、.*/, wide ? '$&' : ''), 'm b zt')); if (F.length) g.append(txt(W - bw / 2 - 1, 15, T('zAfter').replace(/、.*/, wide ? '$&' : ''), 'm b zt')); if (R.length) g.append(txt(W / 2, y2 - 9, T('zAround'), 'm b zt'));
+      if (B.length) g.append(txt(1 + bw / 2, 15, T('zB'), 'm b zt')); if (F.length) g.append(txt(W - bw / 2 - 1, 15, T('zA'), 'm b zt')); if (R.length) g.append(txt(W / 2, y2 - 9, T('zAround'), 'm b zt'));
       const secs = Object.keys(zone).filter(z => get(z).length).map(z => h('section', { class: 'lsec' }, h('h2', {}, T(z)), ...zone[z].filter(k => Z[k].length).map(k => h('div', { class: 'lgrp' }, h('h3', {}, T(k)), ...Z[k].map(([y, x]) => k === 'gCs' ? h('div', { class: 'lrel k-cs' }, h('a', { class: 'lt2', href: '../cs/#/' + y }, h('i', {}, '■'), h('b', {}, C[y] || y)), h('p', { html: inline(x.why) }), h('a', { class: 'rd', href: '../cs/#/' + y }, T('linksRead'))) : rel(y, x, x.k))))));
       main.replaceChildren(h('div', { class: 'lhead' }, h('a', { class: 'back', href: '#/links' }, T('linksAll')), h('a', { class: 'back', href: '#/links/@' + by(id).part }, T('part', { n: PARTS.findIndex(p => p.id === by(id).part) }))),
-        h('header', { class: 'hh' }, h('h1', { html: `<span class="no">${unitNo(id)}</span>` + inline(ui.t[id]) }), isReady(id) ? h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/' + id }, T('linksOpen'))) : h('p', { class: 'ld' }, T('soon'))), h('div', { class: 'netw' }, g), ...secs);
+        h('header', { class: 'hh uh' }, h('h1', { html: `<span class="no">${unitNo(id)}</span>` + inline(ui.t[id]) }), isReady(id) ? h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#/' + id }, T('linksOpen'))) : h('p', { class: 'ld' }, T('soon'))), h('div', { class: 'netw' }, g), ...secs);
       document.title = T('linksOf', { t: name(id) }) + ' | ' + A.plain(ui.title);
     }
     if (sub && sub[0] === '@' && (sub === '@cs' || PARTS.some(p => '@' + p.id === sub))) part(sub.slice(1)); else if (sub && by(sub)) one(sub); else overview();
