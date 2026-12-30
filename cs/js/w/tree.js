@@ -6,13 +6,13 @@
   function insert(n, v, bal) { if (!n) return { v, h: 1 }; if (v < n.v) n.l = insert(n.l, v, bal); else n.r = insert(n.r, v, bal); up(n); if (!bal) return n; const b = ht(n.l) - ht(n.r); if (b > 1) { if (ht(n.l.l) < ht(n.l.r)) n.l = rotL(n.l); return rotR(n); } if (b < -1) { if (ht(n.r.r) < ht(n.r.l)) n.r = rotR(n.r); return rotL(n); } return n; }
   const node = (g, x, y, v, c, r) => g.append(s('circle', { cx: x, cy: y, r: r || 17, class: c || 'bx' }), txt(x, y + 5, v, 'm b mono', { style: `font-size:${r && r < 13 ? 10.5 : 14}px` }));
   add('treeparts', (el, t) => {
-    const g = svg(720, 236, { 'aria-label': `${t('root')} / ${t('node')} / ${t('leaf')}` }), P = { a: [300, 36], b: [180, 116], c: [420, 116], d: [110, 200], e: [250, 200], f: [420, 200] };
+    const g = svg(480, 236, { 'aria-label': `${t('root')} / ${t('node')} / ${t('leaf')}` }), P = { a: [190, 36], b: [100, 116], c: [270, 116], d: [50, 200], e: [150, 200], f: [270, 200] };
     [['a', 'b'], ['a', 'c'], ['b', 'd'], ['b', 'e'], ['c', 'f']].forEach(([x, y]) => g.append(line(...P[x], ...P[y], 'ln'))); Object.entries(P).forEach(([k, [x, y]]) => g.append(s('circle', { cx: x, cy: y, r: 19, class: k === 'a' ? 'bxa' : 'def'.includes(k) ? 'bxg' : 'bxb' })));
-    g.append(txt(330, 34, t('root'), 'b'), txt(450, 121, t('node'), 'b'), txt(450, 205, t('leaf'), 'b'), txt(384, 74, t('edge'), 's'), line(650, 36, 650, 200, 'lna'), line(640, 36, 660, 36, 'lna'), line(640, 200, 660, 200, 'lna'), txt(666, 122, t('h') + ' 3', 'b ac')); el.append(g);
+    g.append(txt(216, 34, t('root'), 'b'), txt(296, 121, t('node'), 'b'), txt(296, 205, t('leaf'), 'b'), txt(244, 74, t('edge'), 's'), line(22, 36, 22, 200, 'lna'), line(14, 36, 30, 36, 'lna'), line(14, 200, 30, 200, 'lna'), txt(8, 24, t('h') + ' 3', 'b ac')); el.append(g);
   });
   add('rotate', (el, t) => {
-    const g = svg(720, 210, { 'aria-label': `${t('bf')} → ${t('af')}` }), L = (a, b) => g.append(line(...a, ...b, 'ln'));
-    g.append(txt(150, 18, t('bf'), 'm b'), txt(560, 18, t('af'), 'm b')); L([90, 60], [150, 115]); L([150, 115], [210, 170]); node(g, 90, 60, 10, 'bxb'); node(g, 150, 115, 20, 'bxa'); node(g, 210, 170, 30, 'bxb'); g.append(arrow(300, 115, 410, 115, 'lna', 'fa')); L([560, 75], [490, 145]); L([560, 75], [630, 145]); node(g, 560, 75, 20, 'bxa'); node(g, 490, 145, 10, 'bxb'); node(g, 630, 145, 30, 'bxb'); el.append(g);
+    const g = svg(480, 210, { 'aria-label': `${t('bf')} → ${t('af')}` }), L = (a, b) => g.append(line(...a, ...b, 'ln'));
+    g.append(txt(95, 18, t('bf'), 'm b'), txt(365, 18, t('af'), 'm b')); L([40, 60], [95, 115]); L([95, 115], [150, 170]); node(g, 40, 60, 10, 'bxb'); node(g, 95, 115, 20, 'bxa'); node(g, 150, 170, 30, 'bxb'); g.append(arrow(200, 115, 268, 115, 'lna', 'fa')); L([365, 75], [310, 145]); L([365, 75], [420, 145]); node(g, 365, 75, 20, 'bxa'); node(g, 310, 145, 10, 'bxb'); node(g, 420, 145, 30, 'bxb'); el.append(g);
   });
   add('bst', (el, t, api) => {
     let R = null, n = 0, bal = false, msg = '', pth = []; const view = h('div'), m = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:1.8em' }), inp = h('input', { type: 'number', class: 'in', value: 42, min: 1, max: 99, 'aria-label': t('num') }), ck = h('input', { type: 'checkbox', onchange: () => { bal = ck.checked; clear(); } });
@@ -26,7 +26,7 @@
     function draw() {
       m.innerHTML = msg; if (!R) return view.replaceChildren(h('p', { class: 'lbl' }, t('empty')));
       const H = ht(R), pos = []; let i = 0, sum = 0; (function go(x, d) { if (!x) return; go(x.l, d + 1); x.x = i++; x.d = d; sum += d + 1; pos.push(x); go(x.r, d + 1); })(R, 0);
-      const dy = Math.max(26, Math.min(62, 420 / H)), W = 690 / Math.max(1, n), r = Math.max(10, Math.min(17, W * .48, dy * .5)), X = x => 15 + W * (x.x + .5), Y = x => 22 + x.d * dy, g = svg(720, 44 + (H - 1) * dy, { 'aria-label': t('info', { n, h: H, a: (sum / n).toFixed(1) }) });
+      const dy = Math.max(26, Math.min(62, 420 / H)), W = 456 / Math.max(1, n), r = Math.max(10, Math.min(17, W * .55, dy * .5)), X = x => 12 + W * (x.x + .5), Y = x => 22 + x.d * dy, g = svg(480, 44 + (H - 1) * dy, { 'aria-label': t('info', { n, h: H, a: (sum / n).toFixed(1) }) });
       pos.forEach(x => [x.l, x.r].forEach(c => c && g.append(line(X(x), Y(x), X(c), Y(c), pth.includes(x.v) && pth.includes(c.v) ? 'lna' : 'ln')))); pos.forEach(x => node(g, X(x), Y(x), x.v, pth.includes(x.v) ? 'bxa' : 'bx', r));
       view.replaceChildren(h('p', { class: 'msg', html: '<b>' + t.html('info', { n, h: H, a: (sum / n).toFixed(1) }) + '</b>' }), g);
     }
@@ -41,9 +41,9 @@
   add('rangetree', (el, t, api) => {
     const V = Array.from({ length: 31 }, (_, i) => 3 + i * 3); let lo = 30, hi = 45; const view = h('div'); const a = slider(t('lo'), 0, 99, 1, lo, v => String(v), v => { lo = v; if (hi < v) { hi = v; b.set(v); } draw(); }), b = slider(t('hi'), 0, 99, 1, hi, v => String(v), v => { hi = v; if (lo > v) { lo = v; a.set(v); } draw(); }); el.append(a.el, b.el, view);
     function draw() {
-      const S = svg(720, 250, { 'aria-label': t('aria') }), st = {}, pos = {}; (function lay(l, r, d) { if (l > r) return; const m = (l + r) >> 1; pos[m] = [18 + m * 22.8, 26 + d * 50]; lay(l, m - 1, d + 1); lay(m + 1, r, d + 1); })(0, 30, 0);
+      const S = svg(480, 250, { 'aria-label': t('aria') }), st = {}, pos = {}; (function lay(l, r, d) { if (l > r) return; const m = (l + r) >> 1; pos[m] = [15 + m * 15, 26 + d * 50]; lay(l, m - 1, d + 1); lay(m + 1, r, d + 1); })(0, 30, 0);
       (function go(l, r, on) { if (l > r) return; const m = (l + r) >> 1, v = V[m]; st[m] = !on ? 0 : v >= lo && v <= hi ? 2 : 1; const L = on && v >= lo, R = on && v <= hi; [[l, m - 1, L], [m + 1, r, R]].forEach(([x, y, o]) => { if (x > y) return; const c = (x + y) >> 1, e = line(...pos[m], ...pos[c], 'ln' + (o ? ' lnb' : ' lns')); S.append(e); go(x, y, o); }); })(0, 30, true);
-      Object.keys(pos).forEach(m => { const [x, y] = pos[m], q = st[m]; S.append(s('circle', { cx: x, cy: y, r: 13, style: `fill:var(${['--card', '--bluesoft', '--ok'][q]});stroke:var(${['--line', '--blue', '--ok'][q]});stroke-width:1.5${q ? '' : ';opacity:.55'}` }), txt(x, y + 5, V[m], 'm s mono' + (q === 2 ? ' b' : ''), q === 2 ? { style: 'fill:var(--card)' } : q ? {} : { style: 'opacity:.55' })); });
+      Object.keys(pos).forEach(m => { const [x, y] = pos[m], q = st[m]; S.append(s('circle', { cx: x, cy: y, r: 12.5, style: `fill:var(${['--card', '--bluesoft', '--ok'][q]});stroke:var(${['--line', '--blue', '--ok'][q]});stroke-width:1.5${q ? '' : ';opacity:.55'}` }), txt(x, y + 5, V[m], 'm s mono' + (q === 2 ? ' b' : ''), q === 2 ? { style: 'fill:var(--card)' } : q ? {} : { style: 'opacity:.55' })); });
       const got = Object.values(st).filter(x => x === 2).length, vis = Object.values(st).filter(Boolean).length; if (got >= 5 && vis <= 14 && !(lo === 30 && hi === 45)) api.done(0); if (!got) api.done(1);
       view.replaceChildren(h('div', { class: 'read' }, rd(t('got'), t('k', { n: got }), 'ok'), rd(t('vis'), `${vis} / 31`)), S, msg(t(got ? got > 25 ? 's2' : 's0' : 's1')));
     }
