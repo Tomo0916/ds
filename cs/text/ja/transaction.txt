@@ -129,7 +129,7 @@ start: 両方の画面を、かわりばんこに進めてみましょう。
 left: 残りの席
 sold: 売れた数
 lock: 行のかぎ
-nolock: だれも持っていない
+nolock: なし
 scr: 画面{k}
 go: 画面{k} を進める
 rem: 残り {n}

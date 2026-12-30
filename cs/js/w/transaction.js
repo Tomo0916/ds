@@ -22,8 +22,8 @@
       g.append(txt(20, 24, t('steps'), 'b s'));
       S.forEach((x, k) => { const y = 36 + k * 48, dn = k < i && i < 90, nx = k === i && !off; g.append(box(20, y, 300, 40, nx ? 'bxa' : dn ? 'bxg' : 'bx', 6), txt(34, y + 25, `${k + 1}. ${lab(x)}`, 's')); });
       g.append(box(360, 8, 350, 276, off ? 'bxs' : 'bx', 10), txt(376, 32, t('disk'), 'b s'));
-      if (log) { g.append(txt(376, 60, t('log'), 's g')); [0, 1, 2].forEach(k => { const x = lg[k]; g.append(box(376, 68 + k * 30, 318, 26, x ? 'bxb' : 'bxs', 4)); if (x) g.append(txt(388, 86 + k * 30, x[0] === 'c' ? 'COMMIT' : `${x[1]}: ${yen(x[2])} → ${yen(x[3])}`, 'mono s')); }); }
-      const y = log ? 184 : 96; g.append(txt(376, y - 6, t('table'), 's g'));
+      if (log) { g.append(txt(376, 60, t('log'), 's')); [0, 1, 2].forEach(k => { const x = lg[k]; g.append(box(376, 68 + k * 30, 318, 26, x ? 'bxb' : 'bxs', 4)); if (x) g.append(txt(388, 86 + k * 30, x[0] === 'c' ? 'COMMIT' : `${x[1]}: ${yen(x[2])} → ${yen(x[3])}`, 'mono s')); }); }
+      const y = log ? 184 : 96; g.append(txt(376, y - 6, t('table'), 's'));
       ['A', 'B'].forEach((a, k) => g.append(box(376 + k * 162, y, 156, 48, 'bx', 6), txt(390 + k * 162, y + 30, t('acc', { a }), 's'), txt(520 + k * 162, y + 31, yen(disk[a]), 'e mono b')));
       g.append(txt(694, y + 78, t('sum', { v: yen(sum) }), 'e s b' + (sum === 1500 ? '' : ' r')));
       out.replaceChildren(g);
