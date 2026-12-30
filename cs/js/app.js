@@ -63,6 +63,8 @@
       ['pointerdown', 'keydown', 'input', 'click'].forEach(e => stage.addEventListener(e, begin, true));
       stage.api = { done(i) { if (!used) { early.add(i || 0); return; } const key = `t${n}.${i || 0}`; if (li[i || 0]) li[i || 0].classList.add('done'); if (!prog(id).d[key]) { prog(id).d[key] = 1; save(); ctx.onProg(); } } };
     }
+    /* スマホで横にはみ出す図は、ボタンで全体を縮めて見られるようにする（出すかどうかは cs.css） */
+    const wb = h('button', { type: 'button', class: 'btn sm wholeb', 'aria-pressed': 'false', onclick: () => { const on = stage.classList.toggle('whole'); wb.setAttribute('aria-pressed', String(on)); wb.textContent = T(on ? 'part' : 'whole'); } }, T('whole')); stage.after(wb);
     const f = reg[b.name];
     if (!f) stage.append(h('p', { class: 'ng' }, `widget: ${b.name}`));
     else f(stage, t, stage.api || { done() {} });
