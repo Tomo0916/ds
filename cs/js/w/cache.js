@@ -11,7 +11,7 @@
     const D = [[4, 1.82], [8, 1.83], [16, 1.84], [32, 3.04], [64, 5.85], [128, 5.88], [256, 6.13], [512, 7.05], [1024, 10.77], [2048, 20.44], [4096, 36.3], [8192, 38.58], [16384, 124.88], [32768, 136.34], [65536, 140.28], [131072, 140.75], [262144, 142.18]];
     const X = k => 60 + Math.log2(k / 4) * 39.5, Y = v => 250 - Math.log10(v) * 98, g = svg(720, 310, { 'aria-label': t('x') + ' / ' + t('y') });
     [1, 2, 5, 10, 20, 50, 100, 200].forEach(v => g.append(line(60, Y(v), 700, Y(v), 'lns'), txt(52, Y(v) + 4, v, 'e s')));
-    [[4, 48, 'a', 'fx'], [48, 2048, 'b', 'fx'], [8192, 262144, 'c', 'fx']].forEach(([a, b, k], i) => { g.insertBefore(s('rect', { x: X(a), y: 18, width: X(b) - X(a), height: 236, class: 'fx', opacity: i % 2 ? .55 : 1 }), g.firstChild); g.append(txt((X(a) + X(b)) / 2, 34, t(k), 'm b')); });
+    [[4, 48, 'a', 'fx'], [48, 2048, 'b', 'fx'], [8192, 262144, 'c', 'fx']].forEach(([a, b, k], i) => { g.insertBefore(s('rect', { x: X(a), y: 18, width: X(b) - X(a), height: 236, class: 'fx', opacity: i % 2 ? .55 : 1 }), g.firstChild); g.append(txt((X(a) + X(b)) / 2, 44, t(k), 'm b')); });
     g.append(path(D.map((d, i) => `${i ? 'L' : 'M'}${X(d[0]).toFixed(1)} ${Y(d[1]).toFixed(1)}`).join(''), 'lna')); D.forEach(d => g.append(s('circle', { cx: X(d[0]), cy: Y(d[1]), r: 4, class: 'fa' })));
     [[4, '4KB'], [32, '32KB'], [256, '256KB'], [2048, '2MB'], [16384, '16MB'], [131072, '128MB']].forEach(([k, l]) => g.append(line(X(k), 250, X(k), 256, 'ln'), txt(X(k), 272, l, 'm s')));
     g.append(txt(0, 12, t('y'), 's'), txt(700, 298, t('x'), 'e s')); el.append(g);

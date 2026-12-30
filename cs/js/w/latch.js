@@ -9,7 +9,7 @@
       const g1 = gate('NOR', 260, 28), g2 = gate('NOR', 260, 148), g = svg(600, 220, { style: 'max-width:560px', 'aria-label': `S ${S} R ${R} Q ${q}` });
       g.append(wire([[97, 40], g1.in[0]], R), wire([[97, 180], g2.in[1]], S), wire([g1.out, [470, 50]], q), wire([g2.out, [470, 170]], n),
         wire([[390, 50], [390, 90], [210, 130], [210, 160], g2.in[0]], q), wire([[390, 170], [390, 130], [210, 90], [210, 60], g1.in[1]], n), dot(390, 50, q), dot(390, 170, n), g1.el, g2.el,
-        input(80, 40, t('r'), R, () => { R ^= 1; draw(true); }), input(80, 180, t('s'), S, () => { S ^= 1; draw(true); }), lamp(488, 50, q, t('q')), lamp(488, 170, n, 'Q̅'));
+        input(80, 40, t('r'), R, () => { R ^= 1; draw(true); }), input(80, 180, t('s'), S, () => { S ^= 1; draw(true); }), lamp(488, 50, q, t('q')), lamp(488, 170, n, 'Q'), s('line', { x1: 513, y1: 159, x2: 524, y2: 159, class: 'ln' }));
       st.replaceChildren(g);
       msg.innerHTML = S && R ? t.html('bad') : S ? t.html('set') : R ? t.html('reset') : t.html('hold', { q });
       if (u) { if (!S && !R && was === 'S' && q) api.done(0); if (!S && !R && was === 'R' && !q) api.done(1); was = S && R ? '' : S ? 'S' : R ? 'R' : ''; }
