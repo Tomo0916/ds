@@ -1,7 +1,7 @@
 /* toc.js — 単元の並び。from: もとになった発想（単元のid）。w: 読みこむ js/w/<名前>.js（common はいつも読む）。ok:0 は準備中。
  * V はキャッシュ対策の番号（公開のたびに index.html の ?v= と一緒に上げる） */
 window.CS_TOC = {
-  V: 10,
+  V: 11,
   LANGS: ['ja'],
   PARTS: [{ id: 'start' }, { id: 'hide' }, { id: 'check' }, { id: 'who' }, { id: 'net' }, { id: 'prog' }, { id: 'notice' }, { id: 'org' }],
   PAGES: [{ id: 'exam' }],
@@ -59,11 +59,11 @@ window.CS_TOC = {
     { id: 'iot', part: 'prog', from: ['firewall', 'leak'], w: ['iot'] },
     { id: 'steps', part: 'notice', from: ['malware', 'password'], w: ['steps'] },
     { id: 'detect', part: 'notice', from: ['firewall', 'malware'], w: ['detect'] },
-    { id: 'log', part: 'notice', from: ['detect', 'netops'], ok: 0 },
-    { id: 'vuln', part: 'notice', from: ['build'], ok: 0 },
-    { id: 'intel', part: 'notice', from: ['steps', 'vuln'], ok: 0 },
-    { id: 'respond', part: 'notice', from: ['log', 'vuln'], ok: 0 },
-    { id: 'forensic', part: 'notice', from: ['hash', 'log'], ok: 0 },
+    { id: 'log', part: 'notice', from: ['detect', 'netops'], w: ['log'] },
+    { id: 'vuln', part: 'notice', from: ['build'], w: ['vuln'] },
+    { id: 'intel', part: 'notice', from: ['steps', 'vuln'], w: ['intel'] },
+    { id: 'respond', part: 'notice', from: ['log', 'vuln'], w: ['respond'] },
+    { id: 'forensic', part: 'notice', from: ['hash', 'log'], w: ['sha', 'forensic'] },
     { id: 'risk', part: 'org', from: ['protect'], ok: 0 },
     { id: 'isms', part: 'org', from: ['risk'], ok: 0 },
     { id: 'people', part: 'org', from: ['rights', 'isms'], ok: 0 },

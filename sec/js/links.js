@@ -31,7 +31,7 @@ window.CS.links = (() => {
     function net(focus, kind) {
       const W = wide ? 960 : 360, H = wide ? 560 : 660, g = svg(W, H, { class: 'net', 'aria-label': T('linksT') });
       const at = wide ? [[480, 40], [170, 130], [480, 170], [790, 130], [130, 330], [390, 370], [650, 370], [850, 330]] : [[180, 26], [92, 122], [268, 122], [92, 272], [268, 272], [92, 432], [268, 432], [92, 580]], csAt = wide ? [480, 510] : [268, 580], pos = {};
-      const ringR = n => n < 2 ? 0 : Math.max(wide ? 44 : 41, n * (wide ? 4.6 : 3.8));
+      const ringR = n => n < 2 ? 0 : Math.max(46, n * (wide ? 4.6 : 3.8));
       const clus = (ids, [cx, cy]) => { const R = ringR(ids.length); ids.forEach((id, i) => { const a = -Math.PI / 2 + i / ids.length * 2 * Math.PI; pos[id] = [cx + R * Math.cos(a), cy + R * Math.sin(a)]; }); return R; };
       const box = PARTS.map((p, i) => { const us = UNITS.filter(u => u.part === p.id).map(u => u.id); return { id: p.id, us, c: at[i], R: clus(us, at[i]), t: ui.parts[p.id].t, n: i }; });
       const cr = clus(csIds.map(x => 'cs:' + x), csAt); box.push({ id: 'cs', us: [], c: csAt, R: cr, t: T('csName'), n: null });
