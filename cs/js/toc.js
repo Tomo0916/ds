@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 163,
+  V: 164,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -17,8 +17,8 @@ window.CS_TOC = {
     { id: 'first', items: ['bits', 'text', 'compress', 'gates', 'cpu', 'cache', 'bigo', 'hash', 'index', 'pnp'] },
     { id: 'prog', items: ['cond', 'memory', 'scope', 'types', 'list', 'bigo', 'recursion', 'invariant', 'except', 'state', 'testing', 'module', 'deps', 'git'] },
     { id: 'ai', items: ['matrix', 'bayes', 'entropy', 'newton', 'learn', 'cluster', 'reward', 'montecarlo', 'markov', 'embed', 'llm', 'rag', 'agent', 'speech', 'diffusion'] },
-    { id: 'db', items: ['format', 'normal', 'hash', 'tree', 'index', 'join', 'columnar', 'lsm', 'transaction', 'concurrency', 'replication', 'mapreduce', 'ticket'] },
-    { id: 'net', items: ['errors', 'queue', 'reliable', 'clocks', 'replication', 'wifi', 'cellular', 'oneway', 'browser', 'fiber', 'cdn', 'p2p', 'stream'] },
+    { id: 'db', items: ['format', 'normal', 'hash', 'tree', 'index', 'join', 'columnar', 'lsm', 'transaction', 'concurrency', 'replication', 'shard', 'mapreduce', 'ticket'] },
+    { id: 'net', items: ['errors', 'queue', 'reliable', 'clocks', 'replication', 'wifi', 'cellular', 'satnet', 'oneway', 'browser', 'fiber', 'cdn', 'p2p', 'stream'] },
     { id: 'web', items: ['usable', 'state', 'text', 'browser', 'async', 'cdn', 'search', 'collab', 'ticket', 'push', 'abtest'] },
     { id: 'game', items: ['matrix', 'geom', 'random', 'physics', 'gameai', 'emu', 'netgame', 'raytrace', 'gpu', 'synthesizer', 'vr'] },
     { id: 'media', items: ['wave', 'compress', 'jpeg', 'audio', 'video', 'camera', 'stabil', 'synthesizer', 'speech', 'tts'] }
@@ -113,6 +113,7 @@ window.CS_TOC = {
     { id: 'mapreduce', part: 'net', w: ['mapreduce'] },
     { id: 'transaction', part: 'net', w: ['transaction'] },
     { id: 'replication', part: 'net', w: ['replication'] },
+    { id: 'shard', part: 'net', w: ['shard'] },
     { id: 'clocks', part: 'net', w: ['clocks'] },
     { id: 'reliable', part: 'net', w: ['reliable'] },
     { id: 'halting', part: 'limit', w: ['halting'] },
