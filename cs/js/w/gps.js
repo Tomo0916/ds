@@ -32,7 +32,7 @@
     function draw() {
       const p = PL[k], R = S.map(q => Math.hypot(p[0] - q[0], p[1] - q[1]) + (err - fix) * C), n = on.filter(Boolean).length;
       row.replaceChildren(...S.map((_, i) => h('button', { type: 'button', class: 'btn sm' + (on[i] ? ' on' : ''), 'aria-pressed': String(on[i]), onclick: () => { on[i] = !on[i]; draw(); } }, t('sat', { n: 'ABC'[i] }))));
-      const id = 'c' + Math.random().toString(36).slice(2), g = svg(720, 460, { 'aria-label': t('aria', { n }) }), z = s('g', { 'clip-path': `url(#${id})` });
+      const id = 'c' + Math.random().toString(36).slice(2), g = svg(720, 460, { 'data-fit': 1, 'aria-label': t('aria', { n }) }), z = s('g', { 'clip-path': `url(#${id})` });
       g.append(s('clipPath', { id }, s('rect', { x: 0, y: 0, width: 720, height: 460, rx: 12 })), s('rect', { x: 0, y: 0, width: 720, height: 460, rx: 12, class: 'bxs' }), z);
       S.forEach((q, i) => { if (on[i]) z.append(s('circle', { cx: q[0], cy: q[1], r: Math.max(1, R[i]), class: ['lnb', 'lna', 'lng'][i], fill: 'none' })); });
       const pts = []; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (on[i] && on[j]) pts.push(cross(S[i], R[i], S[j], R[j]));
