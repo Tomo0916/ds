@@ -244,7 +244,7 @@
     const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     try {
       const u = byId(id);
-      if (u) { P._last = id; save(); await page(u); } else if (id === 'review') await review(); else if (id === 'words') await words(); else home();
+      if (u) { P._last = id; save(); await page(u); } else if (id === 'review') await review(); else if (id === 'words') await words(); else if (id && /[?&]qa\b/.test(location.search)) main.replaceChildren(id + ' ?'); else home();
     } catch (e) {
       main.replaceChildren(h('p', { class: 'ng' }, T('loadErr')), btn(T('retry'), () => route()));
       if (window.CS.onError) window.CS.onError(e);
