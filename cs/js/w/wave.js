@@ -4,13 +4,13 @@
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), poly = (n, X, Y) => 'M' + Array.from({ length: n + 1 }, (_, i) => `${X(i / n).toFixed(1)},${Y(i / n).toFixed(1)}`).join('L');
 
   add('aliasing', (el, t, api) => {
-    let f = 3, r = 20; const view = h('div'), hz = v => t('hz', { n: v });
-    el.append(slider(t('f'), 1, 24, 1, f, hz, v => { f = v; draw(); }).el, slider(t('r'), 2, 60, 1, r, hz, v => { r = v; draw(); }).el, view);
+    let f = 3, r = 4, u = false; const view = h('div'), hz = v => t('hz', { n: v });
+    el.append(slider(t('f'), 1, 24, 1, f, hz, v => { f = v; u = true; draw(); }).el, slider(t('r'), 2, 60, 1, r, hz, v => { r = v; u = true; draw(); }).el, view);
     function draw() {
       const m = f % r, st = m === 0 ? 'stop' : m * 2 === r ? 'edge' : f * 2 < r ? 'ok' : 'ng', a = m * 2 > r ? m - r : m, S = svg(720, 220, { 'aria-label': t('aria') }), X = u => 20 + u * 680, Y = v => 104 - v * 78; S.append(line(20, 104, 700, 104, 'lns')); for (let q = 0; q <= 4; q++) S.append(txt(X(q / 4), 212, (q / 2).toFixed(1), 'm s mono'));
       S.append(path(poly(960, X, u => Y(Math.sin(P2 * f * u * 2))), 'ln lnb')); if (st !== 'edge') { S.append(path(poly(480, X, u => Y(st === 'stop' ? 0 : Math.sin(P2 * a * u * 2))), 'ln lna')); S.lastChild.style.strokeWidth = 5; S.lastChild.style.opacity = .75; }
       for (let i = 0; i <= 2 * r; i++) S.append(s('circle', { cx: X(i / r / 2), cy: Y(Math.sin(P2 * f * i / r)), r: r > 34 ? 4 : 5.5, style: 'fill:var(--ink);stroke:var(--card);stroke-width:1.5' }));
-      if (st === 'ok' && f === 3) api.done(0); if (st === 'ng') api.done(1); if (st === 'stop') api.done(2);
+      if (u && st === 'ok' && f === 3) api.done(0); if (u && st === 'ng') api.done(1); if (st === 'stop') api.done(2);
       view.replaceChildren(h('div', { class: 'read' }, rd(t('real'), hz(f)), rd(t('seen'), st === 'edge' ? '？' : hz(Math.abs(a)), st === 'ok' ? 'ok' : 'ng')), S, h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, t(st, { n: Math.abs(a) })));
     }
     draw();
