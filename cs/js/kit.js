@@ -19,7 +19,8 @@ window.CS = (() => {
   }
   const h = (tag, at, ...kids) => put(mk(document.createElement(tag), at), kids);
   const s = (tag, at, ...kids) => put(mk(document.createElementNS(NS, tag), at), kids);
-  const svg = (w, hh, at, ...kids) => s('svg', { viewBox: `0 0 ${w} ${hh}`, role: 'img', ...at }, ...kids);
+  /* 横に広い図は、せまい画面では縮めすぎず、横に動かして見られるようにする（cs.css の svg.wide） */
+  const svg = (w, hh, at, ...kids) => { const e = s('svg', { viewBox: `0 0 ${w} ${hh}`, role: 'img', ...at }, ...kids); if (w >= 500) { e.classList.add('wide'); e.style.setProperty('--w', w); } return e; };
   const txt = (x, y, str, cls, at) => s('text', { x, y, class: cls || '', ...at }, String(str));
   const box = (x, y, w, hh, cls, r) => s('rect', { x, y, width: w, height: hh, rx: r === undefined ? 8 : r, class: cls || 'bx' });
   const line = (x1, y1, x2, y2, cls) => s('line', { x1, y1, x2, y2, class: cls || 'ln' });
