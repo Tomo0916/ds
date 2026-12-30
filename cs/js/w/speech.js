@@ -1,0 +1,55 @@
+/* 技術の紹介「音声認識」：母音の図、スペクトログラム、CTC */
+(() => {
+  const { add, h, s, svg, txt, line, btn, pick, slider, rng } = window.CS;
+  const VOW = ['い', 'え', 'あ', 'お', 'う'], M = [[301, 2154], [443, 1947], [687, 1283], [462, 949], [348, 1435]], W = [[346, 2639], [516, 2302], [801, 1530], [526, 1127], [434, 1645]];
+  let ac, cur; const stop = () => { if (cur) try { cur.stop(); } catch (e) {} cur = null; }, play = (x, sr) => { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = ac || new A(); if (ac.state === 'suspended') ac.resume(); stop(); const b = ac.createBuffer(1, x.length, sr); b.getChannelData(0).set(x); cur = ac.createBufferSource(); cur.buffer = b; cur.connect(ac.destination); cur.start(); };
+  const SR = 16000;
+  /* 声帯のブザー → 口のひびき（共振を4段）。F(t) は F1, F2, 声の高さ を返す */
+  const voice = (sec, F, gain) => { const n = Math.round(sec * SR), x = new Float32Array(n), R = rng(5), z = Array.from({ length: 4 }, () => [0, 0]); let ph = 0, lp = 0, mx = 0; for (let i = 0; i < n; i++) { const t = i / SR, [f1, f2, f0] = F(t), K = [[f1, 70], [f2, 100], [Math.max(f2 + 500, 2700), 160], [3600, 220]]; ph += f0 / SR; let e = R() * .03 - .015; if (ph >= 1) { ph -= 1; e += 1; } lp = lp * .92 + e; let y = lp; K.forEach(([f, b], k) => { const r = Math.exp(-Math.PI * b / SR), c = 2 * r * Math.cos(2 * Math.PI * f / SR), g = 1 - c + r * r, o = g * y + c * z[k][0] - r * r * z[k][1]; z[k][1] = z[k][0]; z[k][0] = o; y = o; }); x[i] = y * (gain ? gain(t) : 1) * Math.min(1, t / .03, (sec - t) / .05); mx = Math.max(mx, Math.abs(x[i])); } for (let i = 0; i < n; i++) x[i] *= .5 / (mx || 1); return x; };
+  const near = (T, a, b) => { let k = 0, d = 1e9; T.forEach((v, i) => { const q = Math.hypot(v[0] - a, v[1] - b); if (q < d) { d = q; k = i; } }); return k; };
+
+  add('vowel', (el, t, api) => {
+    let a = 500, b = 1500, f0 = 130, tb = 0, src = 0; const seen = new Set(), view = h('div'); let s1, s2;
+    const set = (x, y) => { s1.set(x); s2.set(y); };
+    s1 = slider(t('f1'), 250, 950, 5, a, v => t('hz', { n: v }), v => { a = v; src = 0; draw(); }); s2 = slider(t('f2'), 700, 2900, 10, b, v => t('hz', { n: v }), v => { b = v; src = 0; draw(); });
+    const sp = pick([0, 1, 2].map(i => [i, t('s' + i)]), 0, v => { if (v) { const p = v === 1 ? W[1] : W[3]; set(p[0], Math.round(p[1] / 10) * 10); } src = v; sp.set(v); draw(); });
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('from')), sp.el), s1.el, s2.el, slider(t('f0'), 80, 300, 10, f0, v => t('hz', { n: v }), v => { f0 = v; draw(); }).el, h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('tab')), pick([[0, t('m')], [1, t('w')]], 0, v => { tb = v; draw(); }).el, btn(t('play'), () => { play(voice(.7, () => [a, b, f0]), SR); const k = near(tb ? W : M, a, b); if (k === 0 || k === 2) { seen.add(k); if (seen.size === 2) api.done(0); } }, 'primary')), view);
+    function draw() {
+      sp.set(src); const T = tb ? W : M, k = near(T, a, b), g = svg(720, 380, { 'aria-label': t('aria'), style: 'cursor:crosshair' }), X = v => 690 - (v - 700) / 2200 * 620, Y = v => 24 + (v - 250) / 700 * 310;
+      [1000, 1500, 2000, 2500].forEach(v => g.append(line(X(v), 24, X(v), 334, 'ln lns'), txt(X(v), 352, v, 'm s mono'))); [300, 500, 700, 900].forEach(v => g.append(line(70, Y(v), 690, Y(v), 'ln lns'), txt(62, Y(v) + 5, v, 'e s mono'))); g.append(txt(380, 374, t('f2'), 'm s'), txt(8, 14, t('f1'), 's'));
+      T.forEach((v, i) => g.append(line(X(b), Y(a), X(v[1]), Y(v[0]), 'ln ' + (i === k ? 'lna' : 'lns dash')), s('circle', { cx: X(v[1]), cy: Y(v[0]), r: 24, style: `fill:var(${i === k ? '--accsoft' : '--card'});stroke:var(${i === k ? '--acc' : tb ? '--ok' : '--blue'});stroke-width:2.5` }), txt(X(v[1]), Y(v[0]) + 7, VOW[i], 'm l b')));
+      g.append(s('circle', { cx: X(b), cy: Y(a), r: 9, class: 'fk' }), s('rect', { x: 70, y: 24, width: 620, height: 310, fill: 'transparent', 'data-hit': 1, onclick: e => { const r = g.getBoundingClientRect(); if (!r.width) return; const x = (e.clientX - r.left) / r.width * 720, y = (e.clientY - r.top) / r.height * 380; set(Math.round((250 + (y - 24) / 310 * 700) / 5) * 5, Math.round((700 + (690 - x) / 620 * 2200) / 10) * 10); } }));
+      const bad = src === 1 && k !== 1; view.replaceChildren(h('div', { class: 'read' }, h('div', {}, h('span', {}, t('judge')), h('b', { class: bad ? 'ng' : src === 1 ? 'ok' : '' }, VOW[k]))), g, h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, t(bad ? 'wrong' : src === 1 ? 'right' : 'ok'))); if (bad) api.done(1);
+    }
+    draw();
+  });
+
+  const fft = (re, im) => { const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; } } for (let L = 2; L <= n; L <<= 1) { const w = -2 * Math.PI / L; for (let i = 0; i < n; i += L) for (let k = 0; k < L / 2; k++) { const c = Math.cos(w * k), q = Math.sin(w * k), p = i + k, u = p + L / 2, a = re[u] * c - im[u] * q, b = re[u] * q + im[u] * c; re[u] = re[p] - a; im[u] = im[p] - b; re[p] += a; im[p] += b; } } };
+  add('spectro', (el, t, api) => {
+    const WD = [[2, 3, 0], [0, 1], [3, 3, 0]], X = {}; let w = 0, win = 25; const ws = new Set(), cv = h('canvas', { width: 640, height: 260, 'aria-label': t('aria'), role: 'img', style: 'width:100%;height:auto;display:block;border-radius:8px;background:var(--card)' }), msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }), LEN = 1.1;
+    const word = i => X[i] || (X[i] = (() => { const S = WD[i], d = (LEN - .2) / S.length; const at = t0 => { const p = Math.max(0, Math.min(S.length - .001, (t0 - .1) / d)), k = p | 0, f = p - k, m = f > .72 && k < S.length - 1 ? (f - .72) / .28 : 0, A = M[S[k]], B = M[S[Math.min(S.length - 1, k + 1)]], e = m * m * (3 - 2 * m); return [A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e, 135 - 25 * t0]; }; return voice(LEN, at, q => q < .1 || q > LEN - .1 ? 0 : 1); })());
+    el.append(pick([0, 1, 2].map(i => [i, t('w' + i)]), 0, v => { w = v; draw(); }).el, h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('win')), pick([5, 10, 25, 80].map(v => [v, t('wv', { n: v })]), 25, v => { win = v; draw(); }).el, btn(t('play'), () => play(word(w), SR), 'primary')),
+      h('div', { style: 'display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px' }, h('div', { class: 'mono', style: 'display:flex;flex-direction:column;justify-content:space-between;text-align:right;font-size:12px;color:var(--sub)' }, ...['4000', '3000', '2000', '1000', '0'].map(v => h('span', {}, v))), cv, h('span', { class: 'mono', style: 'font-size:12px;color:var(--sub);text-align:right' }, t('hz')), h('div', { class: 'mono', style: 'display:flex;justify-content:space-between;font-size:12px;color:var(--sub)' }, ...['0', '0.5', '1.0'].map(v => h('span', {}, v + ' ' + t('sec'))), h('span', {}, ''))), msg);
+    function draw() {
+      const x = word(w), L = Math.round(win / 1000 * SR), N = Math.max(512, 2 ** Math.ceil(Math.log2(L))), C = 160, H = 130, G = [], hop = (x.length - 1) / (C - 1); let mx = -99;
+      for (let c = 0; c < C; c++) { const re = new Float64Array(N), im = new Float64Array(N), st = Math.round(c * hop - L / 2); for (let i = 0; i < L; i++) { const q = st + i; re[i] = (q >= 1 && q < x.length ? x[q] - .9 * x[q - 1] : 0) * (.5 - .5 * Math.cos(2 * Math.PI * i / L)); } fft(re, im); const o = []; for (let r = 0; r < H; r++) { const k = r / H * N / 4, i = k | 0, v = 10 * Math.log10((re[i] ** 2 + im[i] ** 2) / L + 1e-9); o.push(v); if (v > mx) mx = v; } G.push(o); }
+      const ctx = cv.getContext && cv.getContext('2d'); if (ctx) { const st = getComputedStyle(el), rgb = v => { const d = document.createElement('i'); d.style.color = v; el.append(d); const q = (getComputedStyle(d).color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number); d.remove(); return q; }, bg = rgb('var(--card)'), fg = rgb('var(--ink)'), ac2 = rgb('var(--acc)'); void st; const im = ctx.createImageData(640, 260); for (let py = 0; py < 260; py++) for (let px = 0; px < 640; px++) { const v = Math.max(0, Math.min(1, (G[Math.min(C - 1, px / 4 | 0)][H - 1 - (py >> 1)] - mx + 48) / 48)), a = v < .6 ? [bg, ac2, v / .6] : [ac2, fg, (v - .6) / .4], q = (py * 640 + px) * 4; for (let z = 0; z < 3; z++) im.data[q + z] = a[0][z] + (a[1][z] - a[0][z]) * a[2]; im.data[q + 3] = 255; } ctx.putImageData(im, 0, 0); }
+      msg.textContent = t(win <= 10 ? 'short' : win === 25 ? 'mid' : 'long'); if (w === 1) api.done(0); ws.add(win); if (ws.has(5) && ws.has(80)) api.done(1);
+    }
+    draw();
+  });
+
+  const merge = a => a.filter((x, i) => i === 0 || a[i - 1] !== x), ways = (w, T) => { const L = [...('−' + [...w].join('−') + '−')], n = L.length; let a = Array(n).fill(0); a[0] = 1; if (n > 1) a[1] = 1; for (let k = 1; k < T; k++) a = a.map((_, i) => a[i] + (i ? a[i - 1] : 0) + (i > 1 && L[i] !== '−' && L[i] !== L[i - 2] ? a[i - 2] : 0)); return a[n - 1] + (n > 1 ? a[n - 2] : 0); };
+  window.CS.ctc = { merge, ways };
+  add('ctc', (el, t, api) => {
+    const S = ['い', 'え', '−']; let A = ['い', 'い', 'い', 'い', '−', 'い', 'い', 'い', 'い', 'い']; const view = h('div');
+    el.append(view);
+    function draw() {
+      const m = merge(A), r = m.filter(x => x !== '−').join(''), chip = (x, big) => h('span', { style: `display:inline-grid;place-items:center;min-width:${big ? 40 : 34}px;height:${big ? 44 : 38}px;border-radius:8px;border:2px solid var(${x === '−' ? '--line' : x === 'い' ? '--acc' : '--blue'});background:var(${x === '−' ? '--soft' : x === 'い' ? '--accsoft' : '--bluesoft'});font-weight:700;font-size:${big ? 20 : 17}px` }, x);
+      view.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px' }, ...A.map((x, i) => h('button', { type: 'button', 'aria-label': `${i + 1}: ${x}`, style: `height:48px;border-radius:8px;cursor:pointer;color:var(--ink);border:2px solid var(${x === '−' ? '--line' : x === 'い' ? '--acc' : '--blue'});background:var(${x === '−' ? '--soft' : x === 'い' ? '--accsoft' : '--bluesoft'});font:700 20px inherit;font-family:inherit`, onclick: () => { A[i] = S[(S.indexOf(x) + 1) % 3]; draw(); view.querySelectorAll('button')[i].focus(); } }, x))), h('div', { class: 'row' }, btn(t('clear'), () => { A = A.map(() => '−'); draw(); }, 'sm')),
+        h('p', { class: 'lbl', style: 'margin-bottom:2px' }, t('merged')), h('div', { style: 'display:flex;flex-wrap:wrap;gap:4px;min-height:38px' }, ...m.map(x => chip(x))), h('p', { class: 'lbl', style: 'margin-bottom:2px' }, t('result')), h('div', { style: 'font-size:28px;font-weight:700;min-height:1.6em;letter-spacing:.08em' }, r || ' '), h('p', { class: 'lbl' }, `${t('goal')}: `, ...[0, 1, 2].map(i => h('b', { class: r === t('g' + i) ? 'ok' : '', style: 'margin-right:12px' }, (r === t('g' + i) ? '✓ ' : '') + t('g' + i)))), h('p', { class: 'msg', 'aria-live': 'polite' }, r ? t('many', { w: r, n: ways(r, 10).toLocaleString() }) : t('none')));
+      [0, 1, 2].forEach(i => { if (r === t('g' + i)) api.done(i); });
+    }
+    draw();
+  });
+})();
