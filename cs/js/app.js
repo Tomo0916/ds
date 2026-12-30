@@ -66,6 +66,8 @@
     return box;
   }
 
+  const norm = x => x.normalize('NFKC').replace(/[\s,_]/g, '').toLowerCase();
+  const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function quiz(b, id, ctx) {
     const n = ctx.quizNo++; const key = `q${n}`; ctx.items.push(key);
     const d = prog(id).d;
@@ -76,7 +78,7 @@
     if (b.t === 'quiz') {
       /* 正解の場所がかたよらないように並べかえる（同じ問題はいつも同じ順） */
       const r = window.CS.rng([...b.q].reduce((a, c) => (a * 31 + c.codePointAt(0)) | 0, 7));
-      const ord = b.opts.map((_, i) => i); for (let i = ord.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+      const ord = shuffle(b.opts.map((_, i) => i), r);
       const bs = b.opts.map((o, i) => h('button', { type: 'button', class: 'opt', html: inline(o), onclick: () => {
         if (i === b.a) { bs.forEach((x, j) => { x.disabled = true; x.classList.toggle('good', j === b.a); }); win(); }
         else { bs[i].classList.add('bad'); bs[i].disabled = true; fb.className = 'fb ng'; fb.innerHTML = `<b>${T('wrong')}</b> ${inline(b.fb[i] || b.hint || '')}`; }
@@ -84,7 +86,6 @@
       box.append(h('div', { class: 'optl' }, ...ord.map(i => bs[i])));
     } else {
       const inp = h('input', { type: 'text', class: 'in', inputmode: 'text', autocomplete: 'off', 'aria-label': T('answer') });
-      const norm = x => x.normalize('NFKC').replace(/[\s,_]/g, '').toLowerCase();
       let miss = 0;
       const go = () => {
         const v = norm(inp.value); if (!v) return;
@@ -178,14 +179,54 @@
     }));
     const tech = h('section', { class: 'techs', id: 'tech' }, h('h2', {}, T('techTitle')), h('p', { class: 'ld' }, T('techLead')),
       ...TECH_GROUPS.map(g => { const it = TECH.filter(x => x.g === g); return it.length ? h('div', { class: 'tg' }, h('h3', {}, ui.groups[g]), h('div', { class: 'tcards' }, ...it.map(x => h('a', { class: 'tc' + ((P[x.id] || {}).p === 100 ? ' read' : ''), href: '#/' + x.id }, h('b', { html: inline(ui.t[x.id]) }), h('p', { html: inline(ui.d[x.id]) }), h('small', {}, ...(x.uses || []).map(u => h('span', { class: 'uchip', html: inline(ui.t[u]) }))))))) : null; }));
+    hero.querySelector('.row').append(h('a', { class: 'btn', href: '#/review' }, T('rvTitle')));
     main.replaceChildren(hero, layers, tech);
+  }
+
+  /* ---- 復習テスト：いろいろな回の確認問題から10問を出す。1問につき、答えられるのは1回 ----
+   * P._rv = { s: { 問題: 出した回数 }, w: { 問題: 1（まちがえたまま） } } */
+  const RV = 10;
+  async function pool(ids) {
+    const out = [];
+    await Promise.all(ids.map(async id => { let n = 0; const d = await text(id, contentLang()); (function walk(l) { l.forEach(b => { if (b.t === 'quiz' || b.t === 'num') { const k = `${id}:q${n++}`; if (!b.own) out.push({ b, id, k }); } else if (b.blocks) walk(b.blocks); }); })(d.blocks); }));
+    return out;
+  }
+  async function review() {
+    const R = P._rv || (P._rv = { s: {}, w: {} }), box = h('div', { class: 'art rv' }), units = UNITS.map(u => u.id), techs = TECH.map(u => u.id);
+    document.title = A.plain(T('rvTitle')) + ' | ' + A.plain(ui.title);
+    main.replaceChildren(h('div', { class: 'lhead' }, h('a', { class: 'back', href: '#/' }, T('back'))), box);
+    const top = () => {
+      const nw = Object.keys(R.w).filter(k => byId(k.split(':')[0])).length, go = (label, d, fn, off) => { const b = h('button', { type: 'button', class: 'rvb', onclick: fn }, h('b', { html: label }), h('small', { html: d })); b.disabled = !!off; return b; };
+      box.replaceChildren(h('h1', {}, T('rvTitle')), h('p', { class: 'lead' }, T('rvLead')), h('div', { class: 'rvg' },
+        go(T('rvAll'), T('rvAllD'), () => run(units)), go(T('rvWrong'), T('rvWrongD', { n: nw }), () => run(null), !nw),
+        ...PARTS.map((p, i) => go(`${T('part', { n: i + 1 })}　${inline(ui.parts[p.id].t)}`, T('rvPart', { n: UNITS.filter(u => u.part === p.id).length }), () => run(UNITS.filter(u => u.part === p.id).map(u => u.id)))), go(T('techTitle'), T('rvPart', { n: techs.length }), () => run(techs))));
+    };
+    async function run(ids) {
+      let q = await pool(ids || [...new Set(Object.keys(R.w).map(k => k.split(':')[0]).filter(byId))]); if (!ids) q = q.filter(x => R.w[x.k]);
+      /* 出した回数の少ない問題から選ぶ */
+      q = shuffle(q, Math.random).sort((a, b) => (R.s[a.k] || 0) - (R.s[b.k] || 0)).slice(0, RV); if (!q.length) return top(); shuffle(q, Math.random); let at = 0; const res = [];
+      const next = () => { if (at >= q.length) return end(); const x = q[at]; box.replaceChildren(h('p', { class: 'kick' }, T('rvNo', { n: at + 1, m: q.length })), ask(x, ok => { res.push([x, ok]); R.s[x.k] = (R.s[x.k] || 0) + 1; if (ok) delete R.w[x.k]; else R.w[x.k] = 1; save(); at++; })); window.scrollTo(0, 0); };
+      function ask(x, cb) {
+        const b = x.b, el = h('section', { class: 'quiz' }), fb = h('div', { class: 'fb', 'aria-live': 'polite' }); b.q.split('\n').forEach(l => el.append(h('p', { class: 'qq', html: inline(l) })));
+        const fin = (ok, why) => { cb(ok); fb.className = 'fb ' + (ok ? 'ok' : 'ng'); fb.innerHTML = `<b>${T(ok ? 'correct' : 'wrong')}</b> ${why ? inline(why) + '<br>' : ''}${b.t === 'num' && !ok ? `${T('answer')}: <b>${inline(b.ans[0])}</b><br>` : ''}${inline(b.e || '')}`; el.append(h('p', { class: 'rvs' }, T('rvFrom'), h('a', { href: '#/' + x.id, html: inline(ui.t[x.id]) })), h('div', { class: 'row' }, btn(T(at < q.length ? 'rvNext' : 'rvEnd'), next, 'primary'))); };
+        if (b.t === 'quiz') { const bs = b.opts.map((o, i) => h('button', { type: 'button', class: 'opt', html: inline(o), onclick: () => { bs.forEach((z, j) => { z.disabled = true; if (j === b.a) z.classList.add('good'); }); if (i !== b.a) bs[i].classList.add('bad'); fin(i === b.a, i === b.a ? '' : b.fb[i]); } })); el.append(h('div', { class: 'optl' }, ...shuffle(bs.slice(), Math.random))); }
+        else { const inp = h('input', { type: 'text', class: 'in', autocomplete: 'off', 'aria-label': T('answer') }), go = () => { const v = norm(inp.value); if (!v || inp.disabled) return; inp.disabled = ck.disabled = true; fin(b.ans.some(a => norm(a) === v), ''); }, ck = btn(T('check'), go, 'primary'); inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) go(); }); el.append(h('div', { class: 'row' }, inp, ck)); }
+        el.append(fb); return el;
+      }
+      function end() {
+        const g = res.filter(r => r[1]).length, bad = [...new Set(res.filter(r => !r[1]).map(r => r[0].id))];
+        box.replaceChildren(h('h1', {}, T('rvScore', { n: g, m: res.length })), h('p', { class: 'lead' }, T(bad.length ? 'rvBad' : 'rvGood')), h('div', { class: 'relg' }, ...bad.map(r => h('a', { class: 'relc', href: '#/' + r }, h('b', { html: inline(ui.t[r]) }), h('small', { html: inline(ui.d[r] || '') })))), h('div', { class: 'row' }, btn(T('rvAgain'), () => run(ids), 'primary'), btn(T('rvTop'), top))); window.scrollTo(0, 0);
+      }
+      next();
+    }
+    top();
   }
 
   async function route(first) {
     const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     try {
       const u = byId(id);
-      if (u) { P._last = id; save(); await page(u); } else home();
+      if (u) { P._last = id; save(); await page(u); } else if (id === 'review') await review(); else home();
     } catch (e) {
       main.replaceChildren(h('p', { class: 'ng' }, T('loadErr')), btn(T('retry'), () => route()));
       if (window.CS.onError) window.CS.onError(e);

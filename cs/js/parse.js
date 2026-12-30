@@ -68,6 +68,7 @@
         else if (t === 'num' && (m = /^= (.*)$/.exec(l))) b.ans = m[1].split(' / ').map(x => x.trim());
         else if ((m = /^\? (.*)$/.exec(l))) b.hint = (b.hint || '') + m[1];
         else if ((m = /^! (.*)$/.exec(l))) b.e = (b.e || '') + m[1];
+        else if (l.trim() === '~') b.own = true; /* その回を読んでいないと解けない問題（復習テストに出さない） */
         else if (l.trim()) b.q += (b.q ? '\n' : '') + l.trim();
       }
       return b;
