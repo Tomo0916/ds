@@ -66,7 +66,7 @@
   add('boxes', (el, t) => {
     t.list('row').forEach(r => {
       const plain = r.startsWith('='); const cs = (plain ? r.slice(1) : r).split(' | ');
-      el.append(h('div', { class: 'bxrow' }, ...cs.flatMap((c, i) => { const m = /^([!+*-]?)(.*)$/.exec(c.trim()); const b = h('span', { class: 'bxn ' + ({ '!': 'r', '+': 'g', '*': 'a', '-': 'q' }[m[1]] || ''), html: inline(m[2]).replace(/\/\//g, '<br>') }); return i && !plain ? [h('span', { class: 'bxa', 'aria-hidden': 'true' }, '→'), b] : [b]; })));
+      el.append(h('div', { class: 'bxrow' }, ...cs.flatMap((c, i) => { const m = /^(\*(?=\*\*|[^*])|[!+-])?(.*)$/.exec(c.trim()); const b = h('span', { class: 'bxn ' + ({ '!': 'r', '+': 'g', '*': 'a', '-': 'q' }[m[1]] || ''), html: inline(m[2]).replace(/\/\//g, '<br>') }); return i && !plain ? [h('span', { class: 'bxa', 'aria-hidden': 'true' }, '→'), b] : [b]; })));
     });
   });
 })();
