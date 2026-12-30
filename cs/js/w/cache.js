@@ -35,3 +35,20 @@
     init();
   });
 })();
+
+/* 何を捨てるか：LRU、古い順、先を知っている場合 */
+(() => {
+  const { add, h, s, svg, txt, pick, slider } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), SQ = ['ABACABADABACAEABACAD', 'ABCDABCDABCDABCDABCD', 'ABCDABEABCDEABCDABEA'];
+  add('evict', (el, t, api) => {
+    let q = 0, m = 0, z = 3; const view = h('div'), res = {};
+    const run = (a, m, z) => { const c = [], out = []; let hit = 0; [...a].forEach((x, i) => { const k = c.findIndex(e => e.x === x); let ev = null; if (k >= 0) { hit++; c[k].use = i; } else { if (c.length === z) { let w = 0; if (m === 0) c.forEach((e, j) => { if (e.use < c[w].use) w = j; }); if (m === 1) c.forEach((e, j) => { if (e.in < c[w].in) w = j; }); if (m === 2) { const nx = c.map(e => { const p = a.indexOf(e.x, i + 1); return p < 0 ? 999 : p; }); w = nx.indexOf(Math.max(...nx)); } ev = c[w].x; c[w] = { x, in: i, use: i }; } else c.push({ x, in: i, use: i }); } out.push({ x, ok: k >= 0, c: c.map(e => e.x), ev }); }); return { out, hit }; };
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('seq')), pick([0, 1, 2].map(i => [i, t('q' + i)]), 0, v => { q = v; draw(); }).el), h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('how')), pick([0, 1, 2].map(i => [i, t('m' + i)]), 0, v => { m = v; draw(); }).el), slider(t('z'), 2, 5, 1, z, v => t('zk', { n: v }), v => { z = v; draw(); }).el, view);
+    function draw() {
+      const a = SQ[q], { out, hit } = run(a, m, z), S = svg(720, 62 + z * 30, { 'aria-label': t('aria') }); S.append(txt(2, 21, t('read'), 's')); out.forEach((o, i) => { const x = 66 + i * 32.6; S.append(s('rect', { x, y: 3, width: 28, height: 26, rx: 5, style: `fill:var(${o.ok ? '--ok' : '--ng'})` }), txt(x + 14, 21, o.x, 'm b', { style: 'fill:var(--card)' })); for (let k = 0; k < z; k++) { const nw = !o.ok && o.c[k] === o.x; S.append(s('rect', { x, y: 42 + k * 30, width: 28, height: 26, rx: 4, style: `fill:var(${nw ? '--accsoft' : o.c[k] ? '--soft' : '--card'});stroke:var(${nw ? '--acc' : '--line'})` }), txt(x + 14, 60 + k * 30, o.c[k] || '', 'm s mono')); } }); S.append(txt(2, 60, t('box'), 's'));
+      res[q + '' + m + z] = hit; if (q === 0 && res['003'] !== undefined && res['013'] !== undefined) api.done(0); if (q === 1 && m === 0 && z === 3) api.done(1); if (q === 1 && res['10' + z] !== undefined && res['12' + z] !== undefined && z < 4) api.done(2);
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('hit'), `${hit} / 20`, hit >= 10 ? 'ok' : 'ng')), S, msg(t(m === 2 ? 's2' : q === 1 && z < 4 ? 's3' : z === 5 || (q === 1 && z >= 4) ? 's4' : q === 2 ? 's5' : 's' + m)));
+    }
+    draw();
+  });
+})();

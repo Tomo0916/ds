@@ -17,3 +17,32 @@
     draw();
   });
 })();
+
+/* 混み具合と入れ直し、ハッシュ関数のかたより */
+(() => {
+  const { add, h, s, svg, txt, line, path, pick, slider, btn } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), H = k => { let v = 0; for (const c of k) v = (Math.imul(v, 31) + c.codePointAt(0)) >>> 0; return v; };
+  add('hashload', (el, t, api) => {
+    let n = 100, g = 0; const view = h('div'), seen = {};
+    const sim = g => { let M = 16, B = Array.from({ length: M }, () => []), mv = 0, tot = 0; const P = [], G = []; for (let i = 1; i <= 800; i++) { const k = 'user' + (i * 7919 % 100003), b = B[H(k) % M]; b.push(k); tot += b.length; if (g && i > M * .75) { mv += i; M *= 2; const all = B.flat(); B = Array.from({ length: M }, () => []); tot = 0; all.forEach(x => { const c = B[H(x) % M]; c.push(x); tot += c.length; }); G.push(i); } P.push([tot / i, Math.max(...B.map(x => x.length)), M, mv]); } return { P, G }; }, R = [sim(0), sim(1)];
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('g')), pick([[0, t('g0')], [1, t('g1')]], 0, v => { g = v; draw(); }).el), slider(t('n'), 10, 800, 10, n, v => t('ppl', { n: v }), v => { n = v; draw(); }).el, view);
+    function draw() {
+      const { P, G } = R[g], [a, x, M, mv] = P[n - 1], S = svg(720, 220, { 'aria-label': t('aria') }), X = i => 44 + i * .82, Y = v => 190 - Math.min(26, v) * 6.8; [0, 5, 10, 15, 20, 25].forEach(v => S.append(line(44, Y(v), 704, Y(v), 'lns'), txt(36, Y(v) + 5, v, 'e s mono'))); [0, 200, 400, 600, 800].forEach(v => S.append(txt(X(v), 210, v, 'm s mono')));
+      if (g) G.filter(i => i <= n).forEach(i => S.append(line(X(i), 30, X(i), 190, 'ln dash'))); S.append(path('M' + P.slice(0, n).map((p, i) => `${X(i + 1).toFixed(1)},${Y(p[0]).toFixed(1)}`).join('L'), 'ln ' + (g ? 'lng' : 'lnr'))); S.lastChild.style.strokeWidth = 3; S.append(s('circle', { cx: X(n), cy: Y(a), r: 6, style: `fill:var(${g ? '--ok' : '--ng'})` }));
+      if (n === 800) { seen[g] = 1; if (seen[0]) api.done(0); if (seen[0] && seen[1]) api.done(1); }
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('avg'), t('times', { n: a.toFixed(1) }), a > 3 ? 'ng' : 'ok'), rd(t('box'), t('k', { n: M })), rd(t('mv'), t('ppl', { n: mv }))), S, msg(t(g ? 's1' : n > 200 ? 's2' : 's0', { r: (mv / n).toFixed(1) })));
+    }
+    draw();
+  });
+  const NM = '佐藤健太 鈴木一郎 高橋美咲 田中太郎 伊藤さくら 渡辺大輔 山本由美 中村翔 小林陽子 加藤誠 吉田愛 山田花子 佐々木淳 山口恵 松本隆 井上真理 木村拓 林直樹 清水優 斎藤学 山崎舞 森健 池田桃子 橋本剛 阿部葵 石川亮 山下綾 中島悠斗 石井結衣 小川蓮 前田陽菜 岡田颯太 長谷川凛 藤田湊 後藤紬 近藤樹 村上杏 遠藤律 青木澪 坂本朔 山内芽 山根新 山岸栞 山中岳 山川詩 山崎仁 山田翼 山本蒼'.split(' ');
+  add('hashmix', (el, t, api) => {
+    let k = 0; const F = [x => [...x].length, x => x.codePointAt(0), x => [...x].reduce((a, c) => a + c.codePointAt(0), 0), H], view = h('div'), seen = new Set();
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('fn')), pick([0, 1, 2, 3].map(i => [i, t('f' + i)]), 0, v => { k = v; draw(); }).el), view);
+    function draw() {
+      const C = Array(16).fill(0), W = Array.from({ length: 16 }, () => []); NM.forEach(x => { const b = F[k](x) % 16; C[b]++; W[b].push(x); }); const mx = Math.max(...C), S = svg(480, 200, { 'aria-label': t('aria') }); C.forEach((c, i) => { const y = Math.min(150, c * 3.8); S.append(s('rect', { x: 6 + i * 29.6, y: 170 - y, width: 24, height: Math.max(1, y), rx: 3, style: `fill:var(${c === mx && mx > 6 ? '--ng' : '--blue'})` }), txt(18 + i * 29.6, 188, i, 'm s mono'), c ? txt(18 + i * 29.6, 164 - y, c, 'm s b') : ''); }); S.append(line(4, 170, 476, 170, 'ln'));
+      seen.add(k); if (seen.size > 1) api.done(0); if (k === 3) api.done(1); const cost = C.reduce((a, c) => a + c * (c + 1) / 2, 0) / NM.length;
+      view.replaceChildren(h('div', { class: 'read' }, rd(t('use'), `${C.filter(Boolean).length} / 16`), rd(t('max'), t('ppl', { n: mx }), mx > 6 ? 'ng' : 'ok'), rd(t('avg'), t('times', { n: cost.toFixed(1) }), cost > 4 ? 'ng' : 'ok')), S, msg(t('s' + k, { w: W[C.indexOf(mx)].slice(0, 3).join('、') })));
+    }
+    draw();
+  });
+})();
