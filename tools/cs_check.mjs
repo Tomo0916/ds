@@ -78,7 +78,7 @@ for (const u of [null, ...all]) {
   for (let k = 0; k < 400; k++) {
     const b = [...main.querySelectorAll('.stage button:not([disabled]), .stage input, .stage select, .stage [data-hit]')]; if (!b.length) break;
     const x = b[Math.floor(rnd() * b.length)];
-    if (x.tagName === 'INPUT' && x.type === 'range') { x.value = +x.min + rnd() * (x.max - x.min); x.dispatchEvent(new w.Event('input', { bubbles: true })); }
+    if (x.tagName === 'INPUT' && x.type === 'range') { const st = +x.step || 1; x.value = +(+x.min + Math.round(rnd() * (x.max - x.min) / st) * st).toFixed(6); x.dispatchEvent(new w.Event('input', { bubbles: true })); }
     else if (x.tagName === 'INPUT' && x.type !== 'checkbox') { x.value = [String(Math.floor(rnd() * 300)), 'abc', '', '-5', '0.1', '３'][Math.floor(rnd() * 6)]; x.dispatchEvent(new w.Event('input', { bubbles: true })); x.dispatchEvent(new w.Event('change', { bubbles: true })); }
     else if (x.tagName === 'SELECT') { x.selectedIndex = Math.floor(rnd() * x.options.length); x.dispatchEvent(new w.Event('change', { bubbles: true })); }
     else x.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
