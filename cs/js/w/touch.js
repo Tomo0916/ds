@@ -4,7 +4,7 @@
   const rd = (l, v, c) => h('div', {}, h('span', {}, l), h('b', { class: c || '' }, v)), gauss = R => { let a = 0; for (let i = 0; i < 6; i++) a += R(); return (a - 3) / .707; };
 
   add('grid', (el, t, api) => {
-    const C = 12, R = 7, P = 52, X0 = 74, Y0 = 60; let m = 0, F = []; const seen = new Set(), view = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }), k2 = () => F.map(f => f.join()).sort().join('|');
+    const C = 12, R = 7, P = 52, X0 = 74, Y0 = 60; let m = 0, F = [[3, 1]]; const seen = new Set(), view = h('div'), msg = h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }), k2 = () => F.map(f => f.join()).sort().join('|');
     el.append(h('div', { class: 'row' }, pick([[0, t('m0')], [1, t('m1')]], 0, v => { m = v; draw(); }).el, btn(t('clear'), () => { F = []; draw(); }, 'sm')), view, msg);
     function draw() {
       const g = svg(720, 440, { 'aria-label': t('aria') }), X = i => X0 + i * P, Y = j => Y0 + j * P, cx = F.map(f => f[0]), cy = F.map(f => f[1]), near = (a, i) => Math.max(0, ...a.map(x => 1 - Math.abs(x - i) * .62));
