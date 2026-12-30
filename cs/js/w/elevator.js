@@ -1,8 +1,10 @@
 /* 技術の紹介「エレベーター」 */
 (() => {
-  const { add, h, s, svg, txt, line, pick, slider, btn, rng } = window.CS;
+  const { add, h, s, svg, txt, pick, slider, btn, rng } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
   const poly = (p, st) => s('polyline', { points: p.map(([a, b]) => a.toFixed(1) + ',' + b.toFixed(1)).join(' '), style: `fill:none;stroke-linejoin:round;${st}` });
+
+  const grid = (x, y) => s('line', { x1: 44, x2: x, y1: y, y2: y, style: 'stroke:var(--line);stroke-width:1' });
 
   /* 1台：[時刻, 階] の呼び出しを、決まりに従って回る */
   function one(R, st, rule) {
@@ -21,7 +23,7 @@
     let q = 0, r = 0; const view = h('div'), seen = new Set(); el.append(row(t('q'), pick([0, 1].map(i => [i, t('q' + i)]), 0, v => { q = v; draw(1); }).el), row(t('r'), pick([0, 1, 2].map(i => [i, t('r' + i)]), 0, v => { r = v; draw(1); }).el), view);
     function draw(u) {
       const [st, R] = QS[q], x = one(R, st, r), g = svg(480, 268, { 'aria-label': t('aria') }), X = v => 44 + v * 2.25, Y = f => 232 - (f - 1) * 24;
-      for (let f = 1; f <= 10; f++) g.append(line(44, Y(f), 472, Y(f), 'ln lng', { style: 'opacity:.35' }), txt(36, Y(f) + 4, t('fl', { n: f }), 's e'));
+      for (let f = 1; f <= 10; f++) g.append(grid(472, Y(f)), txt(36, Y(f) + 4, t('fl', { n: f }), 's e'));
       for (let k = 0; k <= 180; k += 60) g.append(txt(X(k), 262, k + (k === 180 ? t('sec') : ''), 's m'));
       x.out.forEach(o => { const lg = o.s - o.t >= 60; g.append(s('line', { x1: X(o.t), x2: X(o.s), y1: Y(o.f), y2: Y(o.f), style: `stroke:var(${lg ? '--ng' : '--acc'});stroke-width:${lg ? 5 : 3.5};stroke-linecap:round;opacity:.75` }), s('circle', { cx: X(o.t), cy: Y(o.f), r: 4, style: `fill:var(${lg ? '--ng' : '--acc'})` })); });
       g.append(poly(x.tr.map(([a, b]) => [X(a), Y(b)]), 'stroke:var(--blue);stroke-width:2.6'));
@@ -62,7 +64,7 @@
     el.append(row(t('k'), pick([0, 1, 2].map(i => [i, t('k' + i)]), 1, v => { k = v; draw(1); }).el), slider(t('n'), 4, 20, 2, 8, v => t('nn', { n: v }), v => { n = v; draw(1); }).el, row(t('r'), pick([0, 1, 2].map(i => [i, t('r' + i)]), 0, v => { r = v; draw(1); }).el), view);
     function draw(u) {
       const key = [k, n, r].join(), m = memo[key] || (memo[key] = (() => { let a = 0, l = 0, c = 0; for (let j = 1; j <= 30; j++) group(k, n, r, 900, j).w.forEach(x => { a += x; c++; if (x >= 60) l++; }); return { a: a / c, l: 100 * l / c, C: group(k, n, r, 900, 5, 480).C }; })());
-      const g = svg(480, 262, { 'aria-label': t('aria') }), X = v => 44 + v * .88, Y = f => 226 - f * 19; for (let f = 0; f < N; f++) { g.append(line(44, Y(f), 468, Y(f), 'ln lng', { style: 'opacity:.3' })); if (f % 2 === 0 || f === N - 1) g.append(txt(37, Y(f) + 4, t('fl', { n: f + 1 }), 's e')); }
+      const g = svg(480, 262, { 'aria-label': t('aria') }), X = v => 44 + v * .88, Y = f => 226 - f * 19; for (let f = 0; f < N; f++) { g.append(grid(468, Y(f))); if (f % 2 === 0 || f === N - 1) g.append(txt(37, Y(f) + 4, t('fl', { n: f + 1 }), 's e')); }
       for (let q = 0; q <= 8; q += 2) g.append(txt(X(q * 60), 252, t('min', { n: q }), 's m'));
       m.C.forEach((c, j) => { const p = c.tr.map((y, i) => [X(i), Y(y) + (j - 1) * 2.4]).filter((_, i, a) => !i || i === a.length - 1 || a[i][1] !== a[i - 1][1] || a[i][1] !== a[i + 1][1]); g.append(poly(p, `stroke:var(${COL[j]});stroke-width:2.2;${j === 1 ? 'stroke-dasharray:7 2' : j === 2 ? 'stroke-dasharray:2.5 2' : ''}`)); });
       const lv = m.l < 5 ? 0 : m.l < 30 ? 1 : 2; view.replaceChildren(h('div', { class: 'read' }, rd(t('a'), t('sn', { n: Math.round(m.a) }), ['ok', '', 'ng'][lv]), rd(t('l'), Math.round(m.l) + '%', ['ok', '', 'ng'][lv])), g, h('p', { class: 'lbl' }, ...COL.flatMap((c, j) => [h('span', { style: `color:var(${c});font-weight:700` }, ['━ ', '╍ ', '┅ '][j] + t('c', { n: j + 1 })), '　'])), msg(t('g' + lv) + t(r === 2 && lv === 2 ? 'h3' : 'h' + r)));
