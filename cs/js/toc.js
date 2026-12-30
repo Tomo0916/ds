@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 54,
+  V: 55,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -58,6 +58,7 @@ window.CS_TOC = {
     { id: 'module', part: 'lang', w: ['module'] },
     { id: 'testing', part: 'lang', w: ['testing'] },
     { id: 'index', part: 'net', w: ['index'] },
+    { id: 'join', part: 'net', w: ['join'] },
     { id: 'transaction', part: 'net', w: ['transaction'] },
     { id: 'replication', part: 'net', w: ['replication'] },
     { id: 'halting', part: 'limit', w: ['halting'] },
@@ -82,18 +83,18 @@ window.CS_TOC = {
     { id: 'git', g: 'dev', w: ['sha1', 'git'], uses: ['files', 'compress'] },
     { id: 'search', g: 'use', w: ['search'], uses: ['hash', 'graph', 'bigo'] },
     { id: 'camera', g: 'media', w: ['camera'], uses: ['bits', 'io', 'approx'] },
-    { id: 'jpeg', g: 'media', w: ['jpeg'], uses: ['compress', 'bits'] },
-    { id: 'audio', g: 'media', w: ['audio'], uses: ['compress', 'bits', 'float'] },
+    { id: 'jpeg', g: 'media', w: ['jpeg'], uses: ['wave', 'compress'] },
+    { id: 'audio', g: 'media', w: ['audio'], uses: ['wave', 'compress', 'bits'] },
     { id: 'video', g: 'media', w: ['jpeg', 'video'], uses: ['compress', 'bits'] },
     { id: 'qr', g: 'media', w: ['qr'], uses: ['errors', 'text', 'bits'] },
     { id: 'eew', g: 'move', w: ['eew'], uses: ['io', 'approx', 'parallel'] },
     { id: 'robot', g: 'move', w: ['robot'], uses: ['approx', 'graph', 'io'] },
     { id: 'touch', g: 'move', w: ['touch'], uses: ['automata', 'io', 'latch'] },
-    { id: 'anc', g: 'move', w: ['anc'], uses: ['bits', 'io', 'float'] },
+    { id: 'anc', g: 'move', w: ['anc'], uses: ['wave', 'io', 'float'] },
     { id: 'control', g: 'move', w: ['control'], uses: ['io', 'process', 'float'] },
     { id: 'weather', g: 'num', w: ['weather'], uses: ['float', 'bigo', 'parallel'] },
     { id: 'y2038', g: 'num', w: ['y2038'], uses: ['negative', 'bits'] },
-    { id: 'random', g: 'num', w: ['random'], uses: ['bits', 'latch'] },
+    { id: 'random', g: 'num', w: ['random'], uses: ['bits', 'modulo', 'latch'] },
     { id: 'abtest', g: 'use', w: ['abtest'], uses: ['hash', 'approx', 'testing'] },
     { id: 'recommend', g: 'use', w: ['recommend'], uses: ['heap', 'bigo', 'graph'] },
     { id: 'gps', g: 'use', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
@@ -102,7 +103,7 @@ window.CS_TOC = {
     { id: 'llm', g: 'ai', w: ['llm'], uses: ['entropy', 'parallel', 'float'] },
     { id: 'translate', g: 'ai', w: ['translate'], uses: ['greedy', 'backtrack', 'entropy'] },
     { id: 'embed', g: 'ai', w: ['embed-data', 'embed'], uses: ['graph', 'text', 'bigo'] },
-    { id: 'gameai', g: 'ai', w: ['gameai'], uses: ['tree', 'recursion', 'pnp'] },
+    { id: 'gameai', g: 'ai', w: ['gameai'], uses: ['tree', 'recursion', 'backtrack'] },
     { id: 'quantize', g: 'ai', w: ['quantize'], uses: ['float', 'bits'] }
   ]
 };
