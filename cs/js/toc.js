@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 460,
+  V: 461,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -294,6 +294,7 @@ window.CS_TOC = {
     { id: 'otp', g: 'use', w: ['otp'], uses: ['oneway', 'modulo', 'usable'] },
     { id: 'finger', g: 'use', w: ['finger'], uses: ['geom', 'wave', 'access'] },
     { id: 'ecg', g: 'use', w: ['ecg', 'ecg-lab'], uses: ['wave', 'spread', 'bayes'] },
+    { id: 'blood', g: 'use', w: ['blood'], uses: ['matching', 'expect', 'poisson'] },
     { id: 'pacer', g: 'use', w: ['pacer'], uses: ['deadline', 'state', 'testing'] },
     { id: 'barcode', g: 'use', w: ['barcode'], uses: ['modulo', 'hash', 'errors'] },
     { id: 'remocon', g: 'use', w: ['remocon'], uses: ['bits', 'wave', 'errors'] },
