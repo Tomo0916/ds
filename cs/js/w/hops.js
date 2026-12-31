@@ -10,7 +10,7 @@
     function draw() {
       const v = svg(480, 262, { 'aria-label': t('aria'), 'data-fit': 1 });
       P.forEach(([x, y], i) => { const on = last && (last.from === i || last.out.includes(i)); v.append(line(x < 240 ? x + 34 : x - 34, y, x < 240 ? 190 : 290, y < 130 ? 112 : 148, on ? (last.from === i ? 'lna' : i === last.to ? 'lng' : 'lnr dash') : 'lns')); });
-      v.append(box(186, 100, 108, 60, 'bx bxk'), txt(240, 126, t('sw'), 'm s'), txt(240, 146, Object.keys(tab).length ? Object.keys(tab).map(k => N[k]).join(' ') : '—', 'm mono s'));
+      v.append(box(186, 100, 108, 60, 'bx bxs'), txt(240, 126, t('sw'), 'm s'), txt(240, 146, Object.keys(tab).length ? Object.keys(tab).map(k => N[k]).join(' ') : '—', 'm mono s'));
       P.forEach(([x, y], i) => { const me = last && last.from === i, hit = last && last.out.includes(i); v.append(box(x - 34, y - 22, 68, 44, 'bx' + (me ? ' bxa' : hit ? (i === last.to ? ' bxg' : ' bxr') : '')), txt(x, y + 6, N[i], 'm b')); v.append(txt(x, y + 40, me ? t('okuru') : hit ? (i === last.to ? t('uke') : t('suteru')) : '', 'm s')); });
       view.replaceChildren(v, h('div', { class: 'reads' }, read(t('kai'), n), read(t('muda'), waste)), h('p', { class: 'msg' }, !last ? t('s0') : last.flood ? t('s_flood', { a: N[last.from], b: N[last.to] }) : t('s_dir', { b: N[last.to] })));
     }
@@ -66,7 +66,7 @@
     function draw() {
       const v = svg(480, 250, { 'aria-label': t('aria'), 'data-fit': 1 });
       DV.forEach(([a, n], i) => { const y = 14 + i * 78, on = pk && pk.i === i; v.append(box(8, y, 132, 58, 'bx' + (on ? ' bxa' : '')), txt(74, y + 24, t(n), 'm s'), txt(74, y + 44, a, 'm mono s'), line(140, y + 29, 196, 122, on ? 'lna' : 'lns')); });
-      v.append(box(196, 88, 96, 70, 'bx bxk'), txt(244, 116, t('ru'), 'm s'), txt(244, 138, '203.0.113.5', 'm mono s'), line(292, 122, 356, 122, pk ? (pk.i < 0 ? 'lnr' : 'lna') : 'lns'), box(356, 92, 116, 62, 'bx bxb'), txt(414, 118, t('sv'), 'm s'), txt(414, 138, '198.51.100.9', 'm mono s'));
+      v.append(box(196, 88, 96, 70, 'bx bxs'), txt(244, 116, t('ru'), 'm s'), txt(244, 138, '203.0.113.5', 'm mono s'), line(292, 122, 356, 122, pk ? (pk.i < 0 ? 'lnr' : 'lna') : 'lns'), box(356, 92, 116, 62, 'bx bxb'), txt(414, 118, t('sv'), 'm s'), txt(414, 138, '198.51.100.9', 'm mono s'));
       const tb = h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, h('th', {}, t('naka')), h('th', {}, t('soto'))), ...(tab.length ? tab.map(r => h('tr', {}, h('td', { class: 'mono' }, `${DV[r.i][0]}:${r.s}`), h('td', { class: 'mono' }, `203.0.113.5:${r.p}`))) : [h('tr', {}, h('td', {}, '—'), h('td', {}, '—'))])));
       view.replaceChildren(v, tb, h('p', { class: 'msg' }, t(msg, pk || {})));
     }
