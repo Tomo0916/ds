@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 400,
+  V: 401,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -275,6 +275,7 @@ window.CS_TOC = {
     { id: 'worldgen', g: 'media', w: ['worldgen'], uses: ['hash', 'life', 'tipping'] },
     { id: 'blockchain', g: 'web', w: ['blockchain', 'blockchain-lab'], uses: ['replication', 'pnp', 'errors'] },
     { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['matrix', 'cache', 'float'] },
+    { id: 'fpga', g: 'chip', w: ['fpga'], uses: ['gates', 'latch', 'kmap'] },
     { id: 'ssd', g: 'chip', w: ['ssd'], uses: ['latch', 'cache', 'errors'] },
     { id: 'litho', g: 'chip', w: ['litho'], uses: ['color', 'backprop', 'power'] },
     { id: 'quantum', g: 'chip', w: ['quantum', 'quantum-lab'], uses: ['bits', 'pnp', 'errors'] },
