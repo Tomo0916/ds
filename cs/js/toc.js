@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 339,
+  V: 340,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -207,6 +207,7 @@ window.CS_TOC = {
     { id: 'wifi', g: 'web', w: ['wifi'], uses: ['wave', 'queue'] },
     { id: 'cellular', g: 'web', w: ['cellular'], uses: ['wave', 'queue', 'hash'] },
     { id: 'phone', g: 'web', w: ['phone'], uses: ['wave', 'queue', 'poisson'] },
+    { id: 'morse', g: 'web', w: ['morse'], uses: ['compress', 'entropy', 'wave'] },
     { id: 'satnet', g: 'web', w: ['satnet'], uses: ['wave', 'geom', 'queue'] },
     { id: 'dtv', g: 'web', w: ['dtv'], uses: ['wave', 'errors', 'capacity'] },
     { id: 'disc', g: 'media', w: ['disc'], uses: ['errors', 'capacity', 'wave'] },
