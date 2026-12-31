@@ -235,6 +235,7 @@ Python の並べ替えは、**ティムソート**（Timsort）という方法�
 
 :::more
 - [ソート大会](../sort/)：10種類の並べ替えを、同じデータで競走させる
+- [[heap]]：いちばん小さい物を、いつもすぐ取り出せます
 :::
 :::src
 - [Python 公式：ソートのテクニック](https://docs.python.org/ja/3/howto/sorting.html)（キーの使い方と、安定性）

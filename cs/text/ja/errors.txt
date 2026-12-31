@@ -169,6 +169,9 @@ print("直した ", code, " 番号のXOR =", ones(code))
 
 :::more
 - [CS Unplugged「まちがいの検出と訂正」](https://www.csunplugged.org/en/topics/error-detection-and-correction/)：カードを使った、縦と横のパリティの手品（英語）
+- [[qr]]：よごれても読める、身近な例です
+- [[xor]]：2つの計算だけで、消えた分を取りもどします
+- [[backup]]：ビットではなく、ファイルごと失ったときの備えです
 :::
 :::src
 - [GS1：How to calculate a check digit manually](https://www.gs1.org/services/how-calculate-check-digit-manually)（バーコードのチェックディジットの計算方法）

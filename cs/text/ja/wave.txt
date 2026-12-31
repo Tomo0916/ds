@@ -191,4 +191,6 @@ for hz, v in enumerate(fft(wave)[:n // 2]):
 
 :::more
 - [[fastmul]]：かけ算を、点の値で考える
+- [[capacity]]：波にのせて送れる量には、限りがあります
+- [[dtv]]：たくさんの波を、いっぺんに使って送ります
 :::

@@ -279,6 +279,9 @@ C 言語の `char` は、1文字を入れる型ですが、中身は1バイト�
 
 :::more
 - [mypy の入門ガイド](https://mypy.readthedocs.io/en/stable/getting_started.html)：Python に型のメモを書いて、調べる方法（英語）
+- [[infer]]：型を書かなくても、機械が見つけてくれます
+- [[poly]]：型ごとに、ちがう動きをさせる方法です
+- [[testing]]：型では見つからないまちがいを、見つけます
 :::
 :::src
 - [Python 公式：typing — 型ヒントのサポート](https://docs.python.org/ja/3/library/typing.html)

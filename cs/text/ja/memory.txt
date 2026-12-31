@@ -209,6 +209,9 @@ C 言語で、100MB の写真のデータを読みこみ、読みこむ関数が
 
 :::more
 - [Python Tutor](https://pythontutor.com/)：自分の書いたプログラムを1行ずつ動かして、名札と矢印を図で見られるサイト（英語）
+- [[malloc]]：置き場所を貸し出す、管理人の仕事です
+- [[owner]]：返し忘れを、動かす前に見つけます
+- [[persist]]：変えずに新しく作れば、事故がへります
 :::
 :::src
 - [Python 公式FAQ：なぜリスト 'y' を変更すると、リスト 'x' も変更されるのですか？](https://docs.python.org/ja/3/faq/programming.html#why-did-changing-list-y-also-change-list-x)

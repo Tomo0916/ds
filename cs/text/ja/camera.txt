@@ -180,4 +180,5 @@ print("1枚: %.1f%%  8枚を足す: %.1f%%" % (spread(one), spread(eight)))
 - [[panorama]]：何枚もの写真を、つなぐ
 - [[stabil]]：手ぶれを、計算で消す
 - [[depthmap]]：写真から、奥行きを知る
+- [[autofocus]]：光を1点に集める、ピント合わせの計算です
 :::

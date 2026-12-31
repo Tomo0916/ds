@@ -166,6 +166,9 @@ C や Java の `int` は、多くの環境で32ビットです。桁あふれし
 
 :::more
 - [Nand to Tetris](https://www.nand2tetris.org/)：論理回路から始めて、足し算の回路・CPU・OSまでを自分で作る、有名な無料教材（英語）
+- [[bits]]：0と1で数を書く、いちばん始めの話です
+- [[adder]]：この書き方なら、足し算の回路で引き算ができます
+- [[y2038]]：いちばん大きな数の次が、マイナスになる事故です
 :::
 :::src
 - [ARIANE 5 Flight 501 Failure：Report by the Inquiry Board](https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html)（1996年7月19日の調査報告書）
