@@ -186,6 +186,7 @@ BLS | box least squares | 箱の形のへこみを、いちばん合う場所に
 :::
 
 :::more
+- [[adaptopt]]：星のまたたきを、消す
 - [[astro]]：何百枚も重ねて、暗い星を写す
 - [[blackhole]]：見えない穴を、写真にする
 - [[radioclock]]：雑音にうもれた合図を、重ねて読む

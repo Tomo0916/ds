@@ -244,6 +244,7 @@ for sql in ("INSERT INTO nyubu VALUES (1, 10, '9月')",      # もう入って�
 :::
 
 :::more
+- [[sheet]]：1つ直すと、全部が変わる
 - [[migrate]]：表の形を、決める
 - [[normal]]：1つの表を、いつ分けるか
 - [[join]]：分けた表を、つなぎ直す速さ

@@ -16,7 +16,7 @@
       const x1 = Math.max(A[0], B[0]), y1 = Math.max(A[1], B[1]), x2 = Math.min(A[2], B[2]), y2 = Math.min(A[3], B[3]);
       if (x2 > x1 && y2 > y1) g.append(box(x1, y1, x2 - x1, y2 - y1, 'bxg'));
       g.append(box(A[0], A[1], A[2] - A[0], A[3] - A[1], 'bxa'), txt(A[0] + 4, A[1] - 6, t('seikai'), 's ac'),
-        box(B[0], B[1], B[2] - B[0], B[3] - B[1], 'bx'), txt(B[0] + 4, B[3] + 14, t('yosoku'), 's'),
+        box(B[0], B[1], B[2] - B[0], B[3] - B[1], 'bx'), txt(B[2] - 4, B[1] - 6, t('yosoku'), 'e s'),
         txt(10, 176, t('setsumei'), 's'), txt(10, 24, 'IoU ＝ ' + t('shiki'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd('IoU', v.toFixed(2), v >= .5 ? 'ok' : 'bad'), rd(t('hantei'), t(v >= .5 ? 'seikai2' : 'fuseikai'), v >= .5 ? 'ok' : 'bad')),
         msg(t(v >= .8 ? 's_takai' : v >= .5 ? 's_futsuu' : v > 0 ? 's_hikui' : 's_zero')));
@@ -36,8 +36,8 @@
       while (rest.length) { const top = rest.shift(); nokori.push(top); rest = rest.filter(k => IOU(top[0], k[0]) < shikii); }
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
       KOUHO.forEach(([r, c]) => { const ok = nokori.some(n => n[0] === r);
-        g.append(box(r[0], r[1], r[2] - r[0], r[3] - r[1], ok ? 'bxa' : 'bxk'),
-          txt(r[0] + 4, r[1] - 5, c.toFixed(2), 's' + (ok ? ' ac' : ' g'))); });
+        g.append(box(r[0], r[1], r[2] - r[0], r[3] - r[1], ok ? 'bxa' : 'bxk'));
+        if (ok) g.append(txt(r[0] + 4, r[1] - 5, c.toFixed(2), 's ac')); });
       g.append(txt(10, 192, t('setsumei'), 's'), txt(10, 20, t('kouho') + '：5' + t('ko'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('shikii'), shikii.toFixed(2)), rd(t('nokoru'), nokori.length + t('ko'), nokori.length === 2 ? 'ok' : 'bad')),
         msg(t(nokori.length === 2 ? 's_ii' : nokori.length > 3 ? 's_ooi' : 's_sukunai')));

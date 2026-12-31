@@ -222,6 +222,7 @@ Contraction Hierarchies | Contraction Hierarchies | contraction（縮めるこ�
 :::
 
 :::more
+- [[geocode]]：住所を、地図の1点に変える
 - [[eta]]：その道を通る時の混み方を、先に読む話です
 - [[transit]]：時刻表を、1回だけ読む
 - [[heap]]：いちばん近い所を、すぐ出す

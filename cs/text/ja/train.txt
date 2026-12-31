@@ -218,6 +218,7 @@ CBTC | communications-based train control | communications-based は「通信を
 :::
 
 :::more
+- [[dia]]：ななめの線で、1日を設計する
 - [[yochi]]：走りながら、線路を見張る
 - [[deadline]]：しめ切りと、順番
 - [[transit]]：時刻表から、乗りつぎを探す
