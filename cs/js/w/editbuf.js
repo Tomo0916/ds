@@ -39,7 +39,7 @@
     function draw() {
       const danpen = ST[step];
       const bun = danpen.map(([b, s2, e]) => (b === 'moto' ? MOTO : TSUIKA).slice(s2, e)).join('');
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 202, { 'data-fit': 1, 'aria-label': t('aria') });
       /* 2つのバッファ */
       g.append(txt(20, 30, t('motoB'), 's'), box(130, 16, 200, 24, 'bxa'), txt(230, 33, MOTO, 'm s'),
         txt(20, 68, t('tsuikaB'), 's'), box(130, 54, 200, 24, 'bxb'), txt(230, 71, TSUIKA.slice(0, step * 2), 'm s'));
