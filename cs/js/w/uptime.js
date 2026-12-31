@@ -34,8 +34,8 @@
     let b = 0, k = 2, u = false; const p = .01, BS = [0, .1, 1, 5, 10, 20], view = h('div');
     const un = (n, q) => q * p + (1 - q * p) * (((1 - q) * p) / (1 - q * p)) ** n;
     function draw() {
-      const q = BS[b] / 100, g = svg(480, 214, { 'data-fit': 1, 'aria-label': t('aria') }), Y = v => 24 + (-Math.log10(v) - 2) / 8 * 150, X = n => 40 + n * 72; for (const e of [2, 4, 6, 8, 10]) g.append(line(66, Y(10 ** -e), 466, Y(10 ** -e), 'ln dash'), txt(62, Y(10 ** -e) + 4, t('k' + e), 'e s'));
-      const pl = r => [1, 2, 3, 4, 5].map((n, i) => (i ? 'L' : 'M') + X(n) + ',' + Y(un(n, r)).toFixed(1)).join(' '); g.append(path(pl(0), 'ln dash', { 'stroke-width': 2 }), path(pl(q), 'lna', { 'stroke-width': 3 }), s('circle', { cx: X(k), cy: Y(un(k, q)), r: 6, class: 'fr' })); for (let n = 1; n <= 5; n++) g.append(txt(X(n), 192, t('dai', { n }), 'm s')); g.append(txt(70, 14, t('tate'), 's'));
+      const q = BS[b] / 100, g = svg(480, 214, { 'data-fit': 1, 'aria-label': t('aria') }), Y = v => 24 + (-Math.log10(v) - 2) / 8 * 150, X = n => 56 + n * 72; for (const e of [2, 4, 6, 8, 10]) g.append(line(84, Y(10 ** -e), 470, Y(10 ** -e), 'ln dash'), txt(79, Y(10 ** -e) + 4, t('k' + e), 'e s'));
+      const pl = r => [1, 2, 3, 4, 5].map((n, i) => (i ? 'L' : 'M') + X(n) + ',' + Y(un(n, r)).toFixed(1)).join(' '); g.append(path(pl(0), 'ln dash', { 'stroke-width': 2 }), path(pl(q), 'lna', { 'stroke-width': 3 }), s('circle', { cx: X(k), cy: Y(un(k, q)), r: 6, class: 'fr' })); for (let n = 1; n <= 5; n++) g.append(txt(X(n), 192, t('dai', { n }), 'm s')); g.append(txt(84, 14, t('tate'), 's'));
       const v = un(k, q), one = Math.round(1 / v); view.replaceChildren(g, h('div', { class: 'reads' }, read(t('zen'), t('bun', { n: one >= 1e8 ? t('oku', { n: Math.round(one / 1e8) }) : one >= 1e4 ? t('man', { n: Math.round(one / 1e4).toLocaleString('en-US') }) : one.toLocaleString('en-US') }))), h('p', { class: 'msg' }, t(q === 0 ? 's0' : k === 1 ? 's_ichi' : k >= 3 && un(k, q) > un(k - 1, q) * .8 ? 's_uchi' : 's_mid')));
       if (u && q === 0 && k >= 3) api.done(0); if (u && q >= .05 && k === 5) api.done(1);
     }
