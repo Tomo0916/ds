@@ -186,6 +186,7 @@ QRコード | Quick Response code | quick response は「すばやい反応」�
 :::
 
 :::more
+- [[crt]]：あまりの計算で、よごれを直す
 - [[raid]]：同じ「はみ出さないかけ算」で、ディスクを作り直します
 - [[banknote]]：向きがわからないまま、形をさがします
 - [[barcode]]：線だけの、しくみ

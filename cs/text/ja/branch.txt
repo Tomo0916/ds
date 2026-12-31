@@ -26,6 +26,7 @@ hi: 価値／重さが大きい順
 yurusu: 最適との差を許す
 aria: 調べた場面と、そのときの最高
 ue: 1個目
+saiko: 最高の価値
 shita: 10個目
 junbann: 調べた順番 →
 mita: 調べた数
