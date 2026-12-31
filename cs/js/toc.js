@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 384,
+  V: 385,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -296,6 +296,7 @@ window.CS_TOC = {
     { id: 'startrack', g: 'move', w: ['startrack'], uses: ['geom', 'rotate', 'hash', 'kalman'] },
     { id: 'jpeg', g: 'media', w: ['jpeg', 'jpeg-lab'], uses: ['wave', 'compress'] },
     { id: 'watermark', g: 'media', w: ['watermark'], uses: ['bits', 'spread', 'entropy'] },
+    { id: 'photohash', g: 'media', w: ['photohash'], uses: ['hash', 'bitops', 'wave'] },
     { id: 'audio', g: 'media', w: ['audio'], uses: ['wave', 'compress', 'bits'] },
     { id: 'synthesizer', g: 'media', w: ['synthesizer'], uses: ['wave', 'higher', 'queue'] },
     { id: 'songid', g: 'media', w: ['songid', 'songid-lab'], uses: ['wave', 'hash', 'index'] },

@@ -1,0 +1,49 @@
+/* 技術の紹介「写真の指紋」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, slider, pick, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.4em' }, m);
+  const G = c => .3 * c[0] + .59 * c[1] + .11 * c[2], mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  // 絵は、0〜1の場所から色を返す式で作る
+  const SC = {
+    yama: (x, y) => { const m = .62 - .34 * Math.max(0, 1 - Math.abs(x - .34) / .3), n = .7 - .22 * Math.max(0, 1 - Math.abs(x - .76) / .24); if (Math.hypot((x - .74), (y - .24) * .89) < .1) return [255, 236, 150]; if (y > .8) return [44, 84, 60]; if (y > m) return y < m + .08 && x > .2 && x < .48 ? [240, 244, 250] : [70, 84, 120]; if (y > n) return [96, 112, 146]; return mix([72, 104, 176], [250, 176, 120], y / .75); },
+    fune: (x, y) => { if (y > .58 && y < .72 && x > .22 + (y - .58) * .6 && x < .66 - (y - .58) * .6) return [150, 48, 40]; if (x > .42 && x < .445 && y > .16 && y < .6) return [60, 44, 34]; if (y > .2 && y < .54 && x > .45 && x < .45 + (y - .2) * .8) return [250, 250, 244]; if (y > .64) return mix([28, 96, 140], [14, 50, 96], (y - .64) / .36 + .08 * Math.sin(x * 40)); return mix([150, 206, 244], [226, 240, 250], y / .64); },
+    hana: (x, y) => { const a = x - .4, b = (y - .42) * .89, r = Math.hypot(a, b), t = Math.atan2(b, a); if (r < .075) return [250, 204, 60]; if (r < .2 + .09 * Math.cos(6 * t)) return [240, 120, 170]; if (Math.abs(x - .4 - .04 * Math.sin(y * 8)) < .02 && y > .5) return [50, 130, 60]; return mix(mix([206, 234, 176], [70, 120, 74], y), [40, 70, 60], x * .6); },
+    machi: (x, y) => { const H = [.34, .56, .2, .46, .3, .6, .4, .26], i = Math.min(7, Math.floor(x * 8)); if (y > H[i]) { const u = (x * 8) % 1, v = (y * 12) % 1; return u > .25 && u < .7 && v > .3 && v < .7 && (i * 7 + Math.floor(y * 12) * 5) % 3 ? [255, 220, 120] : [40 + i * 6, 46 + i * 5, 70]; } return mix([18, 22, 60], [90, 70, 130], y); }
+  };
+  const ED = {
+    moto: (f, a) => f, aka: (f, a) => (x, y) => f(x, y).map(v => Math.min(255, v * (1 + a / 100) + a * .3)), iro: (f, a) => (x, y) => { const c = f(x, y), g = G(c), k = a / 50; return c.map(v => v + (g - v) * Math.min(1, k)); },
+    moji: (f, a) => (x, y) => { const w = .1 + a / 50 * .8; return y > .82 && y < .95 && x > .05 && x < .05 + w && (x * 34) % 1 < .62 ? [255, 255, 255] : f(x, y); }, kiri: (f, a) => (x, y) => f(a / 100 + x * (1 - a / 100), y * (1 - a / 100)), kai: (f, a) => (x, y) => { const q = a * .6 * Math.PI / 180, c = Math.cos(q), n = Math.sin(q), X = x - .5, Y = y - .5, k = 1 / (Math.abs(c) + Math.abs(n)); return f(.5 + (X * c - Y * n) * k, .5 + (X * n + Y * c) * k); }, hanten: (f, a) => (x, y) => f(1 - x, y)
+  };
+  const cell = (f, X, Y, i, j, n) => { const c = [0, 0, 0]; for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) f((i + (a + .5) / n) / X, (j + (b + .5) / n) / Y).forEach((v, k) => { c[k] += v / n / n; }); return c; };
+  const small = f => { const g = []; for (let j = 0; j < 8; j++) for (let i = 0; i < 9; i++) g.push(G(cell(f, 9, 8, i, j, 5))); return g; }, bits = g => { const b = []; for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) b.push(+(g[j * 9 + i] > g[j * 9 + i + 1] + .01)); return b; }, ham = (a, b) => a.reduce((q, v, i) => q + (v !== b[i]), 0);
+  const fnv = f => { let q = 2166136261; for (let j = 0; j < 32; j++) for (let i = 0; i < 36; i++) f((i + .5) / 36, (j + .5) / 32).forEach(v => { q = Math.imul(q ^ Math.round(v), 16777619); }); return (q >>> 0).toString(16).padStart(8, '0'); };
+
+  add('phdhash', (el, t, api) => {
+    let k = 'yama', e = 'moto', a = 20, u = 0; const view = h('div'); el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('e')), pick(Object.keys(SC).map(q => [q, t(q)]), k, v => { k = v; u = 1; draw(); }).el), h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('kaeru')), pick(Object.keys(ED).map(q => [q, t(q)]), e, v => { e = v; u = 1; draw(); }).el), slider(t('tuyosa'), 1, 50, 1, a, v => String(v), v => { a = +v; u = 1; draw(); }).el, view);
+    function draw() {
+      const f0 = SC[k], f1 = ED[e](f0, a), g = svg(480, 372, { 'data-fit': 1, 'aria-label': t('aria') }), g0 = small(f0), g1 = small(f1), b0 = bits(g0), b1 = bits(g1), d = ham(b0, b1);
+      [[f0, g0, b0, 0], [f1, g1, b1, 1]].forEach(([f, q, b, r]) => { const Y = 22 + r * 186; g.append(txt(10, Y - 6, t(r ? 'ato' : 'mae'), 's'), txt(200, Y - 6, t('chisai'), 's'), txt(338, Y - 6, t('simon'), 's')); for (let j = 0; j < 32; j++) for (let i = 0; i < 36; i++) { const c = f((i + .5) / 36, (j + .5) / 32).map(v => Math.round(Math.max(0, Math.min(255, v)))); g.append(s('rect', { x: 10 + i * 4.6, y: Y + j * 4.6, width: 5, height: 5, style: `fill:rgb(${c})` })); } q.forEach((v, i) => { const c = Math.round(Math.min(255, v)); g.append(s('rect', { x: 200 + i % 9 * 13, y: Y + Math.floor(i / 9) * 15, width: 13.4, height: 15.4, style: `fill:rgb(${c},${c},${c})` })); }); b.forEach((v, i) => { const x = 338 + i % 8 * 16, y = Y + Math.floor(i / 8) * 16, df = r && b0[i] !== v; g.append(s('rect', { x, y, width: 15, height: 15, class: v ? 'fk' : 'fs', opacity: v ? 1 : .25 })); if (df) g.append(s('rect', { x: x + 1, y: y + 1, width: 13, height: 13, class: 'lnr', style: 'fill:none;stroke-width:3' })); }); });
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('chigai'), t('ko', { n: d }), d <= 5 ? 'ok' : d > 10 ? 'bad' : ''), rd(t('futu'), fnv(f0) + ' → ' + fnv(f1))), msg(t(e === 'moto' ? 's_moto' : d <= 5 ? 's_niteru' : d <= 10 ? 's_giri' : e === 'hanten' ? 's_hanten' : 's_betu'))); view.dataset.v = [k, e, a, d].join(); if (!u) return; if ((e === 'aka' || e === 'iro' || e === 'moji') && a >= 20 && d <= 5) api.done(0); if (d > 10) api.done(1);
+    }
+    draw();
+  });
+
+  // 似せて作った絵300枚で、しきい値を決める
+  let MEMO = null; const data = () => { if (MEMO) return MEMO; const r = rng(5), mk = () => { const L = Array.from({ length: 6 }, () => [r(), r(), .12 + r() * .3, (r() - .5) * 260, .5 + r()]), gx = (r() - .5) * 160, gy = (r() - .5) * 160; return (x, y) => { let v = 128 + gx * (x - .5) + gy * (y - .5); for (const [a, b, w, k, z] of L) v += k * Math.exp(-((x - a) ** 2 + ((y - b) * z) ** 2) / w / w); v = Math.max(0, Math.min(255, v)); return [v, v, v]; }; }, F = Array.from({ length: 120 }, mk), B = F.map(f => bits(small(f))), same = [], diff = []; F.forEach((f, i) => { const kd = ['aka', 'moji', 'kiri', 'kai', 'moji'][i % 5], a = kd === 'aka' ? 10 + r() * 30 : kd === 'kiri' ? 1 + r() * 9 : kd === 'kai' ? 1 + r() * 9 : 10 + r() * 40; same.push(ham(B[i], bits(small(ED[kd](f, a))))); for (let j = 0; j < i; j++) diff.push(ham(B[i], B[j])); }); return (MEMO = { same, diff }); };
+
+  add('phline', (el, t, api) => {
+    let T = 2, u = 0; const { same, diff } = data(), view = h('div'); el.append(slider(t('sen'), 0, 40, 1, T, v => t('made', { n: v }), v => { T = +v; u = 1; draw(); }).el, view);
+    const hist = A => { const o = Array(45).fill(0); A.forEach(v => { o[Math.min(44, v)]++; }); return o.map(v => v / A.length); }, H1 = hist(same), H2 = hist(diff);
+    function draw() {
+      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') }), X = v => 22 + v * 10; H1.forEach((v, i) => g.append(s('rect', { x: X(i), y: 152 - Math.min(125, v * 420), width: 9, height: Math.min(125, v * 420), class: 'fg', opacity: .85 }))); H2.forEach((v, i) => g.append(s('rect', { x: X(i) + 2, y: 152 - Math.min(125, v * 1100), width: 5, height: Math.min(125, v * 1100), class: 'fa' }))); g.append(line(20, 152, 474, 152, 'ln'), line(X(T + 1) - .5, 14, X(T + 1) - .5, 152, 'lnb', { 'stroke-width': 3 })); [0, 10, 20, 30, 40].forEach(v => g.append(txt(X(v) + 5, 170, String(v), 'm s'))); g.append(txt(466, 186, t('jiku'), 'e s'));
+      const miss = same.filter(v => v > T).length / same.length * 100, fa = diff.filter(v => v <= T).length / diff.length * 100; view.replaceChildren(g, h('div', { class: 'read' }, rd(t('minogasi'), miss.toFixed(0) + '%', miss <= 10 ? 'ok' : 'bad'), rd(t('matigai'), fa.toFixed(2) + '%', fa <= .2 ? 'ok' : 'bad')), msg(t(miss > 10 && fa <= .2 ? 's_kibisii' : fa > .2 ? 's_yurui' : 's_yoi'))); view.dataset.v = [T, miss.toFixed(1), fa.toFixed(3)].join(); if (!u) return; if (miss <= 10 && fa <= .2) api.done(0); if (fa > 5) api.done(1);
+    }
+    draw();
+  });
+
+  add('phmany', (el, t, api) => {
+    let b = '64', T = 10, n = 9, u = 0; const view = h('div'); el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('nagasa')), pick([['64', t('bit', { n: 64 })], ['256', t('bit', { n: 256 })]], b, v => { b = v; T = v === '64' ? 10 : 31; sl.set(T); u = 1; draw(); }).el)); const sl = slider(t('sen'), 0, 80, 1, T, v => t('made', { n: v }), v => { T = +v; u = 1; draw(); }); el.append(sl.el, slider(t('mai'), 3, 11, 1, n, v => t('mai2', { n: v < 8 ? (10 ** (v - 4) >= 1 ? 10 ** (v - 4) + t('man') : t('sen2')) : 10 ** (v - 8) + t('oku') }), v => { n = +v; u = 1; draw(); }).el, view);
+    function draw() { const N = +b; let lg = -N * Math.LN2, sum = 0; for (let i = 0; i <= T; i++) { sum += Math.exp(lg); lg += Math.log((N - i) / (i + 1)); } const E = sum * 10 ** n, f = E >= 1 ? t('kudasi', { n: E < 1e4 ? Math.round(E).toLocaleString() : E < 1e8 ? Math.round(E / 1e4).toLocaleString() + t('man') : Math.round(E / 1e8).toLocaleString() + t('oku') }) : E > 1e-8 ? t('ikkai', { n: E > 1e-4 ? Math.round(1 / E).toLocaleString() : Math.round(1 / E / 1e4).toLocaleString() + t('man') }) : t('nai'); view.replaceChildren(h('div', { class: 'read' }, rd(t('nise'), f, E < .01 ? 'ok' : E >= 1 ? 'bad' : '')), msg(t(E >= 1 ? 's_deru' : E >= .01 ? 's_tama' : 's_denai'))); view.dataset.v = [b, T, n, E.toPrecision(3)].join(); if (!u) return; if (b === '64' && E >= 1) api.done(0); if (b === '256' && n >= 10 && T >= 31 && E < .01) api.done(1); }
+    draw();
+  });
+})();
