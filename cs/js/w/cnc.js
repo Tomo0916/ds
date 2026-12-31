@@ -10,9 +10,8 @@
     function draw() {
       const r = kei * 2.4, X0 = 150, Y0 = 50, W = 180, H = 90;
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
-      g.append(box(X0, Y0, W, H, 'bxa', 2), txt(X0 + W / 2, Y0 + H / 2 + 5, t('hoshii'), 'm s'));
       const d = hosei ? r / 2 : -r / 2;
-      g.append(box(X0 - d, Y0 - d, W + d * 2, H + d * 2, 'bxb', 2));
+      g.append(box(X0 - d, Y0 - d, W + d * 2, H + d * 2, 'bxb', 2), box(X0, Y0, W, H, 'bxa', 2), txt(X0 + W / 2, Y0 + H / 2 + 5, t('hoshii'), 'm s'));
       [[X0 - d, Y0 - d], [X0 + W + d, Y0 - d], [X0 - d, Y0 + H + d], [X0 + W + d, Y0 + H + d]].forEach(([x, y]) =>
         g.append(s('circle', { cx: x, cy: y, r: r / 2, class: 'fs', style: 'fill-opacity:.35' })));
       g.append(txt(20, 36, t('aoi'), 's bl'), txt(20, 170, t('orange'), 's ac'),
