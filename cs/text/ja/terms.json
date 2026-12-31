@@ -206,6 +206,8 @@
  ["木","tree","根（root）から枝（edge）がのびて、葉（leaf）で終わる。子が多くても2つのものを二分木（binary tree）という。","tree"],
  ["ノード","node","「結び目、節（ふし）」。枝と枝がつながるところ。","tree"],
  ["AVL木","AVL tree","考えた2人の数学者、アデルソン＝ヴェリスキー（Adelson-Velsky）とランディス（Landis）の頭文字。","tree"],
+ ["スキップリスト","skip list","とちゅうを飛ばして（skip）進める、連結リスト。","skiplist"],
+ ["乱択アルゴリズム","randomized algorithm","くじ引きを、手順の中で使う方法。","skiplist"],
  ["トライ木","trie","re<b>trie</b>val（取り出すこと）の、まん中の4文字。1960年に、フレドキン（Edward Fredkin）が名づけた。本人は「ツリー」と読むつもりだったが、tree（木）と区別できないので、いまは「トライ」と読む人が多い。","trie"],
  ["書き出し、接頭辞","prefix","pre（前に）+ fix（つける）。言葉の先頭の部分。","trie"],
  ["自動補完","autocomplete","auto（自動で）+ complete（完成させる）。","trie"],
