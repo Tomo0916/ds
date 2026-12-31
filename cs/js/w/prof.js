@@ -12,14 +12,14 @@
       const r = rng(7), cnt = SIN.map(() => 0);
       for (let i = 0; i < kaisu; i++) { let x = r(), k = 0;
         while (k < SIN.length - 1 && x > SIN[k][1]) { x -= SIN[k][1]; k++; } cnt[k]++; }
-      const g = svg(480, 150, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 168, { 'data-fit': 1, 'aria-label': t('aria') });
       let zure = 0;
       SIN.forEach(([na, p], i) => {
         const y = 20 + i * 25, kansoku = cnt[i] / kaisu; zure = Math.max(zure, Math.abs(kansoku - p));
         g.append(txt(10, y + 13, na, 'mono s'), box(80, y, p * 320, 9, 'bx'), box(80, y + 11, kansoku * 320, 9, 'bxa'),
           txt(410, y + 13, (kansoku * 100).toFixed(0) + '%', 'e s ac'));
       });
-      g.append(txt(80, 14, t('shin'), 's'), txt(180, 14, t('kansoku'), 's ac'), txt(10, 146, t('setsumei'), 's'));
+      g.append(txt(80, 14, t('shin'), 's'), txt(190, 14, t('kansoku'), 's ac'), txt(10, 162, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kaisu'), kaisu + t('kai')), rd(t('zure'), '±' + (zure * 100).toFixed(1) + '%', zure < .03 ? 'ok' : 'bad')),
         msg(t(zure < .03 ? 's_ookii' : zure > .08 ? 's_chiisai' : s_futsuu())));
       function s_futsuu() { return 's_futsuu'; }
@@ -34,13 +34,13 @@
     let mode = 'total', u = 0; const view = h('div'), mita = new Set(['total']);
     el.append(h('div', { class: 'row' }, pick([['total', t('total')], ['self', t('self')]], mode, v => { mode = v; u = 1; mita.add(v); draw(); }).el), view);
     function draw() {
-      const g = svg(480, 220, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 236, { 'data-fit': 1, 'aria-label': t('aria') });
       F.forEach(([na, d, se, to], i) => {
         const y = 20 + i * 24, v = mode === 'self' ? se : to, atari = mode === 'self' && se >= .5;
         g.append(txt(10 + d * 18, y + 14, na, 'mono s'), box(130, y, Math.max(2, v * 280), 18, atari ? 'bxa' : 'bx'),
           txt(420, y + 14, (v * 100).toFixed(0) + '%', 'e s' + (atari ? ' ac' : '')));
       });
-      g.append(txt(10, 14, t(mode === 'self' ? 'self' : 'total'), 's'), txt(10, 214, t('setsumei'), 's'));
+      g.append(txt(10, 14, t(mode === 'self' ? 'self' : 'total'), 's'), txt(10, 230, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hyouji'), t(mode)), rd(t('ichiban'), mode === 'self' ? 'parse' : 'main', mode === 'self' ? 'ok' : 'bad')),
         msg(t('s_' + mode)));
       view.dataset.v = [mode].join(); if (!u) return;
@@ -57,12 +57,13 @@
     function draw() {
       const p = F.find(f => f[0] === sel)[1], go = 1 - p + p / bai, tanshuku = 1 - go;
       const g = svg(480, 130, { 'data-fit': 1, 'aria-label': t('aria') });
-      let x = 20; F.forEach(([na, w]) => { const ww = w * 420, hit = na === sel;
-        g.append(box(x, 30, ww, 26, hit ? 'bxa' : 'bx'), ww > 44 ? txt(x + ww / 2, 48, na, 'm s') : txt(x + ww / 2, 24, na, 'm s')); x += ww; });
-      x = 20; F.forEach(([na, w]) => { const ww = (na === sel ? w / bai : w) * 420;
+      const X0 = 56, WA = 410;
+      let x = X0; F.forEach(([na, w]) => { const ww = w * WA, hit = na === sel;
+        g.append(box(x, 30, ww, 26, hit ? 'bxa' : 'bx')); if (ww > 48) g.append(txt(x + ww / 2, 48, na, 'm s')); x += ww; });
+      x = X0; F.forEach(([na, w]) => { const ww = (na === sel ? w / bai : w) * WA;
         g.append(box(x, 74, ww, 26, na === sel ? 'bxa' : 'bx')); x += ww; });
-      g.append(txt(20, 24, '', 's'), txt(20, 70, '', 's'), txt(444, 48, t('mae'), 'e s'), txt(444, 92, t('ato'), 'e s'),
-        line(440, 30, 440, 100, 'lng', { style: 'stroke-dasharray:3 3' }), txt(20, 124, t('setsumei'), 's'));
+      g.append(txt(50, 48, t('mae'), 'e s'), txt(50, 92, t('ato'), 'e s'),
+        line(X0 + WA, 26, X0 + WA, 104, 'lng', { style: 'stroke-dasharray:3 3' }), txt(10, 124, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('naosu'), sel + '（' + (p * 100).toFixed(0) + '%）'), rd(t('hayaku'), bai + t('bai')), rd(t('tanshuku'), (tanshuku * 100).toFixed(0) + '%', tanshuku > .3 ? 'ok' : 'bad')),
         msg(t(tanshuku < .05 ? 's_muda' : tanshuku > .3 ? 's_kiku' : 's_futsuu')));
       view.dataset.v = [sel, bai, (tanshuku * 100).toFixed(0)].join(); if (!u) return;
