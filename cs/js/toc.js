@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 208,
+  V: 209,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -97,6 +97,7 @@ window.CS_TOC = {
     { id: 'newton', part: 'algo', w: ['newton'] },
     { id: 'fitline', part: 'algo', w: ['fitline'] },
     { id: 'learn', part: 'algo', w: ['learn'] },
+    { id: 'backprop', part: 'algo', w: ['backprop'] },
     { id: 'cluster', part: 'algo', w: ['cluster'] },
     { id: 'pca', part: 'algo', w: ['pca-data', 'pca'] },
     { id: 'reward', part: 'algo', w: ['reward', 'reward-lab'] },
