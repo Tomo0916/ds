@@ -251,6 +251,7 @@ MVCC | MultiVersion Concurrency Control | multi（多くの）version（版）�
 :::
 
 :::more
+- [[migrate]]：途中で止まらない
 - [[replication]]：何台もで、同じ約束を守る
 - [[except]]：とちゅうで、失敗したら
 - [[concurrency]]：同時に、書きかえたら
