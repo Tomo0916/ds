@@ -25,8 +25,7 @@
       /* 2段目 */
       g.append(box(290, 55, 58, 76, 'bxa'), txt(319, 86, t('sen'), 'm s'), txt(319, 106, deru, 'm b ac'),
         line(348, 93, 410, 93, 'lna', { style: 'stroke-width:2.4' }), box(410, 73, 50, 40, 'bxa'), txt(435, 99, deru, 'm xl ac'),
-        txt(435, 128, t('deru'), 'm s'), txt(179, 160, t('dan1'), 'm s'), txt(319, 160, t('dan2'), 'm s'),
-        txt(30, 180, t('erabi') + '：' + s0 + s1 + t('kudari'), 's'));
+        txt(435, 128, t('deru'), 'm s'), txt(179, 182, t('dan1'), 'm s'), txt(319, 182, t('dan2'), 'm s'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('erabi'), s0 + '' + s1), rd(t('deru'), deru, 'ok'), rd(t('mita'), mita.size + '/4')),
         msg(t(sel === 0 ? 's_00' : mita.size >= 4 ? 's_zenbu' : 's_ippan')));
       view.dataset.v = [s0 + '' + s1, deru].join(); if (!u) return;
@@ -70,8 +69,7 @@
       g.append(line(30, 96, 440, 96, 'ln'));
       for (let k = 2; k <= 27; k++) { const hi = k / 27 * 70, c = k === keta ? 'fa' : 'fs';
         g.append(box(X(k) - 6, 96 - hi, 12, hi, c === 'fa' ? 'bxa' : 'bx')); }
-      g.append(txt(30, 112, '4' + t('bon'), 's'), txt(440, 112, '1' + t('oku') + t('bon'), 'e s'), txt(30, 16, t('tate'), 's'),
-        txt(X(keta), 92 - keta / 27 * 70, keta + t('dan'), 'm s ac'));
+      g.append(txt(30, 112, '4' + t('bon'), 's'), txt(440, 112, '1' + t('oku') + t('bon'), 'e s'), txt(30, 16, t('tate'), 's'));
       const comma = x => x.toLocaleString('ja-JP');
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('iri'), comma(n) + t('bon')), rd(t('erabi'), keta + t('hon')), rd(t('soshi'), comma(kazu) + t('ko')), rd(t('dansuu'), keta + t('dan'), 'ok')),
         msg(t(keta >= 24 ? 's_ookii' : keta <= 3 ? 's_chiisai' : 's_ippan')));

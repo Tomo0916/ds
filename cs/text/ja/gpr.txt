@@ -76,7 +76,7 @@ futsuu: ふつうの土
 shimetta: 湿った土
 mizu: 水
 chijou: 地面
-honmono: 本当の管（深さ80cm）
+honmono: 本当の管 80cm
 keisan: 計算で出た深さ
 onaji: 戻り時間はどれも 10.7 ナノ秒。ちがうのは、速さの見積もりだけ
 hayasa: 電波の速さ
@@ -106,7 +106,6 @@ chijou: 地面
 chouten: 管の真上
 yoko: 左2m
 migi: 右2m
-mannaka: 管の真上
 chouten2: 真上での戻り時間
 hiraki: 1m ずれたときの延び
 aria: アンテナの位置と、戻り時間の曲線
