@@ -9,15 +9,16 @@
     el.append(h('div', { class: 'row' }, pick(P.map((x, j) => [String(j), t(x[0])]), '0', v => { k = +v; u = 1; mita.add(k); draw(); }).el), view);
     function draw() {
       const [na, aite, onaji] = P[k], sen = onaji ? aite : '192.168.10.1';
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
-      g.append(box(20, 30, 130, 46, 'bxa', 4), txt(85, 50, t('watashi'), 'm s'), txt(85, 68, '192.168.10.20', 'm s g'),
-        box(330, 30, 130, 46, onaji ? 'bxb' : 'bxk', 4), txt(395, 50, t('aite'), 'm s'), txt(395, 68, aite, 'm s' + (onaji ? ' g' : ' g')),
-        box(175, 30, 130, 46, onaji ? 'bxk' : 'bxb', 4), txt(240, 50, t('rt'), 'm s'), txt(240, 68, '192.168.10.1', 'm s g'),
-        line(150, 53, onaji ? 330 : 175, 53, 'lna'),
-        txt(20, 108, t('ipsaki') + '：' + aite, 's'),
-        txt(20, 132, t('sensaki') + '：' + sen + t('nobangou'), 's ac'),
-        txt(20, 160, t(onaji ? 'z_onaji' : 'z_soto'), 's'),
-        txt(20, 190, t('setsumei'), 's'));
+      const g = svg(480, 236, { 'data-fit': 1, 'aria-label': t('aria') });
+      g.append(box(20, 24, 130, 46, 'bxa', 4), txt(85, 44, t('watashi'), 'm s'), txt(85, 62, '192.168.10.20', 'm s g'),
+        box(330, 24, 130, 46, onaji ? 'bxb' : 'bxk', 4), txt(395, 44, t('aite'), 'm s' + (onaji ? '' : ' g')), txt(395, 62, aite, 'm s g'),
+        box(175, 96, 130, 46, onaji ? 'bxk' : 'bxb', 4), txt(240, 116, t('rt'), 'm s' + (onaji ? ' g' : '')), txt(240, 134, '192.168.10.1', 'm s g'));
+      if (onaji) g.append(line(150, 47, 330, 47, 'lna'), txt(240, 38, t('chokusetsu'), 'm s ac'));
+      else g.append(line(100, 70, 200, 96, 'lna'), line(280, 96, 400, 70, 'lng', { style: 'stroke-dasharray:4 3' }), txt(370, 92, t('tsugi'), 'm s g'));
+      g.append(txt(20, 168, t('ipsaki') + '：' + aite, 's'),
+        txt(20, 192, t('sensaki') + '：' + sen + t('nobangou'), 's ac'),
+        txt(20, 216, t(onaji ? 'z_onaji' : 'z_soto'), 's'),
+        txt(20, 236, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('okuru'), aite), rd(t('sensaki'), sen), rd(t('kiku'), t(na === 'a1' ? 'sakebu' : 'shitteru'), na === 'a1' ? '' : 'ok')),
         msg(t('s_' + na)));
       view.dataset.v = [na, sen].join(); if (!u) return;

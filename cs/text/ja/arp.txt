@@ -33,6 +33,8 @@ nobangou: の番号
 kiku: 番号の調べ方
 sakebu: 全員に聞く
 shitteru: 表に覚えている
+chokusetsu: 直接わたす
+tsugi: 次の区間へ
 z_onaji: 同じネットワークなので、相手そのものへ直接わたす
 z_soto: 外のネットワークなので、出口のルーターへわたす
 setsumei: IPの宛先は最後まで変わらない。線の上の宛先だけが変わる
