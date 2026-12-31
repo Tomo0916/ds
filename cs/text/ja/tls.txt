@@ -214,6 +214,7 @@ TLS | Transport Layer Security | 運ぶ所の安全。鍵を決め、相手を�
 :::
 
 :::more
+- [[http3]]：途中で、読まれないように
 - [[oauth]]：途中で、読まれないように
 - [[passkey]]：盗み見られない通り道
 - [[session]]：ログインしたまま、でいられるわけ
