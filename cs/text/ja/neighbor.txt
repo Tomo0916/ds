@@ -178,6 +178,7 @@ k近傍法 | k-nearest neighbors, k-NN | 近い（near）となりの人（neigh
 :::
 
 :::more
+- [[voronoi]]：いちばん近い点ごとに、面を色分けした図です
 - [[cluster]]：正解がなくても、仲間に分ける
 - [[pca]]：100項目を、2つにまとめる
 - [[embed]]：意味の近さを、距離にする
