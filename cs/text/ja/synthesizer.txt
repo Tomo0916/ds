@@ -203,4 +203,5 @@ FM音源 | FM synthesis（frequency modulation） | 周波数（frequency）を�
 :::more
 - [[audio]]：作った音を、数にする
 - [[tts]]：声を、作る
+- [[wave]]：どんな音も、まるい波の足し算でできています
 :::

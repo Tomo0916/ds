@@ -220,4 +220,5 @@ PDF | Portable Document Format | portable は「持ち運べる」。どこへ�
 :::more
 - [[font]]：文字の形の、しまい方
 - [[screenreader]]：読み上げられる文書とは
+- [[compat]]：何十年も前のファイルが、いまも開ける理由です
 :::

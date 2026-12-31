@@ -216,6 +216,9 @@ task: 100 + 200 を計算する
 :::more
 - [AIのしくみ入門 第6回「コンピュータとデータ」](https://tomo0916.github.io/ai/lessons/06/)：文字・画像・音を0と1で表す体験があります（11言語）
 - [CS Unplugged「2進数」](https://www.csunplugged.org/en/topics/binary-numbers/)：カードを使って2進数を学ぶ、世界中の学校で使われている教材（英語）
+- [[bitops]]：0と1を、まとめて計算する技です
+- [[negative]]：マイナスの数は、どう書くのでしょう
+- [[gates]]：0と1を、スイッチで計算します
 :::
 :::src
 - [NIST：Prefixes for binary multiples](https://www.physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html)（キビ・メビなどの単位、1998年12月に IEC が承認）

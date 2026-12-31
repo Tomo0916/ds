@@ -167,4 +167,5 @@ DRAM | Dynamic Random Access Memory | dynamic は「動いている」。いつ�
 :::more
 - [[erase]]：1ビットを消すのに、いる熱
 - [[cpu]]：覚えて、計算して、また覚える
+- [[wires]]：覚えた0と1を、となりの部品へ送ります
 :::

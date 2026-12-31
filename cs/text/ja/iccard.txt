@@ -228,4 +228,5 @@ NFC | Near Field Communication | near field は「近い場」。10 cm ほどの
 :::more
 - [[carkey]]：近づくだけで、開く鍵
 - [[remocon]]：話す相手が、近くにいるとき
+- [[otp]]：電波を使わずに、本人だと確かめる数字です
 :::
