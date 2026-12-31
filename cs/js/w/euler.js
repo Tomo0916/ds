@@ -5,7 +5,7 @@
   const PAL = ['var(--acc)', 'var(--blue)', 'var(--ok)', '#b48cf2', '#d9a514', '#e88', '#7bb'], ink = 'fill:#101114;font-weight:700';
   const mid = (P, [a, b, c = 0]) => { const [x, y] = P[a], [u, v] = P[b], L = Math.hypot(u - x, v - y); return [(x + u) / 2 - (v - y) / L * c, (y + v) / 2 + (u - x) / L * c]; };
   const cur = (P, e) => { const [x, y] = P[e[0]], [u, v] = P[e[1]], [m, n] = mid(P, e); return `M${x} ${y}Q${2 * m - (x + u) / 2} ${2 * n - (y + v) / 2} ${u} ${v}`; };
-  const edge = (P, e, col, w) => { const p = path(cur(P, e), 'lns'); p.setAttribute('style', `fill:none;stroke-linecap:round;${col ? `stroke:${col};` : ''}stroke-width:${w || 2.5}`); return p; };
+  const edge = (P, e, col, w) => { const p = path(cur(P, e), 'lns'); p.setAttribute('style', `fill:none;stroke-linecap:round;${`stroke:${col || 'var(--sub)'};`}stroke-width:${w || 2.5}`); return p; };
   const deg = (n, E) => { const D = Array(n).fill(0); E.forEach(([a, b]) => { D[a]++; D[b]++; }); return D; };
   const press = (q, f) => { q.addEventListener('click', f); q.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); };
   const node = (x, y, r, fill, str) => s('circle', { cx: x, cy: y, r, style: `fill:${fill};stroke:${str};stroke-width:2.5` });
