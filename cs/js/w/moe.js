@@ -13,13 +13,13 @@
     function draw() {
       const sc = Array.from({ length: E }, (_, e) => [e, ten(wi, e)]).sort((a, b) => b[1] - a[1]);
       const erabu = new Set(sc.slice(0, k).map(x => x[0]));
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(box(180, 20, 120, 28, 'bxb'), txt(240, 39, t(GO[wi]), 'm s'), txt(20, 39, t('token'), 's'));
       for (let e = 0; e < E; e++) { const x = 20 + e * 56, sel = erabu.has(e), sco = ten(wi, e);
         g.append(line(240, 50, x + 24, 86, sel ? 'lna' : 'lng', sel ? { style: 'stroke-width:2' } : { style: 'stroke-dasharray:2 3' }),
           box(x, 88, 48, 46, sel ? 'bxa' : 'bx'), txt(x + 24, 106, t('e') + (e + 1), 'm s' + (sel ? ' ac' : ' g')),
           txt(x + 24, 124, sco.toFixed(2), 'm s mono' + (sel ? ' ac' : ' g'))); }
-      g.append(txt(20, 82, t('senmonka'), 's'), txt(20, 160, t('ruuta'), 's'), txt(20, 182, t('setsumei'), 's'));
+      g.append(txt(20, 150, t('senmonka'), 's'), txt(20, 172, t('ruuta'), 's'), txt(20, 192, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('erabu'), k + t('nin')), rd(t('tsukau'), [...erabu].map(e => t('e') + (e + 1)).join(', ')), rd(t('wariai'), Math.round(k / E * 100) + '%', k <= 2 ? 'ok' : 'bad')),
         msg(t(k === 1 ? 's_k1' : k === 2 ? 's_k2' : 's_kooi')));
       view.dataset.v = [wi, k, [...erabu].join('-')].join(); if (!u) return;
