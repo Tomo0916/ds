@@ -13,6 +13,7 @@ window.CS = (() => {
       if (v === null || v === undefined || v === false) continue;
       if (k === 'html') e.innerHTML = v;
       else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (k === 'stroke-width') e.style.setProperty(k, v); /* 線の種類（ln など）の太さより、指定を優先する */
       else e.setAttribute(k, v === true ? '' : v);
     }
     return e;
@@ -23,7 +24,7 @@ window.CS = (() => {
   const svg = (w, hh, at, ...kids) => { const e = s('svg', { viewBox: `0 0 ${w} ${hh}`, role: 'img', ...at }, ...kids); if (w >= 500) { e.classList.add('wide'); if (e.hasAttribute('data-fit')) e.classList.add('fit'); e.style.setProperty('--w', w); } return e; };
   const txt = (x, y, str, cls, at) => s('text', { x, y, class: cls || '', ...at }, String(str));
   const box = (x, y, w, hh, cls, r) => s('rect', { x, y, width: w, height: hh, rx: r === undefined ? 8 : r, class: cls || 'bx' });
-  const line = (x1, y1, x2, y2, cls) => s('line', { x1, y1, x2, y2, class: cls || 'ln' });
+  const line = (x1, y1, x2, y2, cls, at) => s('line', { x1, y1, x2, y2, class: cls || 'ln', ...at });
   const path = (d, cls, at) => s('path', { d, class: cls || 'ln', ...at });
   /* 矢印：先の三角も線と同じ色でかく */
   function arrow(x1, y1, x2, y2, cls, fill) {
