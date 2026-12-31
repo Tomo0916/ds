@@ -106,6 +106,33 @@ task: 同じ手の動きのまま、「変わり目で伝える」にして、�
 ! 毎回ちがう問題を出すから、「前の答え」が役に立たなくなります。予想できない[[random|乱数]]が、ここでも大切です。
 :::
 
+毎回ちがう問題を出すと、盗み聞きした答えが役に立たないことを、確かめます。
+
+:::code python
+import hashlib
+import hmac
+import secrets
+
+KEY = b"gate-and-card-only"                 # カードと改札機だけが知っている鍵
+
+def answer(question, key):                  # 鍵を使って、問題への答えを作る
+    return hmac.new(key, question, hashlib.sha256).hexdigest()[:8]
+
+def gate(card):                             # 改札機：毎回ちがう問題を出して、答えを確かめる
+    question = secrets.token_bytes(8)
+    return "通れる" if card(question) == answer(question, KEY) else "通れない"
+
+heard = answer(b"yesterday", KEY)           # きのう、だれかが盗み聞きした答え
+print("本物のカード:", gate(lambda q: answer(q, KEY)))
+print("録音を流すカード:", gate(lambda q: heard))
+print("鍵を知らないカード:", gate(lambda q: answer(q, b"guess")))
+:::
+:::out
+本物のカード: 通れる
+録音を流すカード: 通れない
+鍵を知らないカード: 通れない
+:::
+
 ## 書きかえの途中で、離してしまったら
 
 改札では、残高を減らし、「いつ、どの駅で」を記録します。何か所も書きかえる途中で、カードを離したらどうなるでしょうか。残高だけが減って、入った記録が残らなければ、お客さんが困ります。
