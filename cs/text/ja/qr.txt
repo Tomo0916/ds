@@ -50,6 +50,35 @@ l3: 縦の線（緑）
 
 読み取る機械は、画像を1本の線でなぞりながら、この比になっている場所を探します。QRコードを回す必要も、位置を合わせる必要もありません。開発チームは、新聞などの印刷物を機械で読み取って白と黒の比を集め、ふつうの文字や絵の中に現れにくい比を選びました。だから、まわりに文字があっても、まちがえにくいのです。
 
+1列分のマスから、この比をさがすプログラムです。小さく写っても、大きく写っても、見つかります。
+
+:::code python
+from itertools import groupby
+
+def finders(row):                             # ■ と □ の列から、1:1:3:1:1 をさがす
+    runs, start = [], 0
+    for color, cells in groupby(row):         # 同じ色の続きを、長さにする
+        size = len(list(cells))
+        runs.append((color, start, size))
+        start += size
+    for i in range(len(runs) - 4):
+        five = runs[i:i + 5]
+        unit = sum(size for _, _, size in five) / 7        # 合わせて7つ分
+        if five[0][0] == "■" and all(
+                abs(size - unit * want) < unit * 0.5
+                for (_, _, size), want in zip(five, (1, 1, 3, 1, 1))):
+            yield five[0][1], unit
+
+near = "□□■□■■■□■□■■□■□□■□■■■□■□□"
+far  = "□□□■■□□■■■■■■□□■■□□■■□□□□"
+for name, row in [("1マス1つ分", near), ("大きく写った", far)]:
+    print(name, [f"{at}番目から（1マス＝{unit:.0f}）" for at, unit in finders(row)])
+:::
+:::out
+1マス1つ分 ['2番目から（1マス＝1）', '16番目から（1マス＝1）']
+大きく写った ['3番目から（1マス＝2）']
+:::
+
 3つ見つかれば、四角がない角が右下だとわかるので、向きも決まります。
 
 :::quiz
