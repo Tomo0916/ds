@@ -263,6 +263,7 @@ USB PD | USB Power Delivery | delivery は「届けること」。電気の届�
 :::
 
 :::more
+- [[usb]]：差しただけで、使えるようになる
 - [[dcdc]]：電池の残量と、充電
 - [[meter]]：電池の残量の、測り方
 - [[pillcam]]：カプセル1個分の電池で、8時間もたせる話
