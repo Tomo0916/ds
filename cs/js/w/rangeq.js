@@ -1,0 +1,35 @@
+/* 講座「範囲の質問に、すぐ答える」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, slider, pick, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = (m, c) => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, c ? h('b', { class: c }, m) : m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
+
+  add('segq', (el, t, api) => {
+    const N = 16, V = [3, 7, 2, 5, 8, 1, 4, 6, 9, 2, 5, 3, 7, 1, 8, 4], A = Array(2 * N).fill(0); let op = 0, l = 3, r = 12, up = -1, u0 = 0; const f = (a, b) => op ? Math.max(a, b) : a + b, build = () => { V.forEach((v, i) => { A[N + i] = v; }); for (let i = N - 1; i; i--) A[i] = f(A[2 * i], A[2 * i + 1]); }; build(); const view = h('div');
+    const sl = slider(t('l'), 1, 16, 1, l, v => t('ban', { n: v }), v => { l = +v; if (r < l) { r = l; sr.set(r); } up = -1; draw(1); }), sr = slider(t('r'), 1, 16, 1, r, v => t('ban', { n: v }), v => { r = +v; if (l > r) { l = r; sl.set(l); } up = -1; draw(1); }); el.append(row(t('op'), pick([0, 1].map(i => [i, t('op' + i)]), op, v => { op = +v; build(); up = -1; draw(1); }).el), sl.el, sr.el, view);
+    function draw(u, foc) {
+      const use = new Set(); let res = op ? -1 : 0; if (up < 0) for (let a = N + l - 1, b = N + r; a < b; a >>= 1, b >>= 1) { if (a & 1) { use.add(a); res = f(res, A[a]); a++; } if (b & 1) { b--; use.add(b); res = f(res, A[b]); } } const pt = new Set(); if (up >= 0) for (let i = N + up; i; i >>= 1) pt.add(i); let F;
+      const g = svg(480, 236, { 'aria-label': t('aria') }); for (let i = 1; i < 2 * N; i++) { const d = Math.floor(Math.log2(i)), n = 1 << d, w = 472 / n, x = 4 + (i - n) * w, y = 4 + d * 46, leaf = i >= N, on = use.has(i), p = pt.has(i), inn = leaf && i - N + 1 >= l && i - N + 1 <= r && up < 0; const G = s('g', leaf ? { role: 'button', tabindex: 0, 'aria-label': t('leaf', { n: i - N + 1, v: A[i] }), style: 'cursor:pointer' } : {}, s('rect', { x: x + 1.5, y, width: w - 3, height: 36, rx: 5, style: `fill:var(--${on || p ? 'acc' : inn ? 'bluesoft' : 'soft'});stroke:var(--${inn ? 'blue' : 'rule'});stroke-width:1.2` })); const z = txt(x + w / 2, y + 24, A[i], 'm b'); if (on || p) z.setAttribute('style', 'fill:#101114'); G.append(z); if (leaf) { const k = i - N, go = () => { V[k] = V[k] % 9 + 1; for (let j = N + k; j; j >>= 1) A[j] = j >= N ? V[k] : f(A[2 * j], A[2 * j + 1]); up = k; api.done(1); draw(1, k); }; G.addEventListener('click', go); G.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); if (foc === k) F = G; } g.append(G); } for (let i = 1; i <= N; i++) g.append(txt(4 + (i - .5) * 29.5, 234, i, 'm s'));
+      view.replaceChildren(g, h('div', { class: 'read' }, up >= 0 ? rd(t('fix'), t('ko', { n: pt.size }), 'ok') : rd(t('ans'), res, 'ok'), up >= 0 ? rd(t('root'), A[1]) : rd(t('see'), t('ko', { n: use.size }), 'ok'), up >= 0 ? null : rd(t('dir'), t('ko', { n: r - l + 1 }))), msg(t(up >= 0 ? 's2' : use.size === 1 && r > l ? 's1' : 's0', { n: use.size }))); if (F) F.focus(); if (!u) return; if (up < 0 && r - l + 1 >= 12 && use.size >= 5) api.done(0);
+    }
+    draw();
+  });
+
+  add('rqcost', (el, t, api) => {
+    let q = 50, k = 6; const view = h('div'), seen = new Set(); el.append(slider(t('k'), 2, 7, 1, k, v => t('ko', { n: (10 ** v).toLocaleString('en') }), v => { k = +v; draw(1); }).el, slider(t('q'), 0, 100, 5, q, v => `${v}%`, v => { q = +v; draw(1); }).el, view);
+    function draw(u) {
+      const n = 10 ** k, p = q / 100, M = 1000, L = Math.ceil(Math.log2(n)), C = [M * (p * n / 2 + (1 - p)), M * (p * 2 + (1 - p) * n / 2), M * (p * 2 * L + (1 - p) * (L + 1))], b = C.indexOf(Math.min(...C)), man = v => v >= 1e8 ? t('oku', { n: (v / 1e8).toLocaleString('en', { maximumFractionDigits: 1 }) }) : v >= 1e4 ? t('man', { n: (v / 1e4).toLocaleString('en', { maximumFractionDigits: 1 }) }) : Math.round(v).toLocaleString('en'), g = svg(480, 168, { 'aria-label': t('aria') }); C.forEach((v, i) => { const y = 4 + i * 55, w = Math.max(4, Math.log10(v) / 10 * 370); g.append(txt(4, y + 12, t('c' + i), 's'), s('rect', { x: 4, y: y + 18, width: w, height: 24, rx: 4, style: `fill:var(--${i === b ? 'ok' : 'sub'})` }), txt(w + 12, y + 35, man(v), 'b')); });
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('best'), t('c' + b), 'ok')), msg(t('s' + b))); if (!u) return; seen.add(b); if (seen.size === 3) api.done(0); if (k >= 6 && b === 2 && q >= 30 && q <= 70) api.done(1);
+    }
+    draw(); seen.clear();
+  });
+
+  add('zoomchart', (el, t, api) => {
+    const N = 65536, D = new Float32Array(N), R = rng(17); { let v = 40; for (let i = 0; i < N; i++) { v += (R() - .5) * .9 + (40 - v) * .002; D[i] = v + Math.sin(i / 5200) * 9; } [[9137, 95], [30211, 4], [47003, 92]].forEach(([i, x]) => { D[i] = x; }); } const MX = [D], MN = [D]; while (MX[MX.length - 1].length > 1) { const a = MX[MX.length - 1], b = MN[MN.length - 1], c = new Float32Array(a.length / 2), d = new Float32Array(a.length / 2); for (let i = 0; i < c.length; i++) { c[i] = Math.max(a[2 * i], a[2 * i + 1]); d[i] = Math.min(b[2 * i], b[2 * i + 1]); } MX.push(c); MN.push(d); }
+    let m = 0, z = 0, pos = 50; const W = 256, view = h('div'); el.append(row(t('m'), pick([0, 1].map(i => [i, t('m' + i)]), m, v => { m = +v; draw(1); }).el), slider(t('z'), 0, 8, 1, z, v => t('bai', { n: 2 ** v }), v => { z = +v; draw(1); }).el, slider(t('pos'), 0, 100, 1, pos, v => `${v}%`, v => { pos = +v; draw(1); }).el, view);
+    function draw(u) {
+      const span = N >> z, st = Math.round((N - span) * pos / 100 / (span / W)) * (span / W), lv = Math.log2(span / W), g = svg(480, 200, { 'aria-label': t('aria') }), X = i => 34 + i * 1.72, Y = v => 180 - v * 1.7; [0, 50, 100].forEach(v => g.append(line(34, Y(v), 474, Y(v), v ? 'lns' : 'ln'), txt(28, Y(v) + 5, v, 'e s'))); let d = '', look = 0, sp = 0; const o = st / (span / W); for (let i = 0; i < W; i++) { let a, b; if (m) { a = MN[lv][o + i]; b = MX[lv][o + i]; look += 2; } else { a = b = D[st + i * (span / W)]; look++; } if (b > 80 || a < 12) sp++; d += m ? `M${X(i).toFixed(1)} ${Y(a).toFixed(1)}V${(Y(b) - 1).toFixed(1)}` : `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(a).toFixed(1)}`; } const p = path(d, 'ln'); p.setAttribute('style', 'fill:none;stroke:var(--acc);stroke-width:1.8'); g.append(p); g.append(txt(34, 198, t('no', { n: Math.round(st).toLocaleString('en') }), 's'), txt(474, 198, t('no', { n: Math.round(st + span).toLocaleString('en') }), 'e s'));
+      const real = [9137, 30211, 47003].filter(i => i >= st && i < st + span).length; view.replaceChildren(g, h('div', { class: 'read' }, rd(t('look'), t('ko', { n: look }), 'ok'), rd(t('span'), t('ko', { n: span.toLocaleString('en') })), rd(t('sp'), t('kasho', { n: `${Math.min(sp, real)} / ${real}` }), sp >= real ? 'ok' : 'ng')), msg(t(m ? 's1' : z === 8 ? 's4' : !real ? 's3' : sp < real ? 's0' : 's2'), m ? 'ok' : sp < real ? 'ng' : '')); if (!u) return; if (!m && real && sp < real) { draw.a = 1; } if (m && z === 0) api.done(0); if (m && z >= 6 && real) api.done(1);
+    }
+    draw();
+  });
+})();
