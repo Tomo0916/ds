@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 426,
+  V: 427,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -227,6 +227,7 @@ window.CS_TOC = {
     { id: 'shortest', part: 'limit', w: ['shortest'] },
     { id: 'pnp', part: 'limit', w: ['pnp', 'pnp-lab'] },
     { id: 'oneway', part: 'limit', w: ['oneway'] },
+    { id: 'esign', part: 'limit', w: ['esign'] },
     { id: 'ecurve', part: 'limit', w: ['ecurve'] },
     { id: 'homenc', part: 'limit', w: ['homenc'] },
     { id: 'share', part: 'limit', w: ['share'] },

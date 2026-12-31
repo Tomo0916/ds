@@ -190,6 +190,7 @@ DMARC | Domain-based Message Authentication, Reporting and Conformance | 名前�
 :::
 
 :::more
+- [[esign]]：差出人の署名は、なぜまねできないのか
 - [[bayes]]：迷惑メールを、言葉から見分ける
 - [[oneway]]：署名のしくみ
 - [[messenger]]：運ぶ人にも、読めない手紙
