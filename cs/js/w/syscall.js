@@ -56,8 +56,8 @@
       const tan = TAN[k], kaisuu = ZEN / tan, kiri = kaisuu * KIRI / 1e6, kaku = ZEN * TEN / 1e6, muda = kiri / (kiri + kaku) * 100;
       const g = svg(480, 130, { 'data-fit': 1, 'aria-label': t('aria') });
       const W = v => Math.min(380, Math.log10(v + 1) / Math.log10(700) * 380);
-      g.append(txt(30, 30, t('kirikae'), 's'), box(30, 38, W(kiri) || 2, 22, 'bxr'), txt(30 + (W(kiri) || 2) + 6, 54, kiri.toFixed(1) + ' ms', 's r'),
-        txt(30, 82, t('kaku'), 's'), box(30, 90, W(kaku) || 2, 22, 'bxa'), txt(30 + (W(kaku) || 2) + 6, 106, kaku.toFixed(1) + ' ms', 's ac'),
+      g.append(txt(30, 38, t('kirikae'), 's'), box(30, 46, W(kiri) || 2, 22, 'bxr'), txt(30 + (W(kiri) || 2) + 6, 62, kiri.toFixed(1) + ' ms', 's r'),
+        txt(30, 92, t('kaku'), 's'), box(30, 100, W(kaku) || 2, 22, 'bxa'), txt(30 + (W(kaku) || 2) + 6, 116, kaku.toFixed(1) + ' ms', 's ac'),
         txt(30, 16, t('nagasa'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kaisuu'), Math.round(kaisuu).toLocaleString('ja-JP') + t('kai')), rd(t('kirikae'), kiri.toFixed(1) + ' ms', kiri > 1 ? 'bad' : 'ok'), rd(t('muda'), muda.toFixed(0) + '%', muda > 50 ? 'bad' : 'ok')),
         msg(t(tan === 1 ? 's_1' : muda < 50 ? 's_ii' : 's_mada')));

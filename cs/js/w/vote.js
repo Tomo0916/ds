@@ -1,6 +1,6 @@
 /* 講座「みんなの希望を、1つに束ねられるか」：投票の不可能性 */
 (() => {
-  const { add, h, s, svg, txt, line, slider, pick } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
   const K = ['A', 'B', 'C'];
   const taisen = (hyou, a, b) => { let sa = 0, sb = 0; hyou.forEach(([n, j]) => { if (j.indexOf(a) < j.indexOf(b)) sa += n; else sb += n; }); return [sa, sb]; };
@@ -49,7 +49,12 @@
         const kati = {}; K.forEach(k => kati[k] = pairs.filter(p => p[2] === k).length);
         shousha = K.find(k => kati[k] === 2) || ''; naiyaku = pairs.map(p => [p[0], p[1] + ' → ' + p[2]]); }
       const g = svg(480, 130, { 'data-fit': 1, 'aria-label': t('aria') });
-      naiyaku.forEach((q, i) => g.append(txt(60, 30 + i * 30, q[0] + '', 'b'), txt(130, 30 + i * 30, '' + q[1], 's mono')));
+      const suuji = naiyaku.map(q => typeof q[1] === 'number' ? q[1] : null), saidai = Math.max(1, ...suuji.filter(x => x !== null));
+      naiyaku.forEach((q, i) => {
+        const y = 30 + i * 30, kachi = suuji[i];
+        if (kachi !== null) g.append(box(130, y - 13, Math.max(3, kachi / saidai * 250), 18, q[0] === shousha ? 'bxa' : 'bx'));
+        g.append(txt(60, y + 2, q[0] + '', 'b'), txt(kachi !== null ? 130 + Math.max(3, kachi / saidai * 250) + 8 : 130, y + 2, '' + q[1], 's mono' + (q[0] === shousha ? ' ac' : '')));
+      });
       g.append(txt(60, 124, t(mode === 'taisen' ? 'setsu4' : mode === 'borda' ? 'setsu3' : mode === 'kessen' ? 'setsu2' : 'setsu1'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('shousha'), mode === 'taisen' && !shousha ? t('inai') : shousha, 'ac'), rd(t('mita'), mita.size + '/4')),
         msg(t('s_' + mode)));

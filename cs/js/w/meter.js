@@ -41,7 +41,7 @@
       const mark = (i, lab) => g.append(line(X(i), 24, X(i), 108, 'lna', { style: 'stroke-dasharray:3 3' }), txt(X(i), 20, lab, 'm s ac'));
       mark(13, t('okita'));
       if (rusu) { mark(18, t('deta')); mark(36, t('kaetta')); } else mark(26, t('iru'));
-      g.append(txt(30, 140, t('setsumei'), 's'), txt(30, 16, t('tate'), 's'));
+      g.append(txt(30, 140, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('wakaru2'), rusu ? t('rusu') : t('zaitaku'), rusu ? 'bad' : ''), rd(t('kiridashi'), '48' + t('ten'))),
         msg(t(rusu ? 's_rusu' : 's_zaitaku')));
       view.dataset.v = [mode].join(); if (!u) return;
@@ -58,7 +58,7 @@
       const g = svg(480, 130, { 'data-fit': 1, 'aria-label': t('aria') }), X = i => 40 + i / 24 * 400, Y = v => 100 - v / 1600 * 76;
       let p = ''; for (let i = 0; i <= 24; i++) { const base = 600 + 400 * Math.exp(-Math.pow(i - 14, 2) / 8) + 200 * Math.exp(-Math.pow(i - 19, 2) / 6);
         const v = i >= 13 && i <= 16 ? base - sagaru : base; p += (p ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }
-      g.append(line(40, Y(KITEI), 440, Y(KITEI), 'lnr'), txt(444, Y(KITEI) + 4, t('genkai'), 'e s r'), path(p, 'lnb', { style: 'fill:none;stroke-width:2.2' }),
+      g.append(line(40, Y(KITEI), 440, Y(KITEI), 'lnr'), txt(440, Y(KITEI) - 6, t('genkai'), 'e s r'), path(p, 'lnb', { style: 'fill:none;stroke-width:2.2' }),
         line(40, 100, 440, 100, 'ln'), txt(40, 118, '0' + t('ji'), 's'), txt(440, 118, '24' + t('ji'), 'e s'), txt(40, 16, t('tate'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('peak'), Math.round(ima) + ' MW', ima > KITEI ? 'bad' : 'ok'), rd(t('hatsuden'), hitsuyou + t('ki'), ima > KITEI ? 'bad' : 'ok')),
         msg(t(ima > KITEI ? 's_koeru' : sanka >= 90 ? 's_juubun' : 's_osamatta')));
