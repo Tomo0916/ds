@@ -36,6 +36,35 @@ task: 「1つずつ足す」で、目の段（幅8、高さ2、上から3段目�
 
 先に、「左上から、ここまでの合計」の表を作っておきます。すると、どんな四角の合計も、足し算と引き算だけで求まります。四角が10個の点でも、1万個の点でも、手間は同じです。これを**積分画像**といいます。一度計算して、[[dp|表に残しておく]]考え方です。
 
+本当に、同じ答えになるか、ためしてみます。
+
+:::code python
+import random
+
+random.seed(3)
+N = 200                                         # 200×200点の写真（でたらめな明るさ）
+photo = [[random.randrange(256) for _ in range(N)] for _ in range(N)]
+
+total = [[0] * (N + 1) for _ in range(N + 1)]   # 左上から、ここまでの合計の表
+for y in range(N):
+    for x in range(N):
+        total[y + 1][x + 1] = photo[y][x] + total[y][x + 1] + total[y + 1][x] - total[y][x]
+
+def quick(x, y, w, h):                          # 表を4回見るだけ
+    return total[y + h][x + w] - total[y][x + w] - total[y + h][x] + total[y][x]
+
+def slow(x, y, w, h):                           # 1点ずつ足す
+    return sum(photo[j][i] for j in range(y, y + h) for i in range(x, x + w))
+
+for x, y, w, h in [(10, 20, 8, 2), (30, 40, 100, 100)]:
+    same = quick(x, y, w, h) == slow(x, y, w, h)
+    print(f"{w}×{h}の四角: 1点ずつなら{w * h}回、表なら4回。答えは同じ？ {same}")
+:::
+:::out
+8×2の四角: 1点ずつなら16回、表なら4回。答えは同じ？ True
+100×100の四角: 1点ずつなら10000回、表なら4回。答えは同じ？ True
+:::
+
 もう1つの工夫は、早くあきらめることです。はじめは、2種類の四角だけで調べ、少しでも顔らしくなければ、すぐに捨てます。写真のほとんどは背景なので、くわしく調べる場所は、わずかになります。[[backtrack|見こみのない枝を、早く切る]]のと同じです。
 
 いまは、この部分も、たくさんの例から学んだニューラルネットワークが行います。それでも、「小さく調べて、早く捨てる」考え方は、残っています。
