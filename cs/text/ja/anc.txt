@@ -226,6 +226,7 @@ LMS | least mean squares | 「二乗の平均を、いちばん小さく」。�
 :::
 
 :::more
+- [[hall]]：音を、打ち消す
 - [[shujutsu]]：逆向きの波で、打ち消す
 - [[hearaid]]：聞きたい声だけを、大きくする
 - [[control]]：測って、直すくり返し
