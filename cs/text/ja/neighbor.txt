@@ -178,6 +178,7 @@ k近傍法 | k-nearest neighbors, k-NN | 近い（near）となりの人（neigh
 :::
 
 :::more
+- [[nofree]]：近いものは、似ている
 - [[nose]]：いちばん近いものを答える
 - [[myohand]]：近い見本をまねる方法が、手の動きを聞き分けます
 - [[voronoi]]：いちばん近い点ごとに、面を色分けした図です
