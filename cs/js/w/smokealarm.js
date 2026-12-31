@@ -34,7 +34,7 @@
 
   add('smktwo', (el, t, api) => {
     /* 青と赤外の反射。粒が小さいほど、青の割合が大きい。点は練習用に作った測定 */
-    const r = rng(44), gs = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r()), D = []; [[1, 40, 2.4, .34], [0, 40, 1.05, .15]].forEach(([k, n, m, sd]) => { for (let i = 0; i < n; i++) { const ir = 6 + r() * 60, q = Math.max(.7, m + gs() * sd); D.push([ir, Math.min(118, ir * q), k]); } });
+    const r = rng(44), gs = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r()), D = []; [[1, 40, 2.4, .34], [0, 40, 1.05, .15]].forEach(([k, n, m, sd]) => { for (let i = 0; i < n; i++) { const ir = 5 + r() * (k ? 42 : 62), q = Math.max(.7, m + gs() * sd); D.push([ir, Math.min(116 - r() * 6, ir * q), k]); } });
     let mo = 'ta', th = 60, k = 100; const view = h('div'), box = h('div', { class: 'row' }), A = slider(t('takasa'), 10, 115, 5, th, v => v + '', v => { th = +v; draw(1); }), B = slider(t('katamuki'), 60, 300, 10, k, v => (v / 100).toFixed(1), v => { k = +v; draw(1); }); el.append(h('div', { class: 'row' }, pick([['ta', t('hitotsu')], ['hi', t('futatsu')]], mo, v => { mo = v; draw(1); }).el), box, view);
     function draw(u) {
       box.replaceChildren(mo === 'ta' ? A.el : B.el); const f = d => mo === 'ta' ? d[1] >= th : d[1] >= d[0] * k / 100 && d[1] >= 8, g = svg(480, 266, { 'data-fit': 1, 'aria-label': t('aria') }), X = v => 44 + v * 6, Y = v => 232 - v * 1.85; g.append(line(44, 232, 470, 232, 'ln'), line(44, 12, 44, 232, 'ln'), txt(256, 256, t('jiku_i'), 'm s'), txt(50, 18, t('jiku_a'), 's')); if (mo === 'ta') g.append(line(44, Y(th), 470, Y(th), 'lng')); else { const e = Math.min(70, 118 / (k / 100)); g.append(line(X(0), Y(0), X(e), Y(e * k / 100), 'lng')); }
