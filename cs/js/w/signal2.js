@@ -34,7 +34,7 @@
       g.append(line(40, 96, 440, 96, 'ln'), txt(40, 114, '0' + t('byou'), 's'), txt(440, 114, '20' + t('byou'), 'e s'),
         box(40, 40, X(Math.min(HITSUYOU, yuuyo)) - 40, 22, 'bxa'), txt(44, 34, t('shigoto'), 's'),
         box(X(Math.min(HITSUYOU, yuuyo)), 40, Math.max(0, X(HITSUYOU) - X(Math.min(HITSUYOU, yuuyo))), 22, 'bxr'),
-        line(X(yuuyo), 30, X(yuuyo), 104, 'lnr', { style: 'stroke-width:2' }), txt(X(yuuyo) + 5, 28, t('kyousei'), 's r'),
+        line(X(yuuyo), 30, X(yuuyo), 104, 'lnr', { style: 'stroke-width:2' }), txt(Math.min(X(yuuyo) + 5, 330), 90, t('kyousei'), 's r'),
         txt(40, 136, t(maniau ? 'owatta' : 'kirareta'), 's' + (maniau ? ' ac' : ' r')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('yuuyo'), yuuyo + t('byou')), rd(t('hitsuyou'), HITSUYOU + t('byou')), rd(t('kekka'), t(maniau ? 'anzen' : 'kowareru'), maniau ? 'ok' : 'bad')),
         msg(t(maniau ? (yuuyo >= 16 ? 's_nagai' : 's_yoi') : 's_mijikai')));

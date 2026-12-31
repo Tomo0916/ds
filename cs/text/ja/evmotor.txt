@@ -180,6 +180,7 @@ PWM | Pulse-Width Modulation | pulse（パルス）の width（幅）を modulat
 :::
 
 :::more
+- [[dcdc]]：電気で、力を出す
 - [[charge]]：残り1％は、どうやって測るのか
 - [[control]]：ずれを見て、直しつづける
 - [[drone]]：4つのモーターを、1秒に何百回も直す
