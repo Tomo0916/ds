@@ -23,7 +23,6 @@ shashin: 判定の写真（右ほど、早い時刻）
 maisu: 1秒にとる枚数
 mai: {n}枚
 sen: 線の時刻
-ms: {n}ミリ秒
 byo: {n}秒
 haba: 1枚の間に進む長さ
 mm: {n}mm

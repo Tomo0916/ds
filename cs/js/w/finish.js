@@ -15,7 +15,7 @@
     const RT = [25, 50, 100, 250, 1000, 4000], fresh = () => { const d = (3 + Math.floor(R() * 8)) / 1000 * (R() < .5 ? 1 : -1); F = [0, d]; ans = null; };
     const px = (P, x, y) => { for (let k = 0; k < 2; k++) { const q = hitAt(P[k], x, y - k * .42); if (q >= 0) return COL[k][q]; } return y < .02 ? [90, 70, 60] : BG; };
     const T = i => .15 - i / W * SPAN;                                          /* 右ほど早い */
-    const snap = q => Math.floor(q * rate) / rate + .5 / rate;
+    const snap = q => Math.round(q * rate) / rate;
     function shoot() { if (!g2) return; const im = g2.createImageData(W, H); let last = null, col = null; for (let i = 0; i < W; i++) { const q = snap(T(i)); if (q !== last) { last = q; const P = F.map(f => parts(q - f)); col = []; for (let j = 0; j < H; j++) col.push(px(P, 0, (H - 6 - j) * MM)); } for (let j = 0; j < H; j++) { const o = (j * W + i) * 4, c = col[j]; im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = 255; } } photo = im; }
     function draw() {
       if (g1) { const P = F.map(f => parts(cur - f)), im = g1.createImageData(W, H), z = 5.2 / W; for (let i = 0; i < W; i++) for (let j = 0; j < H; j++) { const o = (j * W + i) * 4, c = px(P, (i - W * .62) * z, (H - 6 - j) * MM * 1.25 - .05); im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = 255; } g1.putImageData(im, 0, 0); g1.fillStyle = '#fff'; g1.fillRect(W * .62, 0, 1.5, H); g2.putImageData(photo, 0, 0); g2.fillStyle = '#fff'; g2.fillRect((.15 - cur) / SPAN * W, 0, 1.2, H); }
@@ -23,7 +23,7 @@
       info.replaceChildren(h('div', { class: 'reads' }, read(t('sen'), t('byo', { n: (9.8 + cur).toFixed(3) })), read(t('haba'), t('mm', { n: 10000 / rate >= 10 ? Math.round(10000 / rate) : (10000 / rate).toFixed(1) }))), h('p', { class: 'msg' }, ans === null ? (same ? t('s_same') : t('s0')) : ans ? t('s_ok', { n: Math.abs(F[1] * 1000).toFixed(0), k: run }) : t('s_ng', { a: t(F[1] > 0 ? 'orenji' : 'ao'), n: Math.abs(F[1] * 1000).toFixed(0) })));
     }
     const say = k => { if (ans !== null) return; ans = (F[1] > 0 ? 0 : 1) === k; run = ans ? run + 1 : 0; if (ans && rate >= 1000 && run >= 2) api.done(0); draw(); };
-    const sl = slider(t('sen'), -150, 150, .5, 0, v => t('ms', { n: (v > 0 ? '+' : '') + v }), v => { cur = v / 1000; draw(); });
+    const sl = slider(t('sen'), -150, 150, .5, 0, v => t('byo', { n: (9.8 - v / 1000).toFixed(4) }), v => { cur = -v / 1000; draw(); });
     fresh(); shoot(); el.append(slider(t('maisu'), 0, 5, 1, 4, v => t('mai', { n: RT[v].toLocaleString('en-US') }), v => { rate = RT[v]; shoot(); draw(); if (snap(F[0]) === snap(F[1])) api.done(1); }).el, h('p', { class: 's' }, t('ima')), c1, h('p', { class: 's' }, t('shashin')), c2, sl.el, h('div', { class: 'row' }, btn(t('orenji'), () => say(0)), btn(t('ao'), () => say(1)), btn(t('tsugi'), () => { fresh(); shoot(); draw(); }, 'main')), info); draw();
   });
 
