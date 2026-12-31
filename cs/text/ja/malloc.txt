@@ -246,6 +246,7 @@ malloc | memory allocation | メモリ（memory）の割り当て（allocation�
 :::
 
 :::more
+- [[oom]]：確保と解放の、やりくり
 - [[memory]]：借りる側から見た、メモリ
 - [[gc]]：返すことも、機械にまかせる
 - [[vmem]]：OS が、大きな土地を用意するしくみ
