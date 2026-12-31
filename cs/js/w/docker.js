@@ -12,7 +12,7 @@
     draw();
   });
   add('vmc', (el, t) => {
-    const g = svg(480, 270, { 'aria-label': `${t('vm')} / ${t('ct')}` }), B = (x, y, w, hh, k, c) => g.append(box(x, y, w, hh, c, 6), txt(x + w / 2, y + hh / 2 + 5, t(k), 'm b', { style: `font-size:${w < 90 && t(k).length > 6 ? 10.5 : 12.5}px` }));
+    const g = svg(480, 270, { 'aria-label': `${t('vm')} / ${t('ct')}` }), B = (x, y, w, hh, k, c) => g.append(box(x, y, w, hh, c, 6), txt(x + w / 2, y + hh / 2 + 5, t(k), 'm b', { style: `font-size:${w < 90 && t(k).length > 5 ? 10 : 12.5}px` }));
     [[0, 'vm'], [250, 'ct']].forEach(([x, k]) => g.append(txt(x + 115, 16, t(k), 'm b l')));
     for (let i = 0; i < 3; i++) { const x = i * 78; B(x, 30, 74, 30, 'app', 'bxa'); B(x, 64, 74, 30, 'lib', 'bxb'); B(x, 98, 74, 46, 'gos', 'bxr'); B(250 + x, 82, 74, 30, 'app', 'bxa'); B(250 + x, 116, 74, 30, 'lib', 'bxb'); }
     B(0, 150, 230, 32, 'hv', 'bxs'); B(0, 188, 230, 32, 'kern', 'bxr'); B(0, 226, 230, 32, 'hw', 'bx'); B(250, 152, 230, 30, 'eng', 'bxs'); B(250, 188, 230, 32, 'kern', 'bxr'); B(250, 226, 230, 32, 'hw', 'bx'); el.append(g);
