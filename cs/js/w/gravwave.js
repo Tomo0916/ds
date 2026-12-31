@@ -3,17 +3,17 @@
   const { add, h, s, svg, txt, line, path, slider, pick, btn, rng } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.4em' }, m);
   const gau = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(6.2832 * r()), F = n => n.toLocaleString('en-US');
-  // 2つの同じ重さ m（太陽の何倍か）の天体が近づくときの、ゆれの速さ。最後は 4400/合計 Hz あたりで合体
+  // 2つの同じ重さ m（太陽の何倍か）の天体が近づくときの、ゆれの速さ。最後は 10000/合計 Hz あたりで合体
   const SUN = 4.925e-6, MC = m => m * 2 ** -.2 * SUN, freq = (m, tau) => Math.pow(5 / (256 * tau), .375) * Math.pow(MC(m), -.625) / Math.PI, tauOf = (m, f) => 5 / 256 * Math.pow(Math.PI * f, -8 / 3) * Math.pow(MC(m), -5 / 3);
   // 秒 → 波。tc で合体し、そのあと急に静まる
-  const wave = (m, tc, dt, n) => { const fe = 4400 / (2 * m), te = tauOf(m, fe), W = new Float32Array(n), phc = tau => -2 * Math.pow(tau / (5 * MC(m)), .625); for (let i = 0; i < n; i++) { const x = i * dt, tau = tc - x; if (tau > te) { const f = freq(m, tau); W[i] = f < 30 ? 0 : Math.pow(f / fe, 2 / 3) * Math.cos(phc(tau)); } else { const a = te - tau; W[i] = Math.exp(-a * fe * 1.6) * Math.cos(phc(te) + 6.2832 * fe * 1.35 * a); } } return W; };
+  const wave = (m, tc, dt, n) => { const fe = 10000 / (2 * m), te = tauOf(m, fe), W = new Float32Array(n), phc = tau => -2 * Math.pow(tau / (5 * MC(m)), .625); for (let i = 0; i < n; i++) { const x = i * dt, tau = tc - x; if (tau > te) { const f = freq(m, tau); W[i] = f < 30 ? 0 : Math.pow(f / fe, 2 / 3) * Math.cos(phc(tau)); } else { const a = te - tau; W[i] = Math.exp(-a * fe * 1.6) * Math.cos(phc(te) + 6.2832 * fe * 1.35 * a); } } return W; };
   let ac = null, cur = null; const sound = m => { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = ac || new A(); if (ac.state === 'suspended') ac.resume(); if (cur) try { cur.stop(); } catch (e) { /* もう止まっている */ } const sr = 16000, n = Math.floor(sr * 1.7), W = wave(m, 1.5, 1 / sr, n), b = ac.createBuffer(1, n, sr), D = b.getChannelData(0); for (let i = 0; i < n; i++) D[i] = W[i] * .5 * Math.min(1, i / 800); cur = ac.createBufferSource(); cur.buffer = b; cur.playbackRate.value = 1; cur.connect(ac.destination); cur.start(); };
   const poly = (W, X, Y, st, w) => { let d = ''; for (let i = 0; i < W.length; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(W[i]).toFixed(1); return path(d, st, { style: `fill:none;stroke-width:${w || 1.6}` }); };
 
   add('gwchirp', (el, t, api) => {
     let m = 33, u = 0; const view = h('div'), se = {}; el.append(slider(t('omosa'), 5, 60, 1, m, v => t('bai', { n: v }), v => { m = +v; u = 1; draw(); }).el, view);
     function draw() {
-      const n = 900, W = wave(m, .86, 1 / 900, n), g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') }), X = i => 12 + i / n * 456; g.append(line(12, 80, 468, 80, 'ln'), poly(W, X, v => 80 - v * 58, 'lna', 1.8)); [0, .25, .5, .75, 1].forEach(q => g.append(line(12 + q * 456, 146, 12 + q * 456, 151, 'ln'), txt(12 + q * 456, 165, t('byo', { n: q }), q === 0 ? 's' : q === 1 ? 'e s' : 'm s'))); g.append(line(12, 146, 468, 146, 'ln')); const T = tauOf(m, 35), fe = 4400 / (2 * m);
+      const n = 900, W = wave(m, .86, 1 / 900, n), g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') }), X = i => 12 + i / n * 456; g.append(line(12, 80, 468, 80, 'ln'), poly(W, X, v => 80 - v * 58, 'lna', 1.8)); [0, .25, .5, .75, 1].forEach(q => g.append(line(12 + q * 456, 146, 12 + q * 456, 151, 'ln'), txt(12 + q * 456, 165, t('byo', { n: q }), q === 0 ? 's' : q === 1 ? 'e s' : 'm s'))); g.append(line(12, 146, 468, 146, 'ln')); const T = tauOf(m, 35), fe = 10000 / (2 * m);
       view.replaceChildren(g, h('div', { class: 'row' }, btn(t('kiku'), () => sound(m), 'pri')), h('div', { class: 'read' }, rd(t('nagasa'), t('byo', { n: T.toFixed(2) })), rd(t('saigo'), t('hz', { n: Math.round(fe) }))), msg(t(m <= 12 ? 's_karui' : m >= 45 ? 's_omoi' : 's_naka'))); view.dataset.v = [m, T.toFixed(2), Math.round(fe)].join(); if (!u) return; if (m <= 12) api.done(0); if (m >= 45) api.done(1);
     }
     draw();

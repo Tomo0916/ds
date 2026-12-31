@@ -256,6 +256,7 @@ LRU | Least Recently Used | 「最後に使ったのがいちばん前」のも�
 :::
 
 :::more
+- [[dram]]：キャッシュの奥のメモリでも、読む順番で速さが変わります
 - [What Every Programmer Should Know About Memory](https://people.freebsd.org/~lstewart/articles/cpumemory.pdf)：Ulrich Drepper による、メモリとキャッシュのくわしい解説（英語、上級者向け）
 - [[vectorize]]：となりどうしの数を、まとめて計算します
 - [[vmem]]：足りないメモリを、あるように見せるしくみです
