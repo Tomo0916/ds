@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 452,
+  V: 453,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -255,6 +255,7 @@ window.CS_TOC = {
   TECH: [
     { id: 'route', g: 'use', w: ['route', 'route-lab'], uses: ['graph', 'bigo'] },
     { id: 'eta', g: 'use', w: ['eta'], uses: ['queue', 'spread', 'gnn'] },
+    { id: 'kyukyu', g: 'use', w: ['kyukyu'], uses: ['greedy', 'queue', 'cluster'] },
     { id: 'transit', g: 'use', w: ['transit'], uses: ['graph', 'cache', 'sorting'] },
     { id: 'ticket', g: 'use', w: ['ticket'], uses: ['transaction', 'queue', 'reliable'] },
     { id: 'airfare', g: 'use', w: ['airfare'], uses: ['dp', 'spread', 'montecarlo'] },
