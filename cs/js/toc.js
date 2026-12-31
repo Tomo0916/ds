@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 341,
+  V: 342,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -311,6 +311,7 @@ window.CS_TOC = {
     { id: 'linecall', g: 'use', w: ['linecall'], uses: ['matrix', 'spread', 'approx'] },
     { id: 'finish', g: 'use', w: ['finish'], uses: ['between', 'clocks', 'poll'] },
     { id: 'baggage', g: 'use', w: ['baggage'], uses: ['elim', 'bayes', 'modeltest'] },
+    { id: 'smokealarm', g: 'use', w: ['smokealarm'], uses: ['modeltest', 'logistic'] },
     { id: 'print3d', g: 'move', w: ['print3d'], uses: ['compile', 'greedy', 'process'] },
     { id: 'physics', g: 'num', w: ['physics'], uses: ['float', 'sorting', 'tree'] },
     { id: 'ct', g: 'num', w: ['ct'], uses: ['matrix', 'wave', 'newton'] },
