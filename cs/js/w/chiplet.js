@@ -11,9 +11,9 @@
     el.append(h('div', { class: 'row' }, pick([['1', t('w1')], ['2', t('w2')], ['4', t('w4')]], '1', v => { wake = +v; u = 1; mita.add(wake); draw(); }).el), view);
     function draw() {
       const men = 800 / wake, y = buai(men), seihin = Math.floor(kosuu(men) * y / wake);
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
       /* ウェハーの一部に、チップを並べて欠陥を置く */
-      const r = rng(11), COL = 8, ROW = 4, cw = 420 / COL;
+      const r = rng(11), COL = wake === 1 ? 6 : wake === 2 ? 9 : 13, ROW = 4, cw = 420 / COL;
       const ch = 70 / Math.max(1, Math.sqrt(wake) | 0 || 1);
       const bad = [];
       for (let i = 0; i < COL * ROW; i++) bad.push(r() > y);
@@ -22,8 +22,8 @@
         g.append(box(x, yy, cw - 4, 24, bad[k] ? 'bxr' : 'bxa'));
         if (bad[k]) g.append(txt(x + cw / 2 - 2, yy + 17, '×', 'm s r'));
       }
-      g.append(txt(30, 30, t('ichimai'), 's'), txt(30, 176, t('setsumei'), 's'),
-        txt(30, 166, t(wake === 1 ? 'dai' : 'sho') + '：' + men.toFixed(0) + ' mm²', 's'));
+      g.append(txt(30, 30, t('ichimai'), 's'), txt(30, 196, t('setsumei'), 's'),
+        txt(30, 172, t('menseki') + '：' + men.toFixed(0) + ' mm²', 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('menseki'), men.toFixed(0) + ' mm²'), rd(t('ryouhin'), (y * 100).toFixed(0) + '%', y > .7 ? 'ok' : 'bad'), rd(t('seihin'), seihin + t('ko'), seihin > 50 ? 'ok' : '')),
         msg(t('s_w' + wake)));
       view.dataset.v = [wake, seihin].join(); if (!u) return;
@@ -58,12 +58,12 @@
     el.append(h('div', { class: 'row' }, pick([['nashi', t('nashi')], ['ari', t('ari')]], kensa, v => { kensa = v; u = 1; mita.add(v); draw(); }).el), view);
     function draw() {
       const p = kensa === 'ari' ? .995 : .92, dan = 8, zentai = Math.pow(p, dan);
-      const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 186, { 'data-fit': 1, 'aria-label': t('aria') });
       for (let i = 0; i < dan; i++) { const bad = kensa === 'nashi' && (i === 2 || i === 6), y = 120 - i * 13;
         g.append(box(120, y, 200, 11, bad ? 'bxr' : 'bxa')); if (bad) g.append(txt(330, y + 9, t('furyou'), 's r')); }
-      g.append(txt(20, 24, t('dai') + '：' + (p * 100).toFixed(1) + '%', 's'),
-        txt(20, 48, t('tsumigo') + '：' + (zentai * 100).toFixed(0) + '%', 's' + (zentai > .9 ? ' ac' : ' r')),
-        txt(10, 166, t('setsumei'), 's'));
+      g.append(txt(20, 150, t('dai') + '：' + (p * 100).toFixed(1) + '%', 's'),
+        txt(230, 150, t('tsumigo') + '：' + (zentai * 100).toFixed(0) + '%', 's' + (zentai > .9 ? ' ac' : ' r')),
+        txt(10, 180, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kensa'), t(kensa)), rd(t('dai'), (p * 100).toFixed(1) + '%'), rd(t('tsumigo'), (zentai * 100).toFixed(0) + '%', zentai > .9 ? 'ok' : 'bad')),
         msg(t('s_' + kensa)));
       view.dataset.v = [kensa, (zentai * 100).toFixed(0)].join(); if (!u) return;
