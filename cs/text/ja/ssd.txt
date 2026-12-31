@@ -126,6 +126,44 @@ task: ファイルを18個に増やして30回以上書きかえ、倍率が2倍
 
 頼まれた書きこみの量に対して、実際に書きこんだ量が何倍になったかを、**書きこみ増幅率**（WAF：Write Amplification Factor）といいます。この倍率が大きいと、書きこみが遅くなり、セルのいたみも早く進みます。
 
+小さなSSDを、プログラムの中に作って、でたらめな場所に書き続けてみます。
+
+:::code python
+import random
+
+def write_factor(fill, blocks=100, pages=32, writes=60000):
+    random.seed(1)
+    files = int(blocks * pages * fill)              # 使っているページの数
+    where, live = {}, [set() for _ in range(blocks)]
+    empty, now, used, real = list(range(1, blocks)), 0, 0, 0
+    todo = list(range(files)) + [random.randrange(files) for _ in range(writes)]
+    while todo:
+        if used == pages:                           # いっぱいになったら、次のブロックへ
+            if len(empty) < 2:                      # 空きが少ない：片づける
+                dirty = min((b for b in range(blocks) if b != now and b not in empty),
+                            key=lambda b: len(live[b]))
+                todo += [-1 - f for f in live[dirty]]      # まだ使うページは、写し直す
+                live[dirty] = set()
+                empty.append(dirty)
+            now, used = empty.pop(0), 0
+        f = todo.pop()
+        f = f if f >= 0 else -1 - f
+        live[where.get(f, now)].discard(f)
+        where[f] = now
+        live[now].add(f)
+        used, real = used + 1, real + 1
+    return real / (files + writes)
+
+for fill in (0.5, 0.7, 0.8, 0.9):
+    print(f"{fill:.0%}まで使う：頼まれた量の {write_factor(fill):.1f}倍を、書いている")
+:::
+:::out
+50%まで使う：頼まれた量の 1.2倍を、書いている
+70%まで使う：頼まれた量の 1.8倍を、書いている
+80%まで使う：頼まれた量の 2.5倍を、書いている
+90%まで使う：頼まれた量の 4.5倍を、書いている
+:::
+
 SSDの空きを少し残しておくとよいのは、このためです。製品にも、使う人からは見えない予備の場所が、はじめから用意されています。
 
 :::quiz

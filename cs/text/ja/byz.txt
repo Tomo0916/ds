@@ -81,6 +81,36 @@ task: 4人のとき、だれがうそつきでも、うまくいくことを確�
 
 これは、「まだ良い方法が見つかっていない」のではなく、**どんな方法も存在しない**と証明されています。
 
+コンピュータで、うそつきの言い方を、全部ためしてみます。
+
+:::code python
+from itertools import product
+
+def vote(heard):                              # 多いほう。同数なら 0（待つ）
+    return 1 if sum(heard) * 2 > len(heard) else 0
+
+def always_agree(n):                          # 0番が隊長。うそつきは、1人だけ
+    for order, traitor in product([0, 1], range(n)):
+        men = range(1, n)
+        for lie in product([0, 1], repeat=n * n):          # うそつきの言い方を、全部ためす
+            got = {i: lie[i] if traitor == 0 else order for i in men}
+            say = lambda a, b: lie[a * n + b] if a == traitor else got[a]
+            act = {i: vote([got[i]] + [say(j, i) for j in men if j != i])
+                   for i in men if i != traitor}           # 正直な隊員の行動
+            if len(set(act.values())) > 1:
+                return "そろわないことがある"
+            if traitor != 0 and set(act.values()) != {order}:
+                return "正直な隊長に、したがわないことがある"
+    return "必ずそろう"
+
+print("3人:", always_agree(3))
+print("4人:", always_agree(4))
+:::
+:::out
+3人: 正直な隊長に、したがわないことがある
+4人: 必ずそろう
+:::
+
 :::term
 ビザンチン将軍問題 | Byzantine Generals Problem | 1982年の論文の題。敵の町を囲む将軍たちが、伝令だけで、攻めるか引くかをそろえる話として書かれた。
 ビザンチン故障 | Byzantine fault | 相手によって、ちがう様子を見せるこわれ方。
