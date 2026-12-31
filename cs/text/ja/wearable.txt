@@ -71,6 +71,34 @@ task: 「5歩以上続いたら数える」のまま、「歩く」も正しく�
 
 3番目があるので、コップを持ち上げたり、手をふったりしただけでは、数えません。その代わり、数歩だけ歩いて止まると、数えないことがあります。この方法の試験では、100歩の歩きを99歩、10歩ごとに止まって向きを変える50歩を53歩と数えました。
 
+歩くのは1秒に2歩くらいなので、「0.3秒は、次を数えない」と決めるだけでも、ずいぶん正しくなります。
+
+:::code python
+import math
+import random
+
+random.seed(2)
+def walk(steps, shake):                         # 1秒に2歩、1秒に25回はかる
+    n = steps * 25 // 2
+    return [1 + 0.35 * math.sin(2 * math.pi * i * 2 / 25) + random.gauss(0, shake)
+            for i in range(n)]
+
+def count(data, wait):                          # 1.15をこえたら1歩。wait回分は、次を数えない
+    steps, last = 0, -99
+    for i in range(1, len(data)):
+        if data[i - 1] <= 1.15 < data[i] and i - last > wait:
+            steps, last = steps + 1, i
+    return steps
+
+data = walk(100, 0.12)                          # 100歩。細かいゆれも、まざっている
+print("山を全部数える:", count(data, 0), "歩")
+print("0.3秒は次を数えない:", count(data, 7), "歩")
+:::
+:::out
+山を全部数える: 131 歩
+0.3秒は次を数えない: 100 歩
+:::
+
 :::quiz
 ベビーカーを押して1時間歩いたのに、腕時計の歩数がとても少なくなりました。いちばんありそうな理由はどれですか。
 - ゆっくり歩くと、地面からの力が弱く、足にかかる重さがへるから || 時計は、足の力を測っていません。
