@@ -257,6 +257,7 @@ CPU | Central Processing Unit | 中央処理装置。
 :::
 
 :::more
+- [[timing]]：間に合うかどうかを、動かさずに確かめる
 - [[ooo]]：もっと先まで、走っている
 - [[heat]]：速さの、上限
 - [[coherence]]：コアが、何個も入っている
