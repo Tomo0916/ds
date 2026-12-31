@@ -1,0 +1,32 @@
+/* 単元「正規表現とオートマトン」の体験：機械を自分で作る、試し方の爆発 */
+(() => {
+  const { add, h, s, svg, txt, path, line, btn, pick, slider } = window.CS;
+  const S3 = ['A', 'B', 'C'];
+  add('dfabuild', (el, t, api) => {
+    const SPEC = [w => w.endsWith('1'), w => [...w].filter(c => c === '1').length % 3 === 0, w => !w.includes('00')], ALL = ['']; for (let i = 0; ALL[i].length < 7; i++) ALL.push(ALL[i] + '0', ALL[i] + '1'); const init = () => ({ T: [[0, 0], [1, 1], [2, 2]], F: [false, false, false] }); let q = 0, M = init(); const view = h('div'), css = 'font:inherit;font-family:var(--mono);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.3em .4em;min-height:2.3em';
+    el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('q')), pick([0, 1, 2].map(i => [i, t('q' + i)]), q, v => { q = +v; M = init(); draw(); }).el), view);
+    const run = w => { let c = 0; for (const x of w) c = M.T[c][+x]; return M.F[c]; };
+    function draw(u) {
+      const g = svg(480, 190, { 'aria-label': t('aria') }), X = [90, 240, 390], Y = 100, L = {}; M.T.forEach((r, a) => r.forEach((b, x) => { const k = a + '' + b; (L[k] = L[k] || []).push(x); }));
+      const head = (x, y, a) => g.append(s('path', { d: `M0 0l-11 -5.5v11z`, transform: `translate(${x} ${y}) rotate(${a})`, class: 'fs' })); g.append(line(28, Y, 58, Y, 'ln')); head(64, Y, 0);
+      Object.entries(L).forEach(([k, v]) => { const a = +k[0], b = +k[1], w = v.join('・'); let p; if (a === b) { p = path(`M${X[a] - 14} ${Y - 22}C${X[a] - 34} ${Y - 74} ${X[a] + 34} ${Y - 74} ${X[a] + 14} ${Y - 24}`, 'ln'); head(X[a] + 13, Y - 25, 112); g.append(txt(X[a], Y - 66, w, 'm b mono')); } else { const up = b > a ? -1 : 1, far = Math.abs(a - b) > 1, d = far ? 62 : 26, x1 = X[a] + (b > a ? 20 : -20), x2 = X[b] + (b > a ? -20 : 20), y = Y + up * 17; p = path(`M${x1} ${y}Q${(x1 + x2) / 2} ${y + up * d} ${x2} ${y}`, 'ln'); const an = Math.atan2(-up * d, (x2 - x1) / 2) * 180 / Math.PI; head(x2, y, an); g.append(txt((x1 + x2) / 2, y + up * d / 2 + (up < 0 ? -7 : 17), w, 'm b mono')); } p.style.fill = 'none'; g.append(p); });
+      S3.forEach((n, i) => { g.append(s('circle', { cx: X[i], cy: Y, r: 26, style: 'fill:var(--card);stroke:var(--acc);stroke-width:2.5' })); if (M.F[i]) g.append(s('circle', { cx: X[i], cy: Y, r: 20, style: 'fill:none;stroke:var(--acc);stroke-width:2' })); g.append(txt(X[i], Y + 6, n, 'm b')); });
+      const sel = (a, x) => { const e = h('select', { style: css, 'aria-label': `${S3[a]} ${x}` }, ...S3.map((n, i) => { const o = h('option', { value: i }, n); if (i === M.T[a][x]) o.setAttribute('selected', ''); return o; })); e.value = M.T[a][x]; e.addEventListener('change', () => { M.T[a][x] = +e.value; draw(1); }); return e; };
+      const rows = S3.map((n, a) => { const c = h('input', { type: 'checkbox', 'aria-label': `${n} ${t('acc')}` }); c.checked = M.F[a]; c.addEventListener('change', () => { M.F[a] = c.checked; draw(1); }); return h('div', { style: 'display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:.35em 0' }, h('b', { style: 'width:1.2em' }, n), h('span', { class: 'lbl' }, t('on', { n: 0 })), sel(a, 0), h('span', { class: 'lbl' }, t('on', { n: 1 })), sel(a, 1), h('label', { style: 'display:inline-flex;gap:.35em;align-items:center' }, c, t('acc'))); });
+      const bad = ALL.find(w => run(w) !== SPEC[q](w)), hit = ALL.filter(w => run(w) === SPEC[q](w)).length; view.replaceChildren(h('p', { style: 'margin:.4em 0' }, t('g' + q)), g, ...rows, h('div', { class: 'read' }, h('div', {}, h('span', {}, t('hit')), h('b', { class: bad === undefined ? 'ok' : '' }, `${hit}／${ALL.length}`))), h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, h('b', { class: bad === undefined ? 'ok' : '' }, bad === undefined ? t('s1') : t(SPEC[q](bad) ? 's2' : 's3', { w: bad || t('emp') })))); if (u && bad === undefined) api.done(q);
+    }
+    draw();
+  });
+
+  add('rxblow', (el, t, api) => {
+    let n = 5, m = 0; const seen = new Set(), view = h('div'); el.append(slider(t('n'), 2, 60, 1, n, v => t('ko', { n: v }), v => { n = +v; draw(1); }).el, h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('m')), pick([0, 1, 2].map(i => [i, t('m' + i)]), m, v => { m = +v; draw(1); }).el), view);
+    /* a が n 個と b。1つめの場所から始めたとき、終わりまで試す回数 */
+    const cnt = k => k === 0 ? Math.pow(2, n) : k === 1 ? n : n + 1, big = v => v < 1e4 ? Math.round(v).toLocaleString('en-US') : v < 1e8 ? t('man', { n: Math.round(v / 1e4).toLocaleString('en-US') }) : v < 1e12 ? t('oku', { n: Math.round(v / 1e8).toLocaleString('en-US') }) : t('cho', { n: Math.round(v / 1e12).toLocaleString('en-US') }), tm = v => { const c = v / 1e8; return c < .001 ? t('now') : c < 60 ? t('sec', { n: c < 1 ? c.toFixed(3) : Math.round(c) }) : c < 3600 ? t('min', { n: Math.round(c / 60) }) : c < 86400 ? t('hour', { n: Math.round(c / 3600) }) : c < 3e7 ? t('day', { n: Math.round(c / 86400) }) : t('year', { n: Math.round(c / 3.156e7).toLocaleString('en-US') }); };
+    function draw(u) {
+      const g = svg(480, 170, { 'aria-label': t('aria') }), k = Math.min(n, 5), W = 30; /* 区切り方の見本を並べる */
+      if (m === 0) { const A = []; for (let b = 0; b < 1 << (k - 1) && A.length < 16; b++) { let w = 'a'; for (let i = 0; i < k - 1; i++) w += (b >> i & 1 ? '|' : '') + 'a'; A.push(w); } A.forEach((w, i) => { let x = 6 + (i % 4) * 118; const y = 14 + Math.floor(i / 4) * 38; w.split('|').forEach(q => { const L = q.length * 14 + 5; g.append(s('rect', { x, y, width: L, height: 24, rx: 5, class: 'bx bxa' }), txt(x + L / 2, y + 17, q, 'm s mono')); x += L + 4; }); }); if (n > 5) g.append(txt(468, 164, t('etc'), 'e s')); } else { const c = Math.min(n, 13); for (let i = 0; i <= c; i++) { const x = 14 + i * 33, last = i === c; g.append(s('rect', { x, y: 60, width: 28, height: 30, rx: 5, class: 'bx' + (last ? ' bxr' : ' bxg') }), txt(x + 14, 81, last ? 'b' : 'a', 'm mono')); } if (n > 13) g.append(txt(468, 112, t('etc'), 'e s')); }
+      const v = cnt(m); view.replaceChildren(g, h('div', { class: 'read' }, h('div', {}, h('span', {}, t('c')), h('b', { class: v > 1e9 ? 'ng' : 'ok' }, big(v))), h('div', {}, h('span', {}, t('time')), h('b', {}, tm(v)))), h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, t('s' + m))); if (!u) return; if (m === 0 && v / 1e8 >= 3600) api.done(0); if (n >= 40) { seen.add(m); if (seen.has(1) && seen.has(2)) api.done(1); }
+    }
+    draw();
+  });
+})();
