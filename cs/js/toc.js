@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 214,
+  V: 215,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -108,7 +108,7 @@ window.CS_TOC = {
     { id: 'grammar', part: 'lang', w: ['grammar'] },
     { id: 'interp', part: 'lang', w: ['interp'] },
     { id: 'optimize', part: 'lang', w: ['optimize'] },
-    { id: 'memory', part: 'lang', w: ['memory'] },
+    { id: 'memory', part: 'lang', w: ['memory', 'memory-lab'] },
     { id: 'scope', part: 'lang', w: ['scope'] },
     { id: 'higher', part: 'lang', w: ['higher'] },
     { id: 'types', part: 'lang', w: ['types'] },
@@ -118,7 +118,7 @@ window.CS_TOC = {
     { id: 'compat', part: 'lang', w: ['compat'] },
     { id: 'poly', part: 'lang', w: ['poly'] },
     { id: 'testing', part: 'lang', w: ['testing'] },
-    { id: 'state', part: 'lang', w: ['state'] },
+    { id: 'state', part: 'lang', w: ['state', 'state-lab'] },
     { id: 'usable', part: 'lang', w: ['usable'] },
     { id: 'except', part: 'lang', w: ['except'] },
     { id: 'normal', part: 'net', w: ['normal'] },
@@ -168,7 +168,7 @@ window.CS_TOC = {
     { id: 'barcode', g: 'use', w: ['barcode'], uses: ['modulo', 'hash', 'errors'] },
     { id: 'sheet', g: 'use', w: ['sheet'], uses: ['graph', 'types', 'compile'] },
     { id: 'pdf', g: 'use', w: ['pdf'], uses: ['index', 'files', 'format'] },
-    { id: 'ime', g: 'use', w: ['ime'], uses: ['dp', 'automata', 'tree'] },
+    { id: 'ime', g: 'use', w: ['ime', 'ime-lab'], uses: ['dp', 'automata', 'tree'] },
     { id: 'raytrace', g: 'media', w: ['raytrace', 'raytrace-lab'], uses: ['tree', 'recursion', 'matrix'] },
     { id: 'vr', g: 'media', w: ['vr'], uses: ['newton', 'matrix', 'parallel'] },
     { id: 'worldgen', g: 'media', w: ['worldgen'], uses: ['hash', 'life', 'tipping'] },
