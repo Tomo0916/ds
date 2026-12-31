@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 522,
+  V: 523,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -345,6 +345,7 @@ window.CS_TOC = {
     { id: 'wire', g: 'chip', w: ['wire'], uses: ['si', 'power', 'roof'] },
     { id: 'heat', g: 'chip', w: ['heat'], uses: ['power', 'sleep', 'cpu'] },
     { id: 'chiplet', g: 'chip', w: ['chiplet'], uses: ['errors', 'estimate', 'bigo'] },
+    { id: 'inmem', g: 'chip', w: ['inmem'], uses: ['adc', 'matrix', 'power'] },
     { id: 'mems', g: 'chip', w: ['mems'], uses: ['adc', 'kalman', 'errors'] },
     { id: 'binning', part: 'hw', w: ['binning'] },
     { id: 'quantum', g: 'chip', w: ['quantum', 'quantum-lab'], uses: ['bits', 'pnp', 'errors'] },
