@@ -28,7 +28,7 @@
   window.CS.add('tfdigit', (el, t, api) => {
     let k = '2と5', i0 = 0; const view = h('div');
     function draw(u) {
-      const r = RES[k], v = svg(480, 292, { 'aria-label': t('aria'), 'data-fit': 1 }), X = i => 60 + i * 78, Y = q => 160 - (q - 50) * 2.7;
+      const r = RES[k], v = svg(480, 252, { 'aria-label': t('aria'), 'data-fit': 1 }), X = i => 60 + i * 78, Y = q => 160 - (q - 50) * 2.7;
       for (const q of [50, 75, 100]) v.append(line(46, Y(q), 470, Y(q), 'lns'), txt(42, Y(q) + 4, q + '%', 'e s')); [0, 1].forEach(j => { v.append(path(r.map((q, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(q[j])}`).join(''), j ? 'lnb' : 'lna')); r.forEach((q, i) => v.append(s('circle', { cx: X(i), cy: Y(q[j]), r: i === i0 ? 7 : 3.5, class: j ? 'fb' : 'fa' }))); }); NS.forEach((n, i) => v.append(txt(X(i), 180, t('mai', { n }), 'm s' + (i === i0 ? ' b' : ''))));
       v.append(txt(20, 204, t('mikata'), 's')); EYE.forEach((w, j) => { const g = s('g', { 'shape-rendering': 'crispEdges' }); [...w].forEach((q, i) => { const z = Math.round(+q * 26 + 10); g.append(s('rect', { x: 20 + j * 37.5 + i % 8 * 4, y: 214 + (i >> 3) * 4, width: 4, height: 4, style: `fill:rgb(${z},${z},${z})` })); }); v.append(g); });
       const [a, b] = r[i0]; view.replaceChildren(v, h('div', { class: 'reads' }, read(t('massara'), a + '%'), read(t('mochikomu'), b + '%')), h('p', { class: 'msg' }, b - a >= 10 ? t('s_big') : b === a ? t('s_onaji') : b > a ? t('s_small') : t('s_lose')));
