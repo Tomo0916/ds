@@ -18,8 +18,8 @@
         line(70, Y(JOUGEN), 460, Y(JOUGEN), 'lnr', { style: 'stroke-dasharray:4 3' }), txt(16, Y(JOUGEN) + 4, JOUGEN + '℃', 's r'));
       let x = 80, py = 150;
       dan.forEach(([k, r, tp], i) => { const y = Y(tp);
-        g.append(line(x, py, x + 40, y, 'lna', { style: 'stroke-width:2' }), box(x + 40, y - 9, 80, 18, tp > JOUGEN ? 'bxr' : 'bxa'),
-          txt(x + 80, y + 5, t(k), 'm s' + (tp > JOUGEN ? ' r' : '')), txt(x + 80, y - 14, Math.round(tp) + '℃', 'm s'));
+        g.append(line(x, py, x + 26, y, 'lna', { style: 'stroke-width:2' }), box(x + 26, y - 10, 94, 20, tp > JOUGEN ? 'bxr' : 'bxa'),
+          txt(x + 73, y + 5, t(k), 'm s' + (tp > JOUGEN ? ' r' : '')), txt(x + 73, y - 15, Math.round(tp) + '℃', 'm s'));
         x += 120; py = y; });
       g.append(txt(16, 24, t('ondo'), 's'), txt(16, 176, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('denryoku'), w + ' W'), rd(t('saidai'), Math.round(owari) + '℃', owari > JOUGEN ? 'bad' : 'ok'), rd(t('nokori'), Math.round(JOUGEN - owari) + '℃', owari > JOUGEN ? 'bad' : 'ok')),
@@ -49,7 +49,7 @@
       frire.forEach((v, i) => { pf += (pf ? 'L' : 'M') + X(i).toFixed(1) + ' ' + YF(v).toFixed(1); });
       g.append(line(40, YT(JOUGEN), 460, YT(JOUGEN), 'lnr', { style: 'stroke-dasharray:4 3' }), txt(36, YT(JOUGEN) + 4, JOUGEN + '℃', 'e s r'),
         path(pt, 'lna', { style: 'fill:none;stroke-width:2' }), path(pf, 'lnb', { style: 'fill:none;stroke-width:2' }),
-        txt(40, 24, t('ondo2'), 's ac'), txt(40, 142, t('shuuhasuu'), 's bl'), txt(40, 186, t('setsumei'), 's'));
+        txt(40, 24, t('ondo2'), 's ac'), txt(40, 160, t('shuuhasuu'), 's bl'), txt(40, 186, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hajime'), '3.0 GHz'), rd(t('jizoku'), jizoku.toFixed(1) + ' GHz', jizoku < 2.5 ? 'bad' : 'ok'), rd(t('saikou'), Math.round(Math.max(...rireki)) + '℃')),
         msg(t(jizoku >= 2.95 ? 's_yoyuu' : jizoku >= 2.2 ? 's_sagaru' : 's_ochiru')));
       view.dataset.v = [sink.toFixed(1), jizoku.toFixed(1)].join(); if (!u) return;
