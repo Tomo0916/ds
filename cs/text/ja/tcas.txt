@@ -190,6 +190,7 @@ TCAS | Traffic alert and Collision Avoidance System | まわりの飛行機（tr
 :::
 
 :::more
+- [[debris]]：衛星が、宇宙ごみをよける話です
 - [[kalman]]：あやしい測定から、相手の動きを知る
 - [[rainradar]]：電波のこだまで、距離を測る
 - [[reward]]：損と得から、行動を決める
