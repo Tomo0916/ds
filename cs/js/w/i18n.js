@@ -20,11 +20,11 @@
   window.CS.add('tzcall', (el, t, api) => {
     const Z = [['Asia/Tokyo', 'tk'], ['Asia/Yangon', 'yg'], ['Asia/Kathmandu', 'kt'], ['Europe/London', 'ld'], ['America/New_York', 'ny']];
     const DD = [[2027, 1, 1], [2027, 2, 20], [2027, 3, 5]]; let d = 0, hr = 9; const seen = new Set(), view = h('div');
-    const local = (z, ms) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit', day: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(ms)).map(q => [q.type, q.value])); return { h: +p.hour + p.minute / 60, s: `${p.hour}:${p.minute}`, day: +p.day }; };
+    const local = (z, ms) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(ms)).map(q => [q.type, q.value])); return { h: +p.hour + p.minute / 60, s: `${p.hour}:${p.minute}`, day: +p.day, mon: +p.month }; };
     function draw(u) {
       const D = DD[d], ms = Date.UTC(D[0], D[1], D[2], hr - 9), v = svg(480, 236, { 'aria-label': t('aria'), 'data-fit': 1 }); let ok = 0; const x = q => 108 + q * 11.6, off = {};
       for (const q of [0, 6, 12, 18, 24]) v.append(txt(x(q), 14, q, 'm s'));
-      Z.forEach(([z, n], i) => { const o = local(z, ms), y = 24 + i * 42, good = o.h >= 7 && o.h <= 23; if (good) ok++; off[n] = o; v.append(txt(100, y + 21, t(n), 'e s'), s('rect', { x: x(0), y, width: 278.4, height: 30, rx: 4, class: 'bx' }), s('rect', { x: x(7), y, width: 16 * 11.6, height: 30, class: 'fg', opacity: .25 }), s('circle', { cx: x(o.h), cy: y + 15, r: 8, class: good ? 'fg' : 'fr' }), txt(396, y + 21, o.s + (o.day !== D[2] ? ' ' + t(o.day < D[2] ? 'mae' : 'ato') : ''), 'mono s')); });
+      Z.forEach(([z, n], i) => { const o = local(z, ms), y = 24 + i * 42, good = o.h >= 7 && o.h <= 23; if (good) ok++; off[n] = o; v.append(txt(100, y + 21, t(n), 'e s'), s('rect', { x: x(0), y, width: 278.4, height: 30, rx: 4, class: 'bx' }), s('rect', { x: x(7), y, width: 16 * 11.6, height: 30, class: 'fg', opacity: .25 }), s('circle', { cx: x(o.h), cy: y + 15, r: 8, class: good ? 'fg' : 'fr' }), txt(396, y + 21, o.s + (o.day !== D[2] ? ' ' + t(o.mon * 40 + o.day < (D[1] + 1) * 40 + D[2] ? 'mae' : 'ato') : ''), 'mono s')); });
       const gap = ((off.ld.h - off.ny.h) + 24) % 24;
       view.replaceChildren(v, h('div', { class: 'reads' }, read(t('sa'), t('ji', { n: gap })), read(t('hito'), `${ok} / 5`)), h('p', { class: 'msg' }, ok === 5 ? t('s_ok') : gap === 4 ? t('s_dst') : t('s_q')));
       if (u) { if (ok === 5) api.done(0); seen.add(gap); if (seen.has(4) && seen.has(5)) api.done(1); }
@@ -35,7 +35,7 @@
   /* 3. 数で形が変わる言葉 */
   window.CS.add('pluralrule', (el, t, api) => {
     const W = { ja: { other: '冊' }, en: { one: 'book', other: 'books' }, ru: { one: 'книга', few: 'книги', many: 'книг' }, pl: { one: 'książka', few: 'książki', many: 'książek' }, ar: { zero: 'كتاب', one: 'كتاب', two: 'كتابان', few: 'كتب', many: 'كتابًا', other: 'كتاب' } };
-    const C = { zero: 'fs', one: 'fa', two: 'fr', few: 'fb', many: 'fg', other: 'fk' }; let l = 'en', n = 1; const view = h('div'), ar = new Set();
+    const C = { zero: 'fk', one: 'fa', two: 'fr', few: 'fb', many: 'fg', other: 'fs' }; let l = 'en', n = 1; const view = h('div'), ar = new Set();
     function draw(u) {
       const R = new Intl.PluralRules(l), c = R.select(n), v = svg(480, 250, { 'aria-label': t('aria'), 'data-fit': 1 }), set = new Set();
       for (let i = 0; i < 112; i++) { const q = R.select(i), x = 12 + i % 16 * 28.6, y = 8 + Math.floor(i / 16) * 34; set.add(q); v.append(s('rect', { x, y, width: 26, height: 30, rx: 4, class: C[q], opacity: i === n ? 1 : .42, ...(i === n ? { stroke: 'currentColor', 'stroke-width': 3 } : {}) }), txt(x + 13, y + 20, i, 'm s')); }
