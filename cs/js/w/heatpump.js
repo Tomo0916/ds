@@ -68,7 +68,7 @@
       plog.forEach((v, i) => { p2 += (p2 ? 'L' : 'M') + X(i).toFixed(1) + ' ' + (170 - v * 30).toFixed(1); });
       g.append(line(30, Y(MOKUHYOU), 460, Y(MOKUHYOU), 'lng', { style: 'stroke-dasharray:4 3' }), txt(26, Y(MOKUHYOU) + 4, MOKUHYOU + '℃', 'e s g'),
         path(p1, 'lna', { style: 'fill:none;stroke-width:2' }), path(p2, 'lnb', { style: 'fill:none;stroke-width:2' }),
-        txt(30, 24, t('shitsuon'), 's ac'), txt(30, 146, t('shutsuryoku'), 's bl'));
+        txt(30, 24, t('shitsuon'), 's ac'), txt(30, 134, t('shutsuryoku'), 's bl'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('seigyo'), t(inv ? 'inv' : 'onoff')), rd(t('yure'), yure.toFixed(1) + ' ℃', yure > 1 ? 'bad' : 'ok'), rd(t('denryoku'), Math.round(denryoku) + t('tani'), inv ? 'ok' : 'bad')),
         msg(t(inv ? 's_inv' : 's_onoff')));
       view.dataset.v = [inv, yure.toFixed(1), Math.round(denryoku)].join(); if (!u) return;
