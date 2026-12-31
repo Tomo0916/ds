@@ -39,7 +39,7 @@
         d1 += (d1 ? 'L' : 'M') + X(q).toFixed(1) + ' ' + (122 - a * 3.2).toFixed(1); d2 += (d2 ? 'L' : 'M') + X(q).toFixed(1) + ' ' + (122 - b * 7).toFixed(1); }
       g.append(path(d1, 'lnb', { style: 'fill:none;stroke-width:2.4' }), path(d2, 'lng', { style: 'fill:none;stroke-width:2.4;stroke-dasharray:4 3' }),
         line(24, 122, 456, 122, 'ln'), s('circle', { cx: X(k), cy: 122 - ichi * 3.2, r: 5, class: 'fb' }), s('circle', { cx: X(k), cy: 122 - machi * 7, r: 5, class: 'fg' }),
-        txt(24, 18, t('aoi'), 's bl'), txt(24, 34, t('midori'), 's'), txt(24, 142, t('ichi'), 's'), txt(456, 142, t('juuni'), 'e s'));
+        txt(456, 18, t('aoi'), 'e s bl'), txt(456, 34, t('midori'), 'e s'), txt(24, 142, t('ichi'), 's'), txt(456, 142, t('juuni'), 'e s'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kyori'), ichi.toFixed(1) + ' m'), rd(t('machi'), machi.toFixed(0) + t('fun'), machi > 10 ? 'bad' : 'ok')),
         msg(t(k === 1 ? 's_hitotsu' : machi > 10 ? 's_matase' : 's_yoi')));
       view.dataset.v = [k, ichi.toFixed(1), machi.toFixed(1)].join(); if (!u) return;
