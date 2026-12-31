@@ -278,6 +278,7 @@ CSRF | cross-site request forgery | forgery は「にせもの作り」。ほか
 :::
 
 :::more
+- [[oauth]]：ログインを、保つ
 - [[port]]：門番も、「さっきの人」を覚えています
 - [[cipher]]：「しるし」をつけないと、書きかえられるわけ
 - [[tls]]：合言葉の券が、とちゅうで盗まれないように
