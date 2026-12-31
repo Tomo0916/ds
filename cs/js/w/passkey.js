@@ -29,14 +29,14 @@
     const S = ['s0', 's1', 's2', 's3'];
     el.append(slider(t('dan'), 0, 3, 1, 0, v => t('dan2') + (v + 1), v => { dan = +v; u = 1; draw(); }).el, view);
     function draw() {
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(box(20, 30, 150, 130, 'bxa'), txt(95, 26, t('tanmatsu'), 'm s'),
         box(310, 30, 150, 130, 'bx'), txt(385, 26, t('server'), 'm s'));
       const YA = [[1, 'ran'], [0, 'sho'], [0, 'ken'], [0, 'ok']];
       for (let i = 0; i <= dan; i++) { const y = 50 + i * 30, migi = YA[i][0] === 1;
         if (i === 0 || i === 1) g.append(migi ? arrow(306, y, 176, y, 'lna') : arrow(176, y, 306, y, 'lna'));
         g.append(txt(241, y - 6, t('y_' + YA[i][1]), 'm s' + (i === dan ? ' ac' : ''))); }
-      g.append(txt(20, 176, t('setsumei'), 's'), txt(20, 188, t('setsumei2'), 's'));
+      g.append(txt(20, 184, t('setsumei'), 's'), txt(20, 206, t('setsumei2'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('dan'), t(S[dan])), rd(t('himitsu'), t(dan >= 3 ? 'denai' : 'denai'), 'ok')),
         msg(t('s_' + S[dan])));
       view.dataset.v = [dan].join(); if (!u) return;

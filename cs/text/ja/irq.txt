@@ -213,6 +213,7 @@ Linuxではこれを top half / bottom half（softirq、tasklet、workqueue）�
 :::
 
 :::more
+- [[sleep]]：割りこみで、知らせる
 - [[prio]]：もっと急な、外からの割りこみ
 - [[io]]：外の機器と、どうやりとりするか
 - [[process]]：中断して、別の仕事に移るしくみ
