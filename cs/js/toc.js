@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 352,
+  V: 353,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -358,6 +358,7 @@ window.CS_TOC = {
     { id: 'translate', g: 'ai', w: ['translate'], uses: ['greedy', 'backtrack', 'entropy'] },
     { id: 'facerec', g: 'ai', w: ['facerec'], uses: ['dp', 'backtrack', 'approx'] },
     { id: 'inspect', g: 'ai', w: ['inspect'], uses: ['learn', 'neighbor', 'modeltest'] },
+    { id: 'recycle', g: 'ai', w: ['recycle'], uses: ['modeltest', 'deadline', 'wave'] },
     { id: 'ocr', g: 'ai', w: ['ocr-data', 'ocr'], uses: ['learn', 'dp', 'matrix', 'spread'] },
     { id: 'kuzushiji', g: 'ai', w: ['kuzushiji'], uses: ['learn', 'conv', 'modeltest'] },
     { id: 'omr', g: 'ai', w: ['omr'], uses: ['conv', 'feature', 'dp'] },
