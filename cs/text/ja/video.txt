@@ -185,6 +185,7 @@ I / P / B | Intra / Predicted / Bidirectional | intra（その中だけ）、pre
 :::
 
 :::more
+- [[arith]]：動画の仕上げに使う、短い書き方です
 - [[jpeg]]：1枚の絵を、縮める
 - [[stream]]：切れないように、送る
 - [[mocap]]：動きだけを、取り出す
