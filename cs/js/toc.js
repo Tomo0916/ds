@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 468,
+  V: 469,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -343,6 +343,7 @@ window.CS_TOC = {
     { id: 'adaptopt', g: 'media', w: ['adaptopt'], uses: ['wave', 'fitline', 'poll', 'matrix'] },
     { id: 'satphoto', g: 'media', w: ['satphoto'], uses: ['pixel', 'season', 'forest', 'spread'] },
     { id: 'insar', g: 'num', w: ['insar'], uses: ['modulo', 'wave', 'format'] },
+    { id: 'gpr', g: 'use', w: ['gpr'], uses: ['wave', 'errors', 'approx'] },
     { id: 'lidar', g: 'media', w: ['lidar'], uses: ['estimate', 'montecarlo'] },
     { id: 'himawari', g: 'media', w: ['himawari'], uses: ['conv', 'wave', 'rotate'] },
     { id: 'blackhole', g: 'media', w: ['blackhole'], uses: ['wave', 'matrix', 'estimate', 'clocks'] },

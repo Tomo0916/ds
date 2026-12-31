@@ -190,6 +190,7 @@ for hz, v in enumerate(fft(wave)[:n // 2]):
 :::
 
 :::more
+- [[gpr]]：波を、周波数に分けて見る
 - [[meter]]：波を、周波数に分けて見る
 - [[shujutsu]]：速い成分と遅い成分に分ける
 - [[yochi]]：波を周波数に分けると、何が見えるか
