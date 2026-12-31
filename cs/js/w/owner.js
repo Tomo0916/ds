@@ -1,0 +1,33 @@
+/* 講座「借りた物は、返す：所有権」 */
+(() => {
+  const { add, h, s, svg, txt, line, arrow, slider, pick, btn } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = (m, c) => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.4em' }, c ? h('b', { class: c }, m) : m), fc = (row, k) => { const b = row.querySelectorAll('button')[k]; if (b && !b.disabled) b.focus({ preventScroll: true }); };
+
+  add('growdangle', (el, t, api) => {
+    /* 16マスのメモリ。list は3マス、いっぱい。足すと、広い所へ引っ越す */
+    let g0 = false, S, m, c, foc = -1; const view = h('div'), reset = () => { S = { at: 1, n: 3, ptr: null, other: false, moved: false }; m = 's0'; c = ''; }; el.append(h('div', { class: 'row' }, pick([['0', t('m0')], ['1', t('m1')]], '0', v => { g0 = v === '1'; reset(); foc = -1; draw(); }).el), view);
+    function draw() {
+      const cell = i => { if (i >= S.at && i < S.at + S.n) return ['bxb', i - S.at + 1]; if (S.at !== 1 && i >= 1 && i < 4) return S.other ? ['bxr', [815, 42, 907][i - 1]] : ['bx', '']; if (S.at !== 1 && i >= S.at && i < S.at + 6) return ['bxb', '']; return ['bx', '']; }, g = svg(480, 142, { 'data-fit': 1, 'aria-label': t('aria', { n: S.n }) }); for (let i = 0; i < 14; i++) { const [k, v] = cell(i), x = 4 + i * 34; g.append(s('rect', { x, y: 58, width: 32, height: 36, rx: 3, class: k, ...(k === 'bx' ? { style: 'opacity:.45' } : {}) }), txt(x + 16, 81, v, 'm s b'), txt(x + 16, 110, i + 100, 'm s')); } g.append(txt(4 + S.at * 34, 134, t('list'), 's b')); if (S.ptr !== null) { const x = 4 + S.ptr * 34 + 16, bad = S.ptr !== S.at; g.append(txt(x + 8, 18, 'first', 's b'), arrow(x, 24, x, 54, bad ? 'ln lnr' : 'ln lna')); }
+      const bs = [btn(t('pt'), () => { S.ptr = S.at; m = 'mpt'; c = ''; foc = 1; draw(); }, 'primary'), btn(t('pu'), () => { if (g0 && S.ptr !== null) { m = 'no'; c = 'ng'; api.done(1); } else if (S.at === 1) { S.at = 6; S.n = 4; m = 'mv'; c = ''; } else if (S.n < 6) { S.n++; m = 'mpu'; c = ''; } else { m = 'full'; c = ''; } foc = S.at === 1 ? 4 : 2; draw(); }, 'primary'), btn(t('ot'), () => { S.other = true; m = 'mot'; c = ''; foc = 3; draw(); }), btn(t('rd'), () => { const bad = S.ptr !== S.at; m = !bad ? 'r1' : S.other ? 'r3' : 'r2'; c = bad ? 'ng' : 'ok'; if (bad && S.other) api.done(0); foc = 3; draw(); }), btn(t('dn'), () => { S.ptr = null; m = 'mdn'; c = ''; foc = 1; draw(); })]; bs[0].disabled = S.ptr !== null; bs[2].disabled = S.at === 1 || S.other; bs[3].disabled = S.ptr === null; bs[4].disabled = S.ptr === null; const row = h('div', { class: 'row' }, ...bs); view.replaceChildren(g, row, msg(t(m, { v: [815, 42, 907][0] }), c), h('div', { class: 'row' }, btn(t('re'), () => { reset(); foc = -1; draw(); }))); if (foc >= 0) fc(row, foc);
+    }
+    reset(); draw();
+  });
+
+  add('moveown', (el, t, api) => {
+    let md = 0, H, done, m, foc = -1; const V = ['a', 'b', 'c'], view = h('div'), reset = () => { H = [1, 0, 0]; done = null; m = 's0'; }; el.append(h('div', { class: 'row' }, pick([['0', t('m0')], ['1', t('m1')]], '0', v => { md = +v; reset(); draw(); }).el), view);
+    function draw() {
+      const g = svg(480, 156, { 'data-fit': 1, 'aria-label': t('aria', { v: V.filter((_, i) => H[i] === 1).join('、') }) }); V.forEach((v, i) => { const x = 20 + i * 160, on = H[i] === 1; g.append(s('rect', { x, y: 10, width: 120, height: 44, rx: 6, class: on ? 'bxa' : 'bx', ...(on ? {} : { 'stroke-dasharray': '4 3' }) }), txt(x + 60, 38, v + (H[i] === 2 ? ' ' + t('gone') : ''), 'm b')); if (on) g.append(arrow(x + 60, 56, 240 + (i - 1) * 26, 102, 'ln lna')); }); const freed = done !== null; g.append(s('rect', { x: 170, y: 104, width: 140, height: 40, rx: 6, class: freed ? done === 1 ? 'bx' : 'bxr' : 'bxb', ...(freed && done === 1 ? { 'stroke-dasharray': '4 3' } : {}) }), txt(240, 129, freed ? t(done === 1 ? 'fr' : 'dbl', { n: done }) : t('data'), 'm s b'));
+      const giv = (i, j) => { const b = btn(t('gv', { a: V[i], b: V[j] }), () => { H[j] = 1; if (md) H[i] = 2; m = md ? 'mv' : 'cp'; foc = j - 1 + (j === 2 ? 0 : 0) + 1; draw(); }, 'primary'); b.disabled = freed || H[i] !== 1 || H[j] === 1; return b; }, ua = btn(t('ua'), () => { if (H[0] === 2) { m = 'err'; api.done(1); } else m = 'uok'; foc = 2; draw(); }); ua.disabled = freed; const en = btn(t('en'), () => { done = H.filter(q => q === 1).length; m = done === 1 ? 'e1' : 'e2'; if (done > 1) api.done(0); foc = -1; draw(); }); en.disabled = freed; const row = h('div', { class: 'row' }, giv(0, 1), giv(1, 2), ua, en); view.replaceChildren(g, row, msg(t(m, { n: done }), m === 'e2' || m === 'err' ? 'ng' : m === 'e1' ? 'ok' : ''), h('div', { class: 'row' }, btn(t('re'), () => { reset(); foc = -1; draw(); }))); if (foc >= 0) fc(row, foc);
+    }
+    reset(); draw();
+  });
+
+  add('borrowlane', (el, t, api) => {
+    /* 3行：借りる・使う・（読む|書く）。書く行の位置を動かす */
+    let pos = 1, wr = true, two = false; const view = h('div'), CD = { b: 'let first = &list[0];', b2: 'let last = &list[2];', u: 'println!("{}", first);', u2: 'println!("{}", last);', w: 'list.push(4);', r: 'println!("{}", list.len());' }; el.append(slider(t('pos'), 0, 4, 1, pos, v => t('gyo', { n: +v + 2 }), v => { pos = +v; draw(1); }).el, h('div', { class: 'row' }, pick([['1', t('w')], ['0', t('r')]], '1', v => { wr = v === '1'; draw(1); }).el), view);
+    function draw(u) {
+      const base = ['b', 'b2', 'u', 'u2'], L = [...base.slice(0, pos), wr ? 'w' : 'r', ...base.slice(pos)], R = [['first', L.indexOf('b'), L.indexOf('u')], ['last', L.indexOf('b2'), L.indexOf('u2')]], p = pos, hit = R.filter(([, a, b]) => p > a && p < b), ok = !wr || !hit.length, g = svg(480, 226, { 'data-fit': 1, 'aria-label': t(ok ? 'ok' : 'ng') }); const Y = i => 44 + i * 30; g.append(txt(8, 20, '1', 's'), txt(26, 20, 'let mut list = vec![1, 2, 3];', 'mono s')); L.forEach((k, i) => { const me = i === p; g.append(s('rect', { x: 20, y: Y(i) - 14, width: 300, height: 27, rx: 4, class: me ? ok ? 'bxg' : 'bxr' : 'bx', style: me ? '' : 'stroke:none' }), txt(8, Y(i) + 4, i + 2, 's'), txt(26, Y(i) + 4, CD[k], 'mono s')); }); R.forEach(([n, a, b], j) => { const x = 360 + j * 62, bad = wr && hit.some(q => q[0] === n); g.append(s('rect', { x, y: Y(a) - 10, width: 22, height: Y(b) - Y(a) + 20, rx: 6, class: bad ? 'fr' : 'fb', style: 'opacity:.75' }), txt(x + 11, 20, n, 'm s')); }); if (wr) g.append(line(322, Y(p), 470, Y(p), ok ? 'ln lng' : 'ln lnr')); g.append(txt(8, 216, t('lg'), 's')); view.replaceChildren(g, h('div', { class: 'read' }, rd(t('res'), t(ok ? 'ok' : 'ng'), ok ? 'ok' : 'ng')), msg(t(!wr ? 's2' : ok ? 's1' : 's0', { v: hit.map(q => q[0]).join('、') }), ok ? '' : 'ng')); if (!u) return; if (!ok) api.done(0); if (ok && wr) api.done(1);
+    }
+    draw();
+  });
+})();
