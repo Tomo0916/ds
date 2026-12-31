@@ -11,16 +11,14 @@
       const kasoku = a / 10 * 9.8, x = kasoku / (W0 * W0), nm = x * 1e9, pct = x / 2e-6 * 100;
       const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
       const zure = Math.max(-26, Math.min(26, nm * 2.4));
-      /* 固定の櫛と、動く櫛 */
-      for (let i = 0; i < 5; i++) { const x0 = 90 + i * 70;
-        g.append(box(x0, 40, 10, 50, 'bx'), box(x0 + 30, 80, 10, 50, 'bx')); }
-      g.append(box(60, 90, 340, 14, 'bx'), txt(66, 101, t('kotei'), 's'));
-      const omori = box(70 + zure, 26, 320, 16, 'bxa');
-      g.append(omori, txt(230 + zure, 22, t('omori'), 'm s ac'));
-      for (let i = 0; i < 5; i++) { const x0 = 120 + i * 70 + zure; g.append(box(x0, 42, 10, 46, 'bxa')); }
+      /* 下の固定電極（灰色）と、上の動く電極（オレンジ） */
+      g.append(box(60, 92, 340, 14, 'bx'), txt(66, 103, t('kotei'), 's'));
+      for (let i = 0; i < 5; i++) g.append(box(135 + i * 62, 58, 9, 34, 'bx'));
+      g.append(box(70 + zure, 26, 320, 16, 'bxa'), txt(230 + zure, 22, t('omori'), 'm s ac'));
+      for (let i = 0; i < 5; i++) g.append(box(104 + i * 62 + zure, 42, 9, 34, 'bxa'));
       /* ばね */
       g.append(path('M40 34L' + (70 + zure) + ' 34', 'lns', { style: 'stroke-dasharray:4 3' }), txt(36, 38, t('bane'), 'e s'),
-        txt(60, 150, t('setsumei'), 's'), txt(60, 166, t('setsumei2'), 's'));
+        txt(60, 134, t('setsumei'), 's'), txt(60, 152, t('setsumei2'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kasoku'), (a / 10).toFixed(1) + ' G'), rd(t('zure'), nm.toFixed(2) + ' nm'), rd(t('henka'), pct.toFixed(3) + '%', Math.abs(pct) > 0.4 ? 'ok' : '')),
         msg(t(Math.abs(a) >= 18 ? 's_ookii' : a === 0 ? 's_zero' : 's_ippan')));
       view.dataset.v = [a, nm.toFixed(2)].join(); if (!u) return;
