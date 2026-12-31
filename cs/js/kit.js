@@ -5,7 +5,7 @@
 window.CS = (() => {
   const { inline, esc } = window.CSParse;
   const NS = 'http://www.w3.org/2000/svg';
-  const reg = {};
+  const reg = {}; const late = new Set(); /* あとから記事に足した体験（*-lab.js） */
   function put(e, kids) { for (const k of [].concat(kids)) if (k !== null && k !== undefined && k !== false) e.append(k); return e; }
   function mk(e, at) {
     for (const k in at || {}) {
@@ -63,5 +63,5 @@ window.CS = (() => {
   /* 毎回同じならびになる乱数 */
   const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   const anim = () => !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
-  return { reg, add: (n, f) => { reg[n] = f; }, h, s, svg, txt, box, line, path, arrow, btn, put, bits, slider, pick, bin, rng, anim, inline, esc, onMissing: null };
+  return { reg, late, add: (n, f) => { reg[n] = f; if (/-lab\.js/.test((document.currentScript || {}).src || '')) late.add(n); }, h, s, svg, txt, box, line, path, arrow, btn, put, bits, slider, pick, bin, rng, anim, inline, esc, onMissing: null };
 })();

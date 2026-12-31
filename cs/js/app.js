@@ -48,20 +48,22 @@
       box.append(stage);
       if (b.s.cap) box.append(h('figcaption', { html: inline(b.s.cap) }));
     } else {
-      const n = ctx.tryNo++;
+      /* 進み具合は、体験の名前で覚える（順番で覚えると、記事に体験を足したときに、ずれてしまう）。前の版の、順番で書いた記録は、ここで移す */
+      const n = window.CS.late && window.CS.late.has(b.name) ? null : ctx.tryNo++; const keyOf = i => `w:${b.name}.${i}`;
+      if (n !== null) { const d = prog(id).d; t.list('task').forEach((_, i) => { const o = `t${n}.${i}`; if (d[o]) { d[keyOf(i)] = 1; delete d[o]; } }); }
       const tasks = t.list('task');
       box.append(h('p', { class: 'kick' }, T('try')), h('h3', { html: inline(b.s.title || '') }));
       if (b.s.lead) box.append(h('p', { class: 'trylead', html: inline(b.s.lead) }));
       box.append(stage);
       const li = tasks.map((x, i) => {
-        const key = `t${n}.${i}`; ctx.items.push(key);
+        const key = keyOf(i); ctx.items.push(key);
         return h('li', { class: prog(id).d[key] ? 'done' : '' }, h('span', { class: 'ck', 'aria-hidden': 'true' }), h('span', { html: inline(x) }));
       });
       if (li.length) box.append(h('p', { class: 'taskh' }, T('tasks')), h('ul', { class: 'tasks', 'aria-live': 'polite' }, ...li));
       /* 開いただけで課題が達成にならないよう、最初にさわるまでは待たせておく */
       let used = false; const early = new Set(), begin = () => { if (used) return; used = true; early.forEach(i => stage.api.done(i)); };
       ['pointerdown', 'keydown', 'input', 'click'].forEach(e => stage.addEventListener(e, begin, true));
-      stage.api = { done(i) { if (!used) { early.add(i || 0); return; } const key = `t${n}.${i || 0}`; if (li[i || 0]) li[i || 0].classList.add('done'); if (!prog(id).d[key]) { prog(id).d[key] = 1; save(); ctx.onProg(); } } };
+      stage.api = { done(i) { if (!used) { early.add(i || 0); return; } const key = keyOf(i || 0); if (li[i || 0]) li[i || 0].classList.add('done'); if (!prog(id).d[key]) { prog(id).d[key] = 1; save(); ctx.onProg(); } } };
     }
     /* スマホで横にはみ出す図は、ボタンで全体を縮めて見られるようにする（出すかどうかは cs.css） */
     const wb = h('button', { type: 'button', class: 'btn sm wholeb', 'aria-pressed': 'false', onclick: () => { const on = stage.classList.toggle('whole'); wb.setAttribute('aria-pressed', String(on)); wb.textContent = T(on ? 'part' : 'whole'); } }, T('whole')); stage.after(wb);
