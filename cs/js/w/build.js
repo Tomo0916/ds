@@ -39,14 +39,14 @@
     function draw() {
       const [na, kawatta, atarashii] = CASE[k];
       const nao = naiyou ? kawatta : atarashii, tadashii = nao === kawatta;
-      const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 192, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 30, t('jokyou') + '：' + t(na), 's'),
         box(20, 46, 200, 30, kawatta ? 'bxr' : 'bxa', 3), txt(120, 66, t(kawatta ? 'chigau' : 'onaji'), 'm s'),
         box(250, 46, 200, 30, atarashii ? 'bxr' : 'bxa', 3), txt(350, 66, t(atarashii ? 'atarashii' : 'furui'), 'm s'),
-        txt(120, 94, t('naiyou'), 'm s g'), txt(350, 94, t('jikoku'), 'm s g'),
-        txt(20, 128, t('handan') + '：' + t(nao ? 'naosu' : 'skip'), 's ac'),
+        txt(120, 94, t('c_naiyou'), 'm s g'), txt(350, 94, t('c_jikoku'), 'm s g'),
+        txt(20, 126, t('handan') + '：' + t(nao ? 'naosu' : 'skip'), 's ac'),
         txt(20, 152, t(tadashii ? 'tadashii' : 'machigai'), 's' + (tadashii ? ' ac' : ' r')),
-        txt(20, 168, t('setsumei'), 's'));
+        txt(20, 180, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kijun'), t(naiyou ? 'naiyou' : 'jikoku')), rd(t('handan'), t(nao ? 'naosu' : 'skip')), rd(t('kekka'), t(tadashii ? 'ok' : 'ng'), tadashii ? 'ok' : 'bad')),
         msg(t('s_' + (naiyou ? 'n' : 'j') + k)));
       view.dataset.v = [naiyou, k, nao].join(); if (!u) return;
