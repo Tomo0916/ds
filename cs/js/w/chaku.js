@@ -44,7 +44,7 @@
   });
 
   add('asepmat', (el, t, api) => {
-    let mae = '大', ato = '小', u = 0; const view = h('div'), mita = new Set();
+    let mae = '大', ato = '小', u = 0; const view = h('div'), mita = new Set(['大小']);
     el.append(h('div', { class: 'row' }, pick(KURAS.map(k => [k, t('mae') + k]), mae, v => { mae = v; u = 1; mita.add(mae + ato); draw(); }).el),
       h('div', { class: 'row' }, pick(KURAS.map(k => [k, t('ato') + k]), ato, v => { ato = v; u = 1; mita.add(mae + ato); draw(); }).el), view);
     function draw() {
