@@ -17,9 +17,10 @@
         txt(X(Math.min(ms, 800)), 24, t('koko'), 'm s r'),
         txt(30, 126, t('okure'), 's'), txt(30, 40, t('bunpu'), 's g'));
       /* 2つの損 */
-      g.append(txt(30, 150, t('gokai'), 's'), box(150, 136, Math.max(3, gokai / 100 * 150), 18, gokai > 20 ? 'bxr' : 'bxa'), txt(310, 150, gokai.toFixed(1) + '%', 's'),
-        txt(30, 176, t('kizuku'), 's'), box(150, 162, Math.max(3, ms / 2000 * 150), 18, ms > 800 ? 'bxr' : 'bxa'), txt(310, 176, ms + ' ms', 's'),
-        txt(30, 202, t('setsumei'), 's'));
+      const W1 = Math.max(3, gokai / 100 * 130), W2 = Math.max(3, ms / 2000 * 130);
+      g.append(txt(20, 150, t('gokai'), 's'), box(210, 136, W1, 18, gokai > 20 ? 'bxr' : 'bxa'), txt(218 + W1, 150, gokai.toFixed(1) + '%', 's'),
+        txt(20, 176, t('kizuku'), 's'), box(210, 162, W2, 18, ms > 800 ? 'bxr' : 'bxa'), txt(218 + W2, 176, ms + ' ms', 's'),
+        txt(20, 202, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('timeout'), ms + ' ms'), rd(t('gokai'), gokai.toFixed(1) + '%', gokai > 20 ? 'bad' : 'ok'), rd(t('kizuku'), ms + ' ms', ms > 800 ? 'bad' : 'ok')),
         msg(t(ms <= 100 ? 's_mijikai' : ms >= 1000 ? 's_nagai' : 's_chuu')));
       view.dataset.v = [ms, gokai.toFixed(1)].join(); if (!u) return;
