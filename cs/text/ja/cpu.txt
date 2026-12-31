@@ -257,6 +257,7 @@ CPU | Central Processing Unit | 中央処理装置。
 :::
 
 :::more
+- [[divide]]：命令ごとの、かかる時間
 - [[irq]]：命令と命令の間に、何が入りこむか
 - [[isa]]：0と1の並べ方の約束を、本物の命令で確かめます
 - [Nand to Tetris](https://www.nand2tetris.org/)：第4〜5章で、機械語を書き、CPU を自分で作ります（英語）
