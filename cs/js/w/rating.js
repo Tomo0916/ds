@@ -1,0 +1,34 @@
+/* 技術紹介「強さを、1つの数にする」：レーティング */
+(() => {
+  const { add, h, s, svg, txt, line, slider, pick, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = (m, c) => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.4em' }, c ? h('b', { class: c }, m) : m), E = d => 1 / (1 + 10 ** (-d / 400)), sg = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(0);
+
+  add('elobet', (el, t, api) => {
+    let me = 1500, op = 1500, K = 20, last = '', n = 0; const S = slider(t('op'), 1100, 1900, 50, op, v => t('ten', { n: v }), v => { op = +v; last = ''; draw(1); }), view = h('div');
+    el.append(S.el, h('div', { class: 'row' }, pick([['10', 'K=10'], ['20', 'K=20'], ['40', 'K=40']], '20', v => { K = +v; last = ''; draw(1); }).el), h('div', { class: 'row' }, btn(t('bw'), () => play(1), 'go'), btn(t('bl'), () => play(0)), btn(t('br'), () => { me = 1500; last = ''; draw(1); })), view);
+    function play(r) { const e = E(me - op), d = K * (r - e); if (r && op - me >= 200) api.done(0); if (!r && op < me && d < -K * .75) api.done(1); me += d; last = t(r ? 'lw' : 'll', { n: sg(d) }); draw(1); }
+    function draw() { const e = E(me - op), g = svg(480, 176, { 'data-fit': 1, 'aria-label': t('aria', { n: Math.round(e * 100) }) }), X = v => 30 + (v - 1000) / 1000 * 420; g.append(line(30, 40, 450, 40, 'ln')); [1000, 1250, 1500, 1750, 2000].forEach(v => g.append(line(X(v), 36, X(v), 44, 'ln'), txt(X(v), 62, v, 'm s'))); g.append(s('circle', { cx: X(op), cy: 40, r: 9, class: 'fb' }), s('circle', { cx: X(me), cy: 40, r: 9, class: 'fa' }), txt(X(me), 20, t('me'), 'm s b'), Math.abs(X(me) - X(op)) > 50 ? txt(X(op), 20, t('you'), 'm s b') : '');
+      const wu = K * (1 - e), ld = K * e; g.append(txt(136, 104, t('iw'), 'e s b'), s('rect', { x: 144, y: 88, width: Math.max(1, wu * 7), height: 22, class: 'fg' }), txt(152 + wu * 7, 104, sg(wu), 's b'), txt(136, 142, t('il'), 'e s b'), s('rect', { x: 144, y: 126, width: Math.max(1, ld * 7), height: 22, class: 'fr' }), txt(152 + ld * 7, 142, sg(-ld), 's b'));
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('rm'), me.toFixed(0)), rd(t('re'), Math.round(e * 100) + '%')), msg(last || t(Math.abs(e - .5) < .06 ? 's0' : e < .5 ? 's1' : 's2'))); }
+    draw();
+  });
+
+  add('elorun', (el, t, api) => {
+    /* 12人の本当の強さは、見えない。総当たりを、何回も */
+    const N = 12, TR = [...Array(N)].map((_, i) => 1500 + (i - 5.5) * 60), KS = [5, 20, 40, 160]; let k = 1, up = false; const view = h('div'), memo = {}, seen = {};
+    el.append(h('div', { class: 'row' }, pick(KS.map((v, i) => [String(i), 'K=' + v]), '1', v => { k = +v; draw(1); }).el), h('div', { class: 'row' }, pick([['0', t('m0')], ['1', t('m1')]], '0', v => { up = v === '1'; draw(1); }).el), view);
+    const run = (K, up) => { const r = rng(11), R = Array(N).fill(1500), H = [R.slice()]; for (let q = 1; q <= 200; q++) { const o = [...Array(N).keys()]; for (let i = N - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } for (let i = 0; i < N; i += 2) { const a = o[i], b = o[i + 1], f = x => TR[x] + (up && x === 0 && q > 100 ? 700 : 0), w = r() < E(f(a) - f(b)) ? 1 : 0, d = K * (w - E(R[a] - R[b])); R[a] += d; R[b] -= d; } H.push(R.slice()); } return H; };
+    function draw(u) { const H = memo[k + '' + up] || (memo[k + '' + up] = run(KS[k], up)), g = svg(480, 260, { 'data-fit': 1, 'aria-label': t('aria', { n: KS[k] }) }), X = q => 40 + q * 2.1, Y = v => 130 - (v - 1500) / 550 * 120; [1200, 1500, 1800].forEach(v => g.append(line(40, Y(v), 460, Y(v), 'ln dash'), txt(34, Y(v) + 5, v, 'e s'))); for (let i = N - 1; i >= 0; i--) { let d = ''; H.forEach((R, q) => { d += (q ? 'L' : 'M') + X(q).toFixed(1) + ' ' + Math.max(4, Math.min(250, Y(R[i]))).toFixed(1); }); g.append(s('path', { d, class: i === 0 ? 'lna' : i === N - 1 ? 'lng' : 'lnb', style: 'fill:none;' + (i === 0 || i === N - 1 ? 'stroke-width:3' : 'stroke-width:1.2;opacity:.45') })); } g.append(txt(40, 258, t('a0'), 's'), txt(460, 258, t('a1'), 'e s'));
+      const last = i => { let a = 0; for (let q = 151; q <= 200; q++) a += H[q][i]; return a / 50; }, ff = i => TR[i] + (up && i === 0 ? 700 : 0), m = [...Array(N)].reduce((a, _, i) => a + ff(i), 0) / N - 1500; let er = 0; for (let q = 151; q <= 200; q++) for (let i = 0; i < N; i++) er += Math.abs(H[q][i] - ff(i) + m) / 50 / N; view.replaceChildren(g, h('div', { class: 'read' }, rd(t('er'), t('ten', { n: er.toFixed(0) }), er < 60 ? 'ok' : er > 100 ? 'ng' : '')), msg(t(up ? (k === 0 ? 'u0' : k === 3 ? 'u3' : 'u1') : 's' + k))); if (!u) return; seen[k + (up ? 'u' : '')] = 1; if (seen[0] && seen[3]) api.done(0); if (seen['0u'] && (seen['1u'] || seen['2u'])) api.done(1); }
+    draw();
+  });
+
+  const pdf = x => Math.exp(-x * x / 2) / 2.5066, cdf = x => { const a = 1 / (1 + .2316419 * Math.abs(x)), p = pdf(x) * a * (.31938153 + a * (-.356563782 + a * (1.781477937 + a * (-1.821255978 + a * 1.330274429)))); return x > 0 ? 1 - p : p; };
+  add('skillbell', (el, t, api) => {
+    const be = 25 / 6; let mu = 25, sd = 25 / 3, n = 0, ow = 25, last = ''; const view = h('div'); el.append(h('div', { class: 'row' }, pick([['15', t('o0')], ['25', t('o1')], ['35', t('o2')]], '25', v => { ow = +v; last = ''; draw(1); }).el), h('div', { class: 'row' }, btn(t('bw'), () => play(1), 'go'), btn(t('bl'), () => play(-1)), btn(t('br'), () => { mu = 25; sd = 25 / 3; n = 0; last = ''; draw(1); })), view);
+    function play(r) { const c = Math.sqrt(2 * be * be + sd * sd + 1), x = r * (mu - ow) / c, v = pdf(x) / Math.max(1e-6, cdf(x)), w = v * (v + x), m0 = mu, s0 = sd; mu += r * sd * sd / c * v; sd *= Math.sqrt(Math.max(.05, 1 - sd * sd / (c * c) * w)); n++; const dm = Math.abs(mu - m0); last = dm < .6 ? 's3' : dm > 3 ? 's1' : 's2'; if (n >= 8 && sd < 3) api.done(0); if (dm < .6 && sd > 4) api.done(1); draw(1); }
+    function draw() { const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria', { m: mu.toFixed(1), s: sd.toFixed(1) }) }), X = v => 20 + v / 50 * 440, pk = pdf(0) / sd, hh = Math.min(140, 60 + 300 * pk * .55); let d = `M${X(0)} 160`; for (let v = 0; v <= 50; v += .25) d += `L${X(v).toFixed(1)} ${(160 - pdf((v - mu) / sd) / pdf(0) * hh).toFixed(1)}`; d += `L${X(50)} 160Z`; const lo = mu - 3 * sd; g.append(s('path', { d, class: 'fb', style: 'opacity:.35' }), line(20, 160, 460, 160, 'ln'), line(X(mu), 160 - hh, X(mu), 160, 'lnb'), txt(X(ow), 182, '▲ ' + t('op'), 'm s')); if (lo > -.5) g.append(line(X(Math.max(0, lo)), 60, X(Math.max(0, lo)), 160, 'lna'), txt(X(Math.max(0, lo)) + 4, 56, t('show'), 's b')); [0, 10, 20, 30, 40, 50].forEach(v => v % 50 && Math.abs(v - ow) > 3 && g.append(txt(X(v), 176, v, 'm s')));
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('rm'), mu.toFixed(1)), rd(t('rs'), sd.toFixed(1)), rd(t('show'), Math.max(0, lo).toFixed(1), 'ok')), msg(t(last || 's0'))); }
+    draw();
+  });
+})();
