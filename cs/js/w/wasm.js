@@ -57,7 +57,7 @@
       slider(t('yomu'), 0, 200, 10, 100, v => v + t('banme'), v => { mem = +v; u = 1; draw(); }).el, view);
     function draw() {
       const soto = mem >= MEM, kazu = C.filter(([k]) => on[k]).length;
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 210, { 'data-fit': 1, 'aria-label': t('aria') });
       /* 線形メモリ */
       const W = 300, X0 = 90;
       g.append(box(X0, 40, W, 30, 'bx'), txt(X0 + W / 2, 60, t('senkei'), 'm s g'),
@@ -67,8 +67,8 @@
       g.append(box(20, 98, 440, 30, soto ? 'bxr' : 'bxa'), txt(240, 118, t(soto ? 'torappu' : 'yomeru'), 'm s' + (soto ? ' r' : '')));
       /* 外への出口 */
       C.forEach(([k], i) => { const x = 20 + i * 150, aru = on[k];
-        g.append(box(x, 138, 136, 30, aru ? 'bxg' : 'bxk'), txt(x + 68, 158, t('b_' + k) + '：' + t(aru ? 'yurusu' : 'nashi'), 'm s' + (aru ? ' g' : ' g'))); });
-      g.append(txt(20, 132, t('deguchi'), 's'), txt(20, 192, t('setsumei'), 's'));
+        g.append(box(x, 148, 136, 30, aru ? 'bxg' : 'bxk'), txt(x + 68, 168, t('b_' + k) + '：' + t(aru ? 'yurusu' : 'nashi'), 'm s' + (aru ? ' g' : ' g'))); });
+      g.append(txt(20, 142, t('deguchi'), 's'), txt(20, 202, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('yomu'), mem + t('banme')), rd(t('kekka'), t(soto ? 'torappu' : 'yomeru'), soto ? 'bad' : 'ok'), rd(t('deguchi'), kazu + t('ko'))),
         msg(t(soto ? 's_soto' : kazu === 0 ? 's_nashi' : kazu >= 3 ? 's_zenbu' : 's_ichibu')));
       view.dataset.v = [mem, kazu].join(); if (!u) return;
