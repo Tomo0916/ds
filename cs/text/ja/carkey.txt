@@ -230,8 +230,7 @@ task: 「往復の時間」にして、同じ中継を防ぐ
 :::
 
 :::more
-- [[iccard]]
-- [[oneway]]
-- [[bluetooth]]
-- [[random]]
+- [[iccard]]：かざすだけの、鍵のしくみ
+- [[oneway]]：答えられるが、秘密はもれない
+- [[bluetooth]]：近くの機械と、話す
 :::

@@ -214,8 +214,7 @@ print("2台目がこわれた:", mix([disks[0], disks[2], parity]))
 :::
 
 :::more
-- [[gates]]
-- [[errors]]
-- [[oneway]]
-- [[replication]]
+- [[gates]]：スイッチで、作る
+- [[errors]]：こわれた分を、もとにもどす
+- [[oneway]]：だれでも閉められる鍵
 :::
