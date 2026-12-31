@@ -223,6 +223,7 @@ CSS | Cascading Style Sheets | cascade は「小さな滝」。上から流れ�
 :::
 
 :::more
+- [[http]]：ページの文字を、どうやって店からもらうのか。手紙のやりとりを見られます
 - [[screenreader]]：同じページを、耳で読むと
 - [[grammar]]：文字の列を、木に直す
 - [[cdn]]：近くから届けるしくみ
