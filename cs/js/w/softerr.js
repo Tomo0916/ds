@@ -15,8 +15,8 @@
       B.forEach(([k, v], i) => { const y = 112 - i * 40, ima = i === b;
         g.append(box(20, y, 150, 30, ima ? 'bxa' : 'bx'), txt(95, y + 20, t(k), 'm s' + (ima ? ' ac' : ' g')),
           txt(180, y + 20, '×' + v, 's' + (ima ? ' ac' : ' g')));
-        for (let j = 0; j < Math.min(14, v); j++) g.append(line(230 + j * 16, y + 4, 226 + j * 16, y + 26, ima ? 'lna' : 'lng'));
-        if (v > 14) g.append(txt(458, y + 20, t('motto'), 'e s g')); });
+        for (let j = 0; j < Math.min(10, v); j++) g.append(line(230 + j * 16, y + 4, 226 + j * 16, y + 26, ima ? 'lna' : 'lng'));
+        if (v > 10) g.append(txt(400, y + 20, t('motto'), 's g')); });
       g.append(txt(20, 20, t('chuuseishi'), 's'), txt(20, 162, t('katei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('youryou'), gb + ' GB'), rd(t('nenkan'), Math.round(nen) + t('kai')), rd(t('kankaku'), hi >= 1 ? hi.toFixed(1) + t('nichi') : (hi * 24).toFixed(1) + t('jikan'), nen > 300 ? 'bad' : 'ok')),
         msg(t(nen >= 2000 ? 's_ooi' : nen >= 100 ? 's_chuu' : 's_sukunai')));
