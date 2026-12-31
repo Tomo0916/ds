@@ -62,8 +62,8 @@
       g.append(txt(20, 42, t('nama') + '（' + A + t('byte') + '）', 's'), box(180, 28, W(mbA), 24, 'bxr'), txt(188 + W(mbA), 46, mbA.toFixed(0) + ' MB', 's'),
         txt(20, 92, t('ookii') + '（' + B + t('byte') + '）', 's'), box(180, 78, W(mbB), 24, 'bxa'), txt(188 + W(mbB), 96, mbB.toFixed(0) + ' MB', 's'),
         txt(20, 134, t('sa') + '：' + (mbA - mbB).toFixed(0) + ' MB', 's ac'), txt(20, 160, t('setsumei'), 's'));
-      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kosuu'), ko.toLocaleString() + t('ko')), rd(t('sa'), (mbA - mbB).toFixed(0) + ' MB', mbA - mbB > 400 ? 'bad' : 'ok'), rd(t('wari'), Math.round((1 - mbB / mbA) * 100) + '%')),
-        msg(t(man <= 50 ? 's_sukunai' : man <= 300 ? 's_chuu' : 's_ooi')));
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kosuu'), ko.toLocaleString() + t('ko')), rd(t('sa'), (mbA - mbB).toFixed(0) + ' MB', mbA - mbB > 40 ? 'bad' : 'ok'), rd(t('wari'), Math.round((1 - mbB / mbA) * 100) + '%')),
+        msg(t(man <= 100 ? 's_sukunai' : man <= 500 ? 's_chuu' : 's_ooi')));
       view.dataset.v = [ko, (mbA - mbB).toFixed(0)].join(); if (!u) return;
       if (man >= 800) api.done(0); if (man <= 20) api.done(1);
     }
