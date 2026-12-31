@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 425,
+  V: 426,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -408,6 +408,7 @@ window.CS_TOC = {
     { id: 'market', g: 'use', w: ['market'], uses: ['heap', 'queue', 'hash', 'replication'] },
     { id: 'votecall', g: 'num', w: ['votecall'], uses: ['poll', 'spread', 'bayes', 'cause'] },
     { id: 'epidemic', g: 'num', w: ['epidemic'], uses: ['tipping', 'poisson', 'missing'] },
+    { id: 'crowd', g: 'num', w: ['crowd'], uses: ['odestep', 'queue', 'flow'] },
     { id: 'fraud', g: 'use', w: ['fraud', 'fraud-lab'], uses: ['bayes', 'spread', 'queue'] },
     { id: 'recommend', g: 'use', w: ['recommend'], uses: ['matrix', 'heap', 'graph'] },
     { id: 'gps', g: 'use', w: ['gps', 'gps-lab'], uses: ['latch', 'gates', 'bits'] },
