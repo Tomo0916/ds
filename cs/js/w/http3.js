@@ -54,13 +54,14 @@
       slider(t('kyori'), 10, 200, 10, 50, v => v + ' ms', v => { rtt = +v; u = 1; draw(); }).el, view);
     function draw() {
       const [na, ou] = V[i], ms = ou * rtt;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
-      g.append(line(60, 30, 60, 130, 'lng'), line(420, 30, 420, 130, 'lng'), txt(60, 24, t('anata'), 'm s'), txt(420, 24, t('server'), 'm s'));
+      const g = svg(480, 206, { 'data-fit': 1, 'aria-label': t('aria') });
+      const YB = 52 + ou * 26;
+      g.append(line(60, 30, 60, YB, 'lng'), line(420, 30, 420, YB, 'lng'), txt(60, 24, t('anata'), 'm s'), txt(420, 24, t('server'), 'm s'));
       for (let k = 0; k < ou; k++) { const y = 46 + k * 26;
         g.append(line(60, y, 420, y, 'lna', { style: 'stroke-width:2' }), line(420, y + 13, 60, y + 13, 'lnb', { style: 'stroke-width:2' })); }
-      g.append(box(60, 46 + ou * 26, 360, 22, 'bxg'), txt(240, 62 + ou * 26, t('deta'), 'm s g'),
-        txt(20, 150, t('oufuku') + '：' + ou + t('kai') + '　' + t('machi') + '：' + ms + ' ms', 's' + (ms > 100 ? ' r' : '')),
-        txt(20, 174, t('setsumei'), 's'));
+      g.append(box(60, YB + 6, 360, 22, 'bxg'), txt(240, YB + 22, t('deta'), 'm s g'),
+        txt(20, 174, t('oufuku') + '：' + ou + t('kai') + '　' + t('machi') + '：' + ms + ' ms', 's' + (ms > 100 ? ' r' : '')),
+        txt(20, 196, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('houshiki'), t(na)), rd(t('oufuku'), ou + t('kai')), rd(t('machi'), ms + ' ms', ms > 100 ? 'bad' : 'ok')),
         msg(t('s_' + na)));
       view.dataset.v = [na, ou, ms].join(); if (!u) return;
