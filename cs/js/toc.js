@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 540,
+  V: 541,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -423,6 +423,7 @@ window.CS_TOC = {
     { id: 'eew', g: 'move', w: ['eew'], uses: ['io', 'approx', 'parallel'] },
     { id: 'robot', g: 'move', w: ['robot'], uses: ['approx', 'graph', 'io'] },
     { id: 'robotarm', g: 'move', w: ['robotarm'], uses: ['rotate', 'elim', 'bits'] },
+    { id: 'cnc', g: 'move', w: ['cnc'], uses: ['geom', 'odestep', 'float'] },
     { id: 'mold', g: 'use', w: ['mold'], uses: ['odestep', 'matrix', 'approx'] },
     { id: 'shujutsu', g: 'move', w: ['shujutsu'], uses: ['wave', 'kalman', 'geom'] },
     { id: 'myohand', g: 'move', w: ['myohand'], uses: ['streamwin', 'neighbor', 'usable'] },
