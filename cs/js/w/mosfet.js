@@ -9,7 +9,7 @@
     el.append(slider(t('gate'), 0, 0.8, 0.05, 0, v => (+v).toFixed(2) + ' V', v => { vg = +v; u = 1; draw(); }).el, view);
     function draw() {
       const on = vg >= VT, cur = on ? Math.pow(vg - VT, 2) * 100 : Math.pow(10, -(VT - vg) / SS) * 0.4;
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 216, { 'data-fit': 1, 'aria-label': t('aria') });
       /* 断面図 */
       g.append(box(40, 70, 400, 44, 'bxs'), txt(240, 108, t('handoutai'), 'm s g'),
         box(60, 70, 80, 30, 'bxb'), txt(100, 90, t('source'), 'm s'),
@@ -19,10 +19,10 @@
       if (on) g.append(box(160, 70, 160, 10, 'bxa'), txt(240, 130, t('michi'), 'm s ac'));
       else g.append(txt(240, 130, t('nashi'), 'm s g'));
       /* 電流の曲線 */
-      const X = v => 30 + v / 0.8 * 400, Y = v => 190 - Math.min(1, Math.log10(Math.max(v, 1e-6) / 1e-6) / 8) * 48;
+      const X = v => 30 + v / 0.8 * 400, Y = v => 206 - Math.min(1, Math.log10(Math.max(v, 1e-6) / 1e-6) / 8) * 46;
       let p = ''; for (let v = 0; v <= 0.8; v += 0.02) { const c = v >= VT ? Math.pow(v - VT, 2) * 100 : Math.pow(10, -(VT - v) / SS) * 0.4; p += (p ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(c).toFixed(1); }
-      g.append(path(p, 'lna', { style: 'fill:none;stroke-width:2' }), line(X(VT), 140, X(VT), 192, 'lng', { style: 'stroke-dasharray:3 3' }), txt(X(VT), 152, t('shikii'), 'm s g'),
-        txt(30, 148, t('denryuu'), 's'));
+      g.append(path(p, 'lna', { style: 'fill:none;stroke-width:2' }), line(X(VT), 160, X(VT), 208, 'lng', { style: 'stroke-dasharray:3 3' }), txt(X(VT), 154, t('shikii'), 'm s g'),
+        txt(20, 154, t('denryuu'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('gate'), vg.toFixed(2) + ' V'), rd(t('joutai'), t(on ? 'on' : 'off'), on ? 'ok' : ''), rd(t('denryuu'), cur < 1 ? cur.toFixed(3) : cur.toFixed(0), on ? 'ok' : 'bad')),
         msg(t(vg < 0.2 ? 's_off' : vg < VT ? 's_chikai' : 's_on')));
       view.dataset.v = [vg.toFixed(2), on ? 1 : 0].join(); if (!u) return;

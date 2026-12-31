@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 529,
+  V: 530,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -242,6 +242,7 @@ window.CS_TOC = {
     { id: 'winfunc', part: 'net', w: ['winfunc'] },
     { id: 'columnar', part: 'net', w: ['columnar'] },
     { id: 'lsm', part: 'net', w: ['lsm'] },
+    { id: 'editbuf', part: 'data', w: ['editbuf'] },
     { id: 'mapreduce', part: 'net', w: ['mapreduce', 'mapreduce-lab'] },
     { id: 'transaction', part: 'net', w: ['transaction', 'transaction-lab'] },
     { id: 'once', part: 'net', w: ['once'] },
