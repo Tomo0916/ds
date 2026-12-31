@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 183,
+  V: 184,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -164,6 +164,7 @@ window.CS_TOC = {
     { id: 'gc', g: 'dev', w: ['gc'], uses: ['graph', 'list', 'vmem'] },
     { id: 'docker', g: 'dev', w: ['docker'], uses: ['process', 'files', 'vmem'] },
     { id: 'emu', g: 'dev', w: ['emu'], uses: ['cpu', 'compile', 'io'] },
+    { id: 'apollo', g: 'dev', w: ['apollo'], uses: ['deadline', 'latch', 'bits'] },
     { id: 'git', g: 'dev', w: ['sha1', 'git'], uses: ['files', 'compress'] },
     { id: 'search', g: 'use', w: ['search'], uses: ['hash', 'graph', 'bigo'] },
     { id: 'camera', g: 'media', w: ['camera'], uses: ['bits', 'io', 'approx'] },
