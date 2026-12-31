@@ -225,6 +225,7 @@ BGP | Border Gateway Protocol | 会社どうしが、道を教え合う方法。
 :::
 
 :::more
+- [[subnet]]：住所の、どこまでが町名か
 - [[http3]]：途中の機器を、通る
 - [[flp]]：届くまでの、時間
 - [[congest]]：道をたどって、届ける
