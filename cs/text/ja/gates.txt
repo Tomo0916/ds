@@ -161,6 +161,7 @@ AND 1000  OR 1110  XOR 0110
 :::
 
 :::more
+- [[kmap]]：同じ働きの回路を、少ない部品で作る方法です
 - [Nand to Tetris](https://www.nand2tetris.org/)：NAND から始めて、コンピュータ全体を作る無料教材（英語）
 - [NandGame](https://nandgame.com/)：ゲームのように、NAND から順に回路を組み立てるサイト（英語）
 - [[adder]]：スイッチを組み合わせて、足し算をします

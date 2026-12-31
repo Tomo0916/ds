@@ -192,6 +192,7 @@ ALU | Arithmetic Logic Unit | 算術論理演算装置。算術（arithmetic）�
 :::
 
 :::more
+- [[kmap]]：表から、小さい回路を見つける方法です
 - [[latch]]：答えを、覚えておく回路
 - [[bitops]]：何桁ものビットを、まとめて計算する
 - [Nand to Tetris](https://www.nand2tetris.org/)：第2章で、この単元と同じ加算器と ALU を自分で作ります（英語）
