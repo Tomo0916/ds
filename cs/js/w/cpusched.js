@@ -49,7 +49,7 @@
       const muda = SW / (q + SW) * 100, matsu = (N - 1) * q;
       const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
       const W = v => Math.max(3, v / 100 * 300);
-      g.append(txt(20, 34, t('muda'), 's'), box(160, 20, W(muda * 5), 24, muda > 10 ? 'bxr' : 'bxa'), txt(168 + W(muda * 5), 38, muda.toFixed(1) + '%', 's'),
+      g.append(txt(20, 34, t('muda'), 's'), box(160, 20, W(muda * 40), 24, muda > 10 ? 'bxr' : 'bxa'), txt(168 + W(muda * 40), 38, muda.toFixed(1) + '%', 's'),
         txt(20, 80, t('matsu'), 's'), box(160, 66, W(matsu / 20), 24, matsu > 1000 ? 'bxr' : 'bxa'), txt(168 + W(matsu / 20), 84, Math.round(matsu) + ' ms', 's'),
         txt(20, 118, t('setsumei'), 's'), txt(20, 138, t('setsumei2'), 's'), txt(20, 164, t('setsumei3'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('slice'), q + ' ms'), rd(t('muda'), muda.toFixed(1) + '%', muda > 10 ? 'bad' : 'ok'), rd(t('matsu'), Math.round(matsu) + ' ms', matsu > 1000 ? 'bad' : 'ok')),
