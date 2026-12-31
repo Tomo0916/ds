@@ -433,6 +433,8 @@
  ["ミラー・ラビン法","Miller–Rabin primality test","primality は「素数であること」。ゲイリー・ミラー（1976年）とマイケル・ラビン（1980年）の名前から。","approx"],
  ["セルオートマトン","cellular automaton","cell は「小さな部屋、マス」、automaton は「自分で動く物」。","life"],
  ["創発","emergence","部分の決まりには書かれていないふるまいが、全体に現れること。","life"],
+ ["パーコレーション","percolation","しみ通ること。コーヒーの道具「パーコレーター」と同じ言葉。1957年に、イギリスの2人の研究者が、石炭のすき間を気体が通る問題から、この考えをまとめた。","tipping"],
+ ["しきい値","threshold","結果が切りかわる境目の値。もとは、家の入り口の敷居のこと。","tipping"],
  ["A*","A-star","A という名前の方法を改良していき、「いちばん良い A」という意味で星（star）をつけた。","route"],
  ["見積もり","heuristic","「見つける」という意味のギリシャ語から。必ず正しくはないが、役に立つ手がかり。","route"],
  ["Contraction Hierarchies","Contraction Hierarchies","contraction（縮めること）+ hierarchy（階層）。","route"],
