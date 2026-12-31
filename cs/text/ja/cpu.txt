@@ -257,6 +257,7 @@ CPU | Central Processing Unit | 中央処理装置。
 :::
 
 :::more
+- [[isa]]：0と1の並べ方の約束を、本物の命令で確かめます
 - [Nand to Tetris](https://www.nand2tetris.org/)：第4〜5章で、機械語を書き、CPU を自分で作ります（英語）
 - [[predict]]：命令の先を、当てて進む工夫です
 - [[compile]]：人の書いた文字が、この命令に変わるまでの話です
