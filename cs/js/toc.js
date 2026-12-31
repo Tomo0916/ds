@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 191,
+  V: 192,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -144,7 +144,7 @@ window.CS_TOC = {
     { id: 'fiber', g: 'web', w: ['fiber'], uses: ['errors', 'wave', 'graph'] },
     { id: 'browser', g: 'web', w: ['browser'], uses: ['tree', 'list', 'process', 'access'] },
     { id: 'bluetooth', g: 'web', w: ['bluetooth'], uses: ['hash', 'clocks', 'queue'] },
-    { id: 'cdn', g: 'web', w: ['cdn'], uses: ['cache', 'hash', 'replication'] },
+    { id: 'cdn', g: 'web', w: ['cdn', 'cdn-lab'], uses: ['cache', 'hash', 'replication'] },
     { id: 'netgame', g: 'web', w: ['netgame'], uses: ['clocks', 'replication', 'automata'] },
     { id: 'stream', g: 'web', w: ['stream'], uses: ['cache', 'queue', 'compress'] },
     { id: 'meeting', g: 'web', w: ['meeting'], uses: ['queue', 'reliable', 'learn', 'spread'] },
@@ -158,13 +158,13 @@ window.CS_TOC = {
     { id: 'sheet', g: 'use', w: ['sheet'], uses: ['graph', 'types', 'compile'] },
     { id: 'pdf', g: 'use', w: ['pdf'], uses: ['index', 'files', 'format'] },
     { id: 'ime', g: 'use', w: ['ime'], uses: ['dp', 'automata', 'tree'] },
-    { id: 'raytrace', g: 'media', w: ['raytrace'], uses: ['tree', 'recursion', 'matrix'] },
+    { id: 'raytrace', g: 'media', w: ['raytrace', 'raytrace-lab'], uses: ['tree', 'recursion', 'matrix'] },
     { id: 'vr', g: 'media', w: ['vr'], uses: ['newton', 'matrix', 'parallel'] },
     { id: 'blockchain', g: 'web', w: ['blockchain'], uses: ['replication', 'pnp', 'errors'] },
     { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['matrix', 'cache', 'float'] },
     { id: 'ssd', g: 'chip', w: ['ssd'], uses: ['latch', 'cache', 'errors'] },
     { id: 'quantum', g: 'chip', w: ['quantum'], uses: ['bits', 'pnp', 'errors'] },
-    { id: 'gc', g: 'dev', w: ['gc'], uses: ['graph', 'list', 'vmem'] },
+    { id: 'gc', g: 'dev', w: ['gc', 'gc-lab'], uses: ['graph', 'list', 'vmem'] },
     { id: 'docker', g: 'dev', w: ['docker'], uses: ['process', 'files', 'vmem'] },
     { id: 'emu', g: 'dev', w: ['emu'], uses: ['cpu', 'compile', 'io'] },
     { id: 'apollo', g: 'dev', w: ['apollo'], uses: ['deadline', 'latch', 'bits'] },
@@ -214,7 +214,7 @@ window.CS_TOC = {
     { id: 'market', g: 'use', w: ['market'], uses: ['heap', 'queue', 'hash', 'replication'] },
     { id: 'fraud', g: 'use', w: ['fraud'], uses: ['bayes', 'spread', 'queue'] },
     { id: 'recommend', g: 'use', w: ['recommend'], uses: ['matrix', 'heap', 'graph'] },
-    { id: 'gps', g: 'use', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
+    { id: 'gps', g: 'use', w: ['gps', 'gps-lab'], uses: ['latch', 'gates', 'bits'] },
     { id: 'map', g: 'use', w: ['map'], uses: ['recursion', 'cache', 'index'] },
     { id: 'token', g: 'ai', w: ['token'], uses: ['text', 'compress', 'bigo'] },
     { id: 'speech', g: 'ai', w: ['speech'], uses: ['entropy', 'automata', 'dp'] },
