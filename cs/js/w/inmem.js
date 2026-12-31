@@ -19,7 +19,7 @@
           txt(x, 160, out[j].toFixed(2), 'm s mono ac'), txt(x, 176, t('a'), 'm s g')); }
       for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const x = X0 + j * D, y = Y0 + i * 46;
         g.append(s('circle', { cx: x, cy: y, r: 4 + W[i][j] * 7, class: 'fa' })); }
-      g.append(txt(20, 26, t('juumi'), 's'), txt(20, 160, t('denryuu'), 's'), txt(20, 200, t('setsumei'), 's'));
+      g.append(txt(20, 26, t('juumi'), 's'), txt(20, 146, t('denryuu'), 's'), txt(20, 200, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('nyuuryoku'), v.map(x => x.toFixed(1)).join(', ')), rd(t('denryuu'), out.map(x => x.toFixed(2)).join(', ')), rd(t('kaisuu'), t('ichido'), 'ok')),
         msg(t(v.filter(x => x > 0.05).length === 1 ? 's_hitotsu' : v.some(x => x < 0.05) ? 's_zero' : 's_zenbu')));
       view.dataset.v = out.map(x => x.toFixed(2)).join(); if (!u) return;
