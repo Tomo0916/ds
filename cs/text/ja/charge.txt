@@ -263,6 +263,7 @@ USB PD | USB Power Delivery | delivery は「届けること」。電気の届�
 :::
 
 :::more
+- [[wcharge]]：線をつながずに、電気を送る
 - [[usb]]：差しただけで、使えるようになる
 - [[dcdc]]：電池の残量と、充電
 - [[meter]]：電池の残量の、測り方

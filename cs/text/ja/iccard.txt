@@ -226,6 +226,7 @@ NFC | Near Field Communication | near field は「近い場」。10 cm ほどの
 :::
 
 :::more
+- [[wcharge]]：線をつながずに、電気を送る
 - [[usb]]：差しただけで、使えるようになる
 - [[etc]]：止まらずに、料金を払う
 - [[cipher]]：カードの中で動いている、暗号の中身です
