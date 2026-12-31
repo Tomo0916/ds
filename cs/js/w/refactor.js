@@ -20,7 +20,7 @@
     function draw() {
       const src = code(), res = CASE.map(c => run(c[0], c[1], c[2]) === c[3]), ok = res.every(Boolean), same = (src.match(/round\(/g) || []).length;
       const deep = Math.max(...src.split('\n').map(l => (l.match(/^ */)[0].length) / 4));
-      view.replaceChildren(h('pre', { style: 'overflow:auto;font-size:13px;line-height:1.5;margin:8px 0' }, h('code', {}, src)), h('div', { class: 'reads' }, read(t('kurikae'), t('kasho', { n: same })), read(t('fukasa'), t('dan', { n: deep }))), h('p', {}, ...CASE.map((c, i) => h('span', { style: 'display:block' }, (tested ? (res[i] ? '✓ ' : '✗ ') : '？ ') + t('c' + i)))), h('p', { class: 'msg' }, t(!u ? 's0' : !tested ? 's_mada' : ok ? (['name', 'num', 'func', 'early'].every(k => on.has(k)) ? 's_kan' : 's_ok') : 's_ng')));
+      view.replaceChildren(h('pre', { style: 'overflow:auto;font-size:13px;line-height:1.5;margin:8px 0' }, h('code', { style: 'background:none;border:0;padding:0' }, src)), h('div', { class: 'reads' }, read(t('kurikae'), t('kasho', { n: same })), read(t('fukasa'), t('dan', { n: deep }))), h('p', {}, ...CASE.map((c, i) => h('span', { style: 'display:block' }, (tested ? (res[i] ? '✓ ' : '✗ ') : '？ ') + t('c' + i)))), h('p', { class: 'msg' }, t(!u ? 's0' : !tested ? 's_mada' : ok ? (['name', 'num', 'func', 'early'].every(k => on.has(k)) ? 's_kan' : 's_ok') : 's_ng')));
       box.replaceChildren(...K.map(k => { const b = btn(t('k_' + k), () => { u = true; if (on.has(k)) on.delete(k); else on.add(k); tested = false; draw(); }, 'sm' + (on.has(k) ? ' on' : '')); b.setAttribute('aria-pressed', String(on.has(k))); return b; }));
       if (u && tested) { if (!ok) api.done(1); if (ok && ['name', 'num', 'func', 'early'].every(k => on.has(k))) api.done(0); }
     }
