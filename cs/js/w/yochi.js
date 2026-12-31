@@ -13,7 +13,7 @@
       const env = []; for (let i = 0; i < N; i++) env.push(Math.abs(x[i]));
       const g = svg(480, 210, { 'data-fit': 1, 'aria-label': t('aria') }), X1 = i => 20 + i / N * 440, Y1 = v => 46 - Math.max(-3.4, Math.min(3.4, v)) * 10;
       let d = ''; x.forEach((v, i) => d += (d ? 'L' : 'M') + X1(i).toFixed(1) + ' ' + Y1(v).toFixed(1)); g.append(path(d, 'lnb', { style: 'fill:none;stroke-width:1.2' }), txt(20, 14, t('nama'), 's'));
-      const mx = Math.max(...re.slice(2)), X2 = f => 20 + f / (FS / 2) * 440, Y2 = v => 190 - v / mx * 84;
+      const mx = Math.max(...re.filter((v, k) => im[k] >= 300)) * 1.15, X2 = f => 20 + f / (FS / 2) * 440, Y2 = v => Math.max(100, 190 - v / mx * 84);
       re.forEach((v, k) => { if (k < 2) return; const f = im[k], near = kizu && [-2, -1, 0, 1, 2].some(z => Math.abs(f - (KY + z * FB)) < 6); g.append(line(X2(f), 190, X2(f), Y2(v), near ? 'lnr' : 'lnb', { style: 'stroke-width:' + (near ? 2.4 : 1.4) })); });
       g.append(line(20, 190, 460, 190, 'ln'), txt(20, 206, '0', 's'), txt(460, 206, '1280 Hz', 'e s'), txt(20, 104, t('shuuha'), 's'), txt(X2(KY), 100, kizu ? t('kizuno') : '', 'm s r'));
       const inb = re.map((v, k) => [v, im[k]]).filter(q => q[1] >= 560 && q[1] <= 1240), isc = q => [-2, -1, 0, 1, 2].some(z => Math.abs(q[1] - (KY + z * FB)) < 6), comb = inb.filter(isc), oth = inb.filter(q => !isc(q)), base = oth.reduce((a, b) => a + b[0], 0) / oth.length, ratio = comb.reduce((a, b) => a + b[0], 0) / comb.length / base;
