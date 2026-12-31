@@ -27,7 +27,7 @@
   });
 
   add('pmbatt', (el, t, api) => {
-    let V = 20, th = 10, r = 100, u = 0; const view = h('div'); el.append(slider(t('tsuyosa'), 5, 50, 1, V, v => t('v', { n: (v / 10).toFixed(1) }), v => { V = +v; u = 1; draw(); }).el, slider(t('hitsuyou'), 5, 25, 1, th, v => t('v', { n: (v / 10).toFixed(1) }), v => { th = +v; u = 1; draw(); }).el, slider(t('wariai'), 5, 100, 5, r, v => v + '%', v => { r = +v; u = 1; draw(); }).el, view);
+    let V = 12, th = 10, r = 100, u = 0; const view = h('div'); el.append(slider(t('tsuyosa'), 5, 50, 1, V, v => t('v', { n: (v / 10).toFixed(1) }), v => { V = +v; u = 1; draw(); }).el, slider(t('hitsuyou'), 5, 25, 1, th, v => t('v', { n: (v / 10).toFixed(1) }), v => { th = +v; u = 1; draw(); }).el, slider(t('wariai'), 5, 100, 5, r, v => v + '%', v => { r = +v; u = 1; draw(); }).el, view);
     const yr = (v, q) => 1 / ((5.5e-6 + v * v / 500 * .4e-3 * (70 / 60) / 2.8 * q) * 8766);
     function draw() {
       const v = V / 10, q = th / 10, Y = yr(v, r / 100), m = v / q, g = svg(480, 150, { 'data-fit': 1, 'aria-label': t('aria') }), X = z => 40 + z / 5 * 424, YY = z => 120 - z / 22 * 106; [0, 10, 20].forEach(z => g.append(line(40, YY(z), 466, YY(z), 'ln', { opacity: .25 }), txt(35, YY(z) + 4, z, 'e s'))); g.append(s('rect', { x: X(0), y: 14, width: X(q) - X(0), height: 106, class: 'fr', opacity: .25 }), s('rect', { x: X(q), y: 14, width: X(Math.min(5, q * 2)) - X(q), height: 106, class: 'fa', opacity: .16 })); let D = ''; for (let z = .5; z <= 5; z += .1) D += (D ? 'L' : 'M') + X(z).toFixed(1) + ' ' + YY(yr(z, r / 100)).toFixed(1); g.append(path(D, 'lng', { style: 'fill:none;stroke-width:3' }), s('circle', { cx: X(v), cy: YY(Y), r: 8, class: 'fk' }), txt(40, 138, t('x0'), 's'), txt(466, 138, t('x1'), 'e s'));

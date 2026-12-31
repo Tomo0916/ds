@@ -248,6 +248,7 @@ GNSS | Global Navigation Satellite System | 衛星で場所を決めるしくみ
 :::
 
 :::more
+- [[insar]]：地上の記録と、宇宙からの縞を、くらべ合わせます
 - [[gravwave]]：同じ「見本を重ねる方法」で、宇宙のゆれを拾います
 - [[clocks]]：時計を合わせるむずかしさ
 - [[kalman]]：点が、ふらふらしない理由
