@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 243,
+  V: 244,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -117,6 +117,7 @@ window.CS_TOC = {
     { id: 'interp', part: 'lang', w: ['interp'] },
     { id: 'optimize', part: 'lang', w: ['optimize'] },
     { id: 'memory', part: 'lang', w: ['memory', 'memory-lab'] },
+    { id: 'malloc', part: 'lang', w: ['malloc'] },
     { id: 'scope', part: 'lang', w: ['scope'] },
     { id: 'higher', part: 'lang', w: ['higher'] },
     { id: 'types', part: 'lang', w: ['types'] },
