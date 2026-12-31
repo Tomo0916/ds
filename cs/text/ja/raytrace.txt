@@ -207,6 +207,7 @@ BVH | Bounding Volume Hierarchy | bounding は「囲む」、volume は「立体
 :::
 
 :::more
+- [[hall]]：線を飛ばして、絵を作る
 - [[montecarlo]]：くじ引きで、光を足す
 - [[gpu]]：いっせいに、計算する
 - [[geom]]：線と形が、ぶつかる所
