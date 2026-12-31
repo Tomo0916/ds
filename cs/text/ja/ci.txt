@@ -46,9 +46,13 @@ task: 2件以下にしてみる
 title: 速さが、使われ方を決める
 lead: 工夫を選んでください。結果が出るまでの時間が変わります。
 zenbu: 毎回すべてビルドして全テスト
+k_zenbu: 全部ビルド・全テスト
 heiretsu: テストを分けて並列に流す
+k_heiretsu: 並列に流す
 cache: 変わっていない部分は使い回す
+k_cache: 使い回す
 eikyou: 影響のあるテストだけ流す
+k_eikyou: 影響のある分だけ
 kakaru: 結果が出るまで
 fun: 分
 houshiki: 工夫

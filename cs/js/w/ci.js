@@ -32,8 +32,9 @@
       const [na, fun] = K[i], kaisuu = Math.floor(480 / (fun + 5));
       const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
       K.forEach(([k, f], j) => { const y = 30 + j * 32, ima = j === i;
-        g.append(txt(20, y + 18, t(k), 's' + (ima ? ' ac' : ' g')), box(130, y, Math.max(4, f / 60 * 300), 22, ima ? (f > 15 ? 'bxr' : 'bxa') : 'bxk'),
-          txt(138 + Math.max(4, f / 60 * 300), y + 17, f + t('fun'), 's' + (ima ? '' : ' g'))); });
+        const bw = Math.max(4, f / 60 * 200);
+        g.append(txt(20, y + 18, t('k_' + k), 's' + (ima ? ' ac' : ' g')), box(220, y, bw, 22, ima ? (f > 15 ? 'bxr' : 'bxa') : 'bxk'),
+          txt(228 + bw, y + 17, f + t('fun'), 's' + (ima ? '' : ' g'))); });
       g.append(txt(20, 22, t('kakaru'), 's'), txt(20, 168, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('houshiki'), t(na)), rd(t('kakaru'), fun + t('fun'), fun > 15 ? 'bad' : 'ok'), rd(t('ichinichi'), kaisuu + t('kai'), kaisuu < 10 ? 'bad' : 'ok')),
         msg(t('s_' + na)));
