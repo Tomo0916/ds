@@ -226,6 +226,8 @@ LMS | least mean squares | 「二乗の平均を、いちばん小さく」。�
 :::
 
 :::more
+- [[washer]]：暴れる機械を、静める
+- [[speaker]]：呼ばれるまで、待つ耳
 - [[hall]]：音を、打ち消す
 - [[shujutsu]]：逆向きの波で、打ち消す
 - [[hearaid]]：聞きたい声だけを、大きくする

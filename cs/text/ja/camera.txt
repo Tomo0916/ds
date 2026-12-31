@@ -177,6 +177,7 @@ print("1枚: %.1f%%  8枚を足す: %.1f%%" % (spread(one), spread(eight)))
 :::
 
 :::more
+- [[finish]]：1000分の5秒を、見分ける
 - [[panorama]]：何枚もの写真を、つなぐ
 - [[stabil]]：手ぶれを、計算で消す
 - [[depthmap]]：写真から、奥行きを知る

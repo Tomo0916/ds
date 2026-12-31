@@ -215,6 +215,7 @@ SHAP | SHapley Additive exPlanations | シャープレイ値で、AIの答えを
 :::
 
 :::more
+- [[rulebase]]：「もし〜なら」を、つなげる
 - [[cause]]：いっしょに動くことと、原因であることのちがい
 - [[learn]]：AIが、例から決め方を学ぶところ
 - [[modeltest]]：成績の、正しいつけ方

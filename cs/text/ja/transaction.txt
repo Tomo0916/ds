@@ -251,6 +251,7 @@ MVCC | MultiVersion Concurrency Control | multi（多くの）version（版）�
 :::
 
 :::more
+- [[rwlock]]：読む人は何人でも、書く人は1人
 - [[fsync]]：途中で止まらない
 - [[migrate]]：途中で止まらない
 - [[replication]]：何台もで、同じ約束を守る

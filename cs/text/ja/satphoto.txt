@@ -189,6 +189,7 @@ NDVI | normalized difference vegetation index | 植物の多さや元気さを�
 :::
 
 :::more
+- [[himawari]]：いつも同じ場所から、雲を見る
 - [[insar]]：夜でも雲の下でも見える、もう1つの衛星の目です
 - [[camera]]：光を、数に変えるしくみ
 - [[season]]：1年でくり返す波を、読む
