@@ -1,0 +1,40 @@
+/* 技術の紹介「洗濯機の脱水」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, slider, pick, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.4em' }, m);
+  const W0 = 120, Z = .12, M = 40, E = 250; // 共振120回転/分、ばねで支えた重さ40kg、半径250mm
+  const amp = (rpm, kg) => { const r = rpm / W0; return kg * E / M * r * r / Math.hypot(1 - r * r, 2 * Z * r); }, pha = rpm => { const r = rpm / W0; return Math.atan2(2 * Z * r, 1 - r * r); };
+  const bal = (rpm, m, cap) => { let x = 0, y = 0; const f = pha(rpm), c = Math.cos(f), q = Math.sin(f); for (let i = 0; i < 6000; i++) { const ux = m + x, uy = y; x += .01 * (ux * c + uy * q); y += .01 * (uy * c - ux * q); const n = Math.hypot(x, y); if (n > cap) { x *= cap / n; y *= cap / n; } } return [x, y]; };
+
+  add('wsgrav', (el, t, api) => {
+    let n = 45, u = 0; const seen = {}, view = h('div'); el.append(slider(t('kaiten'), 30, 1200, 5, n, v => t('rpm', { n: v }), v => { n = +v; u = 1; draw(); }).el, h('div', { class: 'row' }, ...[['arai', 45], ['narasi', 85], ['dassui', 900]].map(([k, v]) => btn(t(k), () => { n = v; u = 1; draw(); }))), view);
+    function draw() {
+      const w = n * 2 * Math.PI / 60, G = w * w * .25 / 9.8, g = svg(480, 214, { 'data-fit': 1, 'aria-label': t('aria') }), cx = 240, cy = 107, R = 92; g.append(s('circle', { cx, cy, r: R, class: 'bx', style: 'stroke-width:4' })); const stick = G >= 1;
+      if (stick) for (let i = 0; i < 14; i++) { const a = i * 2 * Math.PI / 14, d = R - 15; g.append(s('ellipse', { cx: cx + d * Math.cos(a), cy: cy + d * Math.sin(a), rx: 11, ry: 17, transform: `rotate(${a * 180 / Math.PI} ${cx + d * Math.cos(a)} ${cy + d * Math.sin(a)})`, class: i % 3 ? 'fb' : 'fa' })); }
+      else { const top = Math.asin(Math.min(1, G)); const L = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 2 - .5 - i * (Math.PI / 2 - .5 + top) / 5; L.push([cx + (R - 15) * Math.cos(a), cy + (R - 15) * Math.sin(a)]); } const [x0, y0] = L[5], v = w * (R - 15), vx = -Math.sin(top) * v, vy = -Math.cos(top) * v; for (let i = 1; i < 14; i++) { const q = i * .036, x = x0 + vx * q, y = y0 + vy * q + .5 * 3600 * q * q; if (Math.hypot(x - cx, y - cy) > R - 12) break; if (i % 3 === 0) L.push([x, y]); } [[-20, 66], [6, 76], [-8, 48], [-44, 58], [22, 58]].forEach(([a, b]) => L.push([cx + a, cy + b])); L.forEach(([x, y], i) => g.append(s('ellipse', { cx: x, cy: y, rx: 12, ry: 15, class: i % 3 ? 'fb' : 'fa' }))); g.append(path(`M${cx + 104} ${cy + 30}A108 108 0 0 0 ${cx + 104} ${cy - 30}`, 'lna', { style: 'fill:none;stroke-width:3' }), path(`M${cx + 97} ${cy - 24}L${cx + 101} ${cy - 40}L${cx + 112} ${cy - 27}Z`, 'fa')); }
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('chikara'), t('bai', { n: G < 10 ? G.toFixed(1) : G.toFixed(0) }), stick ? 'ok' : '')), msg(t(!stick ? 's_otiru' : G < 8 ? 's_hari' : 's_dassui'))); view.dataset.v = [n, G.toFixed(2)].join(); if (!u) return; seen[stick ? G > 100 ? 'd' : 'h' : 'o'] = 1; if (stick && G < 1.3) api.done(0); if (G >= 100) api.done(1);
+    }
+    draw();
+  });
+
+  add('wsreson', (el, t, api) => {
+    let n = 60, m = 1, b = 'nashi', u = 0; const view = h('div'); el.append(slider(t('kaiten'), 40, 1000, 5, n, v => t('rpm', { n: v }), v => { n = +v; u = 1; draw(); }).el, slider(t('kata'), .1, 2, .1, m, v => v.toFixed(1) + 'kg', v => { m = +v; u = 1; draw(); }).el, h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('wa')), pick([['nashi', t('nashi')], ['ari', t('ari')]], b, v => { b = v; u = 1; draw(); }).el), view);
+    function draw() {
+      const cap = b === 'ari' ? .8 : 0, B = q => cap ? bal(q, m, cap) : [0, 0], [bx, by] = B(n), Um = Math.hypot(m + bx, by), A = amp(n, Um), dir = Math.atan2(by, m + bx) - pha(n), g = svg(480, 216, { 'data-fit': 1, 'aria-label': t('aria') }), cx = 112, cy = 104, S = Math.min(1.1, 26 / Math.max(A, .01)), dx = A * S * Math.cos(dir), dy = A * S * Math.sin(dir);
+      g.append(s('circle', { cx, cy, r: 76, class: 'dash', style: 'fill:none' }), s('circle', { cx: cx + dx, cy: cy + dy, r: 70, class: 'bx', style: 'stroke-width:3' })); if (cap) { const th = Math.atan2(by, bx), k = Math.hypot(bx, by) / .8, sp = Math.PI * (1.02 - .72 * k); for (let i = -4; i <= 4; i++) { const a = th + i / 4 * sp * .9; g.append(s('circle', { cx: cx + dx + 60 * Math.cos(a), cy: cy + dy + 60 * Math.sin(a), r: 6, class: 'fb' })); } } g.append(s('circle', { cx: cx + dx + 40, cy: cy + dy, r: 8 + m * 5, class: 'fa' }), s('circle', { cx, cy, r: 4, class: 'fk' }), txt(cx, 206, t('zu'), 'm s'));
+      const X = q => 236 + (q - 40) / 960 * 226, Y = v => 172 - Math.min(40, v) / 40 * 140, P = []; for (let q = 40; q <= 1000; q += q < 240 ? 5 : 40) { const [x, y] = B(q); P.push([X(q), Y(amp(q, Math.hypot(m + x, y)))]); } g.append(line(236, 172, 462, 172, 'ln'), line(236, 28, 236, 172, 'ln'), path('M' + P.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L'), 'lnb', { style: 'fill:none;stroke-width:3' }), txt(230, 176, '0', 'e s'), txt(230, 40, '40', 'e s'), txt(240, 20, t('jiku'), 's'), s('circle', { cx: X(n), cy: Y(A), r: 7, class: A > 15 ? 'fr' : 'fg' })); [100, 500, 1000].forEach(q => g.append(txt(X(q), 192, String(q), q === 1000 ? 'e s' : 'm s'))); g.append(txt(349, 210, t('jiku2'), 'm s'));
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('yure'), A.toFixed(1) + 'mm', A > 15 ? 'bad' : A < 3 ? 'ok' : '')), msg(t(b === 'ari' ? n < W0 ? 's_wasita' : m <= .8 ? 's_wa' : 's_tarinai' : n < 90 ? 's_sita' : n <= 160 ? 's_kyou' : 's_ue'))); view.dataset.v = [n, m, b, A.toFixed(1), bx.toFixed(2), by.toFixed(2)].join(); if (!u) return; if (A > 20) api.done(0); if (b === 'nashi' && n >= 300) api.done(1); if (b === 'ari' && n >= 300 && A < 1) api.done(2);
+    }
+    draw();
+  });
+
+  add('wsretry', (el, t, api) => {
+    let k = 'iro', lim = 1.2, tr = 4, u = 0; const view = h('div'), K = { iro: [12, .4], si: [4, .8], mat: [1, 2.2] }; el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('naka')), pick([['iro', t('iro')], ['si', t('si')], ['mat', t('mat')]], k, v => { k = v; u = 1; draw(); }).el), slider(t('sikii'), .3, 2.4, .1, lim, v => v.toFixed(1) + 'kg', v => { lim = +v; u = 1; draw(); }).el, slider(t('kaime'), 1, 8, 1, tr, v => t('kai', { n: v }), v => { tr = +v; u = 1; draw(); }).el, view);
+    function draw() {
+      const r = rng(7), [c, w] = K[k], N = 400; let ng = 0, time = 0, big = 0, ok = 0; const D = []; for (let i = 0; i < N; i++) { let d = 0, f = 0, j = 0; const L = []; for (j = 1; j <= tr; j++) { let x = 0, y = 0; for (let q = 0; q < c; q++) { const a = r() * 2 * Math.PI; x += w * Math.cos(a); y += w * Math.sin(a); } d = Math.hypot(x, y); L.push(d); if (d <= lim) { f = 1; break; } } if (i < 8) D.push([L, f]); if (f) { ok++; time += j * 2 + 5; big = Math.max(big, amp(W0, d)); } else { ng++; time += tr * 2; } }
+      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') }), X = v => 96 + Math.min(4, v) / 4 * 340; D.forEach(([L, f], i) => { const y = 22 + i * 18; g.append(line(96, y, 436, y, 'ln', { opacity: .4 }), txt(88, y + 4, t('kaime2', { n: i + 1 }), 'e s')); L.forEach((d, j) => g.append(s('circle', { cx: X(d), cy: y, r: j === L.length - 1 ? 6 : 4, class: j === L.length - 1 ? f ? 'fg' : 'fr' : 'fs' }))); }); g.append(line(X(lim), 10, X(lim), 160, 'lna', { 'stroke-width': 2 }), line(96, 166, 436, 166, 'ln')); [0, 1, 2, 3, 4].forEach(v => g.append(txt(X(v), 184, v + 'kg', 'm s')));
+      const e = ng / N * 100, av = time / N; view.replaceChildren(g, h('div', { class: 'read' }, rd(t('sippai'), e.toFixed(0) + '%', e <= 5 ? 'ok' : e > 30 ? 'bad' : ''), rd(t('yure'), ok ? big.toFixed(0) + 'mm' : '—', big > 40 ? 'bad' : ok ? 'ok' : ''), rd(t('jikan'), t('fun', { n: av.toFixed(1) }))), msg(t(k === 'mat' ? (lim >= 2.2 ? 's_mat2' : 's_mat') : e > 5 ? 's_kibisii' : big > 40 ? 's_yurui' : 's_yoi'))); view.dataset.v = [k, lim, tr, e.toFixed(1), big.toFixed(1), av.toFixed(2)].join(); if (!u) return; if (k === 'iro' && e <= 5 && big <= 40) api.done(0); if (k === 'mat' && lim < 2.2) api.done(1);
+    }
+    draw();
+  });
+})();
