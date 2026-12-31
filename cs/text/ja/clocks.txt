@@ -36,6 +36,8 @@ task: 行きと帰りを変えて、20ミリ秒以上まちがえるのを見る
 
 :::note
 2017年1月1日の午前0時（協定世界時）、うるう秒のために、時計が1秒もどって見えました。インターネットの会社 Cloudflare では、返事にかかった時間がマイナスになり、「時間はもどらない」と思って作られたプログラムが止まりました。時間の長さを測るときは、時刻の引き算ではなく、けっしてもどらない専用の時計（Python なら `time.monotonic()`）を使います。
+
+うるう秒は、2027年5月20日から、事実上なくなることが、2026年10月に決まりました。でも、時計を合わせ直すたびに時刻がもどって見えることは、これからも起こります。くわしくは、[[radioclock|電波時計]]の記事へ。
 :::
 
 ## 返事が、質問より先に届く
@@ -193,6 +195,7 @@ NTP | Network Time Protocol | protocol は「約束の手順」。ネットワ�
 - [ラトガース大学：Clock Synchronization](https://people.cs.rutgers.edu/pxk/classes/417/notes/clock-sync-guide.html)（時計のずれ、NTP、TrueTime。英語）
 - [ラトガース大学：Logical Clocks](https://people.cs.rutgers.edu/pxk/classes/417/notes/logical-clocks.html)（論理時計とベクトル時計。英語）
 - [Cloudflare：How and why the leap second affected Cloudflare DNS](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/)（時間がマイナスになった事故。英語）
+- [NICT：うるう秒の実質的な廃止について（2026年10月）](https://www.nict.go.jp/publicity/topics/2026/10/23-1.html)
 :::
 
 :::more
