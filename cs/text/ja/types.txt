@@ -278,6 +278,7 @@ C 言語の `char` は、1文字を入れる型ですが、中身は1バイト�
 :::
 
 :::more
+- [[lint]]：先に決めるか、あとで決めるか
 - [[lsp]]：型が、何を教えてくれるか
 - [[err]]：型が、確認を強制する
 - [mypy の入門ガイド](https://mypy.readthedocs.io/en/stable/getting_started.html)：Python に型のメモを書いて、調べる方法（英語）
