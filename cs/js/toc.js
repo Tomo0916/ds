@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 437,
+  V: 438,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -401,6 +401,7 @@ window.CS_TOC = {
     { id: 'pillcam', g: 'num', w: ['pillcam'], uses: ['modeltest', 'logistic', 'power'] },
     { id: 'ultrasound', g: 'media', w: ['ultrasound'], uses: ['wave', 'matrix', 'spread'] },
     { id: 'dna', g: 'num', w: ['dna'], uses: ['graph', 'dp', 'hash'] },
+    { id: 'mrna', g: 'num', w: ['mrna'], uses: ['dp', 'greedy', 'grammar'] },
     { id: 'protein', g: 'num', w: ['protein'], uses: ['climb', 'cause', 'learn', 'bigo'] },
     { id: 'weather', g: 'num', w: ['weather', 'weather-lab'], uses: ['float', 'bigo', 'parallel'] },
     { id: 'rainradar', g: 'num', w: ['rainradar'], uses: ['wave', 'modulo', 'errors'] },

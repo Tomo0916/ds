@@ -229,6 +229,7 @@ BNF | Backus–Naur form | バッカスとナウアの書き方。form は「形
 :::
 
 :::more
+- [[mrna]]：言葉の解析の道具が、RNAの折りたたみに使われます
 - [[automata]]：入れ子のない、もっとかんたんな規則
 - [[compile]]：木にした後、機械の言葉へ
 - [[translate]]：人の言葉を、訳す
