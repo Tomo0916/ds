@@ -207,6 +207,7 @@ for piece in sound:
 :::
 
 :::more
+- [[buffer]]：音が途切れないための箱
 - [[speech]]：言葉を、文字にする
 - [[hearaid]]：うるさい所で、声を取り出す
 - [[meeting]]：自分の声が、もどってこない工夫
