@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 330,
+  V: 331,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -58,7 +58,7 @@ window.CS_TOC = {
     { id: 'elim', part: 'data', w: ['elim'] },
     { id: 'conv', part: 'data', w: ['conv'] },
     { id: 'gates', part: 'hw', w: ['logic', 'gates'] },
-    { id: 'adder', part: 'hw', w: ['logic', 'adder'] },
+    { id: 'adder', part: 'hw', w: ['logic', 'adder', 'adder-lab'] },
     { id: 'latch', part: 'hw', w: ['logic', 'latch'] },
     { id: 'wires', part: 'hw', w: ['wires'] },
     { id: 'cpu', part: 'hw', w: ['cpu', 'cpu-asm'] },
@@ -132,6 +132,7 @@ window.CS_TOC = {
     { id: 'basket', part: 'algo', w: ['basket'] },
     { id: 'neighbor', part: 'algo', w: ['neighbor'] },
     { id: 'pca', part: 'algo', w: ['pca-data', 'pca'] },
+    { id: 'autoenc', part: 'algo', w: ['autoenc'] },
     { id: 'reward', part: 'algo', w: ['reward', 'reward-lab'] },
     { id: 'nash', part: 'algo', w: ['nash'] },
     { id: 'montecarlo', part: 'algo', w: ['montecarlo'] },
