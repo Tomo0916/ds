@@ -19,7 +19,7 @@
       const g = svg(480, 160, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = i => 40 + i / 120 * 400, Y = v => 108 - (v - 6) / 16 * 86;
       let p = ''; rec.forEach((v, i) => p += (p ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Math.max(16, Math.min(120, Y(v))).toFixed(1));
-      g.append(line(40, Y(MOK), 440, Y(MOK), 'lng', { style: 'stroke-dasharray:4 4' }), txt(444, Y(MOK) + 4, t('mokuhyou'), 'e s'),
+      g.append(line(40, Y(MOK), 440, Y(MOK), 'lng', { style: 'stroke-dasharray:4 4' }), txt(440, Y(MOK) - 6, t('mokuhyou'), 'e s'),
         path(p, haba > 2 ? 'lnr' : 'lna', { style: 'fill:none;stroke-width:2' }), line(40, 108, 440, 108, 'ln'),
         txt(40, 126, '0' + t('jikan'), 's'), txt(440, 126, '120' + t('jikan'), 'e s'), txt(40, 16, t('tate'), 's'),
         txt(40, 150, t(haba > 2 ? 'yureru' : 'ochitsuku'), 's' + (haba > 2 ? ' r' : ' ac')));
@@ -48,7 +48,7 @@
       const g = svg(480, 160, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = i => 40 + i / 120 * 400, Y = v => 112 - (v - 10) / 11 * 90;
       let p = ''; rec.forEach((v, i) => p += (p ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Math.max(16, Math.min(124, Y(v))).toFixed(1));
-      g.append(box(40, Y(13), 400, Y(11) - Y(13), 'bxb'), txt(444, Y(12) + 4, t('mokuhyou'), 'e s'),
+      g.append(box(40, Y(13), 400, Y(11) - Y(13), 'bxb'), txt(440, Y(13) - 6, t('mokuhyou'), 'e s'),
         path(p, zure > 1 ? 'lnr' : 'lna', { style: 'fill:none;stroke-width:2.2' }), line(40, 112, 440, 112, 'ln'),
         txt(40, 130, t('shikomi'), 's'), txt(440, 130, t('owari'), 'e s'), txt(40, 16, t('tate'), 's'),
         txt(40, 152, t('obi'), 's'));
@@ -76,7 +76,7 @@
       const g = svg(480, 150, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = i => 40 + i / 100 * 400, Y = v => 110 - (v - 9) / 18 * 90;
       let p = ''; rec.forEach((v, i) => p += (p ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Math.max(14, Math.min(120, Y(v))).toFixed(1));
-      g.append(line(40, Y(20), 440, Y(20), 'lnr', { style: 'stroke-dasharray:4 4' }), txt(444, Y(20) + 4, t('genkai'), 'e s r'),
+      g.append(line(40, Y(20), 440, Y(20), 'lnr', { style: 'stroke-dasharray:4 4' }), txt(440, Y(20) - 6, t('genkai'), 'e s r'),
         path(p, bousou ? 'lnr' : 'lna', { style: 'fill:none;stroke-width:2.2' }), line(40, 110, 440, 110, 'ln'),
         txt(40, 128, t('hi'), 's'), txt(40, 16, t('tate'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hajime'), hajime + t('do')), rd(t('saigo'), saigo.toFixed(1) + t('do'), bousou ? 'bad' : 'ok'), rd(t('kekka'), t(bousou ? 'bousou' : 'osamaru'), bousou ? 'bad' : 'ok')),
