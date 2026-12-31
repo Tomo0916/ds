@@ -183,6 +183,7 @@ CISC | Complex Instruction Set Computer | 「複雑な命令の、コンピュ�
 :::
 
 :::more
+- [[debugger]]：命令の1バイトを書きかえて、プログラムを止めます
 - [[cpu]]：命令を、1つずつ動かすしくみ
 - [[predict]]：先の命令を、当てて読む
 - [[optimize]]：同じ働きを、もっと少ない命令で
