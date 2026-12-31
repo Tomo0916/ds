@@ -35,7 +35,7 @@
 
   /* 2. 届いた時刻の差から、場所を決める（1ます 10km、電波は1マイクロ秒に0.3km） */
   window.CS.add('ltgtdoa', (el, t, api) => {
-    const ST = [[120, 90], [330, 70], [250, 240], [90, 230], [400, 190]]; let n = 2, er = 0, L = [230, 140], one = false; const view = h('div'), D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const ST = [[120, 90], [330, 70], [250, 240], [90, 230], [400, 190]]; let n = 2, er = 0, L = [170, 200], one = false; const view = h('div'), D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
     function draw(u) {
       const R = rng(7), tm = ST.slice(0, n).map(q => D(q, L) / .3 + gs(R) * er), v = svg(480, 300, { 'aria-label': t('aria'), 'data-fit': 1 }), cost = p => { let e = 0, c = 0; for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) { const q = (D(ST[i], p) - D(ST[j], p)) / .3 - (tm[i] - tm[j]); e += q * q; c++; } return Math.sqrt(e / c); };
       const g = s('g', { 'shape-rendering': 'crispEdges' }); let best = null, bc = 1e9, area = 0; for (let y = 0; y < 300; y += 6) for (let x = 0; x < 480; x += 6) { const c = cost([x + 3, y + 3]); if (c < bc) { bc = c; best = [x + 3, y + 3]; } const k = c / 22; if (k < 1) { area++; g.append(s('rect', { x, y, width: 6, height: 6, class: 'fa', opacity: (.75 * (1 - k) + .08).toFixed(2) })); } }
