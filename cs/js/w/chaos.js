@@ -27,7 +27,7 @@
 
   add('chzoom', (el, t, api) => {
     /* 分かれ道の図。押した所を4倍に */
-    let V = [2.8, 4, 0, 1], n = 0; const W = 460, H = 300, c = h('canvas', { width: W, height: H, style: 'width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;touch-action:manipulation', role: 'img', 'aria-label': t('aria') }), out = h('div'); const col = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
+    let V = [2.8, 4, 0, 1], n = 0; const W = 460, H = 300, c = h('canvas', { width: W, height: H, style: 'width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;touch-action:manipulation', role: 'img', 'aria-label': t('aria') }), out = h('div'); const col = v => { const d = document.createElement('i'); d.style.color = `var(${v})`; document.body.append(d); const q = getComputedStyle(d).color; d.remove(); return q || '#888'; };
     const zoom = (px, py) => { const [a, b, y0, y1] = V, cx = a + (b - a) * px, cy = y1 - (y1 - y0) * py, w = (b - a) / 8, q = (y1 - y0) / 8; V = [Math.max(2.8, cx - w), Math.min(4, cx + w), Math.max(0, cy - q), Math.min(1, cy + q)]; n++; draw(1); };
     c.addEventListener('click', e => { if (n >= 5) return; const q = c.getBoundingClientRect(); zoom((e.clientX - q.left) / (q.width || 1), (e.clientY - q.top) / (q.height || 1)); });
     el.append(c, h('div', { class: 'row' }, btn(t('mado'), () => { V = [3.82, 3.865, 0, 1]; n = 1; draw(2); }), btn(t('ko'), () => { V = [3.844, 3.857, .45, .55]; n = 2; draw(3); }), btn(t('modo'), () => { V = [2.8, 4, 0, 1]; n = 0; draw(); })), out);
