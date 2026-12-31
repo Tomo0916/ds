@@ -11,7 +11,7 @@
     function draw() {
       const N = bump(H, W * 500, D), g = svg(480, 230, { 'data-fit': 1, 'aria-label': t('aria') }), X = km => 240 + km * 5, base = 208, sea = 66, up = Math.min(34, N * 100 * .16), d = [];
       const wide = Math.hypot(W / 2, 4); for (let k = -42; k <= 42; k += 2) d.push((k > -42 ? 'L' : 'M') + X(k) + ',' + (sea - up / (1 + (k / wide) ** 2)).toFixed(1));
-      g.append(s('path', { d: d.join(' ') + ` L${X(42)},${base} L${X(-42)},${base} Z`, class: 'bxa' }), path(`M${X(-42)},${base} L${X(-W / 2)},${base} L240,${base - H / 4000 * 142} L${X(W / 2)},${base} L${X(42)},${base}`, 'ln', { 'stroke-width': 3 }), line(X(-42), sea, X(42), sea, 'ln dash'), txt(X(-41), base - 8, t('soko'), 's'), txt(X(-41), sea + 16, t('umi'), 's'));
+      g.append(s('path', { d: d.join(' ') + ` L${X(42)},${base} L${X(-42)},${base} Z`, class: 'bxb' }), path(`M${X(-42)},${base} L${X(-W / 2)},${base} L240,${base - H / 4000 * 142} L${X(W / 2)},${base} L${X(42)},${base}`, 'ln', { 'stroke-width': 3 }), line(X(-42), sea, X(42), sea, 'ln dash'), txt(X(-41), base - 8, t('soko'), 's'), txt(X(-41), sea + 16, t('umi'), 's'));
       g.append(s('rect', { x: 226, y: 6, width: 28, height: 12, class: 'fs', rx: 2 }), line(204, 12, 222, 12, 'lna'), line(258, 12, 276, 12, 'lna'), line(240, 20, 240, sea - up - 3, 'lna dash'), txt(284, 16, t('eisei'), 's'));
       const cm = N * 100; view.replaceChildren(g, h('p', { class: 's' }, t('kocho')), h('div', { class: 'reads' }, read(t('mori'), t('cm', { n: cm >= 10 ? Math.round(cm) : cm.toFixed(1) }))), h('p', { class: 'msg' }, t(cm < 1 ? 's_no' : cm < 10 ? 's_mid' : 's_yes')));
       if (u && cm >= 100) api.done(0); if (u && cm < 1 && H >= 500) api.done(1);
