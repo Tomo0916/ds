@@ -30,7 +30,7 @@
     const pay = o => { const r = [0, 0, 0]; let c = 0; o.forEach(i => { const n = Math.max(c, F[i]); r[i] = n - c; c = n; }); return r; };
     function draw() {
       const v = svg(480, 236, { 'aria-label': t('aria'), 'data-fit': 1 }), X = f => 24 + f / 4800 * 420, C = ['fa', 'fb', 'fg'];
-      v.append(line(X(0), 26, X(4800), 26, 'ln')); N.forEach(i => v.append(s('circle', { cx: X(F[i]), cy: 26, r: 5, class: C[i] }), txt(X(F[i]), 14, t('n' + i) + ' ' + F[i], (i === 2 ? 'e' : 'm') + ' s')));
+      v.append(line(X(0), 26, X(4800), 26, 'ln')); N.forEach(i => v.append(s('circle', { cx: X(F[i]), cy: 26, r: 5, class: C[i] }), txt(X(F[i]) + (i ? 0 : 12), 14, t('n' + i) + ' ' + F[i], (i === 1 ? '' : 'e') + ' s')));
       O.forEach((o, j) => { const r = seen.has(j) ? pay(o) : null, y = 42 + j * 27; let x = 0; v.append(txt(24, y + 15, o.map(i => t('n' + i)).join('→'), 's' + (j === k && r ? ' b' : ''))); if (r) o.forEach(i => { if (r[i]) v.append(s('rect', { x: 200 + x / 4800 * 250, y, width: r[i] / 4800 * 250 - 1.5, height: 20, class: C[i] })); x += r[i]; }); });
       const n = seen.size, av = N.map(i => n ? [...seen].reduce((a, j) => a + pay(O[j])[i], 0) / n : 0); let x = 0; if (n) N.forEach(i => { v.append(s('rect', { x: 200 + x / 4800 * 250, y: 208, width: Math.max(0, av[i] / 4800 * 250 - 1.5), height: 24, class: C[i] })); x += av[i]; }); v.append(txt(24, 225, t('hei'), 'b'));
       const r = pay(O[k]);
