@@ -88,6 +88,49 @@ task: 「よい手から先に調べる」で、調べる数が減るのを見�
 
 **よい手から先に調べるほど、たくさん切れます**。うまく並べられれば、同じ時間で、約2倍先の手まで読めます。
 
+下のプログラムで、自分でも数えられます。ちがいは、`break` の1行だけです。
+
+:::code python
+LINES = [(0,1,2), (3,4,5), (6,7,8), (0,3,6), (1,4,7), (2,5,8), (0,4,8), (2,4,6)]
+seen = 0                                        # 見た形の数
+
+def score(board):                               # ○の勝ち＋1、×の勝ち−1
+    for a, b, c in LINES:
+        if board[a] != "." and board[a] == board[b] == board[c]:
+            return 1 if board[a] == "o" else -1
+    return None if "." in board else 0
+
+def best(board, me, low, high, cut):
+    global seen
+    seen += 1
+    end = score(board)
+    if end is not None:
+        return end
+    value = -9 if me == "o" else 9
+    for i in range(9):
+        if board[i] != ".":
+            continue
+        v = best(board[:i] + me + board[i+1:], "x" if me == "o" else "o", low, high, cut)
+        if me == "o":
+            value = max(value, v); low = max(low, v)
+        else:
+            value = min(value, v); high = min(high, v)
+        if cut and low >= high:                 # もう選ばれないとわかった
+            break
+    return value
+
+for cut in (False, True):
+    seen = 0
+    result = best("." * 9, "o", -9, 9, cut)
+    print("枝を切る" if cut else "全部見る", "答え", result, "見た形", seen)
+:::
+:::out
+全部見る 答え 0 見た形 549946
+枝を切る 答え 0 見た形 18297
+:::
+
+答えの0は、「おたがいに最善なら、必ず引き分け」という意味です。
+
 :::quiz
 自分の番です。1つ目の手は、調べ終わって5点でした。2つ目の手を調べ始めると、相手の返し手の中に4点のものが見つかりました。残りの返し手は、調べる必要がありますか。
 - ある。もっと高い点があるかもしれないから || 高い点があっても、選ぶのは相手です。

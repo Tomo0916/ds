@@ -101,7 +101,7 @@ task: 「変わるたびに新しい名前」にして、古い内容をなく�
 - 画像やプログラムのファイルは、`app.3f9a1c.js` のように、**中身から計算した文字**を名前に入れる。中身が変われば、別の名前になる。だから「1年使ってよい」と書いておける。
 - ページそのもの（HTML）は、すぐに確かめ直すようにしておく。新しいページには、新しい名前が書いてあるので、見る人は必ず新しいファイルを取りに行く。
 
-この教材も、よく似た方法を使っています。読みこむファイルの後ろに `?v=276` のような番号をつけて、直すたびに番号を増やしています。
+この教材も、よく似た方法を使っています。読みこむファイルの後ろに `?v=277` のような番号をつけて、直すたびに番号を増やしています。
 
 :::quiz
 CSS の内容を直したのに、一部の人には古いデザインのまま見えています。ファイル名は `style.css` のままで、`max-age` は1日です。次から起きないようにする、いちばんよい方法はどれですか。
@@ -166,6 +166,38 @@ task: 点の数を増やして、いちばん多い機械と少ない機械の�
 :::
 
 5台目が全体の5分の1を引き受けるので、20% は「どうしても動かさなければならない分」です。輪に100点ずつ置く方法は、それとほとんど同じ量しか動いていません。
+
+表の数は、2万個のファイルで、このように計算できます。
+
+:::code python
+import hashlib
+from bisect import bisect
+
+def h(name):                                     # 名前を、大きな数に変える
+    return int(hashlib.md5(name.encode()).hexdigest(), 16)
+
+files = [f"/photo/{i}.jpg" for i in range(20000)]
+
+def by_mod(n):                                   # 余りで決める
+    return [h(f) % n for f in files]
+
+def by_ring(n, points):                          # 輪で決める
+    ring = sorted((h(f"機械{m}-{p}"), m) for m in range(n) for p in range(points))
+    keys = [k for k, _ in ring]
+    return [ring[bisect(keys, h(f)) % len(ring)][1] for f in files]
+
+def moved(a, b):
+    return sum(x != y for x, y in zip(a, b)) / len(files)
+
+print(f"余り:         4台→5台で {moved(by_mod(4), by_mod(5)):.0%} が引っこし")
+print(f"輪（100点ずつ）: 4台→5台で {moved(by_ring(4, 100), by_ring(5, 100)):.0%} が引っこし")
+:::
+:::out
+余り:         4台→5台で 80% が引っこし
+輪（100点ずつ）: 4台→5台で 19% が引っこし
+:::
+
+輪の上で「次に出会う機械」をさがすのは、`bisect`、つまり[[halve|半分ずつしぼる探し方]]です。
 
 :::quiz
 ~

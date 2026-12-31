@@ -43,6 +43,45 @@ task: 対訳をへらし、10回見直しても「犬」が dog か the か決�
 
 「犬」がある文には、いつも dog があります。猫の文には、dog がありません。くり返すうちに、「いっしょに出て、いっしょに消える」組だけが残ります。わからないものを仮に決め、それを使って見直すことをくり返す、この方法を **EMアルゴリズム**といいます。
 
+プログラムにしても、これだけです。
+
+:::code python
+from collections import defaultdict
+
+pairs = [("犬 が 走る", "the dog runs"), ("猫 が 走る", "the cat runs"),
+         ("犬 が 寝る", "the dog sleeps"), ("猫 が 寝る", "the cat sleeps"),
+         ("犬 を 見る", "see the dog")]
+pairs = [(j.split(), e.split()) for j, e in pairs]
+english = {w for _, e in pairs for w in e}
+
+t = defaultdict(lambda: 1 / len(english))        # はじめは、どの組も同じ見こみ
+for turn in range(1, 21):
+    count, total = defaultdict(float), defaultdict(float)
+    for ja, en in pairs:
+        for e in en:                             # 1. この英語は、どの日本語から来たか
+            s = sum(t[j, e] for j in ja)
+            for j in ja:
+                count[j, e] += t[j, e] / s
+                total[j] += t[j, e] / s
+    for j, e in count:                           # 2. 足したものを、新しい見こみに
+        t[j, e] = count[j, e] / total[j]
+    if turn in (1, 5, 20):
+        print(f"{turn}回目", "犬 →", {e: round(t["犬", e], 2) for e in ("the", "dog", "runs")})
+
+for j in ("猫", "走る", "が"):
+    print(j, "→", max(english, key=lambda e: t[j, e]))
+:::
+:::out
+1回目 犬 → {'the': 0.33, 'dog': 0.33, 'runs': 0.11}
+5回目 犬 → {'the': 0.29, 'dog': 0.7, 'runs': 0.01}
+20回目 犬 → {'the': 0.06, 'dog': 0.94, 'runs': 0.0}
+猫 → cat
+走る → runs
+が → the
+:::
+
+犬も猫も、英語も、プログラムの中では、ただの文字の並びです。意味は、どこにも書いてありません。
+
 「が」が the に結びついたのに、気づきましたか。「が」に the の意味はありません。どちらも、ほとんど全部の文に出てくるので、結びついただけです。**機械が見つけるのは、意味ではなく、いっしょに出る回数のかたより**です。
 
 1990年代に、IBMの研究者たちが、この考えで大きな成果をあげました。いまの翻訳は、単語の表ではなく、[[embed|言葉を表すたくさんの数]]を、[[llm|注意]]という計算でつなぎます。それでも、「対訳をたくさん見て、対応を学ぶ」という土台は、変わっていません。
