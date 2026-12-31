@@ -18,7 +18,6 @@ hayasa: ぶつかる速さ
 kmh: 時速{n}km
 hantei: 決めるまでの時間
 ms: {n}ミリ秒
-ms1: ミリ秒
 cm: {n}cm
 handoru: ハンドル
 tate: 体が、車の中で動いた長さ
