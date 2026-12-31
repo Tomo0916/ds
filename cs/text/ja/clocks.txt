@@ -199,6 +199,7 @@ NTP | Network Time Protocol | protocol は「約束の手順」。ネットワ�
 :::
 
 :::more
+- [[timezone]]：存在しない時刻、2回ある時刻のあつかい方
 - [[quartz]]：水晶が、1秒を作るしくみです
 - [[replication]]：写しを、同じ順番で変える
 - [[collab]]：同時に書いても、まとまる文書
