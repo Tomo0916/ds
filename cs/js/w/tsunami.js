@@ -41,7 +41,7 @@
     function draw(u) {
       const quake = 2, w = quake + (db ? 1 : calc), rest = arr - w, v = svg(480, 120, { 'aria-label': t('aria'), 'data-fit': 1 }), X = m => 20 + m * 10.8;
       v.append(s('rect', { x: X(0), y: 40, width: X(quake) - X(0), height: 30, class: 'fs' }), s('rect', { x: X(quake), y: 40, width: X(w) - X(quake), height: 30, class: db ? 'fb' : 'fa' }));
-      if (rest > 0) v.append(s('rect', { x: X(w), y: 40, width: X(arr) - X(w), height: 30, class: 'fg' }), txt((X(w) + X(arr)) / 2, 60, t('nige'), 'm s'));
+      if (rest > 0) v.append(s('rect', { x: X(w), y: 40, width: X(arr) - X(w), height: 30, class: 'fg' }), rest < 7 ? '' : txt((X(w) + X(arr)) / 2, 60, t('nige'), 'm s'));
       v.append(line(X(arr), 24, X(arr), 84, 'lnr'), txt(X(arr), 18, t('tou'), 'm s'), line(X(0), 84, X(41), 84, 'ln')); for (const q of [0, 10, 20, 30, 40]) v.append(txt(X(q), 102, t('fun', { n: q }), 'm s'));
       view.replaceChildren(v, h('div', { class: 'reads' }, read(t('kei'), t('fun', { n: w })), read(t('noko'), rest > 0 ? t('fun', { n: rest }) : t('mani'))), h('p', { class: 'msg' }, rest <= 0 ? t('s_ng') : db ? t('s_db') : t('s_calc')));
       if (u) { if (!db && rest <= 0) api.done(0); if (db && arr <= 10 && rest > 0) api.done(1); }
