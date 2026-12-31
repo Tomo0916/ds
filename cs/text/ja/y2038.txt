@@ -199,6 +199,7 @@ UTC | Coordinated Universal Time | 世界標準時。英語とフランス語の
 :::
 
 :::more
+- [[timezone]]：秒数で持つことの、もう1つの落とし穴
 - [[compat]]：昔の形を、変えられない
 - [[clocks]]：時こくを、そろえる
 - [[negative]]：いちばん大きな数に1を足すと、なぜマイナスになるのか
