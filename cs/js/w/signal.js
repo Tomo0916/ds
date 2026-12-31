@@ -1,0 +1,39 @@
+/* 技術の紹介「信号機」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, slider, pick, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = (m, c) => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, c ? h('b', { class: c }, m) : m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
+
+  add('cyclen', (el, t, api) => {
+    let Y = 60, C = 30; const L = 10, view = h('div'), dl = (C, y) => { const S = .5, q = y / 200 * S, lam = (C - L) / 2 / C, x = q / (lam * S); if (x >= .995) return Infinity; return C * (1 - lam) ** 2 / (2 * (1 - lam * x)) + x * x / (2 * q * (1 - x)); }, best = y => { let b = 30; for (let c = 20; c <= 180; c += 5) if (dl(c, y) < dl(b, y) || dl(b, y) === Infinity) b = c; return b; };
+    el.append(slider(t('y'), 20, 90, 5, Y, v => `${v}%`, v => { Y = +v; draw(1); }).el, slider(t('c'), 20, 180, 5, C, v => t('sec', { n: v }), v => { C = +v; draw(1); }).el, view);
+    function draw(u) {
+      const g = svg(480, 256, { 'aria-label': t('aria') }), X = c => 44 + (c - 20) * 2.68, Yy = d => 190 - Math.min(120, d) * 1.45, gr = (C - L) / 2, W = v => v / 180 * 430; [0, 50, 100].forEach(v => g.append(line(44, Yy(v), 474, Yy(v), v ? 'lns' : 'ln'), txt(38, Yy(v) + 5, v, 'e s'))); g.append(txt(48, 12, t('ylab'), 's')); [20, 60, 100, 140, 180].forEach(v => g.append(txt(X(v), 207, t('sec', { n: v }), v === 180 ? 'e s' : 'm s'))); const pts = []; for (let c = 20; c <= 180; c += 2) { const d = dl(c, Y); if (d < 120) pts.push(`${X(c).toFixed(1)} ${Yy(d).toFixed(1)}`); } if (pts.length) { const p = path('M' + pts.join('L'), 'ln'); p.setAttribute('style', 'fill:none;stroke:var(--blue);stroke-width:3'); g.append(p); }
+      const d = dl(C, Y), b = best(Y), ok = d <= dl(b, Y) + 1; g.append(s('circle', { cx: X(C), cy: d === Infinity ? 20 : Yy(d), r: 8, style: `fill:var(--${d === Infinity ? 'ng' : ok ? 'ok' : 'acc'})` })); let x = 44; [[gr, 'var(--ok)'], [L / 2, 'var(--ng)'], [gr, 'var(--blue)'], [L / 2, 'var(--ng)']].forEach(([v, c]) => { g.append(s('rect', { x, y: 226, width: Math.max(1, W(v) - 1), height: 22, style: `fill:${c}` })); x += W(v); });
+      view.replaceChildren(g, h('div', { class: 'row', style: 'gap:.9em' }, ...[['ok', 'ga'], ['blue', 'gb'], ['ng', 'lost']].map(([c, n]) => h('span', { style: 'display:inline-flex;gap:.35em;align-items:center;font-size:.92em' }, h('i', { style: `width:12px;height:12px;background:var(--${c})` }), t(n)))), h('div', { class: 'read' }, rd(t('wait'), d === Infinity ? t('over') : t('sec', { n: Math.round(d) }), d === Infinity ? 'ng' : ok ? 'ok' : ''), rd(t('lp'), `${Math.round(L / C * 100)}%`)), msg(t(d === Infinity ? 's0' : ok ? 's1' : C < b ? 's2' : 's3'), d === Infinity ? 'ng' : ok ? 'ok' : '')); if (!u) return; if (d === Infinity) api.done(0); if (Y >= 70 && ok && d < Infinity) api.done(1);
+    }
+    draw();
+  });
+
+  add('greenwave', (el, t, api) => {
+    const N = 6, C = 80, G = 40, v = 12.5; let o = 0, D = 250; const view = h('div'); el.append(slider(t('o'), 0, 75, 5, o, x => t('sec', { n: x }), x => { o = +x; draw(1); }).el, slider(t('d'), 125, 500, 125, D, x => `${x} m`, x => { D = +x; draw(1); }).el, view); const off = i => (i * o) % C, green = (i, x) => ((x - off(i)) % C + C) % C < G, next = (i, x) => { let y = x; while (!green(i, y)) y += 1; return y; };
+    const drive = (t0, dir) => { let x = t0, stop = 0; const P = [[x, dir > 0 ? 0 : N - 1]]; for (let k = 1; k < N; k++) { const i = dir > 0 ? k : N - 1 - k; x += D / v; P.push([x, i]); const y = next(i, x); if (y > x) { stop++; x = y; P.push([x, i]); } } return { P, stop, T: x - t0 }; };
+    const stat = dir => { const f = dir > 0 ? 0 : N - 1; let S = 0, T = 0; for (let k = 0; k < 9; k++) { const r = drive(off(f) + 80 + 2 + k * 4, dir); S += r.stop; T += r.T; } return [S / 9, T / 9]; };
+    function draw(u) {
+      const TM = 400, g = svg(480, 268, { 'aria-label': t('aria') }), X = q => 54 + (q - 60) / TM * 420, Y = i => 236 - i * 42; g.append(txt(4, 14, t('ylab'), 's')); for (let i = 0; i < N; i++) { g.append(txt(46, Y(i) + 5, i + 1, 'e s b')); for (let q = off(i) - C; q < 60 + TM; q += C) for (const [a, b, c] of [[q, q + G, 'ok'], [q + G, q + C, 'ng']]) { const x1 = Math.max(X(a), 54), x2 = Math.min(X(b), 474); if (x2 > x1) g.append(s('rect', { x: x1, y: Y(i) - 4, width: x2 - x1, height: 8, style: `fill:var(--${c});opacity:.75` })); } }
+      for (const dir of [1, -1]) { const f = dir > 0 ? 0 : N - 1; for (const k of [4, 20, 36]) { const r = drive(off(f) + 80 + k, dir), p = path('M' + r.P.map(([q, i]) => `${Math.min(476, X(q)).toFixed(1)} ${(Y(i) + (X(q) > 476 ? 0 : 0)).toFixed(1)}`).join('L'), 'ln'); p.setAttribute('style', `fill:none;stroke:var(--${dir > 0 ? 'acc' : 'blue'});stroke-width:2.5${dir > 0 ? '' : ';stroke-dasharray:6 4'}`); g.append(p); } } g.append(txt(54, 262, 0, 'm s'), txt(X(260), 262, t('sec', { n: 200 }), 'm s'), txt(474, 262, t('sec', { n: 400 }), 'e s'));
+      const [a, ta] = stat(1), [b, tb] = stat(-1); view.replaceChildren(g, h('div', { class: 'read' }, rd(t('up'), t('kai', { n: a.toFixed(1) }), a < .3 ? 'ok' : 'ng'), rd(t('dn'), t('kai', { n: b.toFixed(1) }), b < .3 ? 'ok' : 'ng')), msg(t(a < .3 && b < .3 ? 's3' : a < .3 ? 's1' : b < .3 ? 's2' : 's0', { n: Math.round(D / v) }), a < .3 || b < .3 ? 'ok' : '')); if (!u) return; if (a < .3) api.done(0); if (a < .3 && b < .3) api.done(1);
+    }
+    draw();
+  });
+
+  add('actsignal', (el, t, api) => {
+    let q = 1, m = 0; const F = [30, 60, 120, 240, 480], view = h('div'); el.append(slider(t('q'), 0, 4, 1, q, v => t('dai', { n: F[v] }), v => { q = +v; draw(1); }).el, row(t('m'), pick([0, 1].map(i => [i, t('m' + i)]), m, v => { m = +v; draw(1); }).el), view);
+    /* 1秒ずつ。大通りは1時間に900台、横道は F[q] 台 */
+    const sim = (q, m) => { const R = rng(21), T = 3600; let a = 0, b = 0, ph = 0, k = 0, y = 0, W = [0, 0], N = [0, 0], idle = 0, gap = 0; const S = []; for (let i = 0; i < T; i++) { if (R() < 900 / 3600) { a++; N[0]++; } if (R() < F[q] / 3600) { b++; N[1]++; } if (y > 0) { y--; if (!y) { ph ^= 1; k = 0; gap = 0; } } else { k++; if (ph === 0) { if (a && k % 2 === 0) a--; if (!a) gap++; else gap = 0; /* 大通りも、車がとぎれるまで待つ */ if (m ? (b > 0 && k >= 15 && (gap >= 2 || k >= 60)) : k >= 45) y = 5; } else { if (b && k % 2 === 0) b--; if (!b) { idle++; gap++; } else gap = 0; if (m ? (k >= 6 && gap >= 2) || k >= 40 : k >= 25) y = 5; } } W[0] += a; W[1] += b; if (i >= 600 && i < 840) S.push([ph, y > 0, a, b]); } return { S, wa: W[0] / N[0], wb: W[1] / Math.max(1, N[1]), all: (W[0] + W[1]) / (N[0] + N[1]), idle: idle / 60 }; };
+    function draw(u) {
+      const A = sim(q, m), B = sim(q, 0), g = svg(480, 190, { 'aria-label': t('aria') }), X = i => 66 + i * 1.7; [['main', 0, 30, 2], ['side', 1, 116, 3]].forEach(([n, p, y, c]) => { g.append(txt(4, y + 44, t(n), 's b')); A.S.forEach(([ph, yy, ...qs], i) => { const on = ph === p && !yy; g.append(s('rect', { x: X(i), y: y + 48, width: 1.8, height: 8, style: `fill:var(--${on ? 'ok' : 'ng'})` })); const v = qs[p]; if (v) g.append(s('rect', { x: X(i), y: y + 46 - Math.min(14, v) * 4, width: 1.8, height: Math.min(14, v) * 4, style: 'fill:var(--acc)' })); }); }); g.append(txt(66, 14, t('leg'), 's'), txt(474, 188, t('mn', { n: 4 }), 'e s'));
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('all'), t('sec', { n: Math.round(A.all) }), m && A.all < B.all * .8 ? 'ok' : ''), rd(t('wa'), t('sec', { n: Math.round(A.wa) })), rd(t('wb'), t('sec', { n: Math.round(A.wb) })), rd(t('idle'), t('mn', { n: Math.round(A.idle) }), A.idle > 10 ? 'ng' : 'ok')), msg(t(!m ? (A.idle > 10 ? 's0' : 's1') : F[q] < 400 ? 's2' : 's3', { n: Math.round(B.all) }), m && A.all < B.all * .8 ? 'ok' : '')); if (!u) return; if (!m && A.idle > 15) api.done(0); if (m && A.all < B.all * .6) api.done(1);
+    }
+    draw();
+  });
+})();
