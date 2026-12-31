@@ -211,6 +211,7 @@ UEFI | Unified Extensible Firmware Interface | unified は「統一された」�
 :::
 
 :::more
+- [[esign]]：会社の署名がないと動かない、そのしくみです
 - [[linker]]：プログラムが、1つにつながるまで
 - [[process]]：動きはじめた後の、交代のしかた
 - [[io]]：機械とのやりとり
