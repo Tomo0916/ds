@@ -52,7 +52,8 @@
       sh.forEach((q, i) => { const a = X(c), b = X(c + q), y = 14 + i * 42; v.append(txt(100, y + 20, t('f' + i), 'e s'), s('rect', { x: Math.min(a, b), y, width: Math.max(1.5, Math.abs(b - a)), height: 28, rx: 2, class: q >= 0 ? 'fa' : 'fb' }), txt(Math.max(a, b) + 6, y + 19, (q >= 0 ? '+' : '−') + Math.abs(q).toFixed(1), 's mono')); c += q; if (i < 3) v.append(line(X(c), y + 28, X(c), y + 42, 'lns dash')); });
       v.append(line(X(p), 140, X(p), 200, 'lna')); const top = sh.reduce((b, q, i) => Math.abs(q) > Math.abs(sh[b]) ? i : b, 0);
       view.replaceChildren(v, h('div', { class: 'reads' }, read(t('yo'), t('man', { n: p.toFixed(1) })), read(t('top'), t('f' + top))), h('p', { class: 'msg' }, t('s0', { a: t('f' + top) }) + (sh[0] > 0 && x[1] <= 5 ? t('s_int') : '')));
-      if (u) { if (top === 2) api.done(0); const k = Math.round(x[0]); (m2[k] = m2[k] || []).push(sh[0]); if (Math.max(...m2[k]) - Math.min(...m2[k]) >= .35) api.done(1); }
+      const k = Math.round(x[0]); (m2[k] = m2[k] || []).push(sh[0]);
+      if (u) { if (top === 2) api.done(0); if (Math.max(...m2[k]) - Math.min(...m2[k]) >= .3) api.done(1); }
     }
     const S = [[15, 70, 5, 'm2'], [1, 20, 1, 'fun'], [0, 60, 5, 'nen'], [1, 10, 1, 'kai']];
     el.append(...S.map(([a, b, c, u], i) => slider(t('f' + i), a, b, c, x[i], v => t(u, { n: v }), v => { x[i] = v; draw(1); }).el), view); draw();
