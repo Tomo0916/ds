@@ -15,7 +15,7 @@
     el.append(h('div', { class: 'row' }, pick(['coffee', 'tea', 'tomato'].map(k => [k, t(k)]), sel, v => { sel = v; u = 1; mita.add(v); draw(); }).el), view);
     function draw() {
       const v = SHOKU[sel].maku, aji = henkan(v), tsuyoi = Object.keys(aji).reduce((a, b) => aji[a] > aji[b] ? a : b);
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 230, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(10, 14, t('maku'), 's'));
       v.forEach((x, i) => { const hh = Math.max(2, x * 1.6), y = 96 - hh;
         g.append(box(14 + i * 26, y, 18, hh, 'bx'), txt(23 + i * 26, 110, String(i + 1), 'm s')); });
@@ -24,7 +24,7 @@
       g.append(txt(276, 14, t('aji'), 's'));
       Object.entries(aji).forEach(([k, x], i) => { const y = 24 + i * 28;
         g.append(txt(276, y + 13, t(k), 's'), box(330, y, Math.max(2, x * 3.4), 18, k === tsuyoi ? 'bxa' : 'bx')); });
-      g.append(txt(10, 134, t('setsumei'), 's'), txt(10, 156, t('setsumei2'), 's'), txt(10, 192, t('setsumei3'), 's'));
+      g.append(txt(10, 180, t('setsumei'), 's'), txt(10, 202, t('setsumei2'), 's'), txt(10, 224, t('setsumei3'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('shokuhin'), t(sel)), rd(t('tsuyoi'), t(tsuyoi), 'ok'), rd(t('mita'), mita.size + '/3')),
         msg(t('s_' + sel)));
       view.dataset.v = [sel, tsuyoi].join(); if (!u) return;
@@ -41,7 +41,7 @@
     function draw() {
       const { vs, cpa } = S[sel];
       const V = [0, vs, 0, cpa], NA = ['kijun1', 'shiryo', 'senjou', 'kijun2'];
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = i => 60 + i * 120, Y = v => 120 - v * 2.2;
       g.append(line(40, 120, 460, 120, 'ln'), txt(30, 124, '0', 'e s'));
       let d = '';
@@ -50,7 +50,7 @@
       NA.forEach((k, i) => g.append(txt(X(i), 160, t(k), 'm s' + (i === dan ? ' ac' : '')), line(X(i), 30, X(i), 128, 'lng', { style: 'stroke-dasharray:2 4' })));
       if (dan >= 3) g.append(line(X(3) - 40, Y(0), X(3) + 40, Y(0), 'lng', { style: 'stroke-dasharray:3 3' }),
         txt(X(3) + 46, Y(cpa / 2) + 4, t('cpa') + ' ' + cpa, 'e s ac'));
-      g.append(txt(40, 20, t('den'), 's'), txt(40, 176, t('setsumei'), 's'));
+      g.append(txt(40, 20, t('den'), 's'), txt(10, 190, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('shiryo'), t(sel)), rd(t('ima'), t(NA[dan])), rd(t('cpa'), dan >= 3 ? cpa + ' mV' : t('mada'), dan >= 3 && cpa > 10 ? 'ok' : '')),
         msg(t(dan < 3 ? 's_' + NA[dan] : 's_' + sel)));
       if (dan >= 3) mita.add(sel);
@@ -65,11 +65,11 @@
     el.append(slider(t('nin'), 1, 30, 1, 3, v => v + t('mei'), v => { nin = +v; u = 1; draw(); }).el, view);
     function draw() {
       const BARA = 1.4, gosa = BARA / Math.sqrt(nin), hiyou = nin * 8000, jikan = Math.ceil(nin / 6) * 40;
-      const g = svg(480, 130, { 'data-fit': 1, 'aria-label': t('aria') });
-      const X = v => 30 + v / 2 * 420;
+      const g = svg(480, 152, { 'data-fit': 1, 'aria-label': t('aria') });
+      const X = v => 240 + v * 148;
       g.append(line(30, 70, 450, 70, 'ln'), box(X(0) - 1, 40, 2, 60, 'bxr'), txt(30, 36, t('kikai'), 's'));
       g.append(box(X(-gosa), 56, X(gosa) - X(-gosa), 28, 'bxa'), txt(240, 74, '±' + gosa.toFixed(2), 'm s'),
-        txt(30, 114, t('setsumei'), 's'), txt(30, 128, t('setsumei2'), 's'));
+        txt(10, 118, t('setsumei'), 's'), txt(10, 140, t('setsumei2'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('nin'), nin + t('mei')), rd(t('gosa'), '±' + gosa.toFixed(2), gosa < .4 ? 'ok' : 'bad'), rd(t('hiyou'), '約' + (hiyou / 10000).toFixed(1) + t('man'))),
         msg(t(gosa < .4 ? 's_ooi' : gosa > .7 ? 's_sukunai' : 's_futsuu')));
       view.dataset.v = [nin, gosa.toFixed(2)].join(); if (!u) return;
