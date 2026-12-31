@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 176,
+  V: 177,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -46,7 +46,7 @@ window.CS_TOC = {
     { id: 'adder', part: 'hw', w: ['logic', 'adder'] },
     { id: 'latch', part: 'hw', w: ['logic', 'latch'] },
     { id: 'cpu', part: 'hw', w: ['cpu', 'cpu-asm'] },
-    { id: 'cache', part: 'hw', w: ['cache'] },
+    { id: 'cache', part: 'hw', w: ['cache', 'cache-lab'] },
     { id: 'predict', part: 'hw', w: ['predict'] },
     { id: 'power', part: 'hw', w: ['power'] },
     { id: 'boot', part: 'os', w: ['boot'] },
@@ -72,7 +72,7 @@ window.CS_TOC = {
     { id: 'recursion', part: 'algo', w: ['recursion'] },
     { id: 'invariant', part: 'algo', w: ['invariant'] },
     { id: 'sorting', part: 'algo', w: ['sorting'] },
-    { id: 'graph', part: 'algo', w: ['graph'] },
+    { id: 'graph', part: 'algo', w: ['graph', 'graph-lab'] },
     { id: 'euler', part: 'algo', w: ['euler'] },
     { id: 'smallworld', part: 'algo', w: ['smallworld'] },
     { id: 'geom', part: 'algo', w: ['geom'] },
@@ -94,7 +94,7 @@ window.CS_TOC = {
     { id: 'reward', part: 'algo', w: ['reward'] },
     { id: 'nash', part: 'algo', w: ['nash'] },
     { id: 'montecarlo', part: 'algo', w: ['montecarlo'] },
-    { id: 'compile', part: 'lang', w: ['compile'] },
+    { id: 'compile', part: 'lang', w: ['compile', 'compile-lab'] },
     { id: 'grammar', part: 'lang', w: ['grammar'] },
     { id: 'optimize', part: 'lang', w: ['optimize'] },
     { id: 'memory', part: 'lang', w: ['memory'] },
