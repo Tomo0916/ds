@@ -190,6 +190,7 @@ TCAS | Traffic alert and Collision Avoidance System | まわりの飛行機（tr
 :::
 
 :::more
+- [[chaku]]：空の上で、ぶつからないようにする
 - [[flybywire]]：同じ飛行機の、別のコンピュータ
 - [[debris]]：衛星が、宇宙ごみをよける話です
 - [[kalman]]：あやしい測定から、相手の動きを知る
