@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 209,
+  V: 210,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -168,6 +168,7 @@ window.CS_TOC = {
     { id: 'ime', g: 'use', w: ['ime'], uses: ['dp', 'automata', 'tree'] },
     { id: 'raytrace', g: 'media', w: ['raytrace', 'raytrace-lab'], uses: ['tree', 'recursion', 'matrix'] },
     { id: 'vr', g: 'media', w: ['vr'], uses: ['newton', 'matrix', 'parallel'] },
+    { id: 'worldgen', g: 'media', w: ['worldgen'], uses: ['hash', 'life', 'tipping'] },
     { id: 'blockchain', g: 'web', w: ['blockchain'], uses: ['replication', 'pnp', 'errors'] },
     { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['matrix', 'cache', 'float'] },
     { id: 'ssd', g: 'chip', w: ['ssd'], uses: ['latch', 'cache', 'errors'] },
