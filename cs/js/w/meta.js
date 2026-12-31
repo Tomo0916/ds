@@ -10,9 +10,9 @@
     function draw() {
       const te = kaz * (ko + 1), ma = kaz, tenkai = te;
       const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
-      const W = v => Math.max(3, Math.min(330, v * 3));
-      g.append(txt(20, 40, t('tegaki'), 's'), box(130, 24, W(te), 24, 'bxr'), txt(136 + W(te), 42, te + t('gyou'), 's'),
-        txt(20, 86, t('macro'), 's'), box(130, 70, W(ma), 24, 'bxa'), txt(136 + W(ma), 88, ma + t('gyou'), 's'),
+      const W = v => Math.max(4, Math.min(320, v * 4));
+      g.append(txt(20, 40, t('tegaki'), 's'), box(130, 24, W(te), 24, 'bxr', 3), txt(136 + W(te), 42, te + t('gyou'), 's'),
+        txt(20, 86, t('macro'), 's'), box(130, 70, W(ma), 24, 'bxa', 3), txt(136 + W(ma), 88, ma + t('gyou'), 's'),
         txt(20, 122, t('tenkaigo') + '：' + tenkai + t('gyou'), 's g'),
         txt(20, 146, t('setsumei'), 's'), txt(20, 166, t('setsumei2'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('tegaki'), te + t('gyou'), te > 40 ? 'bad' : ''), rd(t('macro'), ma + t('gyou'), 'ok'), rd(t('hi'), (te / ma).toFixed(1) + t('bai'))),
