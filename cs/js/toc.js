@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 313,
+  V: 314,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -175,7 +175,7 @@ window.CS_TOC = {
     { id: 'lambda', part: 'limit', w: ['lambda'] },
     { id: 'quine', part: 'limit', w: ['quine'] },
     { id: 'shortest', part: 'limit', w: ['shortest'] },
-    { id: 'pnp', part: 'limit', w: ['pnp'] },
+    { id: 'pnp', part: 'limit', w: ['pnp', 'pnp-lab'] },
     { id: 'oneway', part: 'limit', w: ['oneway'] },
     { id: 'share', part: 'limit', w: ['share'] },
     { id: 'privacy', part: 'limit', w: ['privacy'] },
@@ -191,7 +191,7 @@ window.CS_TOC = {
     { id: 'transit', g: 'use', w: ['transit'], uses: ['graph', 'cache', 'sorting'] },
     { id: 'ticket', g: 'use', w: ['ticket'], uses: ['transaction', 'queue', 'reliable'] },
     { id: 'airfare', g: 'use', w: ['airfare'], uses: ['dp', 'spread', 'montecarlo'] },
-    { id: 'collab', g: 'use', w: ['collab'], uses: ['replication', 'concurrency', 'text'] },
+    { id: 'collab', g: 'use', w: ['collab', 'collab-lab'], uses: ['replication', 'concurrency', 'text'] },
     { id: 'wifi', g: 'web', w: ['wifi'], uses: ['wave', 'queue'] },
     { id: 'cellular', g: 'web', w: ['cellular'], uses: ['wave', 'queue', 'hash'] },
     { id: 'satnet', g: 'web', w: ['satnet'], uses: ['wave', 'geom', 'queue'] },
@@ -214,7 +214,7 @@ window.CS_TOC = {
     { id: 'iccard', g: 'use', w: ['iccard'], uses: ['transaction', 'replication', 'io'] },
     { id: 'carkey', g: 'use', w: ['carkey'], uses: ['hash', 'oneway', 'modulo'] },
     { id: 'finger', g: 'use', w: ['finger'], uses: ['geom', 'wave', 'access'] },
-    { id: 'ecg', g: 'use', w: ['ecg'], uses: ['wave', 'spread', 'bayes'] },
+    { id: 'ecg', g: 'use', w: ['ecg', 'ecg-lab'], uses: ['wave', 'spread', 'bayes'] },
     { id: 'barcode', g: 'use', w: ['barcode'], uses: ['modulo', 'hash', 'errors'] },
     { id: 'remocon', g: 'use', w: ['remocon'], uses: ['bits', 'wave', 'errors'] },
     { id: 'radioclock', g: 'use', w: ['radioclock'], uses: ['bits', 'errors', 'clocks', 'estimate'] },
@@ -333,6 +333,6 @@ window.CS_TOC = {
     { id: 'gameai', g: 'ai', w: ['gameai'], uses: ['tree', 'recursion', 'backtrack'] },
     { id: 'rating', g: 'ai', w: ['rating'], uses: ['bayes', 'kalman', 'estimate'] },
     { id: 'cube', g: 'ai', w: ['cube'], uses: ['graph', 'backtrack', 'count', 'recursion'] },
-    { id: 'quantize', g: 'ai', w: ['quantize'], uses: ['float', 'bits'] }
+    { id: 'quantize', g: 'ai', w: ['quantize', 'quantize-lab'], uses: ['float', 'bits'] }
   ]
 };

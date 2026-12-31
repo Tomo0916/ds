@@ -135,6 +135,35 @@ task: 風が吹き続けても、ゆれを小さくおさえる
 ! 2.5ミリ秒です。この中で、センサーを読み、見積もり、4つのモーターの強さを決めて、送ります。
 :::
 
+20度傾いたところから、もどるようすを計算します。数字は、0.75秒ごとの傾きです。
+
+:::code python
+def fly(brake, delay=0):                    # brake：回る速さに、ブレーキをかける強さ
+    angle, spin = 20.0, 0.0                 # 風で20度、傾いた
+    seen = [(angle, spin)] * (delay + 1)    # 古い測定値で動く回数
+    log = []
+    for step in range(301):                 # 1回 = 0.01秒
+        if step % 75 == 0:
+            log.append(round(angle))
+        seen.append((angle, spin))
+        a, s = seen[-1 - delay]
+        push = -40 * a - brake * s          # 傾きと反対へ、押す
+        spin += push * 0.01
+        angle += spin * 0.01
+        if abs(angle) > 90:
+            return log + ["ひっくり返った"]
+    return log
+
+print("傾きだけを見る:", fly(brake=0))
+print("回る速さも見る:", fly(brake=10))
+print("0.16秒おくれると:", fly(brake=10, delay=16))
+:::
+:::out
+傾きだけを見る: [20, 1, -20, -3, 20]
+回る速さも見る: [20, 0, 0, 0, 0]
+0.16秒おくれると: [20, 47, 'ひっくり返った']
+:::
+
 ## 速い輪の外に、ゆっくりの輪
 
 「あの場所へ行け」という命令は、どう届くのでしょうか。ドローンの中では、いくつもの制御が、**入れ子**になっています。

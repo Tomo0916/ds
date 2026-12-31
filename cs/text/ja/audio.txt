@@ -141,6 +141,33 @@ task: 「どの高さも同じ細かさ」で、はみ出しを0%にするには
 ! 差だけを聞くと、隠してくれる大きな音がないので、よく聞こえます。良し悪しは、いっしょに鳴らした音で決めます。
 :::
 
+4つの高さの音がまざった、短い音で試します。高さ8の音は、すぐ下の大きな音にうもれるので、捨てます。同じ大きさでも、はなれた高さ40の音は、聞こえるので残します。
+
+:::code python
+import math
+
+N = 64
+def cos(k, i):                              # 高さ k の波の、i番目の値
+    return math.cos(math.pi / N * (i + 0.5) * k)
+
+sound = [100 * cos(6, i) + 30 * cos(7, i) + 2 * cos(8, i) + 2 * cos(40, i) for i in range(N)]
+
+power = [2 / N * sum(sound[i] * cos(k, i) for i in range(N)) for k in range(N)]   # 高さごとの強さ
+print("入っている音:", {k: round(p) for k, p in enumerate(power) if abs(p) > 0.5})
+
+def hidden(k):                              # となりの大きな音に、うもれるか（かんたんな決まり）
+    return any(abs(power[j]) * 0.1 ** abs(k - j) > abs(power[k]) for j in range(N) if j != k)
+
+keep = {k: round(p) for k, p in enumerate(power) if abs(p) > 0.5 and not hidden(k)}
+print("残す音:", keep)
+print(f"{N}個の数が、{len(keep)}組になった")
+:::
+:::out
+入っている音: {6: 100, 7: 30, 8: 2, 40: 2}
+残す音: {6: 100, 7: 30, 40: 2}
+64個の数が、3組になった
+:::
+
 ## うまく隠せない音
 
 カスタネットや拍手のように、静かなところへ急に鳴る音は、苦手です。時間を区切って丸めるので、その区切りの**全体**に雑音が広がります。音が鳴る前の、静かな部分にまで雑音が出てしまうのです。これを**プリエコー**（前に出るこだま）といいます。

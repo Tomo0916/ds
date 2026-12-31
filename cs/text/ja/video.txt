@@ -77,6 +77,31 @@ task: 「紙ふぶき」では、動きを探しても小さくならないこ�
 ! 背景がまったく動かず、動くのは先生だけです。毎コマの差が、とても小さくなります。
 :::
 
+横1列だけで、「どれだけ動いたか」をさがしてみます。10点の物が、右へ3点動きました。
+
+:::code python
+import random
+
+random.seed(8)
+before = [random.randrange(256) for _ in range(60)]     # 前のコマの、横1列の明るさ
+after = before[:]
+after[23:33] = before[20:30]                            # 10点の物が、右へ3点動いた
+
+block = after[24:32]                                    # いまのコマの、8点分
+def gap(move):                                          # 前のコマの、moveずらした所とのちがい
+    return sum(abs(a - b) for a, b in zip(block, before[24 - move:32 - move]))
+
+print("ずらさずに引く: ちがいの合計", gap(0))
+best = min(range(-8, 9), key=gap)
+print(f"いちばん合うのは {best}点ずらしたとき: ちがいの合計", gap(best))
+print(f"送るもの: 8個の明るさの代わりに、「{best}」という1つの数だけ")
+:::
+:::out
+ずらさずに引く: ちがいの合計 875
+いちばん合うのは 3点ずらしたとき: ちがいの合計 0
+送るもの: 8個の明るさの代わりに、「3」という1つの数だけ
+:::
+
 ## 工夫3：前からも、後ろからも写す
 
 コマには、3つの種類があります。
