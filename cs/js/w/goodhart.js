@@ -57,8 +57,8 @@
     function draw() {
       const n = N[k], val = [80.2, 84.6, 87.4, 89.8][k], test = [80.1, 79.8, 80.0, 80.0][k], sa = val - test;
       const g = svg(480, 150, { 'data-fit': 1, 'aria-label': t('aria') });
-      const Y = v => 118 - (v - 75) / 20 * 96;
-      g.append(line(60, 118, 440, 118, 'ln'), line(60, Y(80), 440, Y(80), 'lng', { style: 'stroke-dasharray:4 4' }), txt(440, Y(80) - 6, t('jitsuryoku'), 'e s'),
+      const Y = v => 118 - (v - 78) / 13 * 96;
+      g.append(line(60, 118, 440, 118, 'ln'), line(60, Y(80), 440, Y(80), 'lng', { style: 'stroke-dasharray:4 4' }), txt(62, Y(80) - 6, t('jitsuryoku'), 's'),
         box(120, Y(val), 90, 118 - Y(val), 'bxr'), txt(165, Y(val) - 8, val.toFixed(1) + '%', 'm s r'), txt(165, 136, t('kenshou'), 'm s'),
         box(290, Y(test), 90, 118 - Y(test), 'bxa'), txt(335, Y(test) - 8, test.toFixed(1) + '%', 'm s ac'), txt(335, 136, t('honban'), 'm s'),
         txt(60, 16, t('tate'), 's'));
