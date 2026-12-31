@@ -192,6 +192,7 @@ SLAM | Simultaneous Localization and Mapping | simultaneous は「同時の」�
 :::
 
 :::more
+- [[souko]]：ロボットが、自分の場所を知るしくみ
 - [[mocap]]：手の先から、関節を逆算する
 - [[control]]：ずれたら、直す
 - [[lidar]]：光の返る時間で、部屋の形を測ります
