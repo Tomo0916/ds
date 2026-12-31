@@ -1,0 +1,42 @@
+/* 講座「だます係と、見破る係」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, slider, pick, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.4em' }, m), N = (x, m, d) => Math.exp(-(((x - m) / d) ** 2) / 2) / d / 2.50663, gs = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.28319 * r());
+
+  add('gnfool', (el, t, api) => {
+    let m = 25, d = 4, u = 0; const M = 60, D = 9, view = h('div'); el.append(slider(t('mannaka'), 10, 90, 1, m, v => v, v => { m = +v; u = 1; draw(); }).el, slider(t('chirabari'), 1, 20, 1, d, v => v, v => { d = +v; u = 1; draw(); }).el, view);
+    function draw() {
+      const g = svg(480, 236, { 'data-fit': 1, 'aria-label': t('aria') }), X = v => 20 + v * 4.4, top = Math.max(.075, N(m, m, d)), Y = v => 130 - v / top * 112; let A = 'M20 130', B = 'M20 130', C = '', ac = 0; for (let x = 0; x <= 100; x += .5) { const a = N(x, M, D), b = N(x, m, d), q = a / (a + b + 1e-12); A += `L${X(x)} ${Y(a).toFixed(1)}`; B += `L${X(x)} ${Y(b).toFixed(1)}`; C += (x ? 'L' : 'M') + X(x) + ' ' + (222 - q * 62).toFixed(1); ac += Math.max(a, b) * .25; } g.append(s('path', { d: A + 'L460 130Z', class: 'fb', opacity: .5 }), s('path', { d: B + 'L460 130Z', class: 'fa', opacity: .5 }), line(20, 130, 460, 130, 'ln'), line(20, 191, 460, 191, 'dash'), path(C, 'lng', { style: 'fill:none;stroke-width:3' }), txt(24, 20, t('honmono'), 's', { style: 'fill:var(--blue)' }), txt(24, 38, t('nisemono'), 's', { style: 'fill:var(--acc)' }), txt(24, 154, t('sen'), 's'), txt(456, 187, t('hanbun'), 'e s'));
+      ac = Math.min(1, ac) * 100; const st = ac < 55 ? 's_uri' : d <= 3 ? 's_katamari' : Math.abs(m - M) > 15 ? 's_zure' : 's_oshii'; view.replaceChildren(g, h('div', { class: 'read' }, rd(t('seikai'), ac.toFixed(0) + '%', ac < 55 ? 'ok' : ac > 80 ? 'bad' : '')), msg(t(st))); view.dataset.v = [m, d, ac.toFixed(1), st].join(); if (!u) return; if (ac < 55) api.done(0); if (Math.abs(m - M) <= 3 && d <= 3) api.done(1);
+    }
+    draw();
+  });
+
+  /* 小さなニューラルネット（2段のかくれた層、Adam） */
+  const net = (r, sz, act) => { const L = []; for (let i = 0; i < sz.length - 1; i++) { const a = sz[i], b = sz[i + 1], sc = Math.sqrt(2 / (a + b)); L.push({ a, b, w: Float64Array.from({ length: a * b }, () => gs(r) * sc), c: new Float64Array(b), gw: new Float64Array(a * b), gc: new Float64Array(b), m1: new Float64Array(a * b), v1: new Float64Array(a * b), m2: new Float64Array(b), v2: new Float64Array(b) }); } let T = 0;
+    return { fwd(x) { const H = [x]; L.forEach((l, i) => { const y = new Float64Array(l.b); for (let j = 0; j < l.b; j++) { let q = l.c[j]; for (let k = 0; k < l.a; k++) q += l.w[j * l.a + k] * x[k]; y[j] = i < L.length - 1 ? Math.tanh(q) : q; } H.push(y); x = y; }); return H; },
+      back(H, g, keep) { for (let i = L.length - 1; i >= 0; i--) { const l = L[i], x = H[i], y = H[i + 1], ng = new Float64Array(l.a); for (let j = 0; j < l.b; j++) { const q = i < L.length - 1 ? g[j] * (1 - y[j] * y[j]) : g[j]; if (keep) l.gc[j] += q; for (let k = 0; k < l.a; k++) { ng[k] += q * l.w[j * l.a + k]; if (keep) l.gw[j * l.a + k] += q * x[k]; } } g = ng; } return g; },
+      step(lr, n) { T++; const b1 = .5, b2 = .999, z = Math.sqrt(1 - b2 ** T) / (1 - b1 ** T); for (const l of L) for (const [p, g, m, v] of [[l.w, l.gw, l.m1, l.v1], [l.c, l.gc, l.m2, l.v2]]) for (let i = 0; i < p.length; i++) { const q = g[i] / n; m[i] = b1 * m[i] + (1 - b1) * q; v[i] = b2 * v[i] + (1 - b2) * q * q; p[i] -= lr * z * m[i] / (Math.sqrt(v[i]) + 1e-8); g[i] = 0; } } }; };
+  const SG = q => 1 / (1 + Math.exp(-q)), K = 6, CT = Array.from({ length: K }, (_, i) => [1.5 * Math.cos(i / K * 6.28319 + .5236), 1.5 * Math.sin(i / K * 6.28319 + .5236)]);
+  const world = (sd, zd, kd, lrD = .004, lrG = .002, HU = 24) => { const r = rng(sd), G = net(r, [zd, HU, HU, 2]), D = net(r, [2, HU, HU, 1]), B = 48; const real = () => { const c = CT[Math.floor(r() * K)]; return [c[0] + .1 * gs(r), c[1] + .1 * gs(r)]; }, z = () => Array.from({ length: zd }, () => gs(r)); return { real, make: () => G.fwd(z())[3], see: x => SG(D.fwd(x)[3][0]), run(n) { for (let q = 0; q < n; q++) { for (let k = 0; k < kd; k++) { for (let i = 0; i < B; i++) { let H = D.fwd(real()); D.back(H, [SG(H[3][0]) - .9], 1); H = D.fwd(G.fwd(z())[3]); D.back(H, [SG(H[3][0])], 1); } D.step(lrD, B); } for (let i = 0; i < B; i++) { const g = G.fwd(z()), H = D.fwd(g[3]), dx = D.back(H, [SG(H[3][0]) - 1], 0); G.back(g, dx, 1); } G.step(lrG, B); } } }; };
+  const score = W => { const c = Array(K).fill(0); let ok = 0; for (let i = 0; i < 300; i++) { const x = W.make(); let b = 9, at = 0; CT.forEach((q, k) => { const e = Math.hypot(x[0] - q[0], x[1] - q[1]); if (e < b) { b = e; at = k; } }); if (b < .4) { c[at]++; ok++; } } return [c.filter(v => v >= 10).length, ok / 3]; };
+  window.CSgan = { world, score };
+  add('gntrain', (el, t, api) => {
+    let md = 'a', sd = 1, W, k, u = 0, best = 0, last = [0, 0], fall = 0; const view = h('div'), init = () => { W = md === 'a' ? world(sd, 2, 1, .004, .002) : world(sd, 2, 1, .001, .005); k = 0; best = 0; fall = 0; last = score(W); }; el.append(h('div', { class: 'row' }, pick([['a', t('onaji')], ['b', t('isogu')]], md, v => { md = v; u = 1; init(); draw(); }).el), view);
+    function draw() {
+      const g = svg(480, 330, { 'data-fit': 1, 'aria-label': t('aria') }), X = x => 240 + x * 72, Y = y => 160 - y * 72, q = 22, c = 14.6; for (let i = 0; i < q; i++) for (let j = 0; j < q; j++) { const x = 240 - 160 + (i + .5) * c, y = (j + .5) * c, v = W.see([(x - 240) / 72, (160 - y) / 72]); g.append(s('rect', { x: (x - c / 2).toFixed(1), y: (y - c / 2).toFixed(1), width: c + .4, height: c + .4, class: 'fb', opacity: (v * .55).toFixed(2) })); }
+      for (let i = 0; i < 90; i++) { const r = W.real(); g.append(s('circle', { cx: X(r[0]).toFixed(1), cy: Y(r[1]).toFixed(1), r: 2.6, class: 'fb' })); } for (let i = 0; i < 160; i++) { const r = W.make(); g.append(s('circle', { cx: Math.max(6, Math.min(474, X(r[0]))).toFixed(1), cy: Math.max(6, Math.min(316, Y(r[1]))).toFixed(1), r: 2.6, class: 'fa' })); } g.append(txt(4, 16, t('ao'), 's', { style: 'fill:var(--blue)' }), txt(4, 34, t('daidai'), 's', { style: 'fill:var(--acc)' }));
+      const [n, p] = last, st = k === 0 ? 's0' : md === 'b' ? (fall ? 's_nigeru' : 's_mayou') : n === 6 && p > 85 ? 's_dekita' : n === 6 ? 's_mousukoshi' : 's_tochu'; view.replaceChildren(g, h('div', { class: 'row' }, btn(t('manabu'), () => { u = 1; W.run(200); k += 200; last = score(W); if (last[0] < best) fall = 1; best = Math.max(best, last[0]); draw(); }, 'pri'), btn(t('hajime'), () => { u = 1; sd++; init(); draw(); })), h('div', { class: 'read' }, rd(t('kaisuu'), t('kai', { n: k })), rd(t('yama'), t('ko', { n }), n === 6 ? 'ok' : ''), rd(t('umai'), Math.round(p) + '%')), msg(t(st))); view.dataset.v = [md, sd, k, n, Math.round(p), st].join(); if (!u) return; if (md === 'a' && n === 6) api.done(0); if (md === 'b' && k >= 1000) api.done(1);
+    }
+    init(); draw();
+  });
+
+  add('gnbal', (el, t, api) => {
+    let k = 2, u = 0; const view = h('div'), SS = [.03, .06, .12, .2, .3, .45]; el.append(slider(t('tsuyosa'), 1, 6, 1, k, v => v, v => { k = +v; u = 1; draw(); }).el, view);
+    function draw() {
+      const q = SS[k - 1], D = x => SG(q * (x - 47)), f = 25, a = q * D(f), b = q * (1 - D(f)), g = svg(480, 250, { 'data-fit': 1, 'aria-label': t('aria') }), X = v => 20 + v * 4.4, Y = v => 130 - v * 100; let P = ''; for (let x = 0; x <= 100; x++) P += (x ? 'L' : 'M') + X(x) + ' ' + Y(D(x)).toFixed(1); g.append(line(20, 130, 460, 130, 'ln'), line(20, 80, 460, 80, 'dash'), path(P, 'lng', { style: 'fill:none;stroke-width:3' }), s('circle', { cx: X(f), cy: Y(D(f)), r: 8, class: 'fa' }), s('circle', { cx: X(70), cy: Y(D(70)), r: 8, class: 'fb' }), txt(X(f), 148, t('nise'), 'm s'), txt(X(70), 148, t('hon'), 'm s'), txt(24, 24, t('sen'), 's')); [[a, 'ka', 'fr'], [b, 'kb', 'fg']].forEach(([v, n, c], i) => g.append(txt(20, 180 + i * 38, t(n), 's'), s('rect', { x: 20, y: 185 + i * 38, width: Math.max(2, v / .46 * 440), height: 14, rx: 3, class: c })));
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('miyaburu'), Math.round((1 - D(f)) * 100) + '%')), msg(t(k <= 2 ? 's_yowai' : k <= 3 ? 's_naka' : 's_tsuyoi'))); view.dataset.v = [k, a.toFixed(4), b.toFixed(4)].join(); if (!u) return; if (k >= 5) api.done(0);
+    }
+    draw();
+  });
+})();
