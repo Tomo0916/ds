@@ -62,9 +62,10 @@
     function draw() {
       const gts = G[gi][1], gbps = gts * lane * (128 / 130), gbs = gbps / 8;
       const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
-      for (let i = 0; i < lane; i++) { const y = 34 + i * 8;
-        g.append(line(60, y, 420, y, 'lna', { style: 'stroke-width:3' })); }
-      g.append(txt(20, 40, t('lane'), 's'), txt(240, 30 + lane * 8 + 18, '×' + lane, 'm s ac'),
+      const sp = Math.min(8, 56 / lane);
+      for (let i = 0; i < lane; i++) { const y = 34 + i * sp;
+        g.append(line(60, y, 400, y, 'lna', { style: 'stroke-width:' + (lane > 8 ? 2 : 3) })); }
+      g.append(txt(20, 40, t('lane'), 's'), txt(440, 40, '×' + lane, 'e s ac'),
         box(20, 108, Math.max(4, Math.min(440, gbs / 128 * 440)), 26, gbs > 60 ? 'bxa' : 'bxk'),
         txt(20, 100, t('goukei'), 's'), txt(28 + Math.max(4, Math.min(430, gbs / 128 * 440)), 126, gbs.toFixed(1) + ' GB/s', 's'),
         txt(20, 158, t('setsumei'), 's'), txt(20, 174, t('setsumei2'), 's'));
