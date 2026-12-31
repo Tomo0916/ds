@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 260,
+  V: 261,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -195,6 +195,7 @@ window.CS_TOC = {
     { id: 'sheet', g: 'use', w: ['sheet'], uses: ['graph', 'types', 'compile'] },
     { id: 'pdf', g: 'use', w: ['pdf'], uses: ['index', 'files', 'format'] },
     { id: 'ime', g: 'use', w: ['ime', 'ime-lab'], uses: ['dp', 'automata', 'tree'] },
+    { id: 'didyoumean', g: 'use', w: ['didyoumean'], uses: ['bayes', 'dp', 'hash', 'trie'] },
     { id: 'raytrace', g: 'media', w: ['raytrace', 'raytrace-lab'], uses: ['tree', 'recursion', 'matrix'] },
     { id: 'vr', g: 'media', w: ['vr'], uses: ['newton', 'matrix', 'parallel'] },
     { id: 'mocap', g: 'media', w: ['mocap'], uses: ['geom', 'newton', 'estimate'] },
