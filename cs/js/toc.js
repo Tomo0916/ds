@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 220,
+  V: 221,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -190,6 +190,7 @@ window.CS_TOC = {
     { id: 'panorama', g: 'media', w: ['panorama'], uses: ['conv', 'fitline', 'dp', 'montecarlo'] },
     { id: 'stabil', g: 'media', w: ['stabil'], uses: ['wave', 'matrix'] },
     { id: 'astro', g: 'media', w: ['astro'], uses: ['spread', 'conv', 'montecarlo'] },
+    { id: 'blackhole', g: 'media', w: ['blackhole'], uses: ['wave', 'matrix', 'estimate', 'clocks'] },
     { id: 'deepspace', g: 'media', w: ['deepspace'], uses: ['errors', 'dp', 'compress'] },
     { id: 'jpeg', g: 'media', w: ['jpeg', 'jpeg-lab'], uses: ['wave', 'compress'] },
     { id: 'watermark', g: 'media', w: ['watermark'], uses: ['bits', 'spread', 'entropy'] },
