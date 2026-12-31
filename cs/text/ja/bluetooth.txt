@@ -188,3 +188,9 @@ Bluetooth | Bluetooth | 10世紀に、デンマークとノルウェーをまと
 - [アメリカ物理学会：ヘディ・ラマーの特許](https://www.aps.org/publications/apsnews/201106/physicshistory.cfm)（英語）
 - [IEEE Spectrum：LE Audio のしくみ](https://spectrum.ieee.org/bluetooth-low-energy-audio)（英語）
 :::
+
+:::more
+- [[wifi]]：同じ電波を、分け合う工夫
+- [[remocon]]：光で送る、もっとかんたんな方法
+- [[errors]]：こわれた信号を直す
+:::

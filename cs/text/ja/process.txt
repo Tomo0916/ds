@@ -237,3 +237,9 @@ task: 切り替えにかかる時間を1にして、区切りを短くしすぎ�
 - [Operating Systems: Three Easy Pieces 第6章（PDF）](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf)（ウィスコンシン大学。ユーザーモード、割りこみ、コンテキストスイッチ）
 - [Python 公式：multiprocessing](https://docs.python.org/ja/3/library/multiprocessing.html)（プロセスの作り方）
 :::
+
+:::more
+- [[vmem]]：1つ1つに、自分のメモリを
+- [[deadline]]：しめ切りで、順番を決める
+- [[concurrency]]：交代の合間に、起きること
+:::

@@ -216,3 +216,9 @@ task: まとめ役が止まると、2台とも待たされるのを見てから�
 - [Discord：何兆ものメッセージのしまい方](https://discord.com/blog/how-discord-stores-trillions-of-messages)（英語）
 - [Wikipedia：Two-phase commit protocol](https://en.wikipedia.org/wiki/Two-phase_commit_protocol)（英語）
 :::
+
+:::more
+- [[hash]]：ばらまき方の、もと
+- [[replication]]：写しも、持っておく
+- [[mapreduce]]：分けたまま、計算する
+:::

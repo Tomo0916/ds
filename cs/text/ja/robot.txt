@@ -190,3 +190,8 @@ SLAM | Simultaneous Localization and Mapping | simultaneous は「同時の」�
 - [IEEE Spectrum：Roomba 980](https://spectrum.ieee.org/irobot-brings-visual-mapping-and-navigation-to-the-roomba-980)（カメラを使った地図作り。英語）
 - 体験の中の部屋とずれは、しくみを見せるための計算です。
 :::
+
+:::more
+- [[mocap]]：手の先から、関節を逆算する
+- [[control]]：ずれたら、直す
+:::

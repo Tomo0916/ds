@@ -214,3 +214,9 @@ n 回続けて足したときの、**合計**で考えます。場所を2倍ず�
 - [Britannica：al-Khwārizmī](https://www.britannica.com/biography/al-Khwarizmi)（アルゴリズムの語源）
 - [Donald E. Knuth：Big Omicron and Big Omega and Big Theta（1976）](https://dl.acm.org/doi/10.1145/1008328.1008329)（O記法の歴史と、計算の分野での使い方）
 :::
+
+:::more
+- [[fastmul]]：2乗の手間を、へらす発見
+- [[halve]]：半分ずつ、へらしていく
+- [[estimate]]：何台いるかを、桁で考える
+:::

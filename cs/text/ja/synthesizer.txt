@@ -199,3 +199,8 @@ FM音源 | FM synthesis（frequency modulation） | 周波数（frequency）を�
 - [Wikipedia：Karplus–Strong string synthesis](https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis)（英語。太鼓の音の作り方も）
 - [Apple：けずって作る音の合成](https://help.apple.com/logicpro/mac/10.4/en.lproj/lgsife41a22f.html)（英語）
 :::
+
+:::more
+- [[audio]]：作った音を、数にする
+- [[tts]]：声を、作る
+:::

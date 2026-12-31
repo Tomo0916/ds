@@ -188,3 +188,9 @@ HNSW | hierarchical navigable small world | 「階層のある、たどって行
 - [Malkov、Yashunin：HNSW の論文](https://arxiv.org/abs/1603.09320)（英語）
 - 地図と検索のベクトルは、この講座の文章だけを使って、教材を作るときに計算しました（近くに出てくる回数を数え、32個の数に縮めたもの）。
 :::
+
+:::more
+- [[cluster]]：近いものを集める
+- [[pca]]：たくさんの数を、地図にする
+- [[search]]：言葉で探すしくみ
+:::

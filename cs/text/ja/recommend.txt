@@ -193,3 +193,9 @@ task: 100%にして、外しすぎるとどうなるか見る
 - [Koren、Bell、Volinsky：Matrix Factorization Techniques for Recommender Systems（2009年）](https://gwern.net/doc/ai/tabular/2009-koren.pdf)（英語、PDF。Netflix のコンテストと行列分解）
 - [Covington ほか：Deep Neural Networks for YouTube Recommendations（2016年）](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)（英語。2段階のしぼりこみと、見る時間の予想）
 :::
+
+:::more
+- [[embed]]：好みも、数の並びになる
+- [[cluster]]：似た人を、集める
+- [[abtest]]：本当に、よくなったか
+:::

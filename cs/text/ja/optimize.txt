@@ -191,3 +191,9 @@ False True
 - [LLVM：C言語を使う人が、未定義動作について知っておくべきこと（2011年）](https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html)（英語。あふれと、くり返しの最適化）
 - [GCC：最適化の設定](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)（英語。設定ごとの、手の一覧）
 :::
+
+:::more
+- [[linker]]：書き直した命令を、つなぐ
+- [[interp]]：動かしながら、速くする
+- [[cache]]：並べ方だけで、変わる速さ
+:::

@@ -180,3 +180,9 @@ for work in [10, 16, 18, 30, 40]:
 - [Apple：Optimize for variable refresh rate displays（2021年）](https://developer.apple.com/wwdc21/10147)（英語、動画と文。回数を変える画面）
 - [パデュー大学：暗い色の設定と、電池の節約（2021年）](https://www.purdue.edu/newsroom/releases/2021/Q3/dark-mode-may-not-save-your-phones-battery-life-as-much-as-you-think,-but-there-are-a-few-silver-linings.html)（英語）
 :::
+
+:::more
+- [[epaper]]：電気を切っても、消えない画面
+- [[pixel]]：色を、3つの数で表す
+- [[touch]]：画面が、指を感じるしくみ
+:::

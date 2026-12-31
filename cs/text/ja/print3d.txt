@@ -198,3 +198,9 @@ task: 同じ傾きのまま層をうすくして、乗る割合がふえるの�
 - [Prusa：Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135)（英語。傾きの限界と、置く向き）
 - [All3DP：3D Printer G-code Commands](https://all3dp.com/2/3d-printer-g-code-commands-list-tutorial/)（英語。命令の意味）
 :::
+
+:::more
+- [[geom]]：立体を、うすく切る
+- [[printer]]：紙に、点で描く
+- [[robot]]：決めた道を、なぞって動く
+:::

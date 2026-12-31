@@ -155,3 +155,9 @@ SFU | selective forwarding unit | selective は「選んで」、forwarding は�
 - [ITU-T G.114：片道の時間の目安](https://www.cs.columbia.edu/%7Eandreaf/new/documents/other/T-REC-G.114-200305.pdf)（英語）
 - [こだまを消すしくみの解説](https://www.forasoft.com/learn/audio-for-video/articles-audio/acoustic-echo-cancellation-aec3)（英語）
 :::
+
+:::more
+- [[audio]]：声を、数の並びに
+- [[netgame]]：おくれを、かくす工夫
+- [[email]]：もっと古い、もう1つの連絡の道
+:::

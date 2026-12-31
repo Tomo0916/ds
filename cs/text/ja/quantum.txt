@@ -177,3 +177,9 @@ task: 「1兆回に1回」に届く組み合わせを見つける
 - [Google Quantum AI：Quantum error correction below the surface code threshold（2024）](https://arxiv.org/abs/2408.13687)
 - 体験は、振幅を実際に計算しています。本物の量子ビットの矢印は、もう1つの向き（位相）も持っていて、球の上の点で表します。ここでは、円の上だけに簡単にしています。
 :::
+
+:::more
+- [[erase]]：もどせる計算だけで、作る
+- [[oneway]]：暗号が、やぶられる心配
+- [[random]]：本物の、でたらめ
+:::

@@ -225,3 +225,9 @@ MCP | Model Context Protocol | model は「AIのモデル」、context は「文
 - [MCP の決まり：道具](https://modelcontextprotocol.io/specification/latest/server/tools)（英語）
 - [サイモン・ウィリソン：死の三つぞろい](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)（英語）
 :::
+
+:::more
+- [[rag]]：外の知識を調べながら答えるAI
+- [[state]]：手順を、状態で整理する
+- [[reward]]：ほうびで、行動を学ぶ
+:::

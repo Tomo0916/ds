@@ -242,3 +242,8 @@ for machines in (1, 10, 100):
 - [MacTutor：Agner Krarup Erlang](https://mathshistory.st-andrews.ac.uk/Biographies/Erlang/)
 - [Google SRE Book：Addressing Cascading Failures](https://sre.google/sre-book/addressing-cascading-failures/)（列を短くする、頼み直しの間をあける）
 :::
+
+:::more
+- [[deadline]]：だれから、先に
+- [[estimate]]：何台、用意するか
+:::

@@ -221,3 +221,9 @@ CSS | Cascading Style Sheets | cascade は「小さな滝」。上から流れ�
 - [web.dev：場所の計算のやり直しを防ぐ](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing)（英語）
 - [HTML の規格：読み取り方](https://html.spec.whatwg.org/multipage/parsing.html)（英語。まちがいがあったときの決まり）
 :::
+
+:::more
+- [[screenreader]]：同じページを、耳で読むと
+- [[grammar]]：文字の列を、木に直す
+- [[cdn]]：近くから届けるしくみ
+:::

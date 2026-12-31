@@ -245,3 +245,9 @@ task: 6人以上いる所に9,000万円の人を入れて、平均と真ん中�
 - [NIST Dictionary of Algorithms and Data Structures：heapsort](https://xlinux.nist.gov/dads/HTML/heapSort.html)
 - [Wikipedia：J. W. J. Williams](https://en.wikipedia.org/wiki/J._W._J._Williams)（英語。発明の年と、最初の論文）
 :::
+
+:::more
+- [[deadline]]：しめ切りの近い順に、取り出す
+- [[tree]]：並んだまま、足したり消したり
+- [[route]]：近い所から、広げていく
+:::

@@ -184,3 +184,8 @@ MP3 を AAC に変えても、音はよくなりません。捨てた部分は�
 - [フラウンホーファー研究所：30 Years of .mp3](https://www.iis.fraunhofer.de/en/magazin/panorama/2025/30-years-of-mp3.html)（英語）
 - [RFC 6716：Definition of the Opus Audio Codec](https://www.rfc-editor.org/info/rfc6716/)（英語）
 :::
+
+:::more
+- [[synthesizer]]：計算で、音を作る
+- [[speech]]：声を、文字にする
+:::

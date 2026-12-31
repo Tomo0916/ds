@@ -185,3 +185,8 @@ for p in (0.5, 0.9, 0.99):
 - [NVIDIA：How the World's First GPU Leveled Up Gaming and Ignited the AI Era](https://blogs.nvidia.com/blog/first-gpu-gaming-ai)（GeForce 256 と AlexNet）
 - [Gene M. Amdahl：Validity of the single processor approach to achieving large scale computing capabilities（1967）](https://www3.cs.stonybrook.edu/~rezaul/Spring-2019/CSE613/reading/Amdahl-1967.pdf)
 :::
+
+:::more
+- [[parallel]]：分けられる仕事と、分けられない仕事
+- [[raytrace]]：光を追いかける計算
+:::

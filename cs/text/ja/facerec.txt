@@ -159,3 +159,9 @@ task: 1億人から探すと、何人とまちがえられるかを見る
 - [Apple：Face ID の先進のテクノロジーについて](https://support.apple.com/102381)（でこぼこを測るしくみと、まちがいの見こみ。英語）
 - [NIST：Face Recognition Demographics](https://pages.nist.gov/frvt/html/frvt_demographics.html)（人によるまちがいのちがい。英語）
 :::
+
+:::more
+- [[finger]]：指の形で、本人を確かめる
+- [[privacy]]：名前がなくても、だれかわかる
+- [[embed]]：顔も、数の並びになる
+:::

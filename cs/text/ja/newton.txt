@@ -221,3 +221,9 @@ task: 1歩を大きくして、谷を飛びこえ続けるのを見る
 - [Python 公式：math モジュール（isqrt など）](https://docs.python.org/ja/3/library/math.html)
 - [SciPy：根を求める方法のくらべ方](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root_scalar.html)（英語。二分法、ニュートン法、組み合わせた方法の一覧）
 :::
+
+:::more
+- [[climb]]：坂を、少しずつ下りる
+- [[fitline]]：いちばん合う線の、求め方
+- [[fastmul]]：大きな数の、かけ算
+:::

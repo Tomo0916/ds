@@ -262,3 +262,9 @@ print("調べたのは", looked, "回")
 - [Python 公式：functools.reduce](https://docs.python.org/ja/3/library/functools.html#functools.reduce)
 - [John McCarthy：Recursive Functions of Symbolic Expressions（1960年）](https://www-formal.stanford.edu/jmc/recursive/recursive.html)（英語。maplist）
 :::
+
+:::more
+- [[lambda]]：関数だけで、全部を作る
+- [[pipe]]：小さな道具を、つなぐ
+- [[mapreduce]]：同じ考えを、1000台で
+:::

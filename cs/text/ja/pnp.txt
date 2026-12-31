@@ -195,3 +195,9 @@ NP完全 | NP-complete | complete（全部そろった）。NPのどの問題も
 - [ウォータールー大学：Milestones in the Solution of TSP Instances](https://math.uwaterloo.ca/tsp/history/milestone.html)（解けた町の数の記録）
 - 80の町の長さは、この教材を作るときに、でたらめな地図12枚で測った平均です。
 :::
+
+:::more
+- [[sat]]：むずかしいはずなのに、解ける
+- [[approx]]：だいたいで、すませる方法
+- [[fastmul]]：「むり」が、くつがえされた話
+:::

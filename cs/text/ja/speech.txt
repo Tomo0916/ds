@@ -178,3 +178,9 @@ CTC で、「さか」と「さっか」と「さーか」を聞き分けられ�
 - [Radford 他：Whisper の論文](https://ar5iv.labs.arxiv.org/html/2212.04356)（2022年）
 - [Hannun：Sequence Modeling With CTC](https://distill.pub/2017/ctc)
 :::
+
+:::more
+- [[markov]]：つぎに来る音を、当てる
+- [[audio]]：声を、数の並びに
+- [[tts]]：文字を、声にする
+:::

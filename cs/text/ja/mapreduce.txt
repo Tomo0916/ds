@@ -216,3 +216,8 @@ Google の実験では、約1700台のうち200台を、途中でわざと止め
 - [Dean、Ghemawat：MapReduce: Simplified Data Processing on Large Clusters（2004年、PDF）](https://storage.googleapis.com/gweb-research2023-media/pubtools/4449.pdf)（英語）
 - [Cloudera：Choosing Transformations to Minimize Shuffles](https://docs.cloudera.com/runtime/7.3.1/tuning-spark/topics/spark-admin-choosing-transformations-to-minimize-shuffles.html)（Spark で「集める」をへらす方法。英語）
 :::
+
+:::more
+- [[parallel]]：分けても、速くならない所
+- [[shard]]：データを、何台もに分けて持つ
+:::

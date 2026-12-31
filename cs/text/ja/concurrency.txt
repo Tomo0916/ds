@@ -229,3 +229,9 @@ task: 取り方を変えて、全員が3回以上食べる
 - [What Really Happened on Mars? 開発チームの Glenn Reeves による説明](https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder2.html)
 - [Python 公式：threading](https://docs.python.org/ja/3/library/threading.html)
 :::
+
+:::more
+- [[transaction]]：まとめて全部か、全部なしか
+- [[deadline]]：しめ切りのある仕事
+- [[parallel]]：分けて、同時に進める
+:::

@@ -163,3 +163,9 @@ G | gravity | 重力。1Gは、地球の上で物が落ちるときの、速く�
 - [Apple：Apple Watch で心拍数を測る](https://support.apple.com/en-la/HT204666)（緑の光で脈を測るしくみ。英語）
 - [Wikipedia：Pedometer](https://en.wikipedia.org/wiki/Pedometer)（歩数計の歴史。英語）
 :::
+
+:::more
+- [[ecg]]：心臓の、電気の波
+- [[kalman]]：でたらめを、へらす
+- [[power]]：小さな電池で、動かす
+:::

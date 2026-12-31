@@ -193,3 +193,9 @@ RGB | red, green, blue | 赤・緑・青の、頭文字。
 - [ニューヨーク大学：色の見え方の講義](https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/color/color.html)（英語。3種類の細胞と、同じに見える光）
 - [ガンマについて、プログラムを書く人が知っておくこと](https://blog.johnnovak.net/2016/09/21/what-every-coder-should-know-about-gamma/)（英語）
 :::
+
+:::more
+- [[jpeg]]：目が気づかない分を、捨てる
+- [[display]]：3色の光で、作る
+- [[conv]]：まわりの点と、混ぜる
+:::

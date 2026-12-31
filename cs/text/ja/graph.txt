@@ -242,3 +242,9 @@ task: 2つの作業を選んで、全体を10分短くする
 - [E. W. Dijkstra：A note on two problems in connexion with graphs（1959）](https://link.springer.com/doi/10.1007/BF01386390)
 - [CWI：E.W. Dijkstra, Brilliant, colourful, and opinionated](https://www.cwi.nl/about/history/e-w-dijkstra-brilliant-colourful-and-opinionated)（ダイクストラが働いていた研究所による紹介）
 :::
+
+:::more
+- [[euler]]：全部の道を、1回ずつ
+- [[smallworld]]：友だちの友だちで、世界に届く
+- [[flow]]：道の太さまで、考える
+:::

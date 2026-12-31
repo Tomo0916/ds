@@ -202,3 +202,9 @@ print("合計", spanning_tree(5, lines))
 - [プリンストン大学：Union-Find](https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/UnionFind.pdf)（代表をたどる工夫と、その速さ。英語）
 - [セント・アンドルーズ大学：Otakar Borůvka](https://mathshistory.st-andrews.ac.uk/Biographies/Boruvka)（1926年の論文。英語）
 :::
+
+:::more
+- [[dp]]：その場で選ぶと、失敗する問題
+- [[deadline]]：しめ切り順なら、うまくいく
+- [[climb]]：少しずつ、よくしていく
+:::

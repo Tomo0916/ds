@@ -211,3 +211,9 @@ TypeScriptやRustのような言語は、変数に「これは数」「これは
 - [Python 公式：ast（抽象構文木）](https://docs.python.org/ja/3/library/ast.html)
 - [CACM：Did Grace Hopper Create the First Compiler?](https://cacm.acm.org/blogs/blog-cacm/268001-did-grace-hopper-create-the-first-compiler/fulltext)（「最初のコンパイラ」についての歴史家の検討）
 :::
+
+:::more
+- [[linker]]：できた部品を、1つにつなぐ
+- [[optimize]]：同じ答えのまま、速くする
+- [[interp]]：1行ずつ動かす、もう1つの道
+:::

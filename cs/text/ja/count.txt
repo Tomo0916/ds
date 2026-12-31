@@ -214,3 +214,9 @@ UUID | Universally Unique Identifier | 「どこでも、ただ1つの番号」�
 - [RFC 9562：UUID](https://www.rfc-editor.org/rfc/rfc9562.html)（英語。122ビットをでたらめに決める形）
 - [NIST：ソフトの故障に関わる条件の数](https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software/combinatorial-methods-in-testing/interactions-involved-in-software-failures)（英語）
 :::
+
+:::more
+- [[modulo]]：余りで、ぐるりと回る数
+- [[random]]：当たりやすさを、数える
+- [[shortest]]：全部の数を数えると見えること
+:::

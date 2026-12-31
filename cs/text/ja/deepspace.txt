@@ -187,3 +187,8 @@ task: 火星で、300 m より遠くまで進む
 - [NASA：ボイジャーの通信のしくみ](https://voyager.gsfc.nasa.gov/Library/DeepCommo_Chapter3--141029.pdf)（英語、PDF。電力、アンテナ、惑星ごとの送れる量、符号）
 - [JPL：ボイジャー1号、1光日に着く（2026年11月19日）](https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/)（英語）
 :::
+
+:::more
+- [[rainradar]]：弱い電波を、計算で聞き取る
+- [[satnet]]：空を飛ぶ中継所
+:::

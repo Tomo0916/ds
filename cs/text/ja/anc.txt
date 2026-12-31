@@ -224,3 +224,8 @@ LMS | least mean squares | 「二乗の平均を、いちばん小さく」。�
 - [SoundGuys：How noise canceling works](https://www.soundguys.com/noise-canceling-explained-28344/)（マイクの場所と、得意な高さ）
 - [ミシガン大学：Noise Cancellation](https://c3.eecs.umich.edu/techbriefs/tb22.pdf)（PDF）
 :::
+
+:::more
+- [[hearaid]]：聞きたい声だけを、大きくする
+- [[control]]：測って、直すくり返し
+:::

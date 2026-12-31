@@ -166,3 +166,8 @@ JavaScript で、画像が5枚あるスライドショーを作りました。`n
 - [MDN：JavaScript の余りの演算子](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder)（英語）
 - [Wikipedia：Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic)（ガウスと合同の歴史。英語）
 :::
+
+:::more
+- [[oneway]]：余りで作る、暗号
+- [[errors]]：余りで、まちがいを見つける
+:::

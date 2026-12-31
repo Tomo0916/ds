@@ -194,3 +194,9 @@ Contraction Hierarchies | Contraction Hierarchies | contraction（縮めるこ�
 - [Newson、Krumm：Hidden Markov Map Matching（2009）](https://www.microsoft.com/research/publication/hidden-markov-map-matching-noise-sparseness/)（英語。走っている道の決め方）
 - 体験の町は、この教材で作ったものです。4つの方法の答えが同じになることを、480組の出発地と目的地で確かめました。
 :::
+
+:::more
+- [[transit]]：時刻表を、1回だけ読む
+- [[heap]]：いちばん近い所を、すぐ出す
+- [[parcel]]：何軒も、まわる順番
+:::

@@ -172,3 +172,7 @@ JPEGファイルには、画像のほかに、撮った日時、カメラの種�
 - [G. K. Wallace：The JPEG Still Picture Compression Standard（PDF）](https://www.comp.nus.edu.sg/~cs5342/readings/wallace.pdf)（規格を作った人による解説）
 - [ITU-T T.81：JPEG の規格書（PDF）](https://www.w3.org/graphics/jpeg/itu-t81.pdf)（割る数の表の例）
 :::
+
+:::more
+- [[video]]：動く絵を、縮める
+:::

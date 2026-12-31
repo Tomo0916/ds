@@ -216,3 +216,7 @@ BPE | Byte Pair Encoding | byte（バイト）の pair（組）をまとめて�
 - [A. Petrov 他：Language Model Tokenizers Introduce Unfairness Between Languages（2023）](https://arxiv.org/abs/2305.15425v1)
 - [gpt-tokenizer](https://github.com/niieani/gpt-tokenizer)（2つ目の体験の切れ方を調べた道具。r50k_base と o200k_base）
 :::
+
+:::more
+- [[markov]]：つぎの部品を、当てる
+:::

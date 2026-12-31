@@ -196,3 +196,7 @@ print(f"{stops}軒を回る順番は、{int(digits) + 1}けたの数だけある
 - [手紙を2回分けて、配る順に並べる機械の特許](https://patents.google.com/patent/US20050218046A1/en)（英語。出口が15個の例）
 - [Wikipedia：Cross belt sorter](https://en.wikipedia.org/wiki/Cross_belt_sorter)、[FedEx Express](https://en.wikipedia.org/wiki/FedEx_Express)（英語）
 :::
+
+:::more
+- [[matching]]：だれに、どれを割り当てるか
+:::

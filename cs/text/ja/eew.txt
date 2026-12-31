@@ -221,3 +221,9 @@ PLUM法 | Propagation of Local Undamped Motion | 「近くのゆれが、弱ま�
 - [NTTドコモ テクニカル・ジャーナル：緊急速報の同報配信](https://www.docomo.ne.jp/binary/pdf/corporate/technology/rd/technical_journal/bn/vol17_3/vol17_3_021jp.pdf)（基地局の送り方と、よび出しの間隔）
 - 体験の中のゆれの強さは、しくみを見せるためのかんたんな式です。本物の地震の予想には使えません。
 :::
+
+:::more
+- [[reliable]]：届かないかもしれない道で、伝える
+- [[gps]]：届く時間の差から、場所を出す
+- [[deadline]]：間に合わなければ、意味がない仕事
+:::

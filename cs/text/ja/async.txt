@@ -265,3 +265,9 @@ coroutine
 - [Wikipedia：C10k problem](https://en.wikipedia.org/wiki/C10k_problem)
 - [Python 公式：コルーチンと Task](https://docs.python.org/ja/3/library/asyncio-task.html)
 :::
+
+:::more
+- [[queue]]：待ち行列の、のび方
+- [[concurrency]]：同時に動かすときの落とし穴
+- [[except]]：失敗したときの、もどし方
+:::

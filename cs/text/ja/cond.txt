@@ -220,3 +220,9 @@ False
 - [Python 公式ドキュメント：ブール演算](https://docs.python.org/3/library/stdtypes.html)（結びつく順番と、途中でやめる動き。英語）
 - [Wikipedia：Wason selection task](https://en.wikipedia.org/wiki/Wason_selection_task)（カードの問題。英語）
 :::
+
+:::more
+- [[sat]]：条件だけで、問題を解かせる
+- [[gates]]：部品になった「かつ・または」
+- [[state]]：ありえない組み合わせをなくす
+:::

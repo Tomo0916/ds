@@ -203,3 +203,9 @@ RTS / CTS | Request To Send / Clear To Send | 「送ってよいですか」と�
 - [総務省：次世代高効率無線LANの導入のための技術的条件](https://www.soumu.go.jp/main_content/000595240.pdf)（日本のチャンネル、気象レーダーをよける決まり）
 - [Performance Anomaly of 802.11b の解説](https://web.cs.wpi.edu/~rek/Grad_Nets/Spring2013/Perf_Anomaly.pdf)（遅い1台が全員を遅くする。英語）
 :::
+
+:::more
+- [[errors]]：こわれた所を、直す
+- [[cellular]]：町じゅうの、電波の分け合い
+- [[remocon]]：赤外線で、送るなら
+:::

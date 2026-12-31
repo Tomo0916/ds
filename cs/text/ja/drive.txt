@@ -250,3 +250,9 @@ task: 「けがをする事故」なら、ずっと短い距離ですむこと�
 - [ウェイモ：6代目の車のセンサー](https://waymo.com/blog/2024/08/meet-the-6th-generation-waymo-driver/)（英語）
 - [内閣府：速度と停止距離](https://www8.cao.go.jp/koutu/taisaku/max-speed/chukan/pdf/s4-1.pdf)（PDF。反応時間1秒での計算例）
 :::
+
+:::more
+- [[kalman]]：動きながら、混ぜつづける
+- [[control]]：ハンドルを、直しつづける
+- [[depthmap]]：カメラだけで、奥行きを知る
+:::

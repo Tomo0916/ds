@@ -183,3 +183,9 @@ task: 最後まで進めて、くらべた回数を見る
 - [Python 公式：sys.getrecursionlimit](https://docs.python.org/ja/3/library/sys.html#sys.getrecursionlimit)（再帰の深さの上限）
 - [NIST Dictionary of Algorithms and Data Structures：merge sort](https://xlinux.nist.gov/dads/HTML/mergesort.html)
 :::
+
+:::more
+- [[fastmul]]：分けて、3回ですませる
+- [[dp]]：同じ計算を、くり返さない
+- [[grammar]]：入れ子になった文
+:::

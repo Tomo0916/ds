@@ -188,3 +188,9 @@ BLEU | Bilingual Evaluation Understudy | understudy は「代役」。人の採�
 - [Wikipedia：BLEU](https://en.wikipedia.org/wiki/BLEU)（点のつけ方と、弱点。英語）
 - [Nature Asia：リソース不足の言語も翻訳するAIツール](https://www.natureasia.com/ja-jp/phys-sci/research/14940)（200の言葉と、44%の改善）
 :::
+
+:::more
+- [[token]]：文を、部品に切る
+- [[markov]]：言葉の、つながりやすさ
+- [[embed]]：意味を、数の並びに
+:::

@@ -223,3 +223,9 @@ GNSS | Global Navigation Satellite System | 衛星で場所を決めるしくみ
 - [内閣府：準天頂衛星システムの概要（PDF）](https://www8.cao.go.jp/space/qzs/houshin/houshin2025_gaiyou.pdf)
 - [三菱電機 DSPACE：みちびき7号機](https://www.mitsubishielectric.co.jp/me/dspace/column/c2608_1.html)
 :::
+
+:::more
+- [[clocks]]：時計を合わせるむずかしさ
+- [[kalman]]：点が、ふらふらしない理由
+- [[rainradar]]：雑音の中から、合図を聞き取る
+:::

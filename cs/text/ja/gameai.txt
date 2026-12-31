@@ -191,3 +191,8 @@ AlphaZero | 約6万
 - [Silver ほか：A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play（2018年）](https://gwern.net/doc/reinforcement-learning/model/alphago/2018-silver.pdf)（英語、PDF。AlphaZero）
 - [Wikipedia：Connect Four](https://en.wikipedia.org/wiki/Connect_Four)（英語。四目並べが解かれたことと、形の数）
 :::
+
+:::more
+- [[nash]]：相手も考える、という考え方
+- [[cube]]：先を読まずに、両側から掘る
+:::

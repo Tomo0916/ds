@@ -204,3 +204,7 @@ task: まちがいを許す設定で、1つ押しまちがえても、曲を見�
 :::src
 - [Avery Wang：An Industrial-Strength Audio Search Algorithm（2003年）](https://www.princeton.edu/~cuff/ele201/files/Wang03-shazam.pdf)（英語。この記事の数字の元）
 :::
+
+:::more
+- [[audio]]：音を、数にする
+:::

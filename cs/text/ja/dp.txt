@@ -173,3 +173,9 @@ task: 長さのちがう言葉をくらべて、「入れる」や「消す」�
 - [Python 公式：functools.lru_cache](https://docs.python.org/ja/3/library/functools.html#functools.lru_cache)
 - [NIST Dictionary of Algorithms and Data Structures：Levenshtein distance](https://xlinux.nist.gov/dads/HTML/Levenshtein.html)
 :::
+
+:::more
+- [[diff]]：2つの文のちがいも、表で解く
+- [[fastmul]]：小さく分けて、組み合わせる
+- [[greedy]]：表を作らず、その場で選ぶ
+:::

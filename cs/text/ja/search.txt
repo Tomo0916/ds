@@ -197,3 +197,9 @@ task: 「頭打ち＋リンク」で、200回以上くり返しても、1位に�
 - [Google：How Search organises information](https://www.google.co.uk/intl/en_uk/search/howsearchworks/how-search-works/organizing-information)（さくいんの大きさ）
 - [Elastic：What is BM25?](https://www.elastic.co/what-is/bm25)（英語。検索ソフト Elasticsearch の、最初から使われる点数のつけ方）
 :::
+
+:::more
+- [[index]]：探すための、目じるし
+- [[embed]]：言葉がちがっても、見つける
+- [[rag]]：見つけた文から、答えを作る
+:::

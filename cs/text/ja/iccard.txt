@@ -197,3 +197,8 @@ NFC | Near Field Communication | near field は「近い場」。10 cm ほどの
 - [Impress Watch：センターで計算する新しい改札](https://www.watch.impress.co.jp/docs/series/suzukij/1491772.html)
 - 体験の中の、電気が届く範囲や雑音の大きさは、しくみを見せるためのかんたんな式です。
 :::
+
+:::more
+- [[carkey]]：近づくだけで、開く鍵
+- [[remocon]]：話す相手が、近くにいるとき
+:::

@@ -189,3 +189,9 @@ task: まんべんなく打てる方法を、2つとも確かめる
 - [Wikipedia：RANDU](https://en.wikipedia.org/wiki/RANDU)（英語。15枚の板の話）
 - [ニューヨーク大学：モンテカルロ法の講義ノート](https://math.nyu.edu/~goodman/teaching/MonteCarlo20/week1/Week1.pdf)（英語、PDF）
 :::
+
+:::more
+- [[poll]]：何回試せば、どれくらい当たるか
+- [[raytrace]]：光も、くじ引きで計算する
+- [[physics]]：世界を、少しずつ進める
+:::

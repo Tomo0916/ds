@@ -224,3 +224,8 @@ task: 同じ遅れで「巻きもどす」に変え、予想がはずれた枚�
 - [Gabriel Gambetta：Client-Side Prediction and Server Reconciliation](https://gabrielgambetta.com/client-side-prediction-server-reconciliation.html)、[Entity Interpolation](https://gabrielgambetta.com/entity-interpolation.html)、[Lag Compensation](https://gabrielgambetta.com/lag-compensation.html)（英語）
 - [Infil：Rollback Netcode](https://words.infil.net/w02-netcode-p4.html)（格闘ゲームの巻きもどし。英語）
 :::
+
+:::more
+- [[kalman]]：先を読んで、後から直す
+- [[physics]]：同じ世界を、2台で動かす
+:::

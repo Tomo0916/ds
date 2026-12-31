@@ -191,3 +191,9 @@ for y in (11, 9, 7, 5, 3, 1):             # 上の行から順に
 - [ド・カステリョの仕事をふり返る論文（2024年）](https://arxiv.org/pdf/2408.13125)（英語）
 - [Google Fonts：日本語への対応（2018年）](https://developers.googleblog.com/en/google-fonts-launches-japanese-support/)（英語）
 :::
+
+:::more
+- [[vr]]：なめらかな線を、点で描く
+- [[text]]：文字に、番号をつける
+- [[geom]]：曲線を、計算であつかう
+:::

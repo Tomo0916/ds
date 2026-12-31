@@ -183,3 +183,8 @@ task: 日数はそのままで、知らせ方を変えて、ゆれを小さく�
 - [セブン-イレブンのAI発注の事例（2023年）](https://atlax.nri.co.jp/cases/20230508_google/)
 - [環境省：食品ロスの量（2023年度）](https://www.env.go.jp/press/press_00002.html)
 :::
+
+:::more
+- [[market]]：買いたい人と、売りたい人を結ぶ
+- [[nash]]：みんなが、先を読むと
+:::

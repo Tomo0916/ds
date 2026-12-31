@@ -211,3 +211,9 @@ C2PA | Coalition for Content Provenance and Authenticity | 「内容の来歴と
 - [C2PA の説明書](https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html)（英語）
 - [EFF：プリンターの黄色い点（2005年）](https://www.eff.org/press/archives/2005/10/16)（英語）
 :::
+
+:::more
+- [[privacy]]：でたらめに、かくす
+- [[errors]]：けずられても、読める印
+- [[diffusion]]：絵を作るAI
+:::

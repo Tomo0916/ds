@@ -206,3 +206,7 @@ task: くじ引きにしても、口数をふやすと、ボットがふえる�
 - [グーグル：連鎖する故障への対処](https://sre.google/sre-book/addressing-cascading-failures/)（英語。押し直しで仕事がふえる例、期限切れの仕事）
 - [クラウドフレア：待合室の、順番の決め方](https://developers.cloudflare.com/waiting-room/reference/queueing-methods/)（英語）
 :::
+
+:::more
+- [[concurrency]]：同時に、おされたら
+:::

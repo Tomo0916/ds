@@ -205,3 +205,9 @@ ans=   243  b=  6561  e= 1   ans × b^e = 1594323
 - [グーグル研究所：ほとんどの二分探索は、まちがっている（2006年）](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/)（英語）
 - [ホーア論理の50年（2019年）](https://arxiv.org/pdf/1904.03917)（英語。チューリング、フロイド、ホーアの歴史）
 :::
+
+:::more
+- [[testing]]：動かして、確かめる
+- [[types]]：動かす前に、まちがいを見つける
+- [[sat]]：「必ず」を、機械に確かめさせる
+:::

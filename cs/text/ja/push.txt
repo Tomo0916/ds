@@ -203,3 +203,9 @@ task: 種類ごとに選んで、ちょうどよい届き方にする
 - [Firebase：メッセージの期限を決める](https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan)（英語。28日、置きかえの目印）
 - [Apple：Communicating with APNs](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/CommunicatingwithAPNs.html)（英語。大きさの上限、急ぐ度合い、期限）
 :::
+
+:::more
+- [[messenger]]：つながっていない人へ、届ける
+- [[email]]：もっと古い、届け方
+- [[power]]：電池を、へらさない工夫
+:::

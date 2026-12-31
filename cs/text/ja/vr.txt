@@ -219,3 +219,9 @@ for want in [0.2, 0.5, 1.0]:
 - [Meta：Asynchronous Timewarp on Oculus Rift](https://developers.meta.com/horizon/blog/asynchronous-timewarp-on-oculus-rift/)（英語。直前にずらす方法と、その限界）
 - [スタンフォード大学 EE267 の講義資料](https://web.stanford.edu/class/ee267/lectures/lecture7.pdf)（英語、PDF。両目の間の長さと、レンズの直し方）
 :::
+
+:::more
+- [[mocap]]：体の動きを、取り出す
+- [[depthmap]]：部屋の奥行きを、知る
+- [[raytrace]]：本物らしい、光
+:::

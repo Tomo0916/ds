@@ -196,3 +196,9 @@ task: かたむきを、直せる方法を見つける
 :::src
 - [グーグル：2つの補正を組み合わせる方法（2017年）](https://research.google/blog/fused-video-stabilization-on-the-pixel-2-and-pixel-2-xl/)（英語。1秒200回の測定、動かせる角度、先読み、列ごとの直し方）
 :::
+
+:::more
+- [[panorama]]：写真を、ぴったり重ねる
+- [[control]]：ゆれを、打ち消す
+- [[kalman]]：ゆれの中の、本当の動き
+:::

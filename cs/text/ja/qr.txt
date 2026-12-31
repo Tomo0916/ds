@@ -148,3 +148,8 @@ QRコードは、見ただけでは中身がわかりません。本物の上に
 - [QRコードドットコム：QRコードの情報量とバージョン](https://www.qrcode.com/about/version.html)
 - [IEEE Spectrum：How a Board Game and Skyscrapers Inspired the Development of the QR Code](https://spectrum.ieee.org/how-a-board-game-and-skyscrapers-inspired-the-development-of-the-qr-code)
 :::
+
+:::more
+- [[barcode]]：線だけの、しくみ
+- [[modulo]]：余りの世界の、足し算
+:::

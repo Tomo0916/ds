@@ -216,3 +216,9 @@ task: 時間を区切って、近い人が勝つ割合を、52%以下にする
 - [AWSのブログ：arrowheadのデータ](https://aws.amazon.com/jp/blogs/news/tse-arrowhead-data-platform)（1秒に10万件をこえる注文）
 - [IEX：スピードバンプ](https://www.iex.io/technology)（英語。350マイクロ秒の光の線）
 :::
+
+:::more
+- [[nash]]：相手の出方を、考える
+- [[adauction]]：いっしゅんで終わる、せり
+- [[stock]]：値段が、なぜ動くか
+:::

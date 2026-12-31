@@ -233,3 +233,9 @@ Python の**ジェネレータ**（`yield` を使う関数）でも、同じ形�
 - [Dennis Ritchie：The Evolution of the Unix Time-sharing System](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html)（英語。1972年にパイプが入ったいきさつ）
 - [Python 公式：ジェネレータ](https://docs.python.org/ja/3/tutorial/classes.html#generators)
 :::
+
+:::more
+- [[higher]]：関数を、つなぐ
+- [[async]]：流れてくるのを、待つ
+- [[process]]：道具どうしが、いっしょに動く
+:::

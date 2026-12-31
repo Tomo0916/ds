@@ -216,3 +216,9 @@ CBTC | communications-based train control | communications-based は「通信を
 - [乗りものニュース：電車と自動車のブレーキのちがい](https://trafficnews.jp/post/80534)
 - [運輸安全委員会：踏切事故の調査の紹介](https://jtsb.mlit.go.jp/bunseki-kankoubutu/jtsbnewsletter/jtsbnewsletter_No2/No2_pdf/jtsbnl-02_0607.pdf)（レールのさびで、電車を見のがした例）
 :::
+
+:::more
+- [[deadline]]：しめ切りと、順番
+- [[transit]]：時刻表から、乗りつぎを探す
+- [[control]]：ねらった所で、止まる
+:::

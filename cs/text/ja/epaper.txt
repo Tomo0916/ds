@@ -216,3 +216,9 @@ task: 電子ペーパーの電気を、光る画面の1000分の1より少なく
 - [How E-Ink Works](https://applied-ee.github.io/embedded/docs/screens-displays/e-ink/how-e-ink-works/)（英語。ゴースト、温度、書きかえの時間）
 - [Wikipedia：Floyd–Steinberg dithering](https://www.wikipedia.org/wiki/Floyd-Steinberg_dithering)（英語）
 :::
+
+:::more
+- [[display]]：光る画面とのちがい
+- [[printer]]：点の集まりで、灰色を作る
+- [[power]]：電気を使うのは、いつか
+:::

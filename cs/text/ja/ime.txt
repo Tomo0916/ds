@@ -198,3 +198,9 @@ IME | Input Method Editor | input（入力）method（方法）editor（編集�
 - [電気学会「でんきの礎」：日本語ワードプロセッサ JW-10（PDF）](https://www.iee.jp/file/foundation/data02/ishi-01/ishi-1718.pdf)
 - 体験の辞書と点数は、しくみを見るためにこの教材で決めた、小さなものです。
 :::
+
+:::more
+- [[markov]]：次に来る言葉を、当てる
+- [[trie]]：打つとちゅうで、候補をしぼる
+- [[token]]：文を、切り分ける
+:::

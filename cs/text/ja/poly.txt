@@ -318,3 +318,9 @@ print(len("abc"), len([1, 2]), len({"a": 1}))   # len も、相手ごとに中�
 - [Barbara Liskov、Jeannette Wing：A Behavioral Notion of Subtyping（1994年）](https://www.cs.columbia.edu/~wing/publications/LiskovWing94.pdf)（英語。約束を守れる子とは何か）
 - [Linux カーネルの文書：Virtual File System](https://docs.kernel.org/filesystems/vfs.html)（英語。file_operations という命令の表）
 :::
+
+:::more
+- [[types]]：形の約束を、先に確かめる
+- [[module]]：中身を、かくす
+- [[higher]]：関数を、わたす
+:::

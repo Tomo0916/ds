@@ -261,3 +261,8 @@ USB PD | USB Power Delivery | delivery は「届けること」。電気の届�
 - [ノーベル財団：2019年の化学賞](https://nobelprize.org/prizes/chemistry/2019/press-release/)（英語）
 - [NITE の事故件数を伝える記事](https://kaden.watch.impress.co.jp/docs/news/2131638.html)
 :::
+
+:::more
+- [[control]]：測って、直すくり返し
+- [[kalman]]：直接見えない残りを、推しはかる
+:::

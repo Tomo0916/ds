@@ -195,3 +195,9 @@ task: 合計を、20ミリ秒より短くする
 - [Linux カーネルの文書：NAPI](https://docs.kernel.org/networking/napi.html)（英語。割りこみとポーリングの切り替え）
 - ファイルを読む時間は、この教材を作ったコンピュータ（クラウドの Linux）で測りました。
 :::
+
+:::more
+- [[async]]：待つあいだに、別の仕事を
+- [[deadline]]：間に合わせる、しくみ
+- [[remocon]]：光で送る合図の、読み方
+:::

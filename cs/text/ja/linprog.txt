@@ -254,3 +254,8 @@ task: 4つとも見て、整数のときの答えが、はなれた所にある�
 - [スピールマンとテン：なぜシンプレックス法は、ふつう速いのか](https://arxiv.org/pdf/cs/0111050)（英語、PDF。論文）
 - [ネブラスカ大学：潜在価格の講義ノート](https://www.math.unl.edu/~bdeng1/Teaching/math428/Lecture%20Notes/ShadowPrices.pdf)（英語、PDF）
 :::
+
+:::more
+- [[flow]]：道の太さの中で、どれだけ流せるか
+- [[market]]：だれが、いくらで買うか
+:::

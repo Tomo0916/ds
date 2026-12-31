@@ -216,3 +216,8 @@ PDF | Portable Document Format | portable は「持ち運べる」。どこへ�
 - [アメリカの裁判所：PDF の墨消しのしかた](https://www.cofc.uscourts.gov/sites/cfc/files/pdf_file_redaction_best_practices.pdf)（英語、PDF）
 - [ブランドたち：目に見えない話、文字の場所が墨消しを破る（2023年）](https://arxiv.org/abs/2206.02285)（英語、論文）
 :::
+
+:::more
+- [[font]]：文字の形の、しまい方
+- [[screenreader]]：読み上げられる文書とは
+:::

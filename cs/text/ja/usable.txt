@@ -200,3 +200,8 @@ task: 「黄の字」が読める背景を見つける
 - [日本眼科医会：先天色覚異常について（2013年）](https://www.gankaikai.or.jp/info/20131024_colorvision.pdf)（PDF。割合）
 - [W3C：明るさの差の計算（G18）](https://www.w3.org/WAI/WCAG22/Techniques/general/G18.html)、[WCAG 2.2 の新しい項目](https://w3.org/WAI/standards-guidelines/wcag/new-in-22/)（英語）
 :::
+
+:::more
+- [[abtest]]：どちらが、使いやすいか
+- [[errors]]：まちがえても、直せる
+:::

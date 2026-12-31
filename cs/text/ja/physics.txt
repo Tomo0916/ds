@@ -248,3 +248,9 @@ task: 周の数を3以下にしたまま、「前の回の答えから始める�
 - [NVIDIA GPU Gems 3：Broad-Phase Collision Detection](https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda)（2段階に分ける方法。英語）
 - [Unity マニュアル：Continuous collision detection](https://docs.unity3d.com/2022.1/Documentation/Manual/ContinuousCollisionDetection.html)（すりぬけを防ぐ設定。英語）
 :::
+
+:::more
+- [[netgame]]：はなれた2人に、同じ世界を
+- [[weather]]：箱に分けて、進める計算
+- [[geom]]：ぶつかったかを、調べる
+:::

@@ -188,3 +188,7 @@ for hz, v in enumerate(fft(wave)[:n // 2]):
 - [IEEE Spectrum：FFT の歴史](https://spectrum.ieee.org/fft-algorithm-ieee-milestone)（1965年の発表と、きっかけ。英語）
 - [Wikipedia：Cooley–Tukey FFT algorithm](https://en.wikipedia.org/wiki/Cooley%E2%80%93Tukey_FFT_algorithm)（ガウスの計算。英語）
 :::
+
+:::more
+- [[fastmul]]：かけ算を、点の値で考える
+:::

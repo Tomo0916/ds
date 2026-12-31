@@ -183,3 +183,9 @@ for name, data in [("くり返しの多い文章", text), ("でたらめなデ�
 - [RFC 1951：DEFLATE Compressed Data Format Specification](https://www.rfc-editor.org/rfc/rfc1951)（DEFLATE の正式な決まり）
 - [MAA Convergence：Discovery of Huffman Codes](https://old.maa.org/press/periodicals/convergence/discovery-of-huffman-codes)（ハフマンが方法を見つけたときの話）
 :::
+
+:::more
+- [[bwt]]：並べかえるだけで、縮みやすくなる
+- [[entropy]]：どこまで縮められるか
+- [[shortest]]：いちばん短い説明とは
+:::

@@ -200,3 +200,9 @@ Pythonは、起動するたびにちがう乱数を文字列のハッシュの�
 - [Python Security：Hash DoS](https://python-security.readthedocs.io/vuln/hash-dos.html)（わざと衝突させる攻撃と対策）
 - [Python 公式：object.__hash__](https://docs.python.org/ja/3/reference/datamodel.html#object.__hash__)（起動ごとに変わるハッシュ）
 :::
+
+:::more
+- [[bloom]]：覚えずに、「たぶんある」と言う
+- [[shard]]：何台もに、ばらまく
+- [[oneway]]：もとにもどせない、特別なハッシュ
+:::
