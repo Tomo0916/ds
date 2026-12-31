@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 193,
+  V: 194,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -43,6 +43,7 @@ window.CS_TOC = {
     { id: 'cond', part: 'data', w: ['cond'] },
     { id: 'wave', part: 'data', w: ['wave'] },
     { id: 'matrix', part: 'data', w: ['matrix'] },
+    { id: 'elim', part: 'data', w: ['elim'] },
     { id: 'conv', part: 'data', w: ['conv'] },
     { id: 'gates', part: 'hw', w: ['logic', 'gates'] },
     { id: 'adder', part: 'hw', w: ['logic', 'adder'] },
@@ -215,7 +216,7 @@ window.CS_TOC = {
     { id: 'market', g: 'use', w: ['market'], uses: ['heap', 'queue', 'hash', 'replication'] },
     { id: 'fraud', g: 'use', w: ['fraud'], uses: ['bayes', 'spread', 'queue'] },
     { id: 'recommend', g: 'use', w: ['recommend'], uses: ['matrix', 'heap', 'graph'] },
-    { id: 'gps', g: 'use', w: ['gps', 'gps-lab'], uses: ['latch', 'gates', 'bits'] },
+    { id: 'gps', g: 'use', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
     { id: 'map', g: 'use', w: ['map'], uses: ['recursion', 'cache', 'index'] },
     { id: 'token', g: 'ai', w: ['token'], uses: ['text', 'compress', 'bigo'] },
     { id: 'speech', g: 'ai', w: ['speech'], uses: ['entropy', 'automata', 'dp'] },
