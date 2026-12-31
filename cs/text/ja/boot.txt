@@ -211,6 +211,7 @@ UEFI | Unified Extensible Firmware Interface | unified は「統一された」�
 :::
 
 :::more
+- [[syscall]]：OSが立ち上がるまで
 - [[esign]]：会社の署名がないと動かない、そのしくみです
 - [[linker]]：プログラムが、1つにつながるまで
 - [[process]]：動きはじめた後の、交代のしかた
