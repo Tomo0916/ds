@@ -191,6 +191,7 @@ LDPC符号 | low-density parity-check code | 「足すと偶数」の手がか�
 :::
 
 :::more
+- [[cochlear]]：22本の線で、本当に伝わる道は何本か
 - [[errors]]：まちがいを見つけて、直す、はじめの一歩
 - [[entropy]]：「わからなさ」を、数ではかる
 - [[deepspace]]：とても遠くから、かすかな電波で送る
