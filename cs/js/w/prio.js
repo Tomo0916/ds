@@ -12,9 +12,9 @@
       /* 0ms:低が走りだし錠前を取る 5ms:高が来る（錠前が要る） 8ms:中が来る */
       const matsu = mode === 'keisho' ? LOCK - 5 : LOCK + mid;
       const sg = [], P = (lane, a, b, cls) => sg.push([lane, a, b, cls]);
-      P(2, 0, 5, 'fs'); /* 低 */
+      P(2, 0, 5, 'fg'); /* 低（錠前を持っている） */
       if (mode === 'keisho') { P(2, 5, 20, 'fg'); P(1, 20, 20 + mid, 'fa'); P(0, 20, 20 + KOU, 'fb'); }
-      else { P(2, 5, 8, 'fs'); P(1, 8, 8 + mid, 'fa'); P(2, 8 + mid, 8 + mid + 17, 'fs'); P(0, 8 + mid + 17, 8 + mid + 17 + KOU, 'fb'); }
+      else { P(2, 5, 8, 'fg'); P(1, 8, 8 + mid, 'fa'); P(2, 8 + mid, 8 + mid + 17, 'fg'); P(0, 8 + mid + 17, 8 + mid + 17 + KOU, 'fb'); }
       const kan = mode === 'keisho' ? 20 + KOU - 5 : 8 + mid + 17 + KOU - 5;
       const g = svg(480, 150, { 'data-fit': 1, 'aria-label': t('aria') }), X = ms => 60 + Math.min(T, ms) / T * 390, Y = l => 24 + l * 34;
       [t('kou'), t('naka'), t('tei')].forEach((nm, i) => g.append(txt(54, Y(i) + 15, nm, 'e s'), s('rect', { x: 60, y: Y(i), width: 390, height: 20, class: 'bxs' })));
