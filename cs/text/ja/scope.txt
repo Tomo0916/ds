@@ -229,6 +229,7 @@ print([f() for f in actions])
 :::
 
 :::more
+- [[meta]]：コードを、コードに書かせる
 - [[lambda]]：名前と値の、結びつき
 - [[memory]]：いつ消えるか
 - [[module]]：見せる名前を、決める
