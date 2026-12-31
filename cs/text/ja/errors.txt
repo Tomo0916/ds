@@ -168,6 +168,8 @@ print("直した ", code, " 番号のXOR =", ones(code))
 :::
 
 :::more
+- [[serial]]：まちがいに、気づく
+- [[serial]]：まちがいに、気づく
 - [[softerr]]：勝手に化けたビットを、直す
 - [[radmeter]]：まちがいの、2つの種類
 - [[disc]]：光で、円盤を読む

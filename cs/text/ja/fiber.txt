@@ -175,6 +175,7 @@ QAM | quadrature amplitude modulation | 強さ（amplitude）と、90度ずれ�
 :::
 
 :::more
+- [[serial]]：もっと長い距離を、1本で
 - [[si]]：光で、遠くまで送る
 - [[qkd]]：光が弱まるのに、増幅できない理由
 - [[satnet]]：線を引かない、もう1つの道
