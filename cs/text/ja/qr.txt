@@ -186,6 +186,7 @@ QRコード | Quick Response code | quick response は「すばやい反応」�
 :::
 
 :::more
+- [[banknote]]：向きがわからないまま、形をさがします
 - [[barcode]]：線だけの、しくみ
 - [[modulo]]：余りの世界の、足し算
 - [[omr]]：カメラで撮った紙から、まっすぐな線を見つけます
