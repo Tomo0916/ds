@@ -211,6 +211,7 @@ UEFI | Unified Extensible Firmware Interface | unified は「統一された」�
 :::
 
 :::more
+- [[mmio]]：どこから、立ち上がるか
 - [[ns]]：どこから、立ち上がるか
 - [[syscall]]：OSが立ち上がるまで
 - [[esign]]：会社の署名がないと動かない、そのしくみです
