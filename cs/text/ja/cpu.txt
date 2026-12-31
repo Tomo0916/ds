@@ -257,6 +257,7 @@ CPU | Central Processing Unit | 中央処理装置。
 :::
 
 :::more
+- [[coherence]]：コアが、何個も入っている
 - [[binning]]：その中で、何が動いているか
 - [[mux]]：命令を、順に実行する
 - [[clock]]：合図に合わせて、命令が進む
