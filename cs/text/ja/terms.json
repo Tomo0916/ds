@@ -428,6 +428,7 @@
  ["A*","A-star","A という名前の方法を改良していき、「いちばん良い A」という意味で星（star）をつけた。","route"],
  ["見積もり","heuristic","「見つける」という意味のギリシャ語から。必ず正しくはないが、役に立つ手がかり。","route"],
  ["Contraction Hierarchies","Contraction Hierarchies","contraction（縮めること）+ hierarchy（階層）。","route"],
+ ["マップマッチング","map matching","地図（map）の道に、場所の記録を合わせる（match）こと。","route"],
  ["到着予定時刻","ETA","Estimated Time of Arrival。見積もった（estimated）着く（arrival）時刻。","route"],
  ["待合室","waiting room","病院の待合室と同じ言葉。本当の店の手前に置く。","ticket"],
  ["押し直しの嵐","retry storm","retry は「もう一度やる」。やり直しが、やり直しをよぶ。","ticket"],
