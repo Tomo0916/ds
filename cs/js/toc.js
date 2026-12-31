@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 222,
+  V: 223,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -198,7 +198,7 @@ window.CS_TOC = {
     { id: 'audio', g: 'media', w: ['audio'], uses: ['wave', 'compress', 'bits'] },
     { id: 'synthesizer', g: 'media', w: ['synthesizer'], uses: ['wave', 'higher', 'queue'] },
     { id: 'songid', g: 'media', w: ['songid', 'songid-lab'], uses: ['wave', 'hash', 'index'] },
-    { id: 'video', g: 'media', w: ['jpeg', 'video'], uses: ['compress', 'bits'] },
+    { id: 'video', g: 'media', w: ['jpeg', 'video', 'video-lab'], uses: ['compress', 'bits'] },
     { id: 'qr', g: 'media', w: ['qr'], uses: ['errors', 'text', 'bits'] },
     { id: 'font', g: 'media', w: ['font'], uses: ['recursion', 'wave', 'cache'] },
     { id: 'display', g: 'media', w: ['display'], uses: ['io', 'concurrency', 'queue'] },
@@ -235,7 +235,7 @@ window.CS_TOC = {
     { id: 'abtest', g: 'use', w: ['abtest'], uses: ['hash', 'approx', 'testing'] },
     { id: 'adauction', g: 'use', w: ['adauction'], uses: ['matching', 'bayes', 'queue'] },
     { id: 'market', g: 'use', w: ['market'], uses: ['heap', 'queue', 'hash', 'replication'] },
-    { id: 'fraud', g: 'use', w: ['fraud'], uses: ['bayes', 'spread', 'queue'] },
+    { id: 'fraud', g: 'use', w: ['fraud', 'fraud-lab'], uses: ['bayes', 'spread', 'queue'] },
     { id: 'recommend', g: 'use', w: ['recommend'], uses: ['matrix', 'heap', 'graph'] },
     { id: 'gps', g: 'use', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
     { id: 'map', g: 'use', w: ['map'], uses: ['recursion', 'cache', 'index'] },
@@ -252,6 +252,6 @@ window.CS_TOC = {
     { id: 'embed', g: 'ai', w: ['embed-data', 'embed'], uses: ['graph', 'text', 'bigo'] },
     { id: 'diffusion', g: 'ai', w: ['diffusion'], uses: ['bayes', 'entropy', 'matrix'] },
     { id: 'gameai', g: 'ai', w: ['gameai'], uses: ['tree', 'recursion', 'backtrack'] },
-    { id: 'quantize', g: 'ai', w: ['quantize'], uses: ['float', 'bits'] }
+    { id: 'quantize', g: 'ai', w: ['quantize', 'quantize-lab'], uses: ['float', 'bits'] }
   ]
 };
