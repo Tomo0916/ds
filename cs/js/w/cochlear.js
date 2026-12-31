@@ -1,0 +1,44 @@
+/* 技術の紹介「電極22本で、聞く」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, slider, pick, btn, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.4em' }, m);
+  const SR = 16000, LO = 200, HI = 7000, edge = n => Array.from({ length: n + 1 }, (_, i) => LO * (HI / LO) ** (i / n));
+  let ac = null, now = null; const play = x => { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = ac || new A(); if (ac.state === 'suspended') ac.resume(); if (now) try { now.stop(); } catch (e) { /* 止まっている */ } let m = 1e-9; for (const v of x) m = Math.max(m, Math.abs(v)); const b = ac.createBuffer(1, x.length, SR), d = b.getChannelData(0); for (let i = 0; i < x.length; i++) d[i] = x[i] / m * .5; now = ac.createBufferSource(); now.buffer = b; now.connect(ac.destination); now.start(); };
+  const bp = (x, lo, hi) => { const f = Math.sqrt(lo * hi), w = 2 * Math.PI * f / SR, Q = f / (hi - lo), al = Math.sin(w) / (2 * Q), a0 = 1 + al, b0 = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0; let y = x; for (let k = 0; k < 2; k++) { const o = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < y.length; i++) { const v = b0 * y[i] - b0 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = y[i]; y2 = y1; y1 = v; o[i] = v; } y = o; } return y; };
+  // 帯に分け、大きさの変化だけを取り出し、雑音にのせる
+  const voc = (x, n) => { const E = edge(n), r = rng(3), N = Float32Array.from(x, () => r() * 2 - 1), o = new Float32Array(x.length), c = 1 - Math.exp(-2 * Math.PI * 50 / SR); for (let b = 0; b < n; b++) { const y = bp(x, E[b], E[b + 1]), z = bp(N, E[b], E[b + 1]); let e = 0, p = 0; for (const v of z) p += v * v; p = Math.sqrt(p / z.length) + 1e-9; for (let i = 0; i < x.length; i++) { e += c * (Math.abs(y[i]) - e); o[i] += e * z[i] / p; } } return o; };
+
+  const VW = [[800, 1200, 2700], [300, 2300, 3000], [320, 1300, 2400], [500, 1900, 2600], [480, 850, 2500]], amp = (f, F) => F.reduce((a, c, k) => a + [1, .55, .25][k] / (1 + ((f - c) / (70 + c * .05)) ** 2), 0) + .004;
+  const vowels = () => { const L = .34 * SR | 0, o = new Float32Array(L * 5); VW.forEach((F, k) => { for (let q = 1; q * 125 < 6000; q++) { const a = amp(q * 125, F) / Math.sqrt(q); if (a < .002) continue; for (let i = 0; i < L; i++) { const e = Math.min(1, i / 500, (L - i) / 900); o[k * L + i] += a * e * Math.sin(2 * Math.PI * q * (125 - 12 * i / L) * i / SR + q * q); } } }); return o; };
+  const lev = (F, n) => { const E = edge(n), o = Array(n).fill(0); for (let q = 1; q * 125 < HI; q++) { const f = q * 125, b = Math.floor(Math.log(f / LO) / Math.log(HI / LO) * n); if (b >= 0 && b < n) o[b] += amp(f, F) ** 2 / q; } return o.map(v => Math.max(0, (10 * Math.log10(v + 1e-7) + 55) / 55)); };
+  const NB = [1, 2, 3, 4, 6, 8, 12, 22];
+  add('cibands', (el, t, api) => {
+    let i = 7, u = 0, snd = null; const view = h('div'); el.append(slider(t('obi'), 0, 7, 1, i, v => t('hon', { n: NB[v] }), v => { i = +v; u = 1; draw(); }).el, view);
+    function draw() {
+      const n = NB[i], L = VW.map(F => lev(F, n)), g = svg(480, 214, { 'data-fit': 1, 'aria-label': t('aria') }), nm = t('aiueo').split(','), H = 170 / n; L.forEach((c, k) => { const x = 60 + k * 82; c.forEach((v, b) => g.append(s('rect', { x, y: 12 + 170 - (b + 1) * H + .5, width: 74, height: Math.max(1, H - 1), class: 'fa', opacity: (.06 + .94 * Math.min(1, v) ** 1.6).toFixed(2) }))); g.append(txt(x + 37, 202, nm[k], 'm b')); }); g.append(txt(54, 22, t('takai'), 'e s'), txt(54, 182, t('hikui'), 'e s'));
+      let mn = 9, pr = [0, 1]; for (let a = 0; a < 5; a++) for (let b = 0; b < a; b++) { const na = Math.hypot(...L[a]), nb = Math.hypot(...L[b]), d = Math.sqrt(L[a].reduce((q, v, k) => q + (v / na - L[b][k] / nb) ** 2, 0)); if (d < mn) { mn = d; pr = [b, a]; } } const st = n === 1 ? 's_1' : mn < .12 ? 's_magire' : 's_wakaru'; view.replaceChildren(g, h('div', { class: 'row' }, btn(t('moto'), () => play(vowels())), btn(t('henkan'), () => { u = 1; play(voc(vowels(), n)); }, 'pri')), h('div', { class: 'read' }, rd(t('niteru'), pr.map(q => nm[q]).join(t('to'))), rd(t('chigai'), Math.round(mn * 100), mn < .12 ? 'bad' : 'ok')), msg(t(st, { n, a: nm[pr[0]], b: nm[pr[1]] }))); view.dataset.v = [n, pr.join(''), Math.round(mn * 100), st].join(); if (!u) return; if (n === 1) api.done(0); if (n <= 8 && st === 's_wakaru') api.done(1);
+    }
+    draw();
+  });
+
+  const WANT = [.25, .9, .3, .5, .2, .75, .25, .4];
+  add('cispread', (el, t, api) => {
+    let sim = 1, w = 1.2, u = 0; const view = h('div'); el.append(h('div', { class: 'row' }, h('span', { class: 'lbl' }, t('nagashi')), pick([['a', t('douji')], ['b', t('junban')]], 'a', v => { sim = v === 'a' ? 1 : 0; u = 1; draw(); }).el), slider(t('hirogari'), .3, 5, .1, w, v => t('kobun', { n: (+v).toFixed(1) }), v => { w = +v; u = 1; draw(); }).el, view);
+    function draw() {
+      const X = q => 40 + q * 57, g = svg(480, 260, { 'data-fit': 1, 'aria-label': t('aria') }), at = q => { let S = 0, m = 0; WANT.forEach((a, k) => { const v = a * Math.exp(-Math.abs(q - k) / w * 1.1); S += v; m = Math.max(m, v); }); return sim ? S : m; }, mx = Math.max(1, ...WANT.map((_, k) => at(k))), Y = v => 226 - v / mx * 100; WANT.forEach((a, k) => { g.append(s('rect', { x: X(k) - 15, y: 100 - a * 70, width: 30, height: a * 70, rx: 3, class: 'fb', opacity: .85 }), txt(X(k), 116, String(k + 1), 'm s')); }); g.append(txt(10, 18, t('denkyoku'), 's'), txt(10, 146, t('shinkei'), 's')); let D = ''; for (let q = -.5; q <= 7.5; q += .05) D += (D ? 'L' : 'M') + X(q).toFixed(1) + ' ' + Y(at(q)).toFixed(1); g.append(path(D + `L${X(7.5)} 226L${X(-.5)} 226Z`, 'fa', { opacity: .3 }), path(D, 'lna', { style: 'fill:none;stroke-width:2.6' })); WANT.forEach((a, k) => g.append(line(X(k) - 12, Y(a), X(k) + 12, Y(a), 'lnb', { 'stroke-width': 3 }))); g.append(line(12, 226, 468, 226, 'ln'), txt(10, 250, t('aosen'), 's'));
+      const got = WANT.map((_, k) => at(k)), er = got.reduce((q, v, k) => q + Math.abs(v - WANT[k]), 0) / WANT.reduce((a, b) => a + b, 0), pk = got.filter((v, k) => v > (got[k - 1] || 0) * 1.08 && v > (got[k + 1] || 0) * 1.08).length; view.replaceChildren(g, h('div', { class: 'read' }, rd(t('zure'), Math.round(er * 100) + '%', er < .1 ? 'ok' : er > .5 ? 'bad' : ''), rd(t('yama'), t('ko', { n: pk }))), msg(t(sim ? (er > .5 ? 's_doujibad' : 's_douji') : pk <= 2 ? 's_hiroi' : 's_junban', { n: Math.round(er * 100) }))); view.dataset.v = [sim, w, Math.round(er * 100), pk].join(); if (!u) return; if (!sim && er < .1) api.done(0); if (!sim && pk <= 2) api.done(1);
+    }
+    draw();
+  });
+
+  // きらきら星（古い民謡のふし）：ドからの半音
+  const TU = [0, 0, 7, 7, 9, 9, 7, 5, 5, 4, 4, 2, 2, 0], LEN = [1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2];
+  add('cimelody', (el, t, api) => {
+    let n = 22, b = 0, u = 0; const view = h('div'); el.append(slider(t('hon2'), 8, 88, 2, n, v => t('hon', { n: v }), v => { n = +v; u = 1; draw(); }).el, slider(t('takasa'), 0, 24, 1, b, v => t('hanon', { n: v }), v => { b = +v; u = 1; draw(); }).el, view);
+    function draw() {
+      const f = d => 220 * 2 ** ((d + b) / 12), e = d => Math.floor(Math.log(f(d) / LO) / Math.log(HI / LO) * n), E = TU.map(e), dn = new Set(TU).size, de = new Set(E).size, mn = Math.min(...E), mxx = Math.max(...E), g = svg(480, 236, { 'data-fit': 1, 'aria-label': t('aria') }), W = 440 / 16; let x = 24; TU.forEach((d, i) => { const w = LEN[i] * W; g.append(s('rect', { x, y: 96 - d * 7, width: w - 3, height: 8, rx: 3, class: 'fb' }), s('rect', { x, y: 212 - (E[i] - mn) / Math.max(1, mxx - mn) * (mxx > mn ? 62 : 0), width: w - 3, height: 10, rx: 3, class: 'fa' }), txt(x + (w - 3) / 2, 207 - (E[i] - mn) / Math.max(1, mxx - mn) * (mxx > mn ? 62 : 0), String(E[i] + 1), 'm s')); x += w; }); g.append(txt(10, 18, t('motooto'), 's'), txt(10, 130, t('denban'), 's'));
+      const lens = 12 * Math.log2(HI / LO) / n, mk = () => { const L = [], q = .3 * SR | 0; TU.forEach((d, i) => { const m = q * LEN[i]; for (let k = 0; k < m; k++) L.push([1, .5, .3, .2].reduce((a, c, j) => a + c * Math.sin(2 * Math.PI * f(d) * (j + 1) * k / SR), 0) * Math.min(1, k / 200) * Math.exp(-k / m * 2.5)); }); return Float32Array.from(L); }; view.replaceChildren(g, h('div', { class: 'row' }, btn(t('moto'), () => play(mk())), btn(t('henkan'), () => { u = 1; play(voc(mk(), n)); }, 'pri')), h('div', { class: 'read' }, rd(t('syurui'), t('syu', { n: dn })), rd(t('esyu'), t('hon', { n: de }), de === dn ? 'ok' : 'bad')), h('div', { class: 'read' }, rd(t('haba'), t('hanon', { n: lens.toFixed(1) }))), msg(t(de === dn ? 's_zenbu' : 's_tarinai', { n, a: dn, b: de }))); view.dataset.v = [n, b, dn, de, lens.toFixed(1), E.join('/')].join(); if (!u) return; if (n === 22 && de < dn && b > 0) api.done(0); if (de === dn) api.done(1);
+    }
+    draw();
+  });
+})();
