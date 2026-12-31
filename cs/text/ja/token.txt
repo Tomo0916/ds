@@ -187,6 +187,30 @@ task: 4つ以上の言語の切れ方を見る
 - **文字を数える、逆から読む、しりとりをする**のは、AIが苦手な作業です。1文字ずつ空白を入れて渡すと、うまくいきやすくなります。1文字が1トークンに近づくからです。
 - **長い文章を渡すとき**は、文字の数ではなく、トークンの数で考えます。数え方はAIによってちがうので、それぞれの会社が出している道具で数えます。
 
+1つ目の「数字」を、くわしく見てみます。
+
+:::try tokdigit
+title: 数字を、どちらから3けたずつ切る？
+lead: 1つの箱が1トークンです。下の小さな字は、その箱がどの位（くらい）を表すか。2つの数を足すとき、人は位をそろえて書きます。
+l: 左から切る
+r: 右から切る
+keta: 上の数のけた
+keta2: 下の数のけた
+ketan: {n}けた
+ko0: 1の位まで
+ko: ×{n}
+soroi: 箱の位が、上と下でそろっているか
+hai: はい
+iie: いいえ
+s_l: 同じ3けたの箱でも、上と下で、ちがう位を表しています。しかも、けたが1つふえると、全部の箱の意味が変わります。
+s_l1: けたの数が、ちょうど3けたちがいか同じなので、たまたま、そろいました。
+s_r: 右から切ると、いつでも「1の位まで」「×1,000」「×1,000,000」にそろいます。3けたごとのコンマと、同じ区切りです。
+task: 左から切って、位がそろわない2つの数を作る
+task: 右から切るやり方にかえて、同じ数をそろえる
+:::
+
+2024年の研究は、答えが足す数より1けた長くなる問題で、この差が大きく出ることを示しました。左から切ると、正解は8%ほどまで落ちます。コンマを入れて、右から切れるようにすると、ずっとよくなりました。切り方だけで、AIの計算の力が変わるのです。大きな数を渡すときは、`1,234,567` のようにコンマを入れるのも、1つの工夫です。
+
 :::term
 トークン | token | もとは「しるし」という意味の英語。ゲームセンターのコインも token という。
 BPE | Byte Pair Encoding | byte（バイト）の pair（組）をまとめて、別の記号で encoding（表す）すること。
@@ -214,6 +238,7 @@ BPE | Byte Pair Encoding | byte（バイト）の pair（組）をまとめて�
 - [R. Sennrich 他：Neural Machine Translation of Rare Words with Subword Units（2015、PDF）](https://arxiv.org/pdf/1508.07909)
 - [S. Raschka：Implementing A Byte Pair Encoding Tokenizer From Scratch](https://sebastianraschka.com/blog/2025/bpe-from-scratch.html)（GPT-2 の語彙）
 - [A. Petrov 他：Language Model Tokenizers Introduce Unfairness Between Languages（2023）](https://arxiv.org/abs/2305.15425v1)
+- [A. Singh, D. Strouse：Tokenization counts（2024）](https://arxiv.org/html/2402.14903v1)（左から切るか、右から切るか。英語）
 - [gpt-tokenizer](https://github.com/niieani/gpt-tokenizer)（2つ目の体験の切れ方を調べた道具。r50k_base と o200k_base）
 :::
 
