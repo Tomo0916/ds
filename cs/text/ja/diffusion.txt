@@ -205,3 +205,9 @@ for strength in (0, 1, 3):                   # ガイダンスの強さ
 - [Rombach ほか：High-Resolution Image Synthesis with Latent Diffusion Models（2021年）](https://arxiv.org/abs/2112.10752)（英語）
 - [Ho、Salimans：Classifier-Free Diffusion Guidance（2022年）](https://arxiv.org/abs/2207.12598)（英語）
 :::
+
+:::more
+- [[montecarlo]]：でたらめから、答えを作る
+- [[watermark]]：作った絵に、印を入れる
+- [[conv]]：となりの点と、混ぜる計算
+:::

@@ -171,3 +171,8 @@ TBW が 600（600TBまで書ける）のSSDを、1日に50GBずつ書きこみ�
 - [Kingston：SSD Garbage Collection and TRIM Explained](https://www.kingston.com/en/blog/pc-performance/ssd-garbage-collection-trim-explained)（ページとブロック、TRIM）
 - [Seagate：SSD Technology Paper（PDF）](https://www.seagate.com/files/staticfiles/docs/pdf/whitepaper/tp618-ssd-tech-paper-us.pdf)（JEDECの規格で決められた保存期間）
 :::
+
+:::more
+- [[gc]]：使わない所を、かたづける
+- [[lsm]]：書きこみを、ためてから
+:::

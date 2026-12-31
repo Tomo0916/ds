@@ -141,3 +141,8 @@ True
 - [Unicode Standard Annex #29：Unicode Text Segmentation](https://www.unicode.org/reports/tr29/)（人間が見る「1文字」の区切り方）
 - [Rob Pike：UTF-8 history](https://www.cl.cam.ac.uk/~mgk25/ucs/utf-8-history.txt)（UTF-8 が生まれた経緯）
 :::
+
+:::more
+- [[format]]：文字を、ファイルに並べる
+- [[font]]：番号から、形へ
+:::

@@ -228,3 +228,9 @@ D が大きいほど、I を強くしても安全だとわかります。3つの
 - [Betaflight 公式：PID tuning](https://betaflight.com/docs/development/PID-tuning)
 - [RepRap：PID Tuning](https://reprap.org/wiki/PID_Tuning)（3Dプリンターの温度）
 :::
+
+:::more
+- [[kalman]]：測った値の、でたらめをへらす
+- [[rocket]]：計画を、飛びながら作り直す
+- [[drone]]：4つのプロペラで、つり合う
+:::

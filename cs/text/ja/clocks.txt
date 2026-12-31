@@ -163,3 +163,9 @@ NTP | Network Time Protocol | protocol は「約束の手順」。ネットワ�
 - [ラトガース大学：Logical Clocks](https://people.cs.rutgers.edu/pxk/classes/417/notes/logical-clocks.html)（論理時計とベクトル時計。英語）
 - [Cloudflare：How and why the leap second affected Cloudflare DNS](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/)（時間がマイナスになった事故。英語）
 :::
+
+:::more
+- [[replication]]：写しを、同じ順番で変える
+- [[collab]]：同時に書いても、まとまる文書
+- [[gps]]：時計のずれが、距離のずれになる
+:::

@@ -227,3 +227,9 @@ RRF | Reciprocal Rank Fusion | reciprocal は「逆数」。順位の逆数を�
 - [Elastic：言葉と意味を合わせた検索](https://www.elastic.co/blog/improving-information-retrieval-elastic-stack-hybrid)（英語。順位で合わせる方法の実験）
 - [OWASP：プロンプトインジェクション](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（英語。種類と守り方）
 :::
+
+:::more
+- [[search]]：文を、見つけてくるしくみ
+- [[embed]]：意味の近さで、探す
+- [[agent]]：道具を、自分で使うAI
+:::

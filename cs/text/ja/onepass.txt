@@ -195,3 +195,9 @@ print("残った名前：", majority(votes))
 - [デューク大学の講義：流れるデータ](https://courses.cs.duke.edu/spring15/compsci216/lectures/12-stream.pdf)（英語。貯水池サンプリングの証明）
 - [Wikipedia：Misra–Gries heavy hitters algorithm](https://en.wikipedia.org/wiki/Misra%E2%80%93Gries_heavy_hitters_algorithm)（英語。k 行のメモの方法）
 :::
+
+:::more
+- [[bloom]]：少しのまちがいを、ゆるす
+- [[poll]]：一部から、全体を知る
+- [[estimate]]：桁で、見当をつける
+:::

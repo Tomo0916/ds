@@ -195,3 +195,8 @@ Dockerfileの途中でパスワードの入ったファイルを写し、次の�
 - [Docker 公式ブログ：11 Years of Docker](https://www.docker.com/blog/docker-11-year-anniversary/)（2013年の公開）
 - [Linux manual page：namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)
 :::
+
+:::more
+- [[linker]]：借りる部品を、そろえる話
+- [[deps]]：部品の、組み合わせの問題
+:::

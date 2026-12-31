@@ -138,3 +138,8 @@ task: 使える方法が1つだけになる年を見つける
 - [Debian 13 リリースノート](https://www.debian.org/releases/trixie/release-notes/whats-new.en.html)
 - [AOLserver, Y2038, and bad MaxIdle/MaxOpen configuration examples](https://dossy.org/2006/08/aolserver-y2038-and-bad-maxidlemaxopen-configuration-examples/)（2006年の出来事の記録）
 :::
+
+:::more
+- [[compat]]：昔の形を、変えられない
+- [[clocks]]：時こくを、そろえる
+:::

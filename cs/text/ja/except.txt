@@ -223,3 +223,9 @@ A が B に頼み、B が C に頼み、C が D に頼んでいます。D がこ
 - [Python 公式：エラーと例外](https://docs.python.org/ja/3/tutorial/errors.html)
 - [Amazon Builders' Library：時間切れ、やり直し、ばらつき](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter)（英語）
 :::
+
+:::more
+- [[transaction]]：とちゅうでやめても、もとどおり
+- [[state]]：失敗も、状態の1つ
+- [[testing]]：失敗を、先に試しておく
+:::

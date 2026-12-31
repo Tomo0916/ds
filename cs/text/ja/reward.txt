@@ -226,3 +226,9 @@ Q学習 | Q-learning | Q は quality（質、よさ）の頭文字とされる�
 - [テザウロ：TDギャモン（1995年）](https://cacm.acm.org/research/temporal-difference-learning-and-td-gammon/)（英語）
 - [シュルツ、ダヤン、モンタギュー：予測とごほうびの神経のしくみ（1997年）](https://pubmed.ncbi.nlm.nih.gov/9054347/)（英語）
 :::
+
+:::more
+- [[nash]]：相手も、学ぶとき
+- [[gameai]]：先を読んで、選ぶ
+- [[abtest]]：どちらがよいかを、試す
+:::

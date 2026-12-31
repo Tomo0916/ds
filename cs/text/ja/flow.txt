@@ -194,3 +194,9 @@ task: まちがえた点を、10個以下にする
 - [フォードとファルカーソン：網の中の最大の流れ（1956年）](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5D6E55D3B06C4F7B1043BC1D82D40764/S0008414X00036890a.pdf/maximal-flow-through-a-network.pdf)（英語、PDF。論文）
 - [ボイコフとジョリー：切り口を使った写真の切りぬき（2001年）](https://cs.uwaterloo.ca/~yboykov/Abstracts/iccv01-abs.html)（英語。論文のまとめ）
 :::
+
+:::more
+- [[matching]]：人と仕事の、割り当て
+- [[linprog]]：線の式で、いちばんよい答え
+- [[parcel]]：荷物を、どう流すか
+:::

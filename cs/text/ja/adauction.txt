@@ -264,3 +264,9 @@ task: 100回あたりの売り上げを、いちばん多くする
 - [Lucking-Reiley：19世紀の切手のせり](https://irving.vassar.edu/faculty/gj/FTU/io/literature/Lucking-Reiley.pdf)（英語、PDF）
 - [ICO：広告技術とリアルタイム入札の報告（2019年）](https://ico.org.uk/media2/migrated/2615156/adtech-real-time-bidding-report-201906-dl191220.pdf)（英語、PDF）
 :::
+
+:::more
+- [[nash]]：相手の出方を考えて決める
+- [[market]]：売り手と買い手を結ぶ計算
+- [[abtest]]：広告の効き目の測り方
+:::

@@ -205,3 +205,9 @@ task: 計算の割合を55%以上にして、待つ数を増やしても防げ�
 - [ケンブリッジ大学：ビットコインの電気の調査（2025年）](https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/)（英語）
 - [ethereum.org：The Merge](https://ethereum.org/ro/roadmap/merge)（方法の変更と、電気の量）
 :::
+
+:::more
+- [[byz]]：うそをつく仲間がいても、決める方法
+- [[oneway]]：もとにもどせない計算
+- [[share]]：みんなで持つ鍵
+:::

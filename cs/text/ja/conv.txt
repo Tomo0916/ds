@@ -189,3 +189,8 @@ FFT | fast Fourier transform | 波の高さごとに分ける計算の、速い�
 - [Wikipedia：Sobel operator](https://en.wikipedia.org/wiki/Sobel_operator)（英語）
 - [トーマ：畳み込みを使うAIの形を調べた論文（2017年）](https://arxiv.org/pdf/1707.09725)（英語。覚える数のくらべ方）
 :::
+
+:::more
+- [[facerec]]：顔の特徴を取り出すまで
+- [[jpeg]]：写真を縮める計算
+:::

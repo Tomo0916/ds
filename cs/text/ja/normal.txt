@@ -222,3 +222,9 @@ task: 分けるほうが、得になる場面を作る
 - [ウィリアム・ケント：5つの正規形の、やさしい案内（1983年）](https://www.bkent.net/Doc/simple5.htm)（英語。合言葉のもとになった文章）
 - [コッド：大きな共有データのための、関係の考え方（1970年）](https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf)（英語、PDF。論文）
 :::
+
+:::more
+- [[join]]：分けた表を、くっつける
+- [[transaction]]：まとめて、書きかえる
+- [[index]]：速く探す、目じるし
+:::

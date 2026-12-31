@@ -264,3 +264,9 @@ print(longest([3, 1, 4, 1, 5, 9, 2, 6], 10))
 - [Viola、Jones：Robust Real-Time Face Detection（2004年）](https://www.cs.princeton.edu/courses/archive/fall07/cos429/readings/ViolaJonesIJCV2004.pdf)（英語、PDF。積分画像と、四角の差の手がかり）
 - [二次元のいもす法の実演](https://zenn.dev/reputeless/articles/article-2d-imos)（四角の重なりを数える）
 :::
+
+:::more
+- [[rangeq]]：書きかわっても、速く合計する
+- [[onepass]]：流れるデータの、数え方
+- [[dp]]：小さい答えを、表に残す
+:::

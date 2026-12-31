@@ -158,3 +158,9 @@ I / P / B | Intra / Predicted / Bidirectional | intra（その中だけ）、pre
 - [T. Wiegand 他：Overview of the H.264/AVC Video Coding Standard（PDF）](https://iphome.hhi.de/wiegand/assets/pdfs/csvt_overview_0305.pdf)
 - [YouTube ヘルプ：Recommended upload encoding settings](https://support.google.com/youtube/answer/1722171?hl=en)
 :::
+
+:::more
+- [[jpeg]]：1枚の絵を、縮める
+- [[stream]]：切れないように、送る
+- [[mocap]]：動きだけを、取り出す
+:::

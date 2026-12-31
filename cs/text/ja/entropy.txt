@@ -187,3 +187,9 @@ task: 4種類以上の文字を使って、ちょうど2ビットの文章を作
 - [C. E. Shannon：Prediction and Entropy of Printed English（1951年）](https://www.princeton.edu/~wbialek/rome/refs/shannon_51.pdf)（英語、PDF。人に次の文字を当てさせた実験）
 - 英語の文書の数字は、GNU GPL 第3版の全文を使って、この教材を作るときに計算しました。
 :::
+
+:::more
+- [[shortest]]：くじ引きがなくても、量れる情報
+- [[erase]]：情報を消すと、熱が出る
+- [[compress]]：本当に縮める方法
+:::

@@ -198,3 +198,9 @@ task: 計算の順番を変えて、置き場3つで、全部を入れる
 - [レイトン：大きな時間割の問題と、グラフの色分け（1979年）](https://nvlpubs.nist.gov/nistpubs/jres/84/jresv84n6p489_A1b.pdf)（英語）
 - [Wikipedia：Four color theorem](https://en.wikipedia.org/wiki/Four_color_theorem)（英語。道具による確かめ直しの話）
 :::
+
+:::more
+- [[sat]]：色分けを、はい・いいえに直す
+- [[graph]]：点と線で考える
+- [[backtrack]]：ためして、もどる
+:::

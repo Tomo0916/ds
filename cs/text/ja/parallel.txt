@@ -231,3 +231,9 @@ GIL を使わない Python も、3.14 から正式に使えるようになりま
 - [Linux カーネルの文書：False Sharing](https://docs.kernel.org/kernel-hacking/false-sharing.html)（英語）
 - [Python 公式：What's new in Python 3.14](https://docs.python.org/3/whatsnew/3.14.html)（英語。GIL を使わない版）
 :::
+
+:::more
+- [[gpu]]：何千人で、同じ計算
+- [[mapreduce]]：何千台で、数える
+- [[concurrency]]：同時に動かすと、起きること
+:::

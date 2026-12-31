@@ -208,3 +208,9 @@ k-mer | k-mer | mer は「部分」を表すギリシャ語から。長さ k の
 - [アメリカ国立衛生研究所：初めて全部がつながったヒトの配列（2022年）](https://www.nih.gov/news-events/nih-research-matters/first-complete-sequence-human-genome)（英語）
 - [Nature Education：BLAST](https://www.nature.com/scitable/topicpage/basic-local-alignment-search-tool-blast-29096)（英語。種を見つけてのばす方法）
 :::
+
+:::more
+- [[protein]]：文字の列から、形を当てる
+- [[strsearch]]：長い文から、速く探す
+- [[diff]]：2つの列の、ちがいを見つける
+:::

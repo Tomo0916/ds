@@ -211,3 +211,9 @@ task: a を40個以上にして、ほかの2つの調べ方では、一瞬で終
 - [Cloudflare：Details of the Cloudflare outage on July 2, 2019](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019)
 - [RE2（バックトラックを使わない正規表現）](https://github.com/google/re2)
 :::
+
+:::more
+- [[grammar]]：かっこの入れ子まで読めるしくみ
+- [[state]]：画面やアプリを、状態で考える
+- [[strsearch]]：文字の並びを、速く探す
+:::

@@ -180,3 +180,9 @@ X線は、少ないほど体への負担が小さくなります。でも、少�
 - [ハウンズフィールドの初期のCTの歴史（2021年）](https://pmc.ncbi.nlm.nih.gov/articles/PMC8555965)（英語。3×3の計算、最初の機械の数字）
 - [ノーベル賞：1979年の生理学・医学賞](https://nobelprize.org/prizes/medicine/1979/speedread)（英語）
 :::
+
+:::more
+- [[mri]]：磁石で、体の中を見る
+- [[elim]]：連立方程式を、機械に解かせる
+- [[blackhole]]：足りないデータから、絵を作る
+:::

@@ -197,3 +197,9 @@ task: 「どれでも」の行だけが当てはまる宛先を作る
 - [NIST Dictionary of Algorithms and Data Structures：trie](https://xlinux.nist.gov/dads/HTML/trie.html)（英語）
 - [Linux Kernel：LC-trie implementation notes](https://www.kernel.org/doc/html/v6.18/networking/fib_trie.html)（Linux が宛先の表に使っている木。英語）
 :::
+
+:::more
+- [[ime]]：打つとちゅうの、候補
+- [[strsearch]]：1つの言葉を、速く探す
+- [[automata]]：文字を読みながら、進む
+:::

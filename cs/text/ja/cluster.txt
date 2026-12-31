@@ -191,3 +191,9 @@ k平均法 | k-means | k は個数、mean は「平均」。1967年に、マッ�
 - [k平均法（英語版ウィキペディア）](https://en.wikipedia.org/wiki/K-means_clustering)（英語。歴史と、難しさのまとめ）
 - [k-means++ の研究（2019年）](https://arxiv.org/pdf/1912.00653)（英語。始まりの場所の選び方）
 :::
+
+:::more
+- [[pca]]：たくさんの項目を、平らな地図に
+- [[forest]]：正解を教えて、分けさせる
+- [[embed]]：意味の近さを、数で表す
+:::

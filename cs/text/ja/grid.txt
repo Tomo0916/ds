@@ -158,3 +158,8 @@ N−1基準 | N-1 criterion | N個のうち、どの1つがなくなっても、
 - [2003年の停電（英語版ウィキペディア）](https://en.wikipedia.org/wiki/Northeast_blackout_of_2003)（英語。警報のプログラムのまちがい）
 - [オーストラリアの大きな蓄電池の、最初の記録](https://www.aemo.com.au/-/media/Files/Media_Centre/2018/Initial-operation-of-the-Hornsdale-Power-Reserve.pdf)（英語。すばやい反応）
 :::
+
+:::more
+- [[control]]：ずれたら、直す
+- [[weather]]：明日の天気の計算
+:::

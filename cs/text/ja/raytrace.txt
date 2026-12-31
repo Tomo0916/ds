@@ -205,3 +205,9 @@ BVH | Bounding Volume Hierarchy | bounding は「囲む」、volume は「立体
 - [NVIDIA：What Is Path Tracing?](https://blogs.nvidia.com/blog/what-is-path-tracing/)（歴史と、1986年の論文の話。英語）
 - 時間と調べた数は、この教材を作るときに、JavaScript で作ったプログラムで測った値です。
 :::
+
+:::more
+- [[montecarlo]]：くじ引きで、光を足す
+- [[gpu]]：いっせいに、計算する
+- [[geom]]：線と形が、ぶつかる所
+:::

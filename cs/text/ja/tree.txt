@@ -178,3 +178,9 @@ task: 10億件を、4段以内で分ける
 - [NIST Dictionary of Algorithms and Data Structures：AVL tree](https://xlinux.nist.gov/dads/HTML/avltree.html)
 - [PostgreSQL 公式：B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html)
 :::
+
+:::more
+- [[heap]]：いちばん小さいものだけ、すぐ出す
+- [[index]]：ディスクの上の、平たい木
+- [[persist]]：変えても、前の木が残る
+:::

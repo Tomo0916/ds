@@ -200,3 +200,9 @@ task: 本物と重なるまで、見る点をふやす
 - [徳田恵一：音声合成の講演資料（2013年）](https://www.sp.nitech.ac.jp/~tokuda/tokuda_ongaku2013.pdf)（つなぐ方法と、計算する方法のちがい）
 - [WaveNet の論文（2016年）](https://arxiv.org/abs/1609.03499v2)（英語）
 :::
+
+:::more
+- [[speech]]：声から、文字へ
+- [[synthesizer]]：波を足して、音を作る
+- [[screenreader]]：画面を、声で伝える
+:::

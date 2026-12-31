@@ -180,3 +180,8 @@ task: ケーブルが、まっすぐ（1倍）でも、宇宙が勝つ距離を�
 - [Analog Devices：フェーズドアレイの計算](https://www.analog.com/en/resources/analog-dialogue/articles/phased-array-antenna-patterns-part1.html)（英語）
 - [いま飛んでいる Starlink の数（KeepTrack）](https://keeptrack.space/starlink-satellite-count)（英語）
 :::
+
+:::more
+- [[cellular]]：地上の、電波の分け合い
+- [[gps]]：宇宙から届く、時こく
+:::

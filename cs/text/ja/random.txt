@@ -196,3 +196,9 @@ True
 - [G. Marsaglia の定理（乱数が平面に並ぶこと）](https://en.wikipedia.org/wiki/Marsaglia%27s_theorem)
 - [PEP 506 – Adding A Secrets Module To The Standard Library](https://peps.python.org/pep-0506/)
 :::
+
+:::more
+- [[montecarlo]]：でたらめで、計算する
+- [[shortest]]：「でたらめ」とは、何か
+- [[oneway]]：当てられない鍵が、いる
+:::

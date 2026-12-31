@@ -179,3 +179,9 @@ task: 渋滞があるまま、「ときどき遅くなる割合」を0%にする
 - [Nagel、Schreckenberg：A cellular automaton model for freeway traffic（1992年）](https://jp1.journaldephysique.org/en/articles/jp1/abs/1992/12/jp1v2p2221/jp1v2p2221.html)（英語）
 - [渋滞の実験の発表（2008年）](https://www.eurekalert.org/news-releases/677375)（英語）
 :::
+
+:::more
+- [[tipping]]：少しのちがいが、町を変える
+- [[swarm]]：1羽ずつの、かんたんな規則
+- [[quine]]：自分のコピーを作る
+:::

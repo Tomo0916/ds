@@ -144,3 +144,8 @@ DRAM | Dynamic Random Access Memory | dynamic は「動いている」。いつ�
 :::src
 - [Improving DRAM Performance by Parallelizing Refreshes with Accesses](https://arxiv.org/pdf/1712.07754)（DRAM の電気がもれることと、64ミリ秒ごとのリフレッシュ）
 :::
+
+:::more
+- [[erase]]：1ビットを消すのに、いる熱
+- [[cpu]]：覚えて、計算して、また覚える
+:::

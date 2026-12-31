@@ -214,3 +214,8 @@ for m in ["無料 今すぐ 確認", "会議 資料", "無料 会議"]:
 - [Paul Graham：A Plan for Spam（2002年）](https://www.paulgraham.com/spam.html)（英語）
 - [scikit-learn：Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html)（「確率の値はあまり信じないように」という注意も書かれている。英語）
 :::
+
+:::more
+- [[kalman]]：予想と測定を、混ぜつづける
+- [[cause]]：原因を、どうやって確かめるか
+:::

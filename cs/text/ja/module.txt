@@ -249,3 +249,9 @@ print(list(d))
 - [Joel Spolsky, "The Law of Leaky Abstractions"（2002年）](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/)
 - [Simon Willison による、ハイラムの法則の紹介](https://simonwillison.net/2019/Nov/21/hyrums-law/)
 :::
+
+:::more
+- [[linker]]：分けた部品を、つなぐ仕事
+- [[deps]]：人の作った部品を、借りる
+- [[compat]]：中を変えても、外は変えない
+:::

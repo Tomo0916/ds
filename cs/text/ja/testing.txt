@@ -193,3 +193,9 @@ task: 計算にまかせて、どう試したかを見る
 - [Git 公式：git bisect](https://git-scm.com/docs/git-bisect)
 - [ツェラーとヒルデブラント：こわれる入力を小さくする（2002年）](https://www.cs.purdue.edu/homes/xyzhang/spring07/Papers/delta-debugging.pdf)（英語、PDF。896行を1行に）
 :::
+
+:::more
+- [[invariant]]：いつも正しいことを、見つける
+- [[sat]]：全部の場合を、調べつくす
+- [[except]]：失敗したときも、試す
+:::

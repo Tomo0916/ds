@@ -215,3 +215,9 @@ Rust という言語には、GC がありません。それでも、片づけ忘
 - [マイクロソフト MSRC：A proactive approach to more secure code（2019）](https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code)
 - 時間は、この教材を作るときに、Python 3.13 で測った値です。
 :::
+
+:::more
+- [[persist]]：古いものを、残したまま変える
+- [[memory]]：手で返すときの、むずかしさ
+- [[ssd]]：機械の中の、おかたづけ
+:::

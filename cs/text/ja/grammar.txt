@@ -227,3 +227,9 @@ BNF | Backus–Naur form | バッカスとナウアの書き方。form は「形
 - [ALGOL 60 の説明書（改訂版）](https://cseweb.ucsd.edu/~goguen/courses/130/algol60.html)（英語。BNFで書かれた、最初のころの説明書）
 - [言語モデルに、決まった形を守らせる方法の比較（2025年）](https://arxiv.org/html/2501.10868v2)（英語）
 :::
+
+:::more
+- [[automata]]：入れ子のない、もっとかんたんな規則
+- [[compile]]：木にした後、機械の言葉へ
+- [[translate]]：人の言葉を、訳す
+:::

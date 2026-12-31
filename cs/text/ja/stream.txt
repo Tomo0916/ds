@@ -227,3 +227,8 @@ task: 20秒以上の途切れにも耐えられるようにする
 - [Huang ほか：A Buffer-Based Approach to Rate Adaptation（2014年、PDF）](https://web.stanford.edu/class/cs244/papers/sigcomm2014-video.pdf)（英語）
 - [How Netflix Pioneered Per-Title Video Encoding Optimization](https://streaminglearningcenter.com/articles/how-netflix-pioneered-per-title-video-encoding-optimization.html)（作品ごとに段を決める方法。英語）
 :::
+
+:::more
+- [[video]]：動画を、縮める
+- [[cdn]]：近くから、届ける
+:::

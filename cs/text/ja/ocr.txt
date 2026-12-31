@@ -172,3 +172,9 @@ task: 機械の読みまちがいを0にして、人に回る割合を見る
 - [NEC：郵便の区分機の歴史](https://jpn.nec.com/corporateblog/202410/02.html)
 - [文化遺産オンライン：郵便番号自動読取区分機（1968年）](https://online.bunka.go.jp/heritages/detail/202728)
 :::
+
+:::more
+- [[barcode]]：機械のための、文字
+- [[conv]]：絵の特徴を、取り出す
+- [[ime]]：読みから、漢字を選ぶ
+:::

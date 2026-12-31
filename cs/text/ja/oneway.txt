@@ -256,3 +256,8 @@ print("2人の秘密", pow(10, 4, 23), pow(4, 3, 23))
 - [アメリカの新しい暗号の標準 FIPS 203（2024年8月）](https://csrc.nist.gov/pubs/fips/203/final)（英語）
 - [年齢だけを証明する技術の公開（Google、2025年7月）](https://blog.google/technology/safety-security/opening-up-zero-knowledge-proof-technology-to-promote-privacy-in-age-assurance/)（英語）
 :::
+
+:::more
+- [[share]]：鍵を、何人かで分ける
+- [[fastmul]]：とても大きな数の、かけ算
+:::

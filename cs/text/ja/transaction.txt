@@ -249,3 +249,9 @@ MVCC | MultiVersion Concurrency Control | multi（多くの）version（版）�
 - [PostgreSQL 18：Concurrency Control（MVCC）](https://www.postgresql.org/docs/18/mvcc-intro.html)
 - 時間は、この教材を作るときに、Linux と SQLite 3.45 で測った値です。
 :::
+
+:::more
+- [[replication]]：何台もで、同じ約束を守る
+- [[except]]：とちゅうで、失敗したら
+- [[concurrency]]：同時に、書きかえたら
+:::

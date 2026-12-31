@@ -200,3 +200,9 @@ task: 熱すぎるとき、半分の1万回では、まだ長いままなのを�
 - [Educational Timetabling（時間割づくりのまとめ、2022年）](https://arxiv.org/pdf/2201.07525)（英語、PDF。どの方法が強いか）
 - [Wikipedia：Simulated annealing](https://en.wikipedia.org/wiki/Simulated_annealing)（英語）
 :::
+
+:::more
+- [[matching]]：よりよい組へ、入れかえていく
+- [[newton]]：坂の向きから、答えへ進む
+- [[rocket]]：行き止まりのない形に直す
+:::

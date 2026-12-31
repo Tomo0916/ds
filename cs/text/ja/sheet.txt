@@ -225,3 +225,8 @@ task: 16けたの数を入れて、最後のけたを見る
 - [PC Watch：16,000件近くの報告もれの原因](https://pc.watch.impress.co.jp/docs/news/yajiuma/1281189.html)
 - [遺伝子の名前のつけ方の指針（2020年）](https://pmc.ncbi.nlm.nih.gov/articles/PMC7494048)（英語）
 :::
+
+:::more
+- [[deps]]：変わった所だけ、作り直す
+- [[float]]：0.1を足すと、ずれる理由
+:::

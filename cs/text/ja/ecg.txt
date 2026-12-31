@@ -178,3 +178,7 @@ R波 | R wave | 波には、アイントホーフェンが、P から順に Q、
 - [総務省消防庁：令和7年版 消防白書](https://www.fdma.go.jp/publication/hakusho/r7/chapter2/section5/69383.html)（2024年中の人数と割合）
 - [AEDの判断の研究：目標の数字との比較](https://pmc.ncbi.nlm.nih.gov/articles/PMC4033593/table/tab2)（英語。90％と95％の目標）
 :::
+
+:::more
+- [[wearable]]：手首で、脈を数える
+:::

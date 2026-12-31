@@ -253,3 +253,9 @@ task: 「番号つきのバイナリ」で、両方の向きを確かめる
 - [RFC 8259：JSON の規格](https://www.rfc-editor.org/rfc/rfc8259)
 - [Protocol Buffers 公式：Encoding](https://protobuf.dev/programming-guides/encoding/)
 :::
+
+:::more
+- [[compat]]：古い形を、明日も読むために
+- [[text]]：文字コードの話
+- [[errors]]：こわれたことに、気づく工夫
+:::

@@ -185,3 +185,9 @@ task: 「機械ごとに数えて、大きいほうを取る」で、両方で�
 - [Ellis, Gibbs：Concurrency Control in Groupware Systems（1989年、PDF）](https://decomposition.al/CSE290S-2023-01/readings/operational-transformation.pdf)（英語）
 - [Evan Wallace：How Figma's multiplayer technology works](https://madebyevan.com/figma/how-figmas-multiplayer-technology-works/)（英語）
 :::
+
+:::more
+- [[clocks]]：どちらが先かを決める
+- [[git]]：分かれた作業を、合わせる
+- [[diff]]：ちがいだけを見つける
+:::

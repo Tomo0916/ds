@@ -185,3 +185,9 @@ task: アプリを9個以上開いたまま、遅くならないようにする
 - [Linux カーネルの文書：Memory Management Concepts overview](https://docs.kernel.org/admin-guide/mm/concepts.html)（ページ、表、TLB）
 - [ETHW：Atlas Computer and the Invention of Virtual Memory, 1957-1962](https://ethw.org/Milestones:Atlas_Computer_and_the_Invention_of_Virtual_Memory,_1957-1962)
 :::
+
+:::more
+- [[linker]]：どこに置かれても、動く理由
+- [[cache]]：よく使うものを、近くに
+- [[process]]：交代で、動かす
+:::

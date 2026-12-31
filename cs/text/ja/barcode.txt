@@ -207,3 +207,8 @@ task: 自動の注文が出るまで、同じ商品を売る
 - [GS1：Marsh holds place of honor in history of GS1 barcode](https://www.gs1.org/articles/marsh-holds-place-honor-history-gs1-barcode)（1974年の、最初の買い物。英語）
 - [Seagull Scientific：EAN/JAN-13](https://barcodeguide.seagullscientific.com/Content/Symbologies/EAN_JAN_13.htm)（しまの構成。英語）
 :::
+
+:::more
+- [[qr]]：よごれても読める工夫
+- [[remocon]]：細い太いのかわりに、時間で表す
+:::

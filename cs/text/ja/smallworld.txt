@@ -181,3 +181,9 @@ task: 同じ形で、「つながりの多い順に」こわして、つなが�
 - [故障と攻撃への強さ（2000年）](https://arxiv.org/pdf/cond-mat/0008064)（英語）
 - [ハーバード大学：友だちを調べて、インフルエンザを早く見つける](https://hms.harvard.edu/news/friendship-paradox-helps-predict-spread-flu)（英語）
 :::
+
+:::more
+- [[graph]]：点と線の、基本
+- [[tipping]]：うわさが、広がるとき
+- [[swarm]]：となりだけを見て、まとまる
+:::

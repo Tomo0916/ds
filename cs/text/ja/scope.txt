@@ -227,3 +227,9 @@ print([f() for f in actions])
 - [Python 公式：よくある質問「ローカル変数に値があるのに UnboundLocalError が出る」](https://docs.python.org/ja/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value)
 - [MDN：クロージャ](https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide/Closures)（JavaScript の説明）
 :::
+
+:::more
+- [[lambda]]：名前と値の、結びつき
+- [[memory]]：いつ消えるか
+- [[module]]：見せる名前を、決める
+:::

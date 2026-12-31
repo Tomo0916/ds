@@ -228,3 +228,9 @@ print(f"入れ子ループ {a[0]:,}回 / ハッシュ結合 {b[0]:,}回 / 答え
 - [Selinger ほか：Access Path Selection in a Relational Database Management System（1979年）](https://courses.cs.washington.edu/courses/cse444/25wi/papers/selinger79.pdf)（計画を選ぶ方法の、もとになった論文。英語）
 - [the morning paper：Access path selection の解説](https://blog.acolyer.org/2016/01/04/access-path-selection/)（上の論文のまとめ。英語）
 :::
+
+:::more
+- [[index]]：先に、目じるしを作っておく
+- [[normal]]：表を、なぜ分けるのか
+- [[hash]]：くっつけるのを、速くする方法
+:::

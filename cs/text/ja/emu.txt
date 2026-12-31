@@ -191,3 +191,8 @@ CHIP-8 | CHIP-8 | 1970年代後半に作られた、まねるプログラムの�
 - [ウィキペディア：CHIP-8](https://en.wikipedia.org/wiki/CHIP-8)（英語。歴史と、35種類の命令の一覧）
 - [QEMU：翻訳のしくみ](https://people.redhat.com/pbonzini/qemu-test-doc/_build/html/topics/Translator-Internals.html)（英語。翻訳のかたまりと、書きかえへの備え）
 :::
+
+:::more
+- [[interp]]：命令を、1つずつまねる
+- [[optimize]]：よく通る所を、作り直す
+:::

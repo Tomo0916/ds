@@ -223,3 +223,8 @@ task: 並んでいる人を36人にして、差がどう変わるか見る
 - [木治潤一：エレベーター運行のスケジューリング（2001年）](https://orsj.org/wp-content/or-archives50/pdf/bul/Vol.46_09_475.pdf)（PDF。割り当ての考え方と、時刻表とのちがい）
 - [MIT の講義ノート：ディスクの順番の決め方](https://people.csail.mit.edu/rinard/teaching/osnotes/h16.html)（英語。近い順の困りごとと、SCAN）
 :::
+
+:::more
+- [[deadline]]：だれを先にするか
+- [[parcel]]：荷物を、道に割りふる
+:::

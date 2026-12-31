@@ -216,3 +216,9 @@ TCP は、1つ欠けると、それがそろうまで、後ろの荷物を渡さ
 - [RFC 5681：TCP の混雑の制御（2009年）](https://www.rfc-editor.org/rfc/rfc5681)（英語）
 - [Van Jacobson：Congestion Avoidance and Control（1988年）](https://www.cs.princeton.edu/courses/archive/fall17/cos561/papers/TCP88.pdf)（英語）
 :::
+
+:::more
+- [[errors]]：こわれたことに、気づく
+- [[remocon]]：返事を聞けないときの、工夫
+- [[clocks]]：届く順番が、入れかわる
+:::

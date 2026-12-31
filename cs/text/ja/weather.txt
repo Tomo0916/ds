@@ -225,3 +225,9 @@ task: ぬれたときの損が、小さい場合（400円以下）と、大き�
 - [数値予報の初期の歴史（ENIAC）](https://arxiv.org/pdf/2506.21816)
 - [Lam 他：GraphCast](https://arxiv.org/pdf/2212.12794)（2023年）
 :::
+
+:::more
+- [[rainradar]]：いまの雨を、電波で見る
+- [[physics]]：少しずつ、進める計算
+- [[montecarlo]]：何通りも、試して当てる
+:::

@@ -187,3 +187,9 @@ task: 近づいて、へらした線がカクカクしているのを見る
 - [OpenStreetMap Wiki：タイルの名前のつけ方](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames)（英語）
 - [Mapbox：ベクトルタイルの紹介](https://docs.mapbox.com/data/tilesets/guides/vector-tiles-introduction/)（英語）
 :::
+
+:::more
+- [[route]]：いちばん近い道を、探す
+- [[geom]]：点が、中にあるか外にあるか
+- [[kalman]]：青い点が、ふらふらしない理由
+:::

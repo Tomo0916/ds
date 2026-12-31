@@ -175,3 +175,9 @@ print("スタック:", stack.pop(), stack.pop())
 - [Python 公式：組み込み型の操作の計算量](https://docs.python.org/ja/3/builtins/time-complexity.html)
 - [Python 公式：collections.deque](https://docs.python.org/ja/3/library/collections.html#collections.deque)
 :::
+
+:::more
+- [[persist]]：変えても、昔が残るつなぎ方
+- [[cache]]：とびとびのメモリが、おそい理由
+- [[memory]]：場所を借りて、返す
+:::

@@ -240,3 +240,8 @@ i 行 j 列は「i → k に行ける」×「k → j に行ける」を、途中
 - [Hu ほか：LoRA: Low-Rank Adaptation of Large Language Models（2021年）](https://arxiv.org/abs/2106.09685)（英語）
 - [MacTutor：Matrices and determinants](https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/)（言葉の歴史。英語）
 :::
+
+:::more
+- [[elim]]：たくさんの式を、いっぺんに解く
+- [[pca]]：いちばん広がる向きを、見つける
+:::

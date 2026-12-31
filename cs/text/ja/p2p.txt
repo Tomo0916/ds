@@ -233,3 +233,9 @@ P2P | peer-to-peer | peer は「対等な仲間」。仲間から仲間へ。
 - [ビットトレントの規格：分散ハッシュ表](https://www.bittorrent.org/beps/bep_0005.html)（英語）
 - [マイクロソフト：配信の最適化の流れ](https://learn.microsoft.com/fi-fi/windows/deployment/do/delivery-optimization-workflow)（英語。かけらの番号の確かめ方）
 :::
+
+:::more
+- [[byz]]：信じられない仲間と、決める
+- [[share]]：分けて持つ、という考え
+- [[errors]]：届いた物が、本物か
+:::

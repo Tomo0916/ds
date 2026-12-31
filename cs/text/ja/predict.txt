@@ -213,3 +213,9 @@ task: 「できる順」で、2個と4個をくらべて、変わらないのを
 - [Wikipedia：Spectre](https://en.wikipedia.org/wiki/Spectre_%28security_vulnerability%29)（弱点のしくみと、対策。英語）
 - 足し算の時間は、この教材のために、2.1 GHz のサーバーで測ったものです（gcc -O0、2026年12月）。
 :::
+
+:::more
+- [[cpu]]：流れ作業の、しくみ
+- [[cache]]：近くに置いて、待ちをへらす
+- [[markov]]：前から、次を当てる
+:::

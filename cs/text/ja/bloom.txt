@@ -267,3 +267,9 @@ HyperLogLog | hyper + log + log | 人数が n 人のとき、続いた0の数は
 - [Percona：How Bloom Filters Work in MyRocks](https://www.percona.com/blog/how-bloom-filters-work-in-myrocks/)
 - [Valkey 公式：HyperLogLog](https://valkey.io/topics/hyperloglogs/)
 :::
+
+:::more
+- [[onepass]]：少ないメモリで、数える方法
+- [[lsm]]：「たぶんある」を使う、本物の場所
+- [[hash]]：もとになる、ばらまき方
+:::

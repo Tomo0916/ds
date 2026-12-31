@@ -201,3 +201,8 @@ pJ（ピコジュール）は、1兆分の1ジュールです。足し算その�
 - [Intel：マイクロプロセッサ早見表](https://www.intel.com/pressroom/kits/quickrefyr.htm)（英語。年ごとのクロック）
 - [Intel：Core i9-14900KS の仕様](https://www.intel.com/content/www/us/en/products/sku/237504/specifications.html)（英語）
 :::
+
+:::more
+- [[erase]]：計算に、どうしてもいる熱
+- [[cpu]]：動くたびに、使う電気
+:::

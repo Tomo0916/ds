@@ -238,3 +238,9 @@ task: 「中身で決める」で、頭に3文字足して、くらべる
 - [rsync の技術報告](https://rsync.samba.org/tech_report/node2.html)（英語。作った人たちの説明）
 - [restic：中身で決める切り方](https://restic.net/blog/2015-09-12/restic-foundation1-cdc/)（英語。バックアップの道具での使い方）
 :::
+
+:::more
+- [[git]]：ちがいで、歴史を持つ
+- [[dp]]：もとになる、表のうめ方
+- [[dna]]：長い文字の列をくらべる
+:::

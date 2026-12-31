@@ -174,3 +174,9 @@ print("別人", 照合(登録, 別の指), "/ 6")
 - [米国司法省の研究所：特徴点から指紋の絵を作り直す研究（2011年）](https://nij.ojp.gov/library/publications/fingerprint-reconstruction-minutiae-phase)（英語）
 - [ラーキンとフレッチャー：指紋は、ホログラムか](https://www.math.ucdavis.edu/~saito/data/phase2/larkin-fingerprint.pdf)（英語、PDF。波の計算で指紋を表す）
 :::
+
+:::more
+- [[facerec]]：顔で、本人を確かめる
+- [[bayes]]：「合った」の、本当の確かさ
+- [[touch]]：指を感じる、画面のしくみ
+:::

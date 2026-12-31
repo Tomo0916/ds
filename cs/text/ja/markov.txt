@@ -238,3 +238,9 @@ task: 自分で書いた文（40文字以上）で数える
 - [アメリカン・サイエンティスト：マルコフ連鎖の、最初の輪](https://www.americanscientist.org/sites/americanscientist.org/files/201321152149545-2013-03Hayes.pdf)（英語、PDF。2万文字の数）
 - [シャノン：通信の数学的理論（1948年）](https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf)（英語、PDF。本を開いて文字を拾う方法）
 :::
+
+:::more
+- [[token]]：文を、切り分ける
+- [[random]]：でたらめを、作る
+- [[llm]]：もっと長い流れから、次を当てる
+:::

@@ -234,3 +234,9 @@ CAP | Consistency, Availability, Partition tolerance | 正しさ（一貫性）�
 - [D. Ongaro, J. Ousterhout：In Search of an Understandable Consensus Algorithm（拡張版、PDF）](https://www.cs.bu.edu/~jappavoo/jappavoo.github.com/451/papers/raft-extended.pdf)
 - [E. Brewer：CAP Twelve Years Later（2012）](https://www.infoq.com/articles/cap-twelve-years-later-How-the-Rules-Have-Changed)
 :::
+
+:::more
+- [[byz]]：うそつきが、まざっても
+- [[clocks]]：どちらが、新しいか
+- [[transaction]]：1台の中での、約束
+:::

@@ -209,3 +209,9 @@ UEFI | Unified Extensible Firmware Interface | unified は「統一された」�
 - [Wikipedia：Reset vector](https://en.wikipedia.org/wiki/Reset_vector)（最初の番地。英語）
 - [Linux のマニュアル：systemd-analyze](https://www.man7.org/linux/man-pages/man1/systemd-analyze.1.html)（起動の時間を調べる命令。英語）
 :::
+
+:::more
+- [[linker]]：プログラムが、1つにつながるまで
+- [[process]]：動きはじめた後の、交代のしかた
+- [[io]]：機械とのやりとり
+:::

@@ -189,3 +189,9 @@ Parquet | parquet | もとの意味は、木を組み合わせた床板。小さ
 - [アパッチ・パーケイ：ファイルの形](https://parquet.apache.org/docs/file-format/)（英語。区切りの大きさ、辞書、続いた数、札）
 - [アバディたち：列のしまい方と行のしまい方は、本当にどれだけちがうか（2008年）](https://users.cs.utah.edu/~pandey/courses/cs6530/fall22/papers/rowvcolumn/abadi-sigmod08.pdf)（英語、PDF。論文）
 :::
+
+:::more
+- [[compress]]：並べ方で、もっと縮む
+- [[index]]：探すための、別の表
+- [[cache]]：並べ方が、速さを決める理由
+:::

@@ -203,3 +203,9 @@ SSTable | Sorted String Table | 並べた（sorted）まま書き出し、二度
 - [オニールたち：LSM木（1996年）](https://www.cs.umb.edu/~poneil/lsmtree.pdf)（英語、PDF。論文）
 - [LevelDB：作り方の説明](https://android.googlesource.com/platform/external/leveldb/+/HEAD/doc/impl.md)（英語。メモリの表の大きさ、段、まとめ方）
 :::
+
+:::more
+- [[index]]：読むのが速い、並べ方
+- [[bloom]]：ない物を、探しに行かない工夫
+- [[files]]：消えないように、書く
+:::

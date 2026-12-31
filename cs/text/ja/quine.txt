@@ -174,3 +174,9 @@ task: その状態で、「別の会社のコンパイラで確かめる」
 - [ウィーラー：別のコンパイラを使った確かめ方](https://www.dwheeler.com/trusting-trust)（英語）
 - [クワイン（英語版ウィキペディア）](https://en.wikipedia.org/wiki/Quine_(computing))（英語。名前の由来と歴史）
 :::
+
+:::more
+- [[halting]]：自分について聞くと、起きること
+- [[compile]]：自分を作る、コンパイラ
+- [[life]]：ふえる模様
+:::

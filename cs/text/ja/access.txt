@@ -292,3 +292,9 @@ task: 仕事に必要な2つに、通信だけを足すと、何が変わるか�
 - [Saltzer・Schroeder：The Protection of Information in Computer Systems（1975年）](https://www.cs.virginia.edu/~evans/cs551/saltzer/)（英語。8つの原則）
 - [Android：アプリのサンドボックス](https://source.android.com/docs/security/app-sandbox?hl=ja)
 :::
+
+:::more
+- [[share]]：1人では開けられない鍵
+- [[oneway]]：暗号で守る方法
+- [[email]]：差出人を確かめるしくみ
+:::

@@ -189,3 +189,9 @@ A/Bテスト | A/B test | AとBの2つを、同時にくらべる試験。もと
 - [Evan Miller：How Not To Run an A/B Test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html)（のぞき見の問題と、人数の目安の式。英語）
 - 体験の結果は、この教材の中で計算した、かんたんな模型です。
 :::
+
+:::more
+- [[poll]]：人を選ぶときの、かたよりの話
+- [[cause]]：くらべるだけでは足りないとき
+- [[reward]]：よいほうへ、だんだん寄せていく方法
+:::

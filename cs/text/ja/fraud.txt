@@ -206,3 +206,8 @@ task: 1年の平均で、70%より多く見つける
 - [PaymentsJournal：1000分の1秒の判定](https://www.paymentsjournal.com/using-artificial-intelligence-visa-is-combatting-fraud-at-nearly-the-speed-of-light/)（英語）
 - [ダル・ポッツォーロほか：本物に近い条件での、不正の見つけ方（2017年）](https://boracchi.faculty.polimi.it/docs/2017_FraudsTNNLS.pdf)（英語）
 :::
+
+:::more
+- [[email]]：なりすましを、見ぬく検査
+- [[forest]]：質問の木で、見分ける
+:::

@@ -198,3 +198,9 @@ task: コンフリクトを起こす
 - [Git 公式：hash-function-transition](https://git-scm.com/docs/hash-function-transition)（SHA-1 から SHA-256 への移行）
 - [Pro Git：A Short History of Git](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)
 :::
+
+:::more
+- [[persist]]：変えても、昔が残るしくみ
+- [[collab]]：同時に書いて、まとまる
+- [[oneway]]：中身から作る、短い印
+:::

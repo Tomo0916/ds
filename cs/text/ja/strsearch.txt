@@ -226,3 +226,9 @@ SQL で名前を探します。`名前` の列には[[index|索引]]がありま
 - [J Strother Moore：The Boyer-Moore Fast String Searching Algorithm](https://www.cs.utexas.edu/users/moore/best-ideas/string-searching/index.html)（考えた本人の説明。英語）
 - [Mike Haertel：why GNU grep is fast（2010年）](https://lists.freebsd.org/pipermail/freebsd-current/2010-August/019310.html)（英語）
 :::
+
+:::more
+- [[automata]]：読みながら、進む機械
+- [[trie]]：たくさんの言葉を、いっぺんに
+- [[dna]]：30億文字から、探す
+:::

@@ -229,3 +229,9 @@ T["温"]["開ける"] = "開"; print(check(T))
 - [アマゾンでの、設計を機械で確かめる方法（2015年）](https://lamport.azurewebsites.net/tla/amazon-excerpt.html)（英語。35段階のまちがい）
 - [セラック25の事故の調査（1993年）](https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_1.html)（英語。放射線の機械の事故）
 :::
+
+:::more
+- [[automata]]：状態だけで、読む機械
+- [[remocon]]：状態を、まるごと送る
+- [[sat]]：ありえない状態を、見つける
+:::
