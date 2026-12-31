@@ -201,6 +201,7 @@ print(f"{error * ticks:.2f} 秒")
 :::
 
 :::more
+- [[normlayer]]：50回かけると、数が消える話です
 - [0.30000000000000004.com](https://0.30000000000000004.com/)：いろいろなプログラミング言語で 0.1 + 0.2 を計算した結果の一覧（英語）
 - [Python 公式チュートリアル：浮動小数点演算、その問題と制限](https://docs.python.org/ja/3/tutorial/floatingpoint.html)（日本語）
 - [[elim]]：小さな誤差が、答えを大きく変える例です
