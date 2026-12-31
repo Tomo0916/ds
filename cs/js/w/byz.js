@@ -1,0 +1,37 @@
+/* 講座「うそつきがいても、まとまる」 */
+(() => {
+  const { add, h, s, svg, txt, line, slider, pick, btn } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = (m, c) => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, c ? h('b', { class: c }, m) : m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
+  const press = (g, f) => { g.addEventListener('click', f); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); return g; };
+
+  add('sensor3', (el, t, api) => {
+    let n = 3, bad = 0, both = false; const V = [101, 99, 100, 102, 98], view = h('div'); el.append(row(t('n'), pick([1, 2, 3, 5].map(v => [v, t('ko', { n: v })]), n, v => { n = +v; bad = Math.min(bad, n); draw(1); }).el), slider(t('bad'), 0, 3, 1, bad, v => t('ko', { n: v }), v => { bad = Math.min(+v, n); draw(1); }).el, row(t('w'), pick([0, 1].map(i => [i, t('w' + i)]), 0, v => { both = !!+v; draw(1); }).el), view);
+    function draw(u) {
+      const L = V.slice(0, n).map((v, i) => i < bad ? (both ? 500 : [500, 0, 900][i]) : v), S = [...L].sort((a, b) => a - b), med = n % 2 ? S[(n - 1) / 2] : (S[0] + S[1]) / 2, avg = L.reduce((a, b) => a + b) / n, ok = Math.abs(med - 100) <= 5, g = svg(480, 112, { 'aria-label': t('aria') }); L.forEach((v, i) => { const x = 240 - n * 46 + i * 92, b = i < bad; g.append(s('rect', { x: x + 4, y: 14, width: 84, height: 58, rx: 9, class: b ? 'bxr' : 'bxb' }), txt(x + 46, 50, v, 'm b'), txt(x + 46, 92, t(b ? 'ng' : 'ok'), 'm s')); });
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('avg'), Math.round(avg), Math.abs(avg - 100) <= 5 ? 'ok' : 'ng'), rd(t('med'), Math.round(med), ok ? 'ok' : 'ng')), msg(t(!bad ? 's0' : ok && bad * 2 > n ? 's5' : ok ? 's1' : n === 1 ? 's2' : n === 2 ? 's3' : 's4'), bad ? (ok ? 'ok' : 'ng') : '')); if (!u) return; if (bad && ok && bad * 2 < n) api.done(0); if (!ok && n >= 3) api.done(1);
+    }
+    draw();
+  });
+
+  add('byz4', (el, t, api) => {
+    let N = 3, tr = 1, cmd = 1; const view = h('div'), seen = new Set(), sel = h('div'); el.append(row(t('n'), pick([[3, t('nin', { n: 3 })], [4, t('nin', { n: 4 })]], N, v => { N = +v; if (tr >= N) tr = 1; draw(1); }).el), row(t('c'), pick([1, 0].map(v => [v, t('o' + v)]), cmd, v => { cmd = +v; draw(1); }).el), view);
+    function draw(u, foc) {
+      /* 隊長は0番。裏切り者は、相手の番号が奇数なら逆を言う（隊長なら人によってちがう命令、隊員なら聞いた命令の逆を伝える） */
+      const C = [], M = {}; for (let i = 1; i < N; i++) C[i] = tr === 0 ? (i % 2 ? cmd : 1 - cmd) : cmd; for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) if (i !== j) M[i + '-' + j] = i === tr ? 1 - C[i] : C[i]; const D = []; for (let i = 1; i < N; i++) { const L = [C[i]]; for (let j = 1; j < N; j++) if (j !== i) L.push(M[j + '-' + i]); const y = L.filter(v => v).length; D[i] = { L, d: y * 2 > L.length ? 1 : y * 2 < L.length ? 0 : -1 }; }
+      const g = svg(480, 330, { 'aria-label': t('aria') }), P = [[240, 44]]; for (let i = 1; i < N; i++) P.push([N === 3 ? [0, 110, 370][i] : [0, 78, 240, 402][i], 212]); let F; const arrow = (a, b, v, o, bad) => { const [x1, y1] = P[a], [x2, y2] = P[b], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, nx = -uy * o, ny = ux * o, A = [x1 + ux * 36 + nx, y1 + uy * 36 + ny], B = [x2 - ux * 38 + nx, y2 - uy * 38 + ny], z = line(...A, ...B, bad ? 'lnr' : 'ln'); z.setAttribute('style', `stroke:var(--${bad ? 'ng' : v ? 'blue' : 'sub'});stroke-width:${bad ? 3 : 2}`); g.append(z, s('path', { d: `M${B[0]} ${B[1]}L${B[0] - ux * 9 + uy * 5} ${B[1] - uy * 9 - ux * 5}L${B[0] - ux * 9 - uy * 5} ${B[1] - uy * 9 + ux * 5}Z`, style: `fill:var(--${bad ? 'ng' : v ? 'blue' : 'sub'})` })); };
+      for (let i = 1; i < N; i++) arrow(0, i, C[i], 0, tr === 0 && C[i] !== cmd); for (let i = 1; i < N; i++) for (let j = i + 1; j < N; j++) { if (N === 4 && j - i === 2) continue; arrow(i, j, M[i + '-' + j], 7, i === tr); arrow(j, i, M[j + '-' + i], 7, j === tr); } if (N === 4) for (const [a, b, dy] of [[1, 3, 0], [3, 1, 14]]) { const bad = a === tr, v = M[a + '-' + b], c = bad ? 'ng' : v ? 'blue' : 'sub', p = window.CS.path(`M${P[a][0] + (a < b ? 26 : -26)} ${P[a][1] + 27}Q240 ${290 + dy} ${P[b][0] + (a < b ? -30 : 30)} ${P[b][1] + 29}`, 'ln'); p.setAttribute('style', `fill:none;stroke:var(--${c});stroke-width:${bad ? 3 : 2}`); g.append(p); }
+      P.forEach(([x, y], i) => { const b = i === tr, G = s('g', { role: 'button', tabindex: 0, 'aria-pressed': String(b), 'aria-label': t('who', { n: i ? t('mem', { n: i }) : t('cap2') }), style: 'cursor:pointer' }, s('circle', { cx: x, cy: y, r: 33, style: `fill:var(--${b ? 'ngbg' : i ? 'soft' : 'accsoft'});stroke:var(--${b ? 'ng' : i ? 'line' : 'acc'});stroke-width:${b ? 4 : 2}` }), txt(x, y - 1, i ? t('mem', { n: i }) : t('cap2'), 'm s b'), txt(x, y + 16, b ? t('tr') : i ? t(D[i].d < 0 ? 'dn' : 'd' + D[i].d) : t('o' + cmd), 'm s')); press(G, () => { tr = i; draw(1, i); }); if (foc === i) F = G; g.append(G); });
+      const loyal = [...Array(N).keys()].filter(i => i && i !== tr), same = loyal.every(i => D[i].d === D[loyal[0]].d && D[i].d >= 0), good = same && (tr === 0 || D[loyal[0]].d === cmd); view.replaceChildren(g, h('div', { style: 'display:grid;gap:.3em' }, ...loyal.map(i => h('p', { style: 'margin:0' }, h('b', {}, t('mem', { n: i }) + '：'), t('heard'), D[i].L.map(v => t('o' + v)).join('・'), ' → ', h('b', { class: good ? 'ok' : 'ng' }, t(D[i].d < 0 ? 'dn' : 'd' + D[i].d))))), msg(t(good ? (tr === 0 ? 's2' : 's1') : tr === 0 ? 's4' : 's3'), good ? 'ok' : 'ng')); if (F) F.focus(); if (!u) return; if (N === 3 && !good) { seen.add('a' + tr); if (seen.has('a0') && (seen.has('a1') || seen.has('a2'))) api.done(0); } if (N === 4 && good) { seen.add('b' + tr); if ([0, 1, 2, 3].every(i => seen.has('b' + i))) api.done(1); }
+    }
+    draw();
+  });
+
+  add('quorumby', (el, t, api) => {
+    let n = 4, f = 1, m = 1; const view = h('div'); el.append(slider(t('n'), 3, 13, 1, n, v => t('dai', { n: v }), v => { n = +v; draw(1); }).el, slider(t('f'), 1, 4, 1, f, v => t('dai', { n: v }), v => { f = +v; draw(1); }).el, row(t('m'), pick([0, 1].map(i => [i, t('m' + i)]), m, v => { m = +v; draw(1); }).el), view);
+    function draw(u) {
+      const F = Math.min(f, n), q = m ? Math.ceil((n + F + 1) / 2) : Math.floor(n / 2) + 1, live = n - F >= q, ov = Math.max(0, 2 * q - n), safe = m ? ov > F : ov > 0, ok = live && safe, g = svg(480, 150, { 'aria-label': t('aria') }), w = 472 / n; for (let i = 0; i < n; i++) { const A = i < q, B = i >= n - q, both = A && B, x = 4 + i * w + w / 2; g.append(s('circle', { cx: x, cy: 74, r: Math.min(17, w * .42), style: `fill:var(--${both ? 'acc' : 'soft'});stroke:var(--line);stroke-width:1.5` })); } const br = (a, b, y, c, l, d) => { const x1 = 6 + a * w, x2 = 2 + b * w; g.append(s('path', { d: `M${x1} ${y + d * 10}V${y}H${x2}V${y + d * 10}`, style: `fill:none;stroke:var(--${c});stroke-width:3` }), txt((x1 + x2) / 2, d > 0 ? y - 8 : y + 18, l, 'm s b')); }; br(0, q, 34, 'blue', t('ga', { n: q }), 1); br(n - q, n, 114, 'ok', t('gb', { n: q }), -1);
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('q'), t('dai', { n: q })), rd(t('ov'), t('dai', { n: ov }), safe ? 'ok' : 'ng'), rd(t('lv'), t('dai', { n: n - F }), live ? 'ok' : 'ng')), msg(t(ok ? 's0' : 's1', { n: m ? 3 * F + 1 : 2 * F + 1 }), ok ? 'ok' : 'ng')); if (!u) return; if (m && F === 2 && ok && n === 7) api.done(0); if (!ok) api.done(1);
+    }
+    draw();
+  });
+})();
