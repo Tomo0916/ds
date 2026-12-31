@@ -1,0 +1,38 @@
+/* 技術：楽譜を読む機械 */
+(() => {
+  const { h, s, svg, txt, line, path, btn, slider, pick, rng } = window.CS;
+  const read = (a, b) => h('div', { class: 'read' }, h('span', {}, a), h('b', {}, b));
+
+  /* 1. 五線を、見つける */
+  window.CS.add('omstaff', (el, t, api) => {
+    const W = 110, H = 56, LY = [16, 22, 28, 34, 40], NT = [[14, 25], [26, 31], [38, 22], [50, 37], [62, 28], [74, 19], [88, 34], [99, 25]], R = rng(8); let k = 0, c = 0, th = 90, u = false; const view = h('div'), ns = Array.from({ length: W * H }, () => R());
+    const img = ang => { const a = Math.tan(ang * Math.PI / 180), M = new Uint8Array(W * H), on = (x, y) => { y = Math.round(y + (x - W / 2) * a); if (x >= 0 && x < W && y >= 0 && y < H) M[y * W + x] = 1; }; for (const y of LY) for (let x = 2; x < W - 2; x++) on(x, y); for (const [nx, ny] of NT) { for (let x = -3; x <= 3; x++) for (let y = -2; y <= 2; y++) if ((x / 3.4) ** 2 + (y / 2.4) ** 2 <= 1) on(nx + x, ny + y); const up = ny > 28; for (let j = 0; j < 15; j++) on(nx + (up ? 3 : -3), ny + (up ? -j : j)); } ns.forEach((v, i) => { if (v < .008) M[i] ^= 1; }); return M; };
+    function draw() {
+      const M = img(k), a = Math.tan(-c * Math.PI / 180), P = Array(H).fill(0); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (M[y * W + x]) { const q = Math.round(y + (x - W / 2) * a); if (q >= 0 && q < H) P[q]++; } const g = svg(480, 210, { 'data-fit': 1, 'aria-label': t('aria'), 'shape-rendering': 'crispEdges' }), S = 3.2; g.append(s('rect', { x: 4, y: 20, width: W * S, height: H * S, class: 'bxs' })); let d = ''; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (M[y * W + x]) { const q = y + Math.round((x - W / 2) * a); d += `M${(4 + x * S).toFixed(1)},${(20 + q * S).toFixed(1)}h${S}v${S}h-${S}z`; } g.append(s('path', { d, class: 'fk' })); P.forEach((v, y) => { if (v) g.append(s('rect', { x: 366, y: 20 + y * S, width: v, height: 2.6, class: v >= th ? 'fa' : 'fs' })); }); g.append(line(366 + th, 16, 366 + th, 202, 'lnr dash'), txt(366, 13, t('kazu'), 's'), txt(4, 13, t('gazou'), 's'));
+      const hit = P.map((v, y) => v >= th ? y : -1).filter(y => y >= 0), n = hit.filter((y, i) => i === 0 || y - hit[i - 1] > 1).length; view.replaceChildren(g, h('div', { class: 'reads' }, read(t('mitsuke'), t('hon', { n }))), h('p', { class: 'msg' }, t(n === 5 ? (k ? 's_naoshita' : 's_ok') : k && Math.abs(k - c) > .4 ? 's_katamuki' : n === 0 ? 's_takai' : 's_hikui'))); if (u && n === 5 && !k) api.done(0); if (u && n === 5 && k >= 2) api.done(1);
+    }
+    el.append(slider(t('sen'), 10, 108, 1, th, v => t('ko', { n: v }), v => { u = true; th = v; draw(); }).el, slider(t('katamuki'), 0, 4, .5, k, v => t('do', { n: v }), v => { u = true; k = v; draw(); }).el, slider(t('naosu'), 0, 4, .5, c, v => t('do', { n: v }), v => { u = true; c = v; draw(); }).el, view); draw();
+  });
+
+  /* 2. 場所が、音の高さになる */
+  window.CS.add('omnote', (el, t, api) => {
+    const NM = ['do', 're', 'mi', 'fa', 'so', 'ra', 'shi'], SEMI = [0, 2, 4, 5, 7, 9, 11]; let p = 4, clef = 'to', sh = 0, u = false; const seen = new Set(), view = h('div');
+    const note = () => { const base = clef === 'to' ? 4 * 7 + 2 : 2 * 7 + 4, n = base + p, oc = Math.floor(n / 7), d = n % 7, m = 12 * (oc + 1) + SEMI[d] + sh; return { d, oc, m, f: 440 * 2 ** ((m - 69) / 12) }; };
+    function draw() {
+      const { d, oc, m, f } = note(), g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') }), Y = i => 130 - i * 8; for (let i = 0; i <= 8; i += 2) g.append(line(30, Y(i), 450, Y(i), 'ln', { 'stroke-width': 1.5 })); for (let i = -2; i >= p; i -= 2) g.append(line(255, Y(i), 305, Y(i), 'ln', { 'stroke-width': 1.5 })); for (let i = 10; i <= p; i += 2) g.append(line(255, Y(i), 305, Y(i), 'ln', { 'stroke-width': 1.5 }));
+      if (clef === 'to') g.append(path(`M78,${Y(-1) + 8} C66,${Y(-2)} 62,${Y(0)} 74,${Y(0)} C92,${Y(0)} 100,${Y(3)} 84,${Y(4)} C64,${Y(5)} 60,${Y(0)} 82,${Y(0) + 2} C110,${Y(1)} 108,${Y(5)} 88,${Y(6)} C74,${Y(8)} 84,${Y(11)} 92,${Y(11)} C100,${Y(9)} 96,${Y(7)} 84,${Y(6)}`, 'lng', { 'stroke-width': 3 })); else g.append(path(`M70,${Y(6)} C70,${Y(9)} 104,${Y(9)} 102,${Y(5)} C100,${Y(2)} 82,${Y(0)} 70,${Y(-1)}`, 'lng', { 'stroke-width': 4 }), s('circle', { cx: 74, cy: Y(6), r: 5, class: 'fg' }), s('circle', { cx: 114, cy: Y(7), r: 3, class: 'fg' }), s('circle', { cx: 114, cy: Y(5), r: 3, class: 'fg' }));
+      g.append(s('ellipse', { cx: 280, cy: Y(p), rx: 11, ry: 7.5, transform: `rotate(-20 280 ${Y(p)})`, class: 'fa' }), line(p < 4 ? 290 : 270, Y(p), p < 4 ? 290 : 270, Y(p) + (p < 4 ? -52 : 52), 'lna', { 'stroke-width': 3 })); if (sh) g.append(txt(252, Y(p) + 6, sh > 0 ? '♯' : '♭', 'm b')); if (u) seen.add(clef + p); view.replaceChildren(g, h('div', { class: 'reads' }, read(t('oto'), t(NM[d]) + (sh > 0 ? '♯' : sh < 0 ? '♭' : '')), read(t('bango'), m), read(t('hz'), t('hzn', { n: f.toFixed(0) }))), h('p', { class: 'msg' }, t(p < 0 || p > 8 ? 's_kasen' : clef === 'to' ? 's_to' : 's_he')));
+      if (u && d === 0 && !sh && clef === 'to') api.done(0); if (seen.has('to' + p) && seen.has('he' + p)) api.done(1);
+    }
+    el.append(slider(t('takasa'), -4, 12, 1, p, v => t('danme', { n: v }), v => { u = true; p = v; draw(); }).el, pick([['to', t('c_to')], ['he', t('c_he')]], clef, v => { u = true; clef = v; draw(); }).el, pick([[0, t('sh0')], [1, '♯'], [-1, '♭']], sh, v => { u = true; sh = +v; draw(); }).el, view); draw();
+  });
+
+  /* 3. 数が合うように、読む */
+  window.CS.add('ombeat', (el, t, api) => {
+    const V = { 4: 'z', 2: 'n', 1: 's', .5: 'h' }, Q = [[[[2, .52], [1, .48]], [[1, .9]], [[1, .95]], [[1, .97]]], [[[1, .55], [.5, .45]], [[.5, .85]], [[1, .6], [2, .4]], [[1, .92]]], [[[1, .9]], [[.5, .51], [1, .49]], [[.5, .7], [1, .3]], [[1, .93]], [[1, .8], [2, .2]]]]; let q = 0, z = 'best', u = false; const seen = new Set(), view = h('div');
+    const best = () => Q[q].map(o => o[0]), fit = () => { let b = [-1, null]; const go = (i, sum, p, a) => { if (i === Q[q].length) { if (Math.abs(sum - 4) < .01 && p > b[0]) b = [p, a]; return; } for (const o of Q[q][i]) go(i + 1, sum + o[0], p * o[1], [...a, o]); }; go(0, 0, 1, []); return b[1]; };
+    const draw1 = (g, x, v) => { const y = 92, c = v >= 2 ? 'none' : null; g.append(s('ellipse', { cx: x, cy: y, rx: 11, ry: 7.5, transform: `rotate(-20 ${x} ${y})`, class: v >= 2 ? 'lna' : 'fa', fill: c, 'fill-opacity': v >= 2 ? 0 : 1, 'stroke-width': 3 })); if (v < 4) g.append(line(x + 10, y - 2, x + 10, y - 52, 'lna', { 'stroke-width': 3 })); if (v === .5) g.append(path(`M${x + 10},${y - 52} c2,14 18,14 10,32`, 'lna', { 'stroke-width': 3 })); };
+    function draw() { const A = z === 'best' ? best() : fit(), sum = A.reduce((a, o) => a + o[0], 0), g = svg(480, 160, { 'data-fit': 1, 'aria-label': t('aria') }); for (let i = 0; i < 5; i++) g.append(line(20, 60 + i * 16, 460, 60 + i * 16, 'ln', { opacity: .5 })); g.append(line(20, 60, 20, 124, 'ln', { 'stroke-width': 2 }), line(460, 60, 460, 124, 'ln', { 'stroke-width': 2 })); A.forEach((o, i) => { const x = 60 + i * (380 / A.length); draw1(g, x, o[0]); g.append(txt(x, 148, t('haku', { n: o[0], p: Math.round(o[1] * 100) }), 'm s')); }); if (u) { seen.add(z + q); if (z === 'fit') api.done(0); if (['fit0', 'fit1', 'fit2'].every(k => seen.has(k))) api.done(1); } const ok = Math.abs(sum - 4) < .01; view.replaceChildren(g, h('div', { class: 'reads' }, read(t('goukei'), t('hakun', { n: sum }))), h('p', { class: 'msg' }, t(z === 'best' ? (ok ? 's_ok' : 's_awanai') : A.every((o, i) => o === Q[q][i][0]) ? 's_onaji' : 's_fit'))); }
+    el.append(pick([[0, t('n1')], [1, t('n2')], [2, t('n3')]], q, v => { u = true; q = +v; draw(); }).el, pick([['best', t('m_best')], ['fit', t('m_fit')]], z, v => { u = true; z = v; draw(); }).el, view); draw();
+  });
+})();
