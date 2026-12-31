@@ -1,0 +1,34 @@
+/* 講座「書かなくても、わかる」：型推論 */
+(() => {
+  const { add, h, s, svg, txt, line, pick, btn } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = (m, c) => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.4em' }, c ? h('b', { class: c }, m) : m);
+
+  add('inferstep', (el, t, api) => {
+    /* 3つの関数。手がかりを1つずつ読む。st: 各時点の型 */
+    const PG = {
+      a: { code: ['def f(x, y):', '    if x:', '        return y + 1', '    return 0'], v: ['x', 'y', 'r'], st: [[null, 'A', 'B', 'C'], [1, 'bo', 'B', 'C'], [2, 'bo', 'in', 'C'], [2, 'bo', 'in', 'in'], [3, 'bo', 'in', 'in']], end: 'ok' },
+      b: { code: ['def g(x):', '    n = x + 1', '    if x:', '        return n', '    return 0'], v: ['x', 'n', 'r'], st: [[null, 'A', 'B', 'C'], [1, 'in', 'in', 'C'], [2, 'ng', 'in', 'C']], end: 'ng' },
+      c: { code: ['def pair(x, y):', '    return (y, x)'], v: ['x', 'y', 'r'], st: [[null, 'A', 'B', 'C'], [1, 'A', 'B', 'BA']], end: 'any' },
+      d: { code: ['def h(f, x):', '    y = f(x)', '    return y + 1'], v: ['f', 'x', 'r'], st: [[null, 'A', 'B', 'C'], [1, 'BD', 'B', 'C'], [2, 'Bi', 'B', 'in']], end: 'any' }
+    }; let k = 'a', i = 0; const view = h('div'), seen = {};
+    el.append(h('div', { class: 'row' }, pick(['a', 'b', 'c', 'd'].map(q => [q, t('p' + q)]), 'a', v => { k = v; i = 0; draw(1); }).el), h('div', { class: 'row' }, btn(t('nx'), () => { if (i < PG[k].st.length - 1) i++; draw(1); }, 'go'), btn(t('bk'), () => { i = 0; draw(1); })), view);
+    function draw(u) { const P = PG[k], S = P.st[i], n = P.code.length, last = i === P.st.length - 1, H = Math.max(n * 25 + 16, 118), g = svg(480, H, { 'data-fit': 1, 'aria-label': t('aria') }); g.append(s('rect', { x: 2, y: 2, width: 258, height: H - 4, rx: 8, class: 'bxs' })); P.code.forEach((c, j) => { if (S[0] === j) g.append(s('rect', { x: 6, y: 8 + j * 25, width: 250, height: 23, rx: 4, class: 'bx bxa' })); const m = c.match(/^ */)[0].length; g.append(s('text', { x: 14 + m * 8.4, y: 24 + j * 25, class: 'mono s' }, c.trim())); }); P.v.forEach((q, j) => { const ty = S[j + 1], known = !/^[A-D]$/.test(ty); g.append(txt(292, 28 + j * 36, q === 'r' ? t('ret') : q, 'e b'.replace('e', 'm')), s('rect', { x: 326, y: 8 + j * 36, width: 150, height: 29, rx: 6, class: 'bx' + (ty === 'ng' ? ' bxr' : known ? ' bxg' : '') }), txt(401, 28 + j * 36, t('t' + ty), 'm s b')); }); view.replaceChildren(g, msg(t(k + i))); if (!u) return; if (last && i) { seen[k] = 1; if (k === 'b') api.done(0); if (seen.c || seen.d) api.done(1); if (Object.keys(seen).length === 4) api.done(2); } }
+    draw();
+  });
+
+  /* 型の木を重ねる */
+  const show = (x, K, t) => { x = look(x, K); return Array.isArray(x) ? t('c' + x[0]) + '<' + x.slice(1).map(y => show(y, K, t)).join(', ') + '>' : x[0] === '?' ? x : t('b' + x); }, look = (x, K) => { while (typeof x === 'string' && x[0] === '?' && x in K) x = K[x]; return x; }, occ = (v, x, K) => { x = look(x, K); return x === v || (Array.isArray(x) && x.slice(1).some(y => occ(v, y, K))); };
+  add('unify', (el, t, api) => {
+    const Q = [[['L', '?a'], ['L', 'i']], [['P', '?a', 'i'], ['P', ['L', '?b'], '?b']], [['L', '?a'], 'i'], [['P', '?a', '?a'], ['P', 'i', 's']], ['?a', ['L', '?a']]]; let q = 0, K = {}, W = [], log = [], bad = null; const view = h('div'), seen = {};
+    const reset = () => { K = {}; W = [Q[q]]; log = []; bad = null; }; reset(); el.append(h('div', { class: 'row' }, pick(Q.map((_, i) => [String(i), t('q', { n: i + 1 })]), '0', v => { q = +v; reset(); draw(1); }).el), h('div', { class: 'row' }, btn(t('nx'), () => { step(); draw(1); }, 'go'), btn(t('bk'), () => { reset(); draw(1); })), view);
+    function step() { if (bad || !W.length) return; let [a, b] = W.shift(); a = look(a, K); b = look(b, K); const A = show(a, {}, t), B = show(b, {}, t); if (A === B) { log.push(t('l0', { a: A })); return; } if (typeof a === 'string' && a[0] === '?' || typeof b === 'string' && b[0] === '?') { if (!(typeof a === 'string' && a[0] === '?')) [a, b] = [b, a]; if (occ(a, b, K)) { bad = 'in'; log.push(t('l3', { a: show(a, {}, t), b: show(b, {}, t) })); return; } K[a] = b; log.push(t('l1', { a, b: show(b, {}, t) })); return; } if (Array.isArray(a) && Array.isArray(b) && a[0] === b[0]) { const N = []; for (let i = 1; i < a.length; i++) N.push([a[i], b[i]]); W = [...N, ...W]; log.push(t('l2', { a: t('c' + a[0]) })); return; } bad = 'ng'; log.push(t('l4', { a: A, b: B })); }
+    function draw(u) { const g = svg(480, 176, { 'data-fit': 1, 'aria-label': t('aria') }), node = (x, X, y, w) => { const a = Array.isArray(x), v = !a && x[0] === '?'; g.append(...(a ? x.slice(1).map((_, i) => line(X, y + 12, X + (i - (x.length - 2) / 2) * w, y + 52, 'ln')) : [])); if (a) x.slice(1).forEach((c, i) => node(c, X + (i - (x.length - 2) / 2) * w, y + 58, w * .62)); const kn = v && x in K; g.append(s('rect', { x: X - 36, y: y - 14, width: 72, height: 28, rx: 14, class: 'bx' + (v ? (kn ? ' bxg' : ' bxa') : ' bxb') }), txt(X, y + 5, a ? t('c' + x[0]) : v ? x : t('b' + x), 'm s b')); }; node(Q[q][0], 120, 22, 90); node(Q[q][1], 360, 22, 90); g.append(txt(240, 28, '=', 'm xl b')); const fin = !W.length && !bad, KS = Object.keys(K).sort(); view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kn'), KS.length ? KS.map(k => k + ' = ' + show(k, K, t)).join('、') : '—', bad ? 'ng' : fin ? 'ok' : '')), msg(log.length ? log[log.length - 1] + (fin ? t('fin') : '') : t('s0'))); if (!u) return; if (fin) { seen[q] = 1; if (q === 1) api.done(0); } if (bad) { seen[q] = 1; if (bad === 'in') api.done(1); } if (Object.keys(seen).length === 5) api.done(2); }
+    draw();
+  });
+
+  add('guesstype', (el, t, api) => {
+    const Q = [['same', 0], ['twice', 1], ['comp', 2], ['map', 3]], A = {}; let k = 0; const CD = [['def same(x):', '    return x'], ['def twice(f, x):', '    return f(f(x))'], ['def after(f, g, x):', '    return g(f(x))'], ['def all_do(f, items):', '    return [f(x) for x in items]']]; const view = h('div'), rs = h('div', { style: 'display:grid;gap:.4em' }); el.append(h('div', { class: 'row' }, pick(Q.map((_, i) => [String(i), t('q', { n: i + 1 })]), '0', v => { k = +v; draw(1); }).el), view, rs);
+    function draw(u) { const g = svg(480, 64, { 'data-fit': 1, 'aria-label': CD[k].join(' ') }); g.append(s('rect', { x: 2, y: 2, width: 476, height: 60, rx: 8, class: 'bxs' })); CD[k].forEach((c, j) => g.append(s('text', { x: 14 + c.match(/^ */)[0].length * 8.4, y: 25 + j * 25, class: 'mono' }, c.trim()))); view.replaceChildren(g, msg(A[k] === undefined ? t('s0') : A[k] === Q[k][1] ? t('ok') + t('w' + k) : t('n' + k))); rs.replaceChildren(...[0, 1, 2, 3].map(i => btn(t('o' + i), () => { A[k] = i; draw(1); }, A[k] === i ? 'go' : undefined))); if (!u) return; const ok = Q.filter((q, i) => A[i] === q[1]).length; if (ok >= 1) api.done(0); if (ok === 4) api.done(1); }
+    draw();
+  });
+})();
