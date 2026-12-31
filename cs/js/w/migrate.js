@@ -11,7 +11,7 @@
     el.append(slider(t('dan'), 0, 4, 1, 0, v => t(DAN[v]), v => { d = +v; u = 1; draw(); }).el, view);
     function draw() {
       const furui = ugoku(d, false), atara = ugoku(d, true), ryouhou = furui && atara;
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria') });
       /* 表の列 */
       g.append(txt(10, 20, t('hyou'), 's'));
       const COL = [[t('cName'), d <= 3], [t('cFull'), d >= 1]];
@@ -25,7 +25,7 @@
           arrow(186, y + 15, 230, y + 15, ok ? 'lna' : 'lnr'),
           txt(240, y + 20, t(ok ? 'ugoku' : 'kowareru'), 's' + (ok ? ' ac' : ' r')));
       });
-      g.append(txt(10, 196, t('setsumei'), 's'));
+      g.append(txt(10, 208, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('dan'), t(DAN[d])), rd(t('appFurui'), t(furui ? 'ugoku' : 'kowareru'), furui ? 'ok' : 'bad'), rd(t('appAtara'), t(atara ? 'ugoku' : 'kowareru'), atara ? 'ok' : 'bad')),
         msg(t('s_' + DAN[d])));
       view.dataset.v = [d, furui, atara].join(); if (!u) return;
@@ -42,7 +42,7 @@
       const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
       /* 時間軸：デプロイ中は新旧が混ざる */
       const X = s => 40 + s * 40;
-      g.append(line(40, 150, 440, 150, 'ln'), txt(40, 174, t('jikan'), 's'));
+      g.append(line(40, 150, 440, 150, 'ln'));
       for (let s = 0; s < 10; s++) {
         const konzai = s >= 2 && s <= 6;                   /* 入れ替え中 */
         const kowareru = ikki ? (s >= 2 && s <= 6) : false; /* 一気だと混在中に壊れる */
@@ -50,7 +50,7 @@
         if (kowareru) g.append(txt(X(s) + 20, 106, '×', 'm b r'));
       }
       g.append(txt(40, 50, t('konzai'), 's'), txt(X(2) + 2, 160, '↑', 's'), txt(X(6) + 38, 160, '↑', 'e s'),
-        txt(X(2), 180, t('kaishi'), 's'), txt(440, 180, t('kanryou'), 'e s'),
+        txt(X(2), 180, t('kaishi'), 's'), txt(440, 180, t('kanryou'), 'e s'), txt(40, 180, t('jikan'), 's'),
         txt(40, 30, t(ikki ? 'ikki_say' : 'dankai_say'), 's' + (ikki ? ' r' : ' ac')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('yarikata'), t(yari)), rd(t('teishi'), ikki ? t('aru') : t('nashi2'), ikki ? 'bad' : 'ok'), rd(t('tejun'), ikki ? '1' + t('kai') : '5' + t('kai'))),
         msg(t('s_' + yari)));
