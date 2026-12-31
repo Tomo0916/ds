@@ -20,7 +20,7 @@
         txt(30, 24, t('bou'), 's'), txt(440, 74, t('hiku'), 'e s g'));
       /* 誤差の棒 */
       const bw = Math.min(290, Math.max(2, gosa / 4 * 290));
-      g.append(txt(30, 126, t('gosa'), 's'), box(110, 112, bw, 20, gosa > 1 ? 'bxr' : 'bxa'), txt(118 + bw, 128, gosa.toFixed(3) + '%', 's'),
+      g.append(txt(30, 126, t('gosa2'), 's'), box(90, 112, bw, 20, gosa > 1 ? 'bxr' : 'bxa'), txt(98 + bw, 128, gosa.toFixed(3) + '%', 's'),
         txt(30, 158, t('setsumei'), 's'), txt(30, 176, t('setsumei2'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('yousosuu'), n + t('ko')), rd(t('keisan'), v.toFixed(5)), rd(t('gosa'), gosa.toFixed(3) + '%', gosa > 1 ? 'bad' : 'ok')),
         msg(t(n === 1 ? 's_arai' : n <= 4 ? 's_chuu' : 's_komakai')));
