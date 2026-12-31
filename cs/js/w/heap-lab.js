@@ -4,7 +4,7 @@
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = (m, c) => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, c ? h('b', { class: c }, m) : m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
 
   add('medstream', (el, t, api) => {
-    let A, seq, out = false; const view = h('div'), SRC = [310, 280, 450, 390, 330, 520, 300, 360, 410, 340, 370, 290, 480]; const reset = () => { A = []; seq = 0; out = false; }; reset(); el.append(view);
+    let A, seq, out = false; const view = h('div'), SRC = [310, 280, 450, 390, 330, 520, 300, 360, 410, 340, 370, 290, 480]; const reset = () => { A = SRC.slice(0, 3); seq = 3; out = false; }; reset(); el.append(view);
     const lo = [], hi = [];
     function draw(u) {
       const S = [...A].sort((a, b) => a - b), k = Math.ceil(S.length / 2), L = S.slice(0, k), R = S.slice(k), med = !S.length ? 0 : S.length % 2 ? L[k - 1] : (L[k - 1] + R[0]) / 2, avg = S.length ? S.reduce((a, b) => a + b, 0) / S.length : 0, g = svg(480, 226, { 'aria-label': t('aria') });
