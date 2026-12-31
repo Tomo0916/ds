@@ -188,6 +188,35 @@ task: 測って、線が上がり始める場所を見つける
 
 でたらめな順に読むのは、CPUに**先読み**をさせないためです。順番に読むと、CPUは「次も、となりだろう」と考えて、頼まれる前に取りに行きます。すると、遅さがかくれてしまい、段が見えなくなるのです。測りたいものだけが見えるように、測り方を工夫する。これも、実験の大切な技術です。
 
+キャッシュの動きは、短いプログラムでまねできます。64本のラインに、1本8個ずつ入るとして、同じ表を、2つの順番で読んでみます。
+
+:::code python
+from collections import OrderedDict
+
+def misses(order, lines=64):           # 64本のラインを置けるキャッシュ
+    cache, miss = OrderedDict(), 0
+    for address in order:
+        line = address // 8            # 1本に、となりどうしの8個が入る
+        if line in cache:
+            cache.move_to_end(line)    # 使ったので、いちばん新しくする
+        else:
+            miss += 1
+            cache[line] = True
+            if len(cache) > lines:
+                cache.popitem(last=False)    # いちばん長く使っていないものを捨てる
+    return miss
+
+N = 256                                # 256 × 256 の表
+print("横に読む", misses(r * N + c for r in range(N) for c in range(N)), "回、取りに行く")
+print("縦に読む", misses(r * N + c for c in range(N) for r in range(N)), "回、取りに行く")
+:::
+:::out
+横に読む 8192 回、取りに行く
+縦に読む 65536 回、取りに行く
+:::
+
+読んだ数は、どちらも65,536個。横に読めば、8個に1回しか取りに行きません。縦に読むと、もどってくるころには捨てられていて、毎回、取りに行きます。
+
 ## 同じ考え方は、いたるところにある
 
 「遠くにある大きいものを、近くの小さい場所に写しておく」という考え方は、CPU の中だけのものではありません。
