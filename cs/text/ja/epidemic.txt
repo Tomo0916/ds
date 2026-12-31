@@ -202,6 +202,7 @@ SIRモデル | SIR model | Susceptible（かかりうる）、Infectious（う�
 :::
 
 :::more
+- [[crowd]]：人の集まりを、1人ずつ計算する方法です
 - [[odestep]]：変わり方の式を、コンピュータが解くやり方です
 - [[debris]]：破片が破片をよぶ、同じ形の広がりです
 - [[tipping]]：少しずつ変えているのに、急に変わる境目
