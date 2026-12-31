@@ -24,11 +24,11 @@
 
   /* 2. 管の材料をまちがえると、ほる場所がずれる */
   window.CS.add('lkdig', (el, t, api) => {
-    const L = 100, V = { fe: 1220, pl: 530 }; let x = 25, map = 'fe', real = 'pl', u = false; const view = h('div');
+    const L = 100, V = { fe: 1220, pl: 530 }; let x = 25, map = 'fe', real = 'fe', u = false; const view = h('div');
     function draw() {
       const dt = (x - (L - x)) / V[real], raw = (L + V[map] * dt) / 2, out = raw < 0 || raw > L, calc = Math.max(0, Math.min(L, raw)), er = Math.abs(raw - x), g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') }), X = m => 40 + m * 4;
       g.append(line(20, 60, 460, 60, 'ln'), s('rect', { x: 40, y: 100, width: 400, height: 16, rx: 6, class: real === 'fe' ? 'fs' : 'fb' })); for (const m of [0, 100]) g.append(line(X(m), 44, X(m), 100, 'ln'), s('rect', { x: X(m) - 13, y: 34, width: 26, height: 14, rx: 3, class: 'fg' }), txt(X(m), 26, t(m ? 'kb' : 'ka'), 'm s'));
-      g.append(s('circle', { cx: X(x), cy: 108, r: 8, class: 'fr' }), txt(X(x), 142, t('more'), 'm s'), path(`M${X(calc) - 12},60 L${X(calc)},84 L${X(calc) + 12},60 Z`, 'fa'), txt(X(calc), 52, t('ana'), 'm s b')); if (er > 1) g.append(line(X(x), 154, X(calc), 154, 'lnr'), txt((X(x) + X(calc)) / 2, 167, t('m', { n: er.toFixed(0) }), 'm s'));
+      g.append(s('circle', { cx: X(x), cy: 108, r: 8, class: 'fr' }), txt(X(x), 142, t('more'), 'm s'), ...(out ? [] : [path(`M${X(calc) - 12},60 L${X(calc)},84 L${X(calc) + 12},60 Z`, 'fa'), txt(X(calc) < 90 ? 60 : X(calc) > 390 ? 420 : X(calc), 52, t('ana'), (X(calc) < 90 ? '' : X(calc) > 390 ? 'e' : 'm') + ' s b')])); if (er > 1 && !out) g.append(line(X(x), 154, X(calc), 154, 'lnr'), txt((X(x) + X(calc)) / 2, 167, t('m', { n: er.toFixed(0) }), 'm s'));
       view.replaceChildren(g, h('div', { class: 'reads' }, read(t('sa'), t('ms', { n: Math.abs(dt * 1000).toFixed(0) })), read(t('zure'), t('m', { n: er.toFixed(0) }))), h('p', { class: 'msg' }, t(map === real ? 's_ok' : out ? 's_soto' : er < 3 ? 's_naka' : 's_ng')));
       if (u && map !== real && er >= 15) api.done(0); if (u && map !== real && er < 3) api.done(1);
     }
