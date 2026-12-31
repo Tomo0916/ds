@@ -33,7 +33,7 @@
     el.append(h('div', { class: 'row' }, btn(t('shiko'), susumu, 'primary'), btn(t('hajime'), () => { dan = 0; u = 1; draw(); }, 'sm')), view);
     function draw() {
       const kai = dan * 256, mekura = Math.pow(256, dan);
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
       for (let i = 0; i < DAN; i++) { const x = 20 + i * 92, tsuuka = i < dan;
         g.append(box(x, 40, 76, 38, tsuuka ? 'bxa' : 'bx'), txt(x + 38, 58, t('kan') + (i + 1), 'm s' + (tsuuka ? ' ac' : ' g')),
           txt(x + 38, 72, tsuuka ? t('toota') : t('madada'), 'm s' + (tsuuka ? ' ac' : ' g')));
@@ -41,7 +41,7 @@
       g.append(txt(20, 32, t('michi'), 's'),
         txt(20, 110, t('michibiki') + '：' + kai.toLocaleString() + t('kai'), 's ac'),
         txt(20, 132, t('mekura') + '：' + (dan ? mekura.toLocaleString() : '1') + t('kai'), 's r'),
-        txt(20, 162, t('setsumei'), 's'), txt(20, 178, t('setsumei2'), 's'));
+        txt(20, 166, t('setsumei'), 's'), txt(20, 186, t('setsumei2'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('toota2'), dan + ' / ' + DAN), rd(t('michibiki'), kai.toLocaleString() + t('kai')), rd(t('mekura'), (dan ? mekura.toLocaleString() : '1') + t('kai'), dan >= 4 ? 'bad' : '')),
         msg(t(dan === 0 ? 's_zero' : dan < DAN ? 's_tochuu' : 's_kanryou')));
       view.dataset.v = [dan, kai].join();
