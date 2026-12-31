@@ -523,6 +523,8 @@
  ["音響エコーキャンセル","acoustic echo cancellation","echo は「こだま」、cancel は「取り消す」。","meeting"],
  ["ダブルトーク","double-talk","2人が、同時に話すこと。","meeting"],
  ["パケットロス隠し","packet loss concealment","conceal は「かくす」。なくなった音を、うめること。","meeting"],
+ ["端から端までの暗号化","end-to-end encryption（E2EE）","end は「はし」。送る人の機械で閉じ、受け取る人の機械で開く。間では、だれも開けない。","messenger"],
+ ["メタデータ","metadata","meta は「〜についての」。中身ではなく、「だれが、いつ、どこから」のような、中身についての情報。","messenger"],
  ["プッシュ通知","push notification","push は「押す」。向こうから押し出してくる通知。反対に、自分から取りに行くのは pull（引く）。","push"],
  ["トークン","device token","token は「合い札、しるし」。スマホとアプリの組につけられた、でたらめな文字の番号。","push"],
  ["ポーリング","polling","poll は「一人ずつ意見を聞いて回る」。決まった間隔で、変化がないか聞くこと。","push"],
