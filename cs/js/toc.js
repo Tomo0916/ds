@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 319,
+  V: 320,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -229,7 +229,7 @@ window.CS_TOC = {
     { id: 'vr', g: 'media', w: ['vr'], uses: ['newton', 'matrix', 'parallel'] },
     { id: 'mocap', g: 'media', w: ['mocap'], uses: ['geom', 'newton', 'estimate'] },
     { id: 'worldgen', g: 'media', w: ['worldgen'], uses: ['hash', 'life', 'tipping'] },
-    { id: 'blockchain', g: 'web', w: ['blockchain'], uses: ['replication', 'pnp', 'errors'] },
+    { id: 'blockchain', g: 'web', w: ['blockchain', 'blockchain-lab'], uses: ['replication', 'pnp', 'errors'] },
     { id: 'gpu', g: 'chip', w: ['gpu'], uses: ['matrix', 'cache', 'float'] },
     { id: 'ssd', g: 'chip', w: ['ssd'], uses: ['latch', 'cache', 'errors'] },
     { id: 'litho', g: 'chip', w: ['litho'], uses: ['color', 'backprop', 'power'] },
@@ -319,7 +319,7 @@ window.CS_TOC = {
     { id: 'recommend', g: 'use', w: ['recommend'], uses: ['matrix', 'heap', 'graph'] },
     { id: 'gps', g: 'use', w: ['gps'], uses: ['latch', 'gates', 'bits'] },
     { id: 'map', g: 'use', w: ['map'], uses: ['recursion', 'cache', 'index'] },
-    { id: 'token', g: 'ai', w: ['token'], uses: ['text', 'compress', 'bigo'] },
+    { id: 'token', g: 'ai', w: ['token', 'token-lab'], uses: ['text', 'compress', 'bigo'] },
     { id: 'speech', g: 'ai', w: ['speech'], uses: ['entropy', 'automata', 'dp'] },
     { id: 'speaker', g: 'ai', w: ['speaker'], uses: ['bayes', 'queue', 'wave'] },
     { id: 'tts', g: 'ai', w: ['tts'], uses: ['dp', 'wave', 'learn'] },
