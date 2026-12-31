@@ -226,6 +226,7 @@ NFC | Near Field Communication | near field は「近い場」。10 cm ほどの
 :::
 
 :::more
+- [[cipher]]：カードの中で動いている、暗号の中身です
 - [[ecurve]]：小さな機械に向く、小さな鍵の話です
 - [[carkey]]：近づくだけで、開く鍵
 - [[remocon]]：話す相手が、近くにいるとき
