@@ -18,12 +18,13 @@
       slider(t('haba'), 1, 4, 1, 1, v => v + t('ko'), v => { haba = +v; u = 1; draw(); }).el, view);
     function draw() {
       const M = RETSU[kind], { c, yotei } = sched(M, haba), ipc = M.length / c;
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const fukasa = Math.max(...yotei.map(r => r.length), 1), YL = 30 + fukasa * 32 + 18;
+      const g = svg(480, YL + 34, { 'data-fit': 1, 'aria-label': t('aria') });
       const W = Math.min(50, 440 / Math.max(c, 1));
       yotei.forEach((row, i) => { const x = 30 + i * W;
-        g.append(txt(x + W / 2, 170, String(i + 1), 'm s g'));
+        g.append(txt(x + W / 2, YL, String(i + 1), 'm s g'));
         row.forEach((n, j) => g.append(box(x + 2, 30 + j * 32, W - 6, 28, 'bxa'), txt(x + W / 2, 49 + j * 32, String(n), 'm s mono ac'))); });
-      g.append(txt(30, 22, t('meirei'), 's'), txt(30, 186, t('kurokku'), 's'));
+      g.append(txt(30, 22, t('meirei'), 's'), txt(30, YL + 28, t('kurokku'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('haba'), haba + t('ko')), rd(t('kurokku'), c + t('kai')), rd(t('ipc'), ipc.toFixed(2), ipc >= 2 ? 'ok' : ipc < 1.2 ? 'bad' : '')),
         msg(t('s_' + kind + (haba === 1 ? '1' : haba >= 3 ? '4' : '2'))));
       view.dataset.v = [kind, haba, c].join(); if (!u) return;
