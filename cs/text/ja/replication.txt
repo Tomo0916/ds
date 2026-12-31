@@ -261,6 +261,7 @@ CAP | Consistency, Availability, Partition tolerance | 正しさ（一貫性）�
 :::
 
 :::more
+- [[merkle]]：写しどうしのくいちがいを、少ない通信で見つけます
 - [[byz]]：うそつきが、まざっても
 - [[clocks]]：どちらが、新しいか
 - [[transaction]]：1台の中での、約束
