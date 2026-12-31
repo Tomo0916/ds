@@ -168,6 +168,7 @@ print("直した ", code, " 番号のXOR =", ones(code))
 :::
 
 :::more
+- [[crt]]：あまりの世界で、まちがいを直す
 - [[dram]]：となりをたたくだけで、文字が化ける、メモリの問題です
 - [CS Unplugged「まちがいの検出と訂正」](https://www.csunplugged.org/en/topics/error-detection-and-correction/)：カードを使った、縦と横のパリティの手品（英語）
 - [[qr]]：よごれても読める、身近な例です
