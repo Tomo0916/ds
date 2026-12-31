@@ -228,6 +228,7 @@ ML-KEM | Module-Lattice-Based Key-Encapsulation Mechanism | 2024年に標準に�
 :::
 
 :::more
+- [[qkd]]：物理で守る方法と、計算で守る方法
 - [[oneway]]：いまの鍵が、何に寄りかかっているか
 - [[ecurve]]：32バイトの、いまの鍵
 - [[quantum]]：1994年に見つかった、破り方
