@@ -235,8 +235,7 @@ task: 新しく現れた星を当てる
 :::
 
 :::more
-- [[camera]]
-- [[spread]]
-- [[conv]]
-- [[deepspace]]
+- [[camera]]：1枚の写真が、できるまで
+- [[spread]]：重ねると、ばらつきがへる理由
+- [[deepspace]]：弱すぎる信号から、写真を取り出す
 :::

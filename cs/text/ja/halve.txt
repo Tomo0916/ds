@@ -216,8 +216,7 @@ task: 卵2個で、14回以下で調べ終わる
 :::
 
 :::more
-- [[bigo]]
-- [[testing]]
-- [[invariant]]
-- [[newton]]
+- [[bigo]]：半分にする力
+- [[invariant]]：はさみ続けていることを、確かめる
+- [[newton]]：もっと少ない回数で、近づく
 :::

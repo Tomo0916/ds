@@ -231,8 +231,7 @@ task: まん中の仕事が10ミリ秒以上でも、まにあうようにする
 :::
 
 :::more
-- [[process]]
-- [[concurrency]]
-- [[queue]]
-- [[control]]
+- [[process]]：1つのCPUを、分け合う
+- [[queue]]：混むと、急に待たされる
+- [[control]]：決まった間かくで、直しつづける
 :::

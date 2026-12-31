@@ -183,8 +183,7 @@ LINE では、トークの設定から「Letter Sealing」の表示を開くと�
 :::
 
 :::more
-- [[oneway]]
-- [[hash]]
-- [[share]]
-- [[carkey]]
+- [[oneway]]：だれでも閉められる鍵
+- [[share]]：1人では開けられない秘密
+- [[email]]：差出人を、たしかめる
 :::

@@ -203,8 +203,7 @@ task: 呼ぶたびに1枚にして、正しい答えを出す
 :::
 
 :::more
-- [[compile]]
-- [[grammar]]
-- [[recursion]]
-- [[quine]]
+- [[grammar]]：文を、木に直す
+- [[compile]]：動かす前に、全部を訳す
+- [[quine]]：自分を書き出すプログラム
 :::

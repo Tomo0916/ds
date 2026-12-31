@@ -190,8 +190,7 @@ CNOT | controlled NOT | 1つめが1のときだけ、2つめをNOTする。contr
 :::
 
 :::more
-- [[power]]
-- [[entropy]]
-- [[gates]]
-- [[quantum]]
+- [[power]]：いまのチップは、なぜ熱いのか
+- [[entropy]]：情報の量を、数で表す
+- [[gates]]：0と1を消す回路
 :::

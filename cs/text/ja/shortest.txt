@@ -174,8 +174,7 @@ for name, s in (("くじ", digits), ("式", made), ("くり返し", story[:10000
 :::
 
 :::more
-- [[compress]]
-- [[entropy]]
-- [[random]]
-- [[halting]]
+- [[compress]]：短く書く、実際の方法
+- [[entropy]]：平均して、どこまで縮むか
+- [[halting]]：計算できないこと
 :::
