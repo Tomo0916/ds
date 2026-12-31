@@ -16,12 +16,12 @@
     return { saidai, kin, nokori: mizu, lv, ds };
   }
   function chart(t, r) {
-    const g = svg(480, 160, { 'data-fit': 1, 'aria-label': t('aria') }), X = i => 30 + i / 23 * 420, YL = v => 118 - v / YOU * 94, YD = v => 150 - v / 700 * 36;
+    const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') }), X = i => 44 + i / 23 * 410, YL = v => 110 - v / YOU * 86, YD = v => 158 - v / 700 * 34;
     let a = '', b = ''; r.lv.forEach((v, i) => a += (a ? 'L' : 'M') + X(i).toFixed(1) + ' ' + YL(v).toFixed(1));
     r.ds.forEach((v, i) => b += (b ? 'L' : 'M') + X(i).toFixed(1) + ' ' + YD(v).toFixed(1));
-    g.append(line(30, YL(YOU), 450, YL(YOU), 'lnr'), txt(34, YL(YOU) - 5, t('mansui'), 's r'), path(a, 'lnb', { style: 'fill:none;stroke-width:2.4' }),
-      line(30, YD(KAWA), 450, YD(KAWA), 'lnr', { style: 'stroke-dasharray:3 3' }), path(b, 'lng', { style: 'fill:none;stroke-width:2' }),
-      txt(30, 16, t('aosen'), 's bl'), txt(30, 136, t('midorisen'), 's'), txt(30, 158, '0' + t('ji'), 's'), txt(450, 158, '24' + t('ji'), 'e s'));
+    g.append(line(44, YL(YOU), 458, YL(YOU), 'lnr'), txt(40, YL(YOU) + 4, t('mansui'), 'e s r'), path(a, 'lnb', { style: 'fill:none;stroke-width:2.4' }),
+      line(44, YD(KAWA), 458, YD(KAWA), 'lnr', { style: 'stroke-dasharray:3 3' }), txt(40, YD(KAWA) + 4, t('genkai'), 'e s r'), path(b, 'lng', { style: 'fill:none;stroke-width:2' }),
+      txt(44, 14, t('aosen'), 's bl'), txt(44, 128, t('midorisen'), 's'), txt(44, 176, '0' + t('ji'), 's'), txt(458, 176, '24' + t('ji'), 'e s'));
     return g;
   }
   add('damrun', (el, t, api) => {

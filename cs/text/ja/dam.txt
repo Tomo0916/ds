@@ -24,8 +24,9 @@ hare: 雨が来なかった
 mokuhyou: 下げておく目標
 aria: 24時間の水位と、下流へ流す量
 mansui: 満水
+genkai: 限界
 aosen: 青：ダムの水の量
-midorisen: 緑：下流へ流す量（点線が川の限界）
+midorisen: 緑：下流へ流す量
 ji: 時
 saidai: 下流への最大
 kinkyuu: 緊急放流の量
@@ -131,8 +132,9 @@ itsu: 放流を始める時刻
 ji: 時
 aria: 始める時刻と、緊急放流の量
 mansui: 満水
+genkai: 限界
 aosen: 青：ダムの水の量
-midorisen: 緑：下流へ流す量（点線が川の限界）
+midorisen: 緑：下流へ流す量
 saidai: 下流への最大
 kinkyuu: 緊急放流の量
 s_hayai: 雨が来る前から空けはじめたので、山場を受け止める余裕ができました。
