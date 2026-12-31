@@ -35,17 +35,17 @@
     el.append(h('div', { class: 'row' }, pick([['onaji', t('onaji2')], ['betsu', t('betsu')]], oki, v => { oki = v; u = 1; mita.add(v); draw(); }).el), view);
     function draw() {
       const onaji = oki === 'onaji', kaisuu = onaji ? 9 : 310;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
       /* キャッシュライン 64バイトの箱 */
       [0, 1].forEach(ln => { const x = 30, y = 26 + ln * 50;
         if (ln === 1 && onaji) return;
-        g.append(box(x, y, 420, 36, 'bx'), txt(x + 6, y + 14, t('line') + (ln + 1) + '（64' + t('byte') + '）', 's'));
+        g.append(box(x, y, 420, 48, 'bx'), txt(x + 6, y + 15, t('line') + (ln + 1) + '（64' + t('byte') + '）', 's'));
         const okiba = onaji ? [[0, 'a'], [1, 'b']] : ln === 0 ? [[0, 'a']] : [[0, 'b']];
-        okiba.forEach(([k, na]) => g.append(box(x + 10 + k * 60, y + 16, 54, 16, na === 'a' ? 'bxa' : 'bxr'), txt(x + 37 + k * 60, y + 29, t('hensuu' + na), 'm s'))); });
-      const y2 = onaji ? 86 : 136;
+        okiba.forEach(([k, na]) => g.append(box(x + 10 + k * 64, y + 23, 58, 18, na === 'a' ? 'bxa' : 'bxr'), txt(x + 39 + k * 64, y + 37, t('hensuu' + na), 'm s'))); });
+      const y2 = onaji ? 92 : 142;
       g.append(txt(30, y2 + 10, t('core') + '0 → ' + t('hensuua') + '　' + t('core') + '1 → ' + t('hensuub'), 's'),
         txt(30, y2 + 34, t('kousin') + '：' + kaisuu + t('oku'), 's' + (onaji ? ' r' : ' ac')),
-        txt(10, 176, t('setsumei'), 's'));
+        txt(10, 192, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('okiba'), t(onaji ? 'onaji2' : 'betsu')), rd(t('kousin'), kaisuu + t('oku'), onaji ? 'bad' : 'ok'), rd(t('sa'), onaji ? '1×' : '34×', onaji ? 'bad' : 'ok')),
         msg(t('s_' + oki)));
       view.dataset.v = [oki, kaisuu].join(); if (!u) return;
