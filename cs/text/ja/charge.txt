@@ -263,6 +263,7 @@ USB PD | USB Power Delivery | delivery は「届けること」。電気の届�
 :::
 
 :::more
+- [[pillcam]]：カプセル1個分の電池で、8時間もたせる話
 - [[control]]：測って、直すくり返し
 - [[kalman]]：直接見えない残りを、推しはかる
 - [[evmotor]]：ためた電気で、車を走らせます
