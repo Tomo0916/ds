@@ -183,6 +183,8 @@ CISC | Complex Instruction Set Computer | 「複雑な命令の、コンピュ�
 :::
 
 :::more
+- [[wasm]]：仮想の命令の集まり
+- [[wasm]]：仮想の命令の集まり
 - [[ooo]]：命令の見え方と、実際の実行
 - [[mmio]]：命令の、決めごと
 - [[mux]]：命令を読み解いて、回路を動かす
