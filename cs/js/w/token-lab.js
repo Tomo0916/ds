@@ -10,7 +10,7 @@
     const row = (v, c) => h('div', { style: 'display:flex;gap:6px;justify-content:flex-end;margin:6px 0;flex-wrap:wrap' }, ...cut(v).map(([x, p]) => h('span', { style: `border:1.5px solid var(${c});border-radius:8px;padding:4px 8px;text-align:center` }, h('b', { style: 'font-family:var(--mono);font-size:1.15em' }, x), h('br'), h('small', {}, kurai(p)))));
     function draw() {
       const A = cut(a), B = cut(b), mn = Math.min(a.length, b.length), E = Q => Q.map(x => x[1]).filter(p => p < mn).join(), same = E(A) === E(B); if (!same) saw = 1;
-      view.replaceChildren(row(a, '--on'), h('p', { class: 's', style: 'text-align:right;margin:0' }, '＋'), row(b, '--blue'), h('div', { class: 'reads' }, read(t('soroi'), t(same ? 'hai' : 'iie'))), h('p', { class: 'msg' }, t(m === 'r' ? 's_r' : same ? 's_l1' : 's_l')));
+      view.replaceChildren(row(a, '--acc'), h('p', { class: 's', style: 'text-align:right;margin:0' }, '＋'), row(b, '--blue'), h('div', { class: 'reads' }, read(t('soroi'), t(same ? 'hai' : 'iie'))), h('p', { class: 'msg' }, t(m === 'r' ? 's_r' : same ? 's_l1' : 's_l')));
       if (u && m === 'l' && !same) api.done(0); if (u && m === 'r' && saw) api.done(1);
     }
     const mk = n => String(1 + Math.floor(R() * 9)) + Array.from({ length: n - 1 }, () => Math.floor(R() * 10)).join('');

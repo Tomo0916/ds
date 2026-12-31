@@ -8,7 +8,7 @@
   window.CS.add('bpflag', (el, t, api) => {
     const NM = t('names').split('/'); let v = 0b1010, m = 0b0110, op = 'or', u = false; const view = h('div'), used = new Set();
     const F = { or: (a, b) => a | b, and: (a, b) => a & b, andn: (a, b) => a & ~b & 15, xor: (a, b) => a ^ b };
-    const row = (lab, x, on, res) => h('tr', {}, h('td', { style: 'white-space:nowrap' }, lab), ...[3, 2, 1, 0].map(i => h('td', { style: 'text-align:center;padding:4px' }, on ? h('button', { type: 'button', class: 'sw', 'aria-pressed': String(!!(x >> i & 1)), 'aria-label': NM[3 - i], onclick: () => { u = true; on(i); } }, x >> i & 1) : h('b', { style: 'font-family:var(--mono);font-size:1.3em' + (res && ((v >> i & 1) !== (x >> i & 1)) ? ';color:var(--on)' : '') }, x >> i & 1))));
+    const row = (lab, x, on, res) => h('tr', {}, h('td', { style: 'white-space:nowrap' }, lab), ...[3, 2, 1, 0].map(i => h('td', { style: 'text-align:center;padding:4px' }, on ? h('button', { type: 'button', class: 'sw', 'aria-pressed': String(!!(x >> i & 1)), 'aria-label': NM[3 - i], onclick: () => { u = true; on(i); } }, x >> i & 1) : h('b', { style: 'font-family:var(--mono);font-size:1.3em' + (res && ((v >> i & 1) !== (x >> i & 1)) ? ';color:var(--acc)' : '') }, x >> i & 1))));
     function draw() {
       const r = F[op](v, m); view.replaceChildren(h('table', { class: 't' }, h('thead', {}, h('tr', {}, h('th', {}, ''), ...NM.map(x => h('th', { style: 'text-align:center' }, x)))), h('tbody', {}, row(t('ima'), v, i => { v ^= 1 << i; draw(); }), row(t('mask'), m, i => { m ^= 1 << i; draw(); }), row(t('kekka'), r, null, true))), h('p', { class: 'msg' }, t('s_' + op)));
       if (u) { used.add(op); if (used.size === 4) api.done(0); if (op === 'andn' && m === 0b0100 && (v & 4)) api.done(1); }
