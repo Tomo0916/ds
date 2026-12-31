@@ -18,7 +18,7 @@
         txt(X(5.6), 36, t('koko'), 's g'), path(d, 'lna', { style: 'fill:none;stroke-width:2.2' }));
       TEN.forEach(([x, y]) => g.append(box(X(x) - 4, Y(y) - 4, 8, 8, 'bxa')));
       g.append(txt(10, 20, t('ten'), 's'), txt(10, 186, t('setsumei'), 's'),
-        txt(440, 170, 'x = 9', 'e s'), txt(X(9), Y(f(9)) - 10, f(9).toFixed(1), 'm s ac'));
+        txt(440, 174, 'x = 9', 'e s'), txt(X(9) - 6, Y(f(9)) + 18, f(9).toFixed(1), 'e s ac'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('katei'), t(kata)), rd(t('x9'), f(9).toFixed(1), 'ok'), rd(t('mita'), mita.size + '/3')),
         msg(t('s_' + kata)));
       view.dataset.v = [kata, f(9).toFixed(1)].join(); if (!u) return;
