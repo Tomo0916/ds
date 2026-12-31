@@ -25,7 +25,7 @@
       if (mode === 'sou') { for (let k = 0; k <= 104 && tried <= step; k++) { tried++; if (M.every((m, i) => k % m === R[i])) { ans = k; break; } cur = k; } log = [t('l_sou', { n: Math.min(step, 104), a: cur })]; }
       else { /* 1つずつ、条件を足していく */ cur = R[0]; mod = M[0]; const steps = [[cur, mod]]; for (let i = 1; i < 3 && i <= step; i++) { while (cur % M[i] !== R[i]) cur += mod; mod *= M[i]; steps.push([cur, mod]); } if (step >= 2) ans = cur; log = steps.map(([c, m], i) => t('l_kumi', { i: i + 1, c, m })); }
       const W = 420 / 105; for (let k = 0; k <= 104; k++) { const ok = M.every((m, i) => k % m === R[i]), seen = mode === 'sou' ? k < tried : k <= cur; g.append(s('rect', { x: 30 + k * W, y: 30, width: W - .3, height: 26, class: ok ? 'fg' : seen ? 'fb' : 'fs', opacity: ok ? .9 : seen ? .35 : .12 })); }
-      g.append(txt(30, 24, '0', 's'), txt(450, 24, '104', 'e s')); log.forEach((s2, i) => g.append(txt(30, 84 + i * 24, s2, 's mono')));
+      g.append(txt(30, 24, '0', 's'), txt(450, 24, '104', 'e s')); log.forEach((s2, i) => g.append(txt(30, 78 + i * 22, s2, 's mono')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('shirabeta'), mode === 'sou' ? t('ko', { n: Math.min(step + 1, 105) }) : t('ko', { n: Math.min(step + 1, 3) })), rd(t('kotae'), ans < 0 ? '—' : ans, ans >= 0 ? 'ok' : '')), msg(t(ans >= 0 ? (mode === 'sou' ? 's_sou_ok' : 's_kumi_ok') : mode === 'sou' ? 's_sou' : 's_kumi'))); view.dataset.v = [mode, step, ans].join(); if (!u) return; if (mode === 'sou' && ans >= 0) api.done(0); if (mode === 'kumi' && ans >= 0) api.done(1); void D;
     }
     draw();
@@ -38,7 +38,7 @@
     function draw() {
       const M = P.slice(0, k), prod = M.reduce((a, b) => a * b, 1), real = A * B, ok = prod > real;
       const g = svg(480, 150, { 'data-fit': 1, 'aria-label': t('aria') }); M.forEach((m, i) => { const x = 16 + i * 76; g.append(s('rect', { x, y: 24, width: 66, height: 52, rx: 6, class: 'bxb' }), txt(x + 33, 44, t('wari', { n: m }), 'm s'), txt(x + 33, 66, (A % m) + '×' + (B % m) + '', 'm s'), txt(x + 33, 92, '→ ' + (A % m) * (B % m) % m, 'm s b')); });
-      const X = v => 24 + Math.log10(Math.max(10, v)) / 14 * 430; g.append(line(24, 126, 460, 126, 'ln'), s('circle', { cx: X(real), cy: 126, r: 7, class: 'fa' }), txt(X(real), 146, t('kotae2'), 'm s'), s('circle', { cx: X(prod), cy: 126, r: 7, class: ok ? 'fg' : 'fr' }), txt(X(prod), 112, t('habaa'), 'm s'));
+      const X = v => 24 + Math.min(1, Math.max(0, (Math.log10(Math.max(10, v)) - 1) / 7)) * 430; g.append(line(24, 126, 460, 126, 'ln'), s('circle', { cx: X(real), cy: 126, r: 7, class: 'fa' }), txt(X(real), 150, t('kotae2'), 'm s'), s('circle', { cx: X(prod), cy: 126, r: 7, class: ok ? 'fg' : 'fr' }), txt(X(prod), 112, t('habaa'), 'm s'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hyougen'), prod.toExponential(1), ok ? 'ok' : 'bad'), rd(t('hontou'), real.toExponential(1)), rd(t('kekka'), t(ok ? 'modoseru' : 'muri'), ok ? 'ok' : 'bad')), msg(t(ok ? 's_ok' : 's_tarinai'))); view.dataset.v = [k, prod, ok].join(); if (!u) return; if (!ok) D1.add(1); if (ok) D1.add(2); if (D1.size === 2) api.done(0);
     }
     const D1 = new Set();
