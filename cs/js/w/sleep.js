@@ -9,13 +9,13 @@
     el.append(h('div', { class: 'row' }, pick(C.map((c, k) => [String(k), t(c[0])]), '0', v => { i = +v; u = 1; mita.add(i); draw(); }).el), view);
     function draw() {
       const [na, w, fukki] = C[i];
-      const g = svg(480, 160, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
       C.forEach(([k, ww], j) => { const x = 30 + j * 110, hh = ww * 90;
         g.append(box(x, 110 - hh, 80, hh, j === i ? 'bxa' : 'bx'), txt(x + 40, 126, t(k), 'm s' + (j === i ? ' ac' : '')),
           txt(x + 40, 104 - hh, (ww * 100).toFixed(0) + '%', 'm s')); });
       g.append(line(20, 110, 460, 110, 'ln'), txt(20, 20, t('denryoku'), 's'),
         txt(20, 148, t('fukki') + '：' + (fukki < .01 ? t('sugu') : fukki < .1 ? (fukki * 1000).toFixed(0) + t('micro') : (fukki * 1000).toFixed(0) + t('micro')), 's'),
-        txt(20, 160, t('setsumei'), 's'));
+        txt(20, 174, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('jotai'), t(na)), rd(t('denryoku'), (w * 100).toFixed(0) + '%', w < .1 ? 'ok' : 'bad'), rd(t('fukki'), fukki === 0 ? '0' : (fukki * 1000).toFixed(0) + t('micro'), fukki > .1 ? 'bad' : '')),
         msg(t('s_' + na)));
       view.dataset.v = [na, w].join(); if (!u) return;
@@ -61,13 +61,13 @@
       const E = hz => { const u2 = 1 / hz; return u2 > SHIME ? null : (p + hz ** 3) * u2 + .05 * (SHIME - u2); };
       const hz = hayasa / 10, e = E(hz);
       let best = null; for (let k = 5; k <= 20; k++) { const v = E(k / 10); if (v !== null && (best === null || v < best[1])) best = [k / 10, v]; }
-      const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 186, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = v => 30 + (v - .5) / 1.5 * 400, Y = v => 130 - Math.min(1, v / 9) * 100;
       let d = ''; for (let k = 5; k <= 20; k++) { const v = E(k / 10); if (v !== null) d += (d ? 'L' : 'M') + X(k / 10).toFixed(1) + ' ' + Y(v).toFixed(1); }
       g.append(line(30, 130, 440, 130, 'ln'), path(d, 'lna', { style: 'fill:none;stroke-width:2.2' }),
         box(X(hz) - 4, Y(e) - 4, 8, 8, 'bxa'), line(X(best[0]), 30, X(best[0]), 134, 'lng', { style: 'stroke-dasharray:3 3' }),
-        txt(Math.max(70, Math.min(410, X(best[0]))), 26, t('saiteki'), 'm s g'),
-        txt(30, 148, '0.5' + t('bai'), 's'), txt(440, 148, '2.0' + t('bai'), 'e s'), txt(20, 22, t('denryokuryou'), 's'), txt(20, 166, t('setsumei'), 's'));
+        txt(Math.max(70, Math.min(410, X(best[0]))), 162, t('saiteki'), 'm s g'),
+        txt(30, 146, '0.5' + t('bai'), 's'), txt(440, 146, '2.0' + t('bai'), 'e s'), txt(20, 22, t('denryokuryou'), 's'), txt(20, 182, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hayasa'), hz.toFixed(1) + t('bai')), rd(t('denryokuryou'), e.toFixed(2) + ' J', Math.abs(hz - best[0]) < .051 ? 'ok' : 'bad'), rd(t('saiteki'), best[0].toFixed(1) + t('bai'))),
         msg(t(Math.abs(hz - best[0]) < .051 ? 's_best' : shuuhen === 'ookii' ? 's_ookii' : 's_chiisai')));
       view.dataset.v = [shuuhen, hz.toFixed(1), e.toFixed(2)].join(); if (!u) return;

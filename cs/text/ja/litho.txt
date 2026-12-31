@@ -215,6 +215,7 @@ OPC | Optical Proximity Correction | 光が近くの形にひびく分を、前�
 :::
 
 :::more
+- [[wire]]：チップを、光で焼く
 - [[chiplet]]：チップを、光で焼く
 - [[mems]]：チップを、光で焼く
 - [[binning]]：チップを、光で焼く
