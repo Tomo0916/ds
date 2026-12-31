@@ -223,6 +223,7 @@ PLUM法 | Propagation of Local Undamped Motion | 「近くのゆれが、弱ま�
 :::
 
 :::more
+- [[insar]]：ゆれたあと、大地がどれだけ動いたかを測ります
 - [[reliable]]：届かないかもしれない道で、伝える
 - [[gps]]：届く時間の差から、場所を出す
 - [[deadline]]：間に合わなければ、意味がない仕事
