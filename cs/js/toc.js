@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 329,
+  V: 330,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -312,6 +312,7 @@ window.CS_TOC = {
     { id: 'rainradar', g: 'num', w: ['rainradar'], uses: ['wave', 'modulo', 'errors'] },
     { id: 'thunder', g: 'num', w: ['thunder'], uses: ['geom', 'montecarlo', 'wave'] },
     { id: 'leak', g: 'num', w: ['leak'], uses: ['wave', 'conv', 'errors'] },
+    { id: 'bridge', g: 'num', w: ['bridge'], uses: ['wave', 'fitline', 'conv'] },
     { id: 'pollen', g: 'num', w: ['pollen'], uses: ['feature', 'fitline', 'prefix'] },
     { id: 'tide', g: 'num', w: ['tide'], uses: ['wave', 'fitline', 'estimate'] },
     { id: 'tsunami', g: 'num', w: ['tsunami'], uses: ['wave', 'estimate', 'fitline'] },
