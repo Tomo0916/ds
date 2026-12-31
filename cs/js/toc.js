@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 219,
+  V: 220,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -121,7 +121,7 @@ window.CS_TOC = {
     { id: 'testing', part: 'lang', w: ['testing'] },
     { id: 'state', part: 'lang', w: ['state', 'state-lab'] },
     { id: 'usable', part: 'lang', w: ['usable'] },
-    { id: 'except', part: 'lang', w: ['except'] },
+    { id: 'except', part: 'lang', w: ['except', 'except-lab'] },
     { id: 'normal', part: 'net', w: ['normal'] },
     { id: 'index', part: 'net', w: ['index', 'index-lab'] },
     { id: 'join', part: 'net', w: ['join'] },
@@ -195,7 +195,7 @@ window.CS_TOC = {
     { id: 'watermark', g: 'media', w: ['watermark'], uses: ['bits', 'spread', 'entropy'] },
     { id: 'audio', g: 'media', w: ['audio'], uses: ['wave', 'compress', 'bits'] },
     { id: 'synthesizer', g: 'media', w: ['synthesizer'], uses: ['wave', 'higher', 'queue'] },
-    { id: 'songid', g: 'media', w: ['songid'], uses: ['wave', 'hash', 'index'] },
+    { id: 'songid', g: 'media', w: ['songid', 'songid-lab'], uses: ['wave', 'hash', 'index'] },
     { id: 'video', g: 'media', w: ['jpeg', 'video'], uses: ['compress', 'bits'] },
     { id: 'qr', g: 'media', w: ['qr'], uses: ['errors', 'text', 'bits'] },
     { id: 'font', g: 'media', w: ['font'], uses: ['recursion', 'wave', 'cache'] },
@@ -241,7 +241,7 @@ window.CS_TOC = {
     { id: 'speech', g: 'ai', w: ['speech'], uses: ['entropy', 'automata', 'dp'] },
     { id: 'speaker', g: 'ai', w: ['speaker'], uses: ['bayes', 'queue', 'wave'] },
     { id: 'tts', g: 'ai', w: ['tts'], uses: ['dp', 'wave', 'learn'] },
-    { id: 'llm', g: 'ai', w: ['llm'], uses: ['matrix', 'entropy', 'parallel'] },
+    { id: 'llm', g: 'ai', w: ['llm', 'llm-lab'], uses: ['matrix', 'entropy', 'parallel'] },
     { id: 'rag', g: 'ai', w: ['rag'], uses: ['access', 'hash', 'entropy'] },
     { id: 'agent', g: 'ai', w: ['agent'], uses: ['format', 'testing', 'access'] },
     { id: 'translate', g: 'ai', w: ['translate'], uses: ['greedy', 'backtrack', 'entropy'] },
