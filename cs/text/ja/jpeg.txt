@@ -98,6 +98,34 @@ DCT | Discrete Cosine Transform | discrete は「とびとびの」、cosine は
 
 写真を保存するときに選ぶ「画質」の数字は、この割る数を何倍にするかを決めています。画質を下げると、割る数が大きくなり、0になる数が増えます。
 
+横1列の8つの明るさだけで、第2段階から第3段階までを、計算してみます。
+
+:::code python
+from math import cos, pi, sqrt
+
+row = [52, 55, 61, 66, 70, 61, 64, 73]             # となり合う8つの明るさ
+def scale(k): return sqrt(1 / 8) if k == 0 else sqrt(2 / 8)
+def pattern(k, x): return scale(k) * cos((2 * x + 1) * k * pi / 16)
+
+amount = [sum(row[x] * pattern(k, x) for x in range(8)) for k in range(8)]
+print("模様の強さ", [round(a) for a in amount])
+
+rough = [round(a / 10) for a in amount]            # 10で割って、丸める
+print("書く数    ", rough)
+
+back = [sum(rough[k] * 10 * pattern(k, x) for k in range(8)) for x in range(8)]
+print("もとの明るさ  ", row)
+print("もどした明るさ", [round(b) for b in back])
+:::
+:::out
+模様の強さ [177, -14, -6, -7, 7, -3, -1, 2]
+書く数     [18, -1, -1, -1, 1, 0, 0, 0]
+もとの明るさ   [52, 55, 61, 66, 70, 61, 64, 73]
+もどした明るさ [53, 55, 64, 74, 70, 60, 61, 72]
+:::
+
+はじめの1つ（平均の明るさ）のほかは、小さな数になり、**後ろに0が並びました**。もどした明るさは、もととよく似ていて、いちばんちがう所でも、8しかずれていません。
+
 ## 第4段階：0の並びを、短く書く
 
 丸めたあとの表は、右下がほとんど0です。左上からななめに、行ったり来たりしながら読むと、0が後ろにまとまります。

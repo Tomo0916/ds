@@ -80,6 +80,35 @@ AVL木 | AVL tree | 考えた2人の数学者、アデルソン＝ヴェリス�
 ! 高さ10の木には、最大で 2^{10} − 1 = 1023 個が入ります。だから、10回ほどくらべれば見つかります。
 :::
 
+500個の数で、確かめてみましょう。
+
+:::code python
+import random
+
+def insert(tree, x):                   # 木は [数, 左, 右]。空は None
+    if tree is None: return [x, None, None]
+    side = 1 if x < tree[0] else 2
+    tree[side] = insert(tree[side], x)
+    return tree
+
+def height(tree):
+    return 0 if tree is None else 1 + max(height(tree[1]), height(tree[2]))
+
+random.seed(0)
+nums = list(range(500))
+for name in ["小さい順", "ばらばら"]:
+    tree = None
+    for x in nums: tree = insert(tree, x)
+    print(name, "に入れた木の高さ", height(tree))
+    random.shuffle(nums)
+:::
+:::out
+小さい順 に入れた木の高さ 500
+ばらばら に入れた木の高さ 19
+:::
+
+小さい順に入れると、高さは500。ただの列です。同じ500個でも、ばらばらに入れれば、19段ですみました。だから本物の木には、入れる順番が悪くても、低いまま保つ工夫が入っています。
+
 ## 並んだ順に取り出せる
 
 二分探索木から、小さい順に全部を取り出すのは簡単です。「左の枝の下を全部 → 自分 → 右の枝の下を全部」という順で進めばよいのです。左の枝の下も木なので、同じ手順をくり返します。
