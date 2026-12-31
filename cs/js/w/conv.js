@@ -1,0 +1,37 @@
+/* 講座「ずらして、かけて、足す：畳み込み」 */
+(() => {
+  const { add, h, s, svg, txt, line, path, box, slider, pick, rng } = window.CS;
+  const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = (m, c) => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:3.4em' }, c ? h('b', { class: c }, m) : m), row = (l, ...x) => h('div', { class: 'row' }, h('span', { class: 'lbl' }, l), ...x);
+
+  add('convslide', (el, t, api) => {
+    const r = rng(21), N = 36, D = [...Array(N)].map((_, i) => Math.round((i < 19 ? 4 : 7.5) + (r() - .5) * 4)), K = [[1, 1, 1], Array(7).fill(1), [1, 2, 3, 4, 3, 2, 1], [-1, -1, -1, 0, 1, 1, 1]], DV = [3, 7, 16, 3]; let k = 0, x = 10; const view = h('div'), at = (j, c) => { const m = K[j].length >> 1; return K[j].reduce((a, w, i) => a + w * D[Math.max(0, Math.min(N - 1, c + i - m))], 0) / DV[j]; };
+    const S = slider(t('x'), 1, N, 1, x + 1, v => t('day', { n: v }), v => { x = +v - 1; draw(1); }); el.append(row(t('k'), pick([0, 1, 2, 3].map(i => [i, t('k' + i)]), k, v => { k = +v; draw(1); }).el), S.el, view);
+    function draw(u) {
+      const g = svg(480, 270, { 'aria-label': t('aria') }), W = 460 / N, X = i => 10 + i * W, neg = k === 3, Y = v => neg ? 232 - (v + 1.5) * 13 : 232 - v * 17, m = K[k].length >> 1, z0 = Y(0); g.append(s('rect', { x: X(x - m), y: 26, width: W * K[k].length, height: 216, rx: 5, style: 'fill:var(--accsoft);stroke:var(--acc);stroke-width:1.5' })); D.forEach((v, i) => g.append(s('rect', { x: X(i) + 1.5, y: 232 - v * (neg ? 13 : 17), width: W - 3, height: v * (neg ? 13 : 17), class: 'fb', style: `opacity:${neg ? .45 : .7}` }))); if (neg) g.append(line(10, z0, 470, z0, 'ln dash'), txt(474, z0 - 4, '0', 'e s'));
+      const R = D.map((_, i) => at(k, i)), p = path('M' + R.map((v, i) => `${(X(i) + W / 2).toFixed(1)} ${Y(v).toFixed(1)}`).join('L'), 'lna'); p.style.fill = 'none'; p.style.strokeWidth = 3; g.append(p, s('circle', { cx: X(x) + W / 2, cy: Y(R[x]), r: 7, class: 'fa', style: 'stroke:var(--card);stroke-width:2' })); K[k].forEach((w, i) => g.append(txt(X(x - m + i) + W / 2, 18, w < 0 ? '−' + -w : w, 'm s mono'))); [1, 10, 20, 30].forEach(i => g.append(txt(X(i - 1) + W / 2, 262, i, 'm s mono')));
+      const f = K[k].map((w, i) => [w, D[Math.max(0, Math.min(N - 1, x + i - m))]]).filter(q => q[0]), eq = '(' + f.map(([w, d], i) => (w < 0 ? '−' : i ? '+' : '') + (Math.abs(w) > 1 ? Math.abs(w) + '×' : '') + d).join(' ') + `) ÷ ${DV[k]}`; view.replaceChildren(g, h('div', { class: 'lbl' }, t('calc')), h('div', { style: 'font-family:var(--mono);font-size:.92em;min-height:3em' }, eq), h('div', { class: 'read' }, rd(t('res'), R[x].toFixed(1).replace('-', '−'))), msg(t('s' + k))); if (!u) return; if (k === 1 && (x < 4 || x > N - 5)) api.done(0); if (k === 3 && R[x] >= Math.max(...R) - 1e-9) api.done(1);
+    }
+    draw();
+  });
+
+  add('convimg', (el, t, api) => {
+    const N = 40, r0 = rng(3), IM = [...Array(N * N)].map((_, i) => { const x = i % N, y = Math.floor(i / N); let v = 60 + y * .8; if (x >= 5 && x < 17 && y >= 16 && y < 34) v = 200; if (x >= 9 && x < 13 && y >= 24 && y < 34) v = 90; if (Math.hypot(x - 29, y - 12) < 7) v = 235; if (y >= 34) v = 130; if (Math.abs(x - y * .5 - 12) < 1.2 && y > 18 && y < 34) v = 30; return Math.max(0, Math.min(255, v + (r0() - .5) * 8)); }), P = [[0, 0, 0, 0, 1, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1], [-1, 0, 1, -2, 0, 2, -1, 0, 1], [-1, -2, -1, 0, 0, 0, 1, 2, 1], [0, -1, 0, -1, 5, -1, 0, -1, 0]];
+    let K = P[0].slice(), sel = 4, p = 0, mute = false; const put = v => { mute = true; SL.set(v); mute = false; }; const seen = new Set(), view = h('div'), PK = pick([0, 1, 2, 3, 4].map(i => [i, t('p' + i)]), 0, v => { p = +v; K = P[p].slice(); put(K[sel]); draw(1); }), fm = v => (v < 0 ? '−' + -v : String(v)), SL = slider(t('v'), -8, 8, 1, 1, fm, v => { if (mute) return; K[sel] = +v; p = -1; draw(1); }); el.append(row(t('p'), PK.el), view, SL.el); const view2 = h('div'); el.append(view2);
+    function draw(u, foc) {
+      const S = K.reduce((a, b) => a + b, 0), g = svg(480, 392, { 'aria-label': t('aria') }), W = 5.6, px = (x, y) => IM[Math.max(0, Math.min(N - 1, y)) * N + Math.max(0, Math.min(N - 1, x))], O = IM.map((_, i) => { const x = i % N, y = Math.floor(i / N); let a = 0; for (let j = 0; j < 9; j++) if (K[j]) a += K[j] * px(x + j % 3 - 1, y + Math.floor(j / 3) - 1); return Math.max(0, Math.min(255, Math.round(S ? a / S : Math.abs(a) * .6))); });
+      [[IM, 4], [O, 252]].forEach(([A, x0]) => A.forEach((v, i) => { const c = Math.round(v); g.append(s('rect', { x: (x0 + (i % N) * W).toFixed(1), y: (22 + Math.floor(i / N) * W).toFixed(1), width: W + .3, height: W + .3, style: `fill:rgb(${c},${c},${c})` })); })); g.append(txt(116, 14, t('l0'), 'm s'), txt(364, 14, t('l1'), 'm s')); let F;
+      K.forEach((w, i) => { const x = 153 + (i % 3) * 60, y = 256 + Math.floor(i / 3) * 44, q = s('g', { role: 'button', tabindex: 0, 'aria-pressed': String(i === sel), 'aria-label': `${t('cell', { r: Math.floor(i / 3) + 1, c: i % 3 + 1 })} ${fm(w)}`, style: 'cursor:pointer' }), go = () => { sel = i; put(K[i]); draw(0, i); }; const b = box(x, y, 54, 38, w > 0 ? 'bxa' : w < 0 ? 'bxb' : 'bx'); if (i === sel) b.style.strokeWidth = 4; q.append(b, txt(x + 27, y + 25, fm(w), 'm mono b')); q.addEventListener('click', go); q.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); g.append(q); if (i === foc) F = q; });
+      view.replaceChildren(g); if (F && F.focus) F.focus(); view2.replaceChildren(h('div', { class: 'read' }, rd(t('sum'), fm(S))), msg(t(K.every((v, i) => v === (i === 4 ? 1 : 0)) ? 's0' : S ? 's2' : 's1'))); if (!u) return; if (p === 2 || p === 3) seen.add(p); if (seen.size === 2) api.done(0); if (K.every((v, i) => v === (i === 4 ? 8 : -1))) api.done(1);
+    }
+    draw();
+  });
+
+  add('convdice', (el, t, api) => {
+    let n = 1, d = 0; const F = [[1, 1, 1, 1, 1, 1], [4, .5, .5, .5, .5, 4]], view = h('div'), conv = (a, b) => { const o = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { o[i + j] += x * y; })); return o; }; el.append(slider(t('n'), 1, 12, 1, n, v => t('ko', { n: v }), v => { n = +v; draw(1); }).el, row(t('d'), pick([0, 1].map(i => [i, t('d' + i)]), d, v => { d = +v; draw(1); }).el), view);
+    function draw(u) {
+      const sm = F[d].reduce((a, b) => a + b, 0), f = F[d].map(v => v / sm); let A = f; for (let i = 1; i < n; i++) A = conv(A, f); const mx = Math.max(...A), tp = A.findIndex(v => v > mx - 1e-9), g = svg(480, 220, { 'aria-label': t('aria') }), W = Math.min(60, 460 / A.length), x0 = 240 - W * A.length / 2; A.forEach((v, i) => { g.append(s('rect', { x: (x0 + i * W + W * .08).toFixed(1), y: (184 - v / mx * 165).toFixed(1), width: (W * .84).toFixed(1), height: (v / mx * 165).toFixed(1), class: v > mx - 1e-9 ? 'fa' : 'fb' })); if (A.length <= 16 || (i + n) % (A.length > 40 ? 10 : 5) === 0) g.append(txt(x0 + i * W + W / 2, 201, i + n, 'm s mono')); }); g.append(line(10, 184, 470, 184, 'ln'), txt(470, 217, t('xax'), 'e s'));
+      const T = A.map((v, i) => v > mx - 1e-9 ? i + n : 0).filter(Boolean); view.replaceChildren(g, h('div', { class: 'read' }, rd(t('top'), T.length > 2 ? '－' : T.join('・')), rd(t('pr'), t('pc', { n: (mx * 100).toFixed(1) }))), msg(t(n === 1 ? 's0' : n === 2 ? 's1' : 's2'))); if (!u) return; if (!d && n === 2 && tp + n === 7) api.done(0); if (d && n >= 10) api.done(1);
+    }
+    draw();
+  });
+})();
