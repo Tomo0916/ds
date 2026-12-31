@@ -9,7 +9,7 @@
     el.append(h('div', { class: 'row' }, btn(t('susumu'), () => { k = Math.min(ST.length - 1, k + 1); u = 1; draw(); if (k === ST.length - 1) api.done(0); }, 'primary'),
       btn(t('modosu'), () => { k = 0; u = 1; draw(); }, 'sm')), view);
     function draw() {
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria') });
       const P = [['app', 40], ['you', 200], ['sv', 360]];
       P.forEach(([na, x]) => { g.append(box(x - 50, 24, 100, 30, 'bx'), txt(x, 44, t(na), 'm s'), line(x, 56, x, 150, 'lng', { style: 'stroke-dasharray:3 3' })); });
       /* 矢印：from, to, label, 危険か */
