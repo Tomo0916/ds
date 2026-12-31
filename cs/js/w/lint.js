@@ -11,7 +11,7 @@
       const tooru = michi === 'tooru';
       const nonekamo = kai === 'soboku' ? !tooru : false;
       const LINE = ['l1', 'l2', 'l3', 'l4'];
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 204, { 'data-fit': 1, 'aria-label': t('aria') });
       LINE.forEach((k, i) => { const y = 24 + i * 34, toru = !(i === 2 && !tooru);
         g.append(box(20, y, 290, 26, toru ? 'bx' : 'bxk'), txt(30, y + 18, t(k), 'mono s' + (toru ? '' : ' g')));
         /* 右に、その行のあとの x の状態 */
@@ -19,7 +19,7 @@
         if (i === 3) st = nonekamo ? 'kamo' : 'anzen';
         if (st === null) st = i === 1 ? '' : '';
         if (st) g.append(txt(324, y + 18, t(st), 's' + (st === 'kamo' ? ' r' : ' ac'))); });
-      g.append(txt(20, 172, t(nonekamo ? 'keikoku' : 'nashi'), 's' + (nonekamo ? ' r' : ' ac')), txt(20, 188, t('setsumei'), 's'));
+      g.append(txt(20, 174, t(nonekamo ? 'keikoku' : 'nashi'), 's' + (nonekamo ? ' r' : ' ac')), txt(20, 196, t('setsumei'), 's'));
       mita.add(kai + michi);
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kaiseki'), t(kai)), rd(t('michi'), t(michi)), rd(t('kekka'), t(nonekamo ? 'deru' : 'denai'), nonekamo ? 'bad' : 'ok')),
         msg(t('s_' + kai + '_' + michi)));
@@ -38,7 +38,7 @@
       const gokenshutsu = Math.round(Math.pow(kibishi, 2.3) * .9);
       const wariai = gokenshutsu / Math.max(1, mitsuketa + gokenshutsu);
       const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
-      const W = v => Math.max(2, Math.min(300, v * 2.4));
+      const W = v => Math.max(2, Math.min(290, v * 6));
       [['mitsuketa', mitsuketa, 'bxa'], ['gokenshutsu', gokenshutsu, 'bxr'], ['minogashi', HONMONO - mitsuketa, 'bx']].forEach(([k, v, cls], i) => {
         const y = 30 + i * 40;
         g.append(txt(10, y + 20, t(k), 's'), box(130, y, W(v), 28, cls), txt(138 + W(v), y + 20, v + t('ken'), 's')); });

@@ -239,6 +239,7 @@ CAS | compare-and-swap | 比べて（compare）、同じなら入れかえる（
 :::
 
 :::more
+- [[coherence]]：見える順番が、ちがう
 - [[mmio]]：見える順番が、ちがう
 - [[irq]]：途中の状態を、他から見られるとき
 - [[concurrency]]：割りこまれると、何が起きるか
