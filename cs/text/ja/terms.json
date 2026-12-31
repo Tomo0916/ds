@@ -1355,5 +1355,9 @@
  ["量子化","quantization","quantum は「決まった量のひとかたまり」。なめらかな数を、とびとびの数にすること。","quantize"],
  ["重み","weight, parameter","AIの中にある数。何を、どれだけ大事にするかを決める。","quantize"],
  ["外れ値","outlier","ほかから、大きくはなれた値。","quantize"],
- ["推論","inference","学び終わったAIを使って、答えを出すこと。","quantize"]
+ ["推論","inference","学び終わったAIを使って、答えを出すこと。","quantize"],
+ ["蒸留","distillation","液体を熱し、ほしい成分だけを取り出すこと。知識の蒸留（knowledge distillation）ともいう。","distill"],
+ ["先生・生徒","teacher / student","教える大きなモデルと、教わる小さなモデル。","distill"],
+ ["やわらかい正解","soft target","1つに決めず、確率で表した答え。1つだけが1のものは、かたい正解（hard target）。","distill"],
+ ["温度","temperature","確率の差を、なだらかにする強さ。熱い物ほど、中の動きがばらばらになることから。","distill"]
 ]
