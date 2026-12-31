@@ -209,6 +209,7 @@ RCU | Read-Copy-Update | 読む（read）、写す（copy）、更新する（up
 :::
 
 :::more
+- [[prio]]：錠前の持ち方を工夫する
 - [[concurrency]]：1を足すだけで、こわれるわけ
 - [[memorder]]：くらべて書く、を一息で行う命令
 - [[persist]]：書きかえずに、前の版を残すデータ
