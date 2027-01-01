@@ -47,7 +47,7 @@
           txt(X(i), 158, t(b), 'm s'));
       });
       const teion = (kuuki[0] * (1 - hone / 100) + honeF[0] * (hone / 100)) / (kuuki[3] * (1 - hone / 100) + honeF[3] * (hone / 100));
-      g.append(txt(300, 36, t('ao'), 's'), txt(300, 56, t('orange'), 's ac'),
+      g.append(txt(250, 26, t('ao'), 's'), txt(370, 26, t('orange'), 's ac'),
         txt(20, 180, t('teion') + '：' + teion.toFixed(2), 's' + (teion > 1 ? ' ac' : '')),
         txt(20, 198, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('honeritsu'), hone + '%'), rd(t('teion'), teion.toFixed(2), teion > 1 ? 'ok' : '')),
