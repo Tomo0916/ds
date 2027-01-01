@@ -13,15 +13,13 @@
       const d = Math.sqrt(rho / (Math.PI * f * MU0 * mur)) * 1000, Rs = rho / (d / 1000) * 1000;
       const tetsu = Math.sqrt(1.0e-7 / (Math.PI * f * MU0 * 500)) * 1000;
       const RsT = 1.0e-7 / (tetsu / 1000) * 1000, hiritsu = Rs / RsT;
-      const g = svg(480, 236, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 248, { 'data-fit': 1, 'aria-label': t('aria') });
       const Y = 70, H = 90, D = Math.min(H, Math.max(2, d * 110));
       g.append(txt(20, 30, t('nabesoko'), 's'), box(60, Y, 300, H, 'bxs', 0),
-        box(60, Y, 300, D, 'bxa', 0), txt(370, Y + 14, t('denryuu'), 's ac'),
-        txt(370, Y + D + 14, d.toFixed(2) + ' mm', 's ac'),
-        line(366, Y, 366, Y + D, 'arr'),
-        txt(20, Y + H + 34, t('fukasa') + '：' + d.toFixed(2) + ' mm', 's'),
-        txt(20, Y + H + 58, t('teikou') + '：' + Rs.toFixed(2) + ' mΩ', 's ac'),
-        txt(20, 228, t('setsumei'), 's'));
+        box(60, Y, 300, D, 'bxa', 0), txt(370, Y + 12, t('denryuu'), 's ac'),
+        txt(20, Y + H + 32, t('fukasa') + '：' + d.toFixed(2) + ' mm', 's'),
+        txt(20, Y + H + 60, t('teikou') + '：' + Rs.toFixed(2) + ' mΩ', 's ac'),
+        txt(20, 242, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('fukasa'), d.toFixed(2) + ' mm'), rd(t('teikou'), Rs.toFixed(2) + ' mΩ', hiritsu < 0.2 ? 'bad' : 'ok'), rd(t('hiritsu'), hiritsu >= 1 ? '×' + hiritsu.toFixed(1) : '×' + hiritsu.toFixed(2), hiritsu < 0.2 ? 'bad' : 'ok')),
         msg(t(mur === 1 ? 's_hijisei' : khz >= 60 ? 's_takai' : 's_jisei')));
       view.dataset.v = [zai, khz, d.toFixed(2)].join(); if (!u) return;
