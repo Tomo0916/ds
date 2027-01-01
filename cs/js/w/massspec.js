@@ -56,7 +56,7 @@
     el.append(h('div', { class: 'row' }, pick(Object.keys(D).map(x => [x, t('p_' + x)]), 'ar1', v => { k = v; u = 1; draw(); }).el), view);
     function draw() {
       const [mu, z] = D[k], mz = mu / z, tt = jikan(mu, z, 4000);
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria3') });
+      const g = svg(480, 204, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 18, t('jiku3'), 's'));
       const X = 50, W = 380, Y = 86;
       g.append(line(X, Y, X + W, Y, 'lns'));
@@ -64,9 +64,9 @@
       const px = X + W * tt / 8;
       g.append(line(px, Y, px, Y - 44, 'lna'), s('circle', { cx: px, cy: Y - 48, r: 7, class: 'bxa' }));
       g.append(txt(px, Y - 62, tt.toFixed(2) + t('us'), 'm s ac'));
-      g.append(txt(X, Y + 46, t('jikujiku'), 's g'));
-      g.append(txt(20, 140, t('r_mz') + ' ' + mz, 's ac'), txt(250, 140, t('r_omosa2') + ' ' + mu + t('ko'), 's g'));
-      g.append(txt(20, 168, t('d_' + k), 's g'), txt(20, 192, t('memo3'), 's g'));
+      g.append(txt(X, Y + 44, t('jikujiku'), 's g'));
+      g.append(txt(20, 158, t('r_mz') + ' ' + mz, 's ac'), txt(250, 158, t('r_omosa2') + ' ' + mu + t('ko'), 's g'));
+      g.append(txt(20, 180, t('d_' + k), 's g'), txt(20, 202, t('memo3'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_mz'), mz + ''), rd(t('r_jikan'), tt.toFixed(2) + t('us'), 'ac')),
         msg(t('s3_' + k)));
       view.dataset.v = [k, mz, tt.toFixed(2)].join(); if (!u) return;

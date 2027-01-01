@@ -223,6 +223,7 @@ CSS | Cascading Style Sheets | cascade は「小さな滝」。上から流れ�
 :::
 
 :::more
+- [[origin]]：1つのタブの中で、何が分離されているか
 - [[wasm]]：ページの中で、速い部分を動かす
 - [[wasm]]：ページの中で、速い部分を動かす
 - [[tls]]：住所の頭の「https」が、何をしているのか
