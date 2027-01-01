@@ -211,6 +211,7 @@ UEFI | Unified Extensible Firmware Interface | unified は「統一された」�
 :::
 
 :::more
+- [[otaup]]：どちらの面から起動するか
 - [[mmap]]：プログラムは、どう読みこまれるか
 - [[mmio]]：どこから、立ち上がるか
 - [[ns]]：どこから、立ち上がるか
