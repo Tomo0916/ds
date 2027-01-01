@@ -16,7 +16,7 @@
       const X = 150, W = 300, sc = x => W * Math.min(x, 120) / 120;
       K.forEach((x, i) => {
         const y = 32 + i * 30, on = x === k, [vv, sk] = D[x], hj = vv > S ? 1 : 0;
-        g.append(txt(20, y + 13, t('b_' + x), 's' + (on ? '' : ' g')),
+        g.append(txt(20, y + 13, t('n_' + x), 's' + (on ? '' : ' g')),
           box(X, y, Math.max(3, sc(vv)), 16, on ? (hj === sk ? 'bxg' : 'bxr') : 'bxs', 3),
           txt(470, y + 13, String(vv), 's e' + (on ? '' : ' g')));
       });
@@ -39,17 +39,18 @@
     function draw() {
       const joutai = v >= IN ? 1 : v <= OUT ? 0 : -1;
       if (joutai >= 0) now = joutai;
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria2') });
+      const g = svg(480, 204, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 18, t('jiku2'), 's'));
       const X = 40, W = 400, sc = x => X + W * x / 120, Y = 40;
       g.append(box(X, Y, sc(OUT) - X, 22, 'bxg', 3), box(sc(OUT), Y, sc(IN) - sc(OUT), 22, 'bxs', 3), box(sc(IN), Y, X + W - sc(IN), 22, 'bxa', 3));
       g.append(txt((X + sc(OUT)) / 2, Y + 15, t('kara'), 'm s'), txt((sc(OUT) + sc(IN)) / 2, Y + 15, t('docchi'), 'm s g'), txt((sc(IN) + X + W) / 2, Y + 15, t('iru'), 'm s'));
       const cx = sc(v);
       g.append(line(cx, Y - 10, cx, Y + 32, 'lnb'), box(cx - 4, Y - 16, 8, 8, 'bxb', 4));
-      [[OUT, t('l_out')], [IN, t('l_in')]].forEach(r => g.append(txt(sc(r[0]), Y + 52, String(r[0]), 'm s g'), txt(sc(r[0]), Y + 70, r[1], 'm s g')));
-      g.append(txt(20, 142, t('ima') + '　' + t(now ? 'iru' : 'kara'), 's' + (now ? ' ac' : ' g')),
-        txt(20, 166, t(joutai < 0 ? 'h_hoji' : 'h_kimaru'), 's' + (joutai < 0 ? ' ac' : ' g')),
-        txt(20, 192, t('memo2'), 's g'));
+      [OUT, IN].forEach(r => g.append(txt(sc(r), Y + 52, String(r), 'm s g')));
+      g.append(txt(20, Y + 78, t('setsu').replace('A', String(OUT)).replace('B', String(IN)), 's g'));
+      g.append(txt(20, 152, t('ima') + '　' + t(now ? 'iru' : 'kara'), 's' + (now ? ' ac' : ' g')),
+        txt(20, 174, t(joutai < 0 ? 'h_hoji' : 'h_kimaru'), 's' + (joutai < 0 ? ' ac' : ' g')),
+        txt(20, 196, t('memo2'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('henka'), String(v)), rd(t('ima'), t(now ? 'iru' : 'kara'), now ? '' : 'ok')),
         msg(t(joutai < 0 ? 's2_aida' : joutai ? 's2_iru' : 's2_kara')));
       view.dataset.v = [v, joutai, now].join(); if (!u) return;
@@ -77,7 +78,7 @@
       for (let x = 0; x <= 48; x += 0.5) d += (x ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(f(x)).toFixed(1);
       g.append(path(d, 'lna'), line(X, Y + H, X + W, Y + H, 'ln'));
       [[60, 'l_in2', 'lnr'], [20, 'l_out2', 'lns']].forEach(r => {
-        g.append(line(X, py(r[0]), X + W, py(r[0]), r[2] + ' dash'), txt(X + W, py(r[0]) - 5, t(r[1]), 'e s g'));
+        g.append(line(X, py(r[0]), X + W, py(r[0]), r[2] + ' dash'), txt(X + 4, py(r[0]) - 6, t(r[1]), 's g'));
       });
       const yama = k === 'back' ? 24 : 20;
       g.append(line(px(yama), Y, px(yama), Y + H, 'lnb'), txt(px(yama), Y + H + 16, t('toori'), 'm s'));

@@ -25,6 +25,10 @@ b_futsuu: ふつうの車（真上はエンジン）
 b_suv: SUV（真上は高い床下）
 b_kenin: けん引車（真上は荷台の下）
 b_tonari: 隣の区画の車
+n_futsuu: ふつうの車
+n_suv: SUV
+n_kenin: けん引車
+n_tonari: 隣の区画の車
 sen: しきい値
 henka: 磁気の変化量
 kekka: この場面での判定
@@ -95,8 +99,7 @@ ima: いまの判定
 iru: いる
 kara: 空
 docchi: 保つ
-l_in: ここをこえたら「いる」
-l_out: ここを下回ったら「空」
+setsu: A 以下なら「空」、B 以上なら「いる」、あいだは保つ
 memo2: しきい値の値は、しくみを見るための目安
 jiku2: 変化量と、3つの帯
 aria2: 変化量による判定と、2本のしきい値
