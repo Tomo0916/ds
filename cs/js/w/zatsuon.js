@@ -67,16 +67,17 @@
     el.append(h('div', { class: 'row' }, pick([['katahou', t('k_kata')], ['sadou2', t('k_sa')]], 'katahou', v => { k = v; u = 1; draw(); }).el), view);
     function draw() {
       const sa = k === 'sadou2';
-      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria3') });
+      const g = svg(480, 234, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 18, t('jiku3'), 's'));
-      const X = 40, W = 400, Y = 34, H = 42;
+      const X = 118, W = 344, Y = 36, H = 56, A = 0.52;
       const sig = x => 6 * Math.sin(x * 0.9), noi = x => 16 * Math.sin(x * 0.23 + 1.1) + 7 * Math.sin(x * 0.61 + 2.3);
-      const draw1 = (y0, f, cls) => { let d = ''; for (let i = 0; i <= 60; i++) d += (i ? ' L ' : 'M ') + (X + W * i / 60).toFixed(1) + ' ' + (y0 - f(i)).toFixed(1); g.append(path(d, cls)); };
-      g.append(txt(20, Y - 6, t('r_a'), 's g')); draw1(Y + 16, x => sig(x) + noi(x), 'lnr');
-      g.append(txt(20, Y + H - 6, t('r_b'), 's g')); draw1(Y + H + 16, x => (sa ? -sig(x) : 0) + noi(x), 'lnr');
-      g.append(txt(20, Y + 2 * H - 6, t('r_out'), 's' + (sa ? ' ac' : ' r')));
+      const draw1 = (y0, f, cls) => { let d = ''; for (let i = 0; i <= 60; i++) d += (i ? ' L ' : 'M ') + (X + W * i / 60).toFixed(1) + ' ' + (y0 - A * f(i)).toFixed(1); g.append(path(d, cls)); };
+      [[Y + 16, t('r_a'), 's g'], [Y + H + 16, t('r_b'), 's g'], [Y + 2 * H + 16, t('r_out'), 's' + (sa ? ' ac' : ' r')]]
+        .forEach(r => g.append(txt(20, r[0] + 5, r[1], r[2]), line(X - 6, r[0], X, r[0], 'lns')));
+      draw1(Y + 16, x => sig(x) + noi(x), 'lnr');
+      draw1(Y + H + 16, x => (sa ? -sig(x) : 0) + noi(x), 'lnr');
       draw1(Y + 2 * H + 16, x => sa ? sig(x) * 2 : sig(x) + noi(x), sa ? 'lna' : 'lnr');
-      g.append(txt(20, 178, t(sa ? 'h_sa' : 'h_kata'), 's' + (sa ? ' ac' : ' r')), txt(20, 200, t('memo3'), 's g'));
+      g.append(txt(20, 206, t(sa ? 'h_sa' : 'h_kata'), 's' + (sa ? ' ac' : ' r')), txt(20, 228, t('memo3'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_out'), t(sa ? 'kirei' : 'yogoreta'), sa ? 'ok' : 'bad')),
         msg(t(sa ? 's3_sa' : 's3_kata')));
       view.dataset.v = [k].join(); if (!u) return;
