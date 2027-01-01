@@ -54,15 +54,16 @@
       const r = hashiru('junban', N, 0.8, 4000), saiaku = Math.max(...r.saiaku), hitori = 1 / N;
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 18, t('jiku2'), 's'));
-      const W = 440 / N;
+      const W = 440 / N, Y0 = 112, hi = v => Math.max(4, 80 * v * N / 1.3);
+      g.append(txt(24, 44, t('byoudou'), 's g'), line(24, 50, 464, 50, 'lns dash'));
       for (let i = 0; i < N; i++) {
-        const x = 24 + W * i;
-        g.append(box(x + 1, 30, W - 2, Math.max(4, 70 * r.wari[i] * N / 1.2), 'bxg', 3),
-          txt(x + W / 2, 116, String(i), 'm s g'), txt(x + W / 2, 136, (r.wari[i] * 100).toFixed(1) + '%', 'm s'));
+        const x = 24 + W * i, hh = hi(r.wari[i]);
+        g.append(box(x + 1, Y0 - hh, W - 2, hh, 'bxg', 3),
+          txt(x + W / 2, Y0 + 16, String(i), 'm s g'), txt(x + W / 2, Y0 + 34, (r.wari[i] * 100).toFixed(1) + '%', 'm s'));
       }
-      g.append(line(24, 100, 464, 100, 'lns dash'), txt(464, 96, t('byoudou'), 'e s g'));
-      g.append(txt(20, 164, t('ichiban') + '　' + saiaku + ' ' + t('koma') + '　（' + t('ninzuu') + ' ' + N + '）', 's g'),
-        txt(20, 186, t('memo2'), 's g'));
+      g.append(line(24, Y0, 464, Y0, 'ln'));
+      g.append(txt(20, 174, t('ichiban') + '　' + saiaku + ' ' + t('koma') + '　（' + t('ninzuu') + ' ' + N + '）', 's g'),
+        txt(20, 194, t('memo2'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hitoriwari'), (hitori * 100).toFixed(1) + ' %', 'ok'), rd(t('ichiban'), saiaku + ' ' + t('koma'), 'ok')),
         msg(t(N <= 2 ? 's2_sukunai' : N >= 7 ? 's2_ooi' : 's2_futsuu')));
       view.dataset.v = [N, saiaku].join(); if (!u) return;
@@ -81,11 +82,13 @@
       const ue = k === 'kotei';
       const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 18, t('jiku3'), 's'));
-      const rows = [[t('r_isogi'), isogi + ' ' + t('koma'), isogi <= 2], [t('r_shita'), ue ? t('kagirinashi') : shita + ' ' + t('koma'), !ue], [t('r_wari'), (wari * 100).toFixed(1) + ' %', wari > 0.05]];
+      const rows = [[t('r_isogi'), isogi + ' ' + t('koma'), isogi <= 2, Math.min(isogi, 16) / 16],
+        [t('r_shita'), ue ? t('kagirinashi') : shita + ' ' + t('koma'), !ue, ue ? 1 : Math.min(shita, 16) / 16],
+        [t('r_wari'), (wari * 100).toFixed(1) + ' %', wari > 0.05, wari / 0.25]];
       rows.forEach((r2, i) => {
         const y = 36 + i * 44;
-        g.append(txt(20, y + 12, r2[0], 's g'), box(20, y + 20, 300, 20, r2[2] ? 'bxg' : 'bxr', 3),
-          txt(330, y + 34, r2[1], 's' + (r2[2] ? ' ac' : ' r')));
+        g.append(txt(20, y + 12, r2[0], 's g'), box(20, y + 20, Math.max(3, 300 * r2[3]), 20, r2[2] ? 'bxg' : 'bxr', 3),
+          txt(470, y + 34, r2[1], 's e' + (r2[2] ? ' ac' : ' r')));
       });
       g.append(txt(20, 184, t('h_' + k), 's ac'), txt(20, 206, t('memo3'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_isogi'), isogi + ' ' + t('koma'), isogi <= 2 ? 'ok' : ''), rd(t('r_wari'), (wari * 100).toFixed(1) + ' %', wari > 0.05 ? 'ok' : 'bad')),

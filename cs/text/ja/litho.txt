@@ -215,6 +215,7 @@ OPC | Optical Proximity Correction | 光が近くの形にひびく分を、前�
 :::
 
 :::more
+- [[package]]：焼いたあと、切って固める
 - [[synth]]：設計から、製造へ
 - [[dft]]：作ったあと、どう調べるか
 - [[mosfet]]：チップを、光で焼く
