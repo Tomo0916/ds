@@ -17,8 +17,12 @@
       for (let x = x0; x <= x1; x += 0.02) d += (x === x0 ? 'M ' : ' L ') + px(x).toFixed(1) + ' ' + py(F(x)).toFixed(1);
       g.append(path(d, 'lns'), line(X, py(0), X + W, py(0), 'ln'));
       const ax = px(X0), ay = py(F(X0)), bx = px(X0 + H2), by = py(F(X0 + H2));
-      const ext = 1.6, dx = bx - ax, dy = by - ay;
-      g.append(line(ax - dx * ext, ay - dy * ext, bx + dx * ext, by + dy * ext, 'lna'));
+      const dx = bx - ax, dy = by - ay, mm = dx ? dy / dx : 0;
+      const lx = X, rx = X + W, ly = ay + mm * (lx - ax), ry = ay + mm * (rx - ax);
+      const cl = (x2, y2) => { const lo = Y - 6, hi = Y + HH + 6;
+        if (y2 < lo && mm) return [ax + (lo - ay) / mm, lo]; if (y2 > hi && mm) return [ax + (hi - ay) / mm, hi]; return [x2, y2]; };
+      const p1 = cl(lx, ly), p2 = cl(rx, ry);
+      g.append(line(p1[0], p1[1], p2[0], p2[1], 'lna'));
       g.append(box(ax - 3, ay - 3, 6, 6, 'bxb', 3), box(bx - 3, by - 3, 6, 6, 'bxa', 3));
       g.append(line(ax, ay, bx, ay, 'lns dash'), line(bx, ay, bx, by, 'lns dash'));
       g.append(txt(ax, py(-0.4) + 18, 'x', 'm s g'), txt(bx, py(-0.4) + 18, 'x+h', 'm s g'));
