@@ -38,7 +38,7 @@
       const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 18, t('jiku2'), 's'));
       const X = 150, W = 300, lg = v => Math.log2(v) / 15;
-      g.append(txt(20, 52, t('r_zen'), 's g'), box(X, 38, W * lg(zen), 20, 'bxs', 3), txt(470, 52, zen.toLocaleString(), 's e'));
+      g.append(txt(20, 52, t('r_zen'), 's g'), box(X, 38, W * lg(zen), 20, 'bx', 3), txt(470, 52, zen.toLocaleString(), 's e'));
       g.append(txt(20, 92, t('r_jou'), 's g'), box(X, 78, Math.max(3, W * lg(Math.max(2, jou))), 20, 'bxa', 3), txt(470, 92, jou.toLocaleString(), 's e ac'));
       g.append(txt(20, 124, t('r_tama') + ' ' + tm + t('ko'), 's g'));
       g.append(txt(20, 150, t('r_bit') + ' ' + bit + t('bit'), 's ac'), txt(250, 150, piti ? t('piti') : t('amari'), 's ' + (piti ? 'ac' : 'g')));

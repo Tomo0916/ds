@@ -14,7 +14,7 @@
       g.append(box(X, 32, W, 74, 'bxb', 4), txt(X + W / 2, 56, t('mieru'), 'm s'), txt(X + W / 2, 78, t('okuoku'), 'm s'), txt(X + W / 2, 98, t('zenbu'), 'm s g'));
       g.append(box(X + W + 40, 32, W, 74, 'bxa', 4), txt(X + W + 40 + W / 2, 56, t('motsu'), 'm s'), txt(X + W + 40 + W / 2, 80, n + t('ko'), 'm s'));
       for (let i = 0; i < Math.min(n, 20); i++) g.append(box(X + W + 46 + (i % 10) * 17, 112 + Math.floor(i / 10) * 12, 14, 9, 'bxa', 2));
-      g.append(txt(20, 152, t('r_sa') + ' ' + Math.round(bai / 1000000) + t('hyaku'), 's ac'));
+      g.append(txt(20, 152, t('r_sa') + ' ' + Math.round(bai).toLocaleString() + t('hyaku'), 's ac'));
       g.append(txt(20, 176, t('d_heikin'), 's g'), txt(20, 194, t('memo'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_motsu'), n + t('ko')), rd(t('r_mieru'), t('okuoku'))),
         msg(t(n <= 3 ? 's_zero' : n >= 15 ? 's_ooi' : 's_futsuu')));
