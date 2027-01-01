@@ -182,6 +182,7 @@ for step in range(1, 4):
 :::
 
 :::more
+- [[structlight]]：縞を当てて、形を測る
 - [[linecall]]：入ったか、出たか
 - [[depthmap]]：2つの目で、奥行きを測る
 - [[robot]]：関節の角度から、手の場所を出す
