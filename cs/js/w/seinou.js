@@ -8,7 +8,7 @@
     let T = 10, u = 0; const view = h('div');
     el.append(slider(t('shiki'), 1, 20, 1, 10, v => v + '%', v => { T = +v; u = 1; draw(); }).el, view);
     function draw() {
-      const gohou = NOISE.filter(n => n > T).length, mitsuke = REG.filter(r => r >= T).length, nogashi = 5 - mitsuke;
+      const gohou = NOISE.filter(n => n > T).length, mitsuke = REG.filter((r, i) => r >= T && NOISE[i] <= T).length, nogashi = 5 - gohou - mitsuke;
       const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 18, t('jiku'), 's'));
       g.append(txt(20, 42, t('h_test'), 's g'), txt(150, 42, t('h_noise'), 's g'), txt(260, 42, t('h_reg'), 's g'), txt(470, 42, t('h_kekka'), 'e s g'));
@@ -61,7 +61,7 @@
       const [shirase, yaku] = D[k], wari = yaku / shirase * 100;
       const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 18, t('jiku3'), 's'));
-      const X = 160, W = 280;
+      const X = 160, W = 240;
       g.append(txt(20, 52, t('r_shirase'), 's g'), box(X, 38, W * shirase / 100, 20, 'bxa', 3), txt(470, 52, shirase + t('ken'), 's e'));
       g.append(txt(20, 92, t('r_yaku'), 's g'), box(X, 78, Math.max(3, W * yaku / 100), 20, 'bxg', 3), txt(470, 92, yaku + t('ken'), 's e ac'));
       g.append(txt(20, 124, t('r_wari') + ' ' + wari.toFixed(0) + '%', 's ac'));

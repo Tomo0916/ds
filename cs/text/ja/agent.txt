@@ -227,6 +227,7 @@ MCP | Model Context Protocol | model は「AIのモデル」、context は「文
 :::
 
 :::more
+- [[promptinj]]：道具を使うAIが、乗っ取られるとどうなるか
 - [[llmserve]]：長い仕事をたのむと、なぜ、はじめに待たされるのか
 - [[rag]]：外の知識を調べながら答えるAI
 - [[state]]：手順を、状態で整理する
