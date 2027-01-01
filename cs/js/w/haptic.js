@@ -58,9 +58,9 @@
       const shippo = brake ? 10 : 120, zentai = nagasa + shippo;
       const kotsu = zentai <= 80;
       const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
-      const X = ms => 30 + ms * 1.3, Y0 = 90;
+      const X = ms => 30 + ms * 2.4, Y0 = 90;
       let d = '';
-      for (let ms = 0; ms <= 320; ms += 2) {
+      for (let ms = 0; ms <= 175; ms += 1) {
         let a = 0;
         if (ms <= nagasa) a = 1; else a = Math.exp(-(ms - nagasa) / (shippo / 2.5));
         d += (ms ? 'L' : 'M') + X(ms).toFixed(1) + ' ' + (Y0 - Math.sin(ms / 3.2) * 34 * a).toFixed(1);
