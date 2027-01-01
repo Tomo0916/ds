@@ -225,6 +225,7 @@ BGP | Border Gateway Protocol | 会社どうしが、道を教え合う方法。
 :::
 
 :::more
+- [[vlan]]：1つ下の層で、分ける
 - [[multicast]]
 - [[tunnel]]
 - [[arp]]

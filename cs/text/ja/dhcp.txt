@@ -224,6 +224,7 @@ ARP | Address Resolution Protocol | IPアドレスから、MACアドレスを聞
 :::
 
 :::more
+- [[vlan]]：同報が届く範囲
 - [[arp]]
 - [[subnet]]
 - [[port]]：住所の次は、部屋番号です
