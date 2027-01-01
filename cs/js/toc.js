@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 599,
+  V: 600,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -412,6 +412,7 @@ window.CS_TOC = {
     { id: 'fuzz', g: 'dev', w: ['fuzz'], uses: ['testing', 'memory', 'climb'] },
     { id: 'apollo', g: 'dev', w: ['apollo'], uses: ['deadline', 'latch', 'bits'] },
     { id: 'git', g: 'dev', w: ['sha1', 'git'], uses: ['files', 'compress'] },
+    { id: 'bisect', g: 'dev', w: ['bisect'], uses: ['halve', 'testing', 'estimate'] },
     { id: 'prof', g: 'dev', w: ['prof'], uses: ['estimate', 'roof', 'bigo'] },
     { id: 'lsp', g: 'dev', w: ['lsp'], uses: ['compile', 'types', 'trie'] },
     { id: 'search', g: 'use', w: ['search', 'search-lab'], uses: ['hash', 'graph', 'bigo'] },
