@@ -9,14 +9,14 @@
     el.append(h('div', { class: 'row' }, pick([['hidari', t('hidari')], ['migi', t('migi')], ['naka', t('naka')], ['zentai', t('zentai')], ['nashi', t('nashi')]], 'hidari', v => { b = v; u = 1; draw(); }).el), view);
     function draw() {
       const [L, R] = B[b], sa = L - R, hannou = Math.abs(sa) >= 5;
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 202, { 'data-fit': 1, 'aria-label': t('aria') });
       const H = v => v * 3.2;
       g.append(txt(20, 26, t('jiku'), 's'),
         box(90, 130 - H(L), 80, H(L), 'bxb', 3), txt(130, 146, t('left'), 'm s'), txt(130, 124 - H(L), String(L), 'm s'),
         box(250, 130 - H(R), 80, H(R), 'bxb', 3), txt(290, 146, t('right'), 'm s'), txt(290, 124 - H(R), String(R), 'm s'),
         txt(20, 168, t('sa') + '：' + sa, 's' + (hannou ? ' ac' : '')),
         txt(200, 168, t(hannou ? 'z_ari' : 'z_nashi'), 's' + (hannou ? ' ac' : ' r')),
-        txt(20, 188, t('setsumei'), 's'));
+        txt(20, 196, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('bamen'), t(b)), rd(t('sa'), String(sa), hannou ? 'ok' : 'bad'), rd(t('hannou'), t(hannou ? 'ari' : 'nai'), hannou ? 'ok' : 'bad')),
         msg(t('s_' + b)));
       view.dataset.v = [b, sa].join(); if (!u) return;
