@@ -205,6 +205,7 @@ RTS / CTS | Request To Send / Clear To Send | 「送ってよいですか」と�
 :::
 
 :::more
+- [[vlan]]：同じ電波でも、別の部屋にする
 - [[arp]]
 - [[subnet]]
 - [[cipher]]：飛んでいる電波の中身を、かくす暗号です
