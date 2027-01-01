@@ -168,6 +168,7 @@ print("直した ", code, " 番号のXOR =", ones(code))
 :::
 
 :::more
+- [[postmortem]]：事故のあとに、何を残すか
 - [[config]]：同じプログラムを、ちがう設定で動かす
 - [[infusion]]：決めた速さで、少しずつ送る
 - [[serial]]：まちがいに、気づく
