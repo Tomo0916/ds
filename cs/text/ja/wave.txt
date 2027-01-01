@@ -190,6 +190,7 @@ for hz, v in enumerate(fft(wave)[:n // 2]):
 :::
 
 :::more
+- [[zatsuon]]：帯域を狭めると、ゆらぎが減る
 - [[nyquist]]：高い波が、低い波に化ける
 - [[atclock]]：原子の振動を、数える
 - [[pir]]

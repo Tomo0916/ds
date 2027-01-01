@@ -203,6 +203,7 @@ AD変換 | analog-to-digital conversion | なめらかに変わる量を、数�
 :::
 
 :::more
+- [[zatsuon]]：数にする前に、どう大きくするか
 - [[nyquist]]：測る回数が足りないと、どうなるか
 - [[unit]]：測った値に、単位をつける
 - [[debounce]]：しきい値を2つ持つ

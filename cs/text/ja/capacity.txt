@@ -191,6 +191,7 @@ LDPC符号 | low-density parity-check code | 「足すと偶数」の手がか�
 :::
 
 :::more
+- [[zatsuon]]：ゆらぎの下限は、温度が決める
 - [[cochlear]]：22本の線で、本当に伝わる道は何本か
 - [[errors]]：まちがいを見つけて、直す、はじめの一歩
 - [[entropy]]：「わからなさ」を、数ではかる
