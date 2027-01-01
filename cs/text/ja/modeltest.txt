@@ -198,6 +198,7 @@ for name, who in [("先に全員を見た", everyone), ("学ぶ人だけを見�
 :::
 
 :::more
+- [[drift]]：作ったあとの、成績の落ち方
 - [[adaptest]]：測り方が、結果を決める
 - [[calib]]：確率の目盛りが、ずれていないか
 - [[bodyfat]]
