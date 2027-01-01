@@ -168,6 +168,7 @@ print("直した ", code, " 番号のXOR =", ones(code))
 :::
 
 :::more
+- [[lancable]]：雑音を、差で消す
 - [[postmortem]]
 - [[config]]
 - [[infusion]]
