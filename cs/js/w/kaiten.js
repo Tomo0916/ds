@@ -34,22 +34,23 @@
     el.append(slider(t('saraosu'), 1, 8, 1, 3, v => v + ' ' + t('sara'), v => { n = +v; u = 1; draw(); }).el, view);
     function draw() {
       const r = sim(n, SHURUI, 30);
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 222, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 18, t('jiku'), 's'));
-      const X = 150, W = 290;
+      const X = 150, W = 250;
       [[t('sugu'), r.sugu, 'bxg'], [t('sute'), r.sute, r.sute > 0.1 ? 'bxr' : r.sute > 0.03 ? 'bxa' : 'bxg']].forEach((row, i) => {
-        const y = 34 + i * 40;
+        const y = 32 + i * 38;
         g.append(txt(20, y + 14, row[0], 's g'), box(X, y, Math.max(2, W * row[1]), 18, row[2], 3),
           txt(470, y + 14, (row[1] * 100).toFixed(1) + ' %', 's e'));
       });
-      const Y = 126, H = 54;
+      const Y = 126, H = 48;
       let d = '';
       for (let k = 1; k <= 8; k++) { const rr = sim(k, SHURUI, 30);
         d += (k === 1 ? 'M ' : ' L ') + (X + W * (k - 1) / 7).toFixed(1) + ' ' + (Y + H - H * rr.sute / 0.25).toFixed(1); }
+      g.append(txt(20, 114, t('kyokusen'), 's g'));
       g.append(path(d, 'lnr'), line(X, Y + H, X + W, Y + H, 'ln'),
         box(X + W * (n - 1) / 7 - 3, Y + H - H * Math.min(r.sute, 0.25) / 0.25 - 3, 6, 6, 'bxa', 3),
-        txt(20, Y + 20, t('kyokusen'), 's g'), txt(X, Y + H + 16, '1', 'm s g'), txt(X + W, Y + H + 16, '8', 'm s g'));
-      g.append(txt(20, 196, t(n <= 1 ? 'h_sukunai' : n >= 5 ? 'h_ooi' : 'h_choudo'), 's' + (n >= 5 ? ' r' : n <= 1 ? ' ac' : ' g')));
+        txt(X, Y + H + 16, '1', 'm s g'), txt(X + W, Y + H + 16, '8', 'm s g'));
+      g.append(txt(20, 218, t(n <= 1 ? 'h_sukunai' : n >= 5 ? 'h_ooi' : 'h_choudo'), 's' + (n >= 5 ? ' r' : n <= 1 ? ' ac' : ' g')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('sugu'), (r.sugu * 100).toFixed(1) + ' %', r.sugu > 0.95 ? 'ok' : 'bad'), rd(t('sute'), (r.sute * 100).toFixed(1) + ' %', r.sute > 0.1 ? 'bad' : 'ok')),
         msg(t(n <= 1 ? 's_sukunai' : n >= 5 ? 's_ooi' : 's_choudo')));
       view.dataset.v = [n, (r.sugu * 100).toFixed(1), (r.sute * 100).toFixed(1)].join(); if (!u) return;
