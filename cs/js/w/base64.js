@@ -25,7 +25,7 @@
         const x = X + bw * 6 * i;
         g.append(box(x + 1, 96, bw * 6 - 2, 20, 'bxa', 3), txt(x + bw * 3, 110, String(six[i]), 'm s'),
           line(x + bw * 3, 120, x + bw * 3, 130, 'lns'),
-          box(x + bw * 3 - 16, 132, 32, 22, 'bxk', 3), txt(x + bw * 3, 148, HYO[six[i]], 'm'));
+          box(x + bw * 3 - 16, 132, 32, 22, 'bxg', 3), txt(x + bw * 3, 148, HYO[six[i]], 'm'));
       });
       g.append(txt(20, 174, t('moji4'), 's g'), txt(20, 196, t('deki') + '　' + six.map(v => HYO[v]).join(''), 's ac'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('nama'), b.map(v => v.toString(16).padStart(2, '0').toUpperCase()).join(' ')), rd(t('kekka'), six.map(v => HYO[v]).join(''), 'ok')),
