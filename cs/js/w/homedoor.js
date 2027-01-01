@@ -9,15 +9,15 @@
       slider(t('gosa'), 0, 750, 50, 750, v => '±' + v + t('mm'), v => { gosa = +v; u = 1; draw(); }).el, view);
     function draw() {
       const kaikou = haba + gosa * 2, kabe = 20000 - kaikou * 4, wari = kabe / 20000 * 100, sx = 420 / 6000, cx = 240;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 192, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 20, t('jiku'), 's'));
-      g.append(box(cx - kaikou * sx / 2, 36, kaikou * sx, 34, 'bxa', 3), txt(cx, 32, t('kaikou') + ' ' + kaikou.toLocaleString() + t('mm'), 'm s ac'));
-      [[-gosa, 'bxs'], [0, 'bxb'], [gosa, 'bxs']].forEach(([d, cl]) => g.append(box(cx + d * sx - haba * sx / 2, 44, haba * sx, 18, cl, 2)));
-      g.append(txt(cx, 86, t('tobiraw') + ' ' + haba.toLocaleString() + t('mm'), 'm s'),
-        txt(24, 116, t('kabe') + '：' + kabe.toLocaleString() + t('mm') + '（' + wari.toFixed(0) + '%）', 's' + (wari < 30 ? ' r' : '')),
-        line(24, 130, 444, 130, 'ln'), box(24, 124, Math.max(2, Math.min(420, wari / 100 * 420)), 12, wari < 30 ? 'bxr' : 'bxg', 2),
-        txt(24, 160, t(wari < 30 ? 'h_semai' : 'h_hiroi'), 's' + (wari < 30 ? ' r' : '')),
-        txt(24, 178, t('chu'), 's g'));
+      g.append(txt(cx, 40, t('kaikou') + ' ' + kaikou.toLocaleString() + t('mm'), 'm s ac'), box(cx - kaikou * sx / 2, 48, kaikou * sx, 34, 'bxa', 3));
+      [[-gosa, 'bxs'], [0, 'bxb'], [gosa, 'bxs']].forEach(([d, cl]) => g.append(box(cx + d * sx - haba * sx / 2, 56, haba * sx, 18, cl, 2)));
+      g.append(txt(cx, 98, t('tobiraw') + ' ' + haba.toLocaleString() + t('mm'), 'm s'),
+        txt(24, 126, t('kabe') + '：' + kabe.toLocaleString() + t('mm') + '（' + wari.toFixed(0) + '%）', 's' + (wari < 30 ? ' r' : '')),
+        line(24, 140, 444, 140, 'ln'), box(24, 134, Math.max(2, Math.min(420, wari / 100 * 420)), 12, wari < 30 ? 'bxr' : 'bxg', 2),
+        txt(24, 170, t(wari < 30 ? 'h_semai' : 'h_hiroi'), 's' + (wari < 30 ? ' r' : '')),
+        txt(24, 190, t('chu'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kaikou'), kaikou.toLocaleString() + t('mm')), rd(t('kabe'), wari.toFixed(0) + '%', wari < 30 ? 'bad' : 'ok')),
         msg(t(gosa >= 600 ? 's_ooi' : gosa <= 100 ? 's_sukunai' : 's_futsuu')));
       view.dataset.v = [haba, gosa, kaikou, Math.round(wari)].join(); if (!u) return;
