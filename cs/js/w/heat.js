@@ -78,4 +78,36 @@
     }
     draw();
   });
+
+  add('sawaru', (el, t, api) => {
+    const LIM = { kinzoku: [[48, 'ts_zutto'], [51, 'ts_fun'], [60, 'ts_byou'], [70, 'ts_isshun']],
+                  jushi:   [[48, 'ts_zutto'], [60, 'ts_fun'], [77, 'ts_byou'], [94, 'ts_isshun']] };
+    let m = 'kinzoku', T = 45, u = 0; const view = h('div');
+    el.append(h('div', { class: 'row' }, pick([['kinzoku', t('m_kinzoku')], ['jushi', t('m_jushi')]], 'kinzoku', v => { m = v; u = 1; draw(); }).el),
+      slider(t('hyoumen'), 35, 100, 1, 45, v => v + ' ℃', v => { T = +v; u = 1; draw(); }).el, view);
+    function draw() {
+      const L = LIM[m];
+      let k = 'ts_dame'; for (const [lim, key] of L) if (T <= lim) { k = key; break; }
+      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria4') });
+      g.append(txt(20, 20, t('jiku4'), 's'));
+      const X = 150, W = 290, LO = 35, HI = 100;
+      const px = v => X + W * (v - LO) / (HI - LO);
+      L.forEach(([lim, key], i) => {
+        const y = 34 + i * 26;
+        g.append(txt(20, y + 13, t(key), 's' + (k === key ? ' ac' : ' g')),
+          box(X, y, Math.max(3, px(lim) - X), 17, k === key ? 'bxa' : 'bxs', 3),
+          txt(470, y + 13, lim + ' ℃', 's e' + (k === key ? '' : ' g')));
+      });
+      const y4 = 34 + 4 * 26;
+      g.append(txt(20, y4 + 13, t('ts_dame'), 's' + (k === 'ts_dame' ? ' r' : ' g')),
+        box(X, y4, W, 17, k === 'ts_dame' ? 'bxr' : 'bxs', 3));
+      g.append(line(px(T), 28, px(T), y4 + 24, 'lnr'), txt(px(T), y4 + 42, T + ' ℃', 'm s r'));
+      g.append(txt(20, 190, t('h_' + (k === 'ts_zutto' ? 'mote' : k === 'ts_dame' ? 'dame' : 'mijikai')), 's' + (k === 'ts_zutto' ? ' ac' : ' r')));
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('zairyou'), t('m_' + m)), rd(t('sawareru'), t(k), k === 'ts_zutto' ? 'ok' : 'bad')),
+        msg(t('s4_' + (k === 'ts_zutto' ? 'mote' : k === 'ts_dame' ? 'dame' : 'mijikai'))));
+      view.dataset.v = [m, T, k].join(); if (!u) return;
+      if (k !== 'ts_zutto') api.done(0); else api.done(1);
+    }
+    draw();
+  });
 })();
