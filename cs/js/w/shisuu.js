@@ -32,7 +32,7 @@
       const sei = Math.log(2) / Math.log(1 + r / 100), ap = 72 / r, zure = Math.abs(ap - sei) / sei * 100;
       const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 18, t('jiku2'), 's'));
-      const X = 170, W = 260, mx = 75;
+      const X = 170, W = 260, mx = Math.max(sei, ap) * 1.25;
       [[t('r_sei'), sei, 'bxa'], [t('r_72'), ap, 'bxb']].forEach((row, i) => { const y = 48 + i * 34;
         g.append(txt(20, y, row[0], 's g'), box(X, y - 14, Math.max(3, W * row[1] / mx), 20, row[2], 3), txt(470, y, row[1].toFixed(1), 's e')); });
       g.append(txt(20, 124, t('r_zure') + ' ' + zure.toFixed(1) + '%', 's ' + (zure < 3 ? 'ac' : 'r')));
@@ -53,13 +53,13 @@
       for (let i = 0; i < 8; i++) W8.push(bai ? Math.pow(2, i) : 1);
       let goukei = 0, kai = 1;
       for (let i = 0; ; i++) { const w = bai ? Math.pow(2, i) : 1; if (goukei + w > 60) break; goukei += w; kai++; }
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria3') });
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 18, t('jiku3'), 's'));
-      const X = 120, W = 320, mx = 128;
+      const X = 120, W = 250, mx = 128;
       W8.forEach((w, i) => { const y = 38 + i * 18;
         g.append(txt(20, y + 4, (i + 1) + t('kaime2'), 's g'), box(X, y - 6, Math.max(3, W * w / mx), 12, 'bxa', 3), txt(470, y + 4, w + t('byou'), 's e')); });
-      g.append(line(20, 184, 460, 184, 'lns'));
-      g.append(txt(20, 180, t('r_kai') + ' ' + kai, 's ac'), txt(240, 180, t('r_gou') + ' ' + goukei + t('byou'), 's'));
+      g.append(line(20, 180, 460, 180, 'lns'));
+      g.append(txt(20, 200, t('r_kai') + ' ' + kai, 's ac'), txt(250, 200, t('r_gou') + ' ' + goukei + t('byou'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_kai'), String(kai)), rd(t('r_gou'), goukei + t('byou'))),
         msg(t(bai ? 's3_bai' : 's3_onaji')));
       view.dataset.v = [k, kai, goukei].join(); if (!u) return;
