@@ -261,6 +261,7 @@ CAP | Consistency, Availability, Partition tolerance | 正しさ（一貫性）�
 :::
 
 :::more
+- [[isolation]]：読んだ値が、いつの姿か
 - [[flp]]：写しを、そろえる
 - [[migrate]]：写しを、保ちながら変える
 - [[merkle]]：写しどうしのくいちがいを、少ない通信で見つけます
