@@ -20,9 +20,9 @@
       g.append(box(X, 116, W * l2, 26, hidari ? 'bxa' : 'bxs', 3), box(X + W * l2, 116, W * r2, 26, hidari ? 'bxs' : 'bxa', 3));
       g.append(txt(X + W * l2 / 2, 134, (l2 * 100).toFixed(0) + '%', 'm s'), txt(X + W * l2 + W * r2 / 2, 134, (r2 * 100).toFixed(0) + '%', 'm s'));
       g.append(line(X + W * l1, 48, X + W * l1, 82, 'lnr'));
-      g.append(txt(20, 172, t('r_erabu') + ' ' + t(hidari ? 'migi' : 'hidari'), 's'));
+      g.append(txt(20, 172, t('r_erabu') + ' ' + t(hidari ? 'hidari' : 'migi'), 's'));
       g.append(txt(20, 196, t('r_toru') + ' ' + (toru * 100).toFixed(0) + '%', 's ' + (toru >= 0.5 ? 'ac' : 'r')));
-      g.append(txt(250, 196, t('memo'), 's g'));
+      g.append(txt(180, 196, t('memo'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_toru'), (toru * 100).toFixed(0) + '%', toru >= 0.5 ? 'ac' : 'r')),
         msg(t(p === 50 ? 's_choudo' : p < 50 ? 's_chiisai' : 's_ookii')));
       view.dataset.v = [p, (toru * 100).toFixed(0)].join(); if (!u) return;
