@@ -213,6 +213,7 @@ Linuxではこれを top half / bottom half（softirq、tasklet、workqueue）�
 :::
 
 :::more
+- [[dma]]：運び終わったことを、知らせる
 - [[sleep]]：割りこみで、知らせる
 - [[prio]]：もっと急な、外からの割りこみ
 - [[io]]：外の機器と、どうやりとりするか
