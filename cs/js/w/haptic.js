@@ -1,6 +1,6 @@
 /* 技術紹介「押した感じを、作る」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, path, slider, pick } = window.CS;
+  const { add, h, s, svg, txt, box, line, path, slider, pick, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('actuator', (el, t, api) => {
@@ -38,7 +38,7 @@
       g.append(txt(20, 28, t('jiku2'), 's'),
         line(X(0), 50, X(0), 96, 'lna'), txt(X(0) + 6, 44, t('fureta'), 's ac'),
         line(X(oku), 50, X(oku), 96, betsu ? 'lnr' : 'lnb'), txt(X(oku) + 6, 112, t('shindou'), 's' + (betsu ? ' r' : '')),
-        line(X(0), 76, X(oku), 76, 'arr'),
+        arrow(X(0), 76, X(oku), 76, 'arr'),
         txt(20, 140, t('okure') + '：' + oku + t('ms'), 's' + (betsu ? ' r' : '')),
         txt(20, 164, t(ittai ? 'z_ittai' : betsu ? 'z_betsu' : 'z_chuu'), 's' + (ittai ? ' ac' : betsu ? ' r' : '')),
         txt(20, 186, t('setsumei2'), 's'));

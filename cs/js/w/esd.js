@@ -1,6 +1,6 @@
 /* 技術紹介「静電気で、壊れる」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, slider, pick, btn } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick, btn, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('taiden', (el, t, api) => {
@@ -40,9 +40,9 @@
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 26, t('jiku2'), 's'),
         box(30, 44, 96, 44, 'bxb', 5), txt(78, 62, t('hito'), 'm s'), txt(78, 80, '100 pF', 'm s g'),
-        line(128, 66, 160, 66, 'arr'),
+        arrow(128, 66, 160, 66, 'arr'),
         box(160, 44, 96, 44, 'bxs', 5), txt(208, 62, t('teikou'), 'm s'), txt(208, 80, '1500 Ω', 'm s g'),
-        line(258, 66, 290, 66, 'arr'),
+        arrow(258, 66, 290, 66, 'arr'),
         box(290, 44, 120, 44, 'bxa', 5), txt(350, 70, t('buhin'), 'm s'));
       const X = x => 40 + x / 60 * 380, Y = y => 180 - y / Math.max(1, i) * 62;
       let d = 'M' + X(0) + ' ' + Y(0);
@@ -70,7 +70,7 @@
         line(40, 176, 440, 176, 'ln'), txt(20, 172, t('gnd'), 's g'),
         line(120, 118, 200, 118, 'ln'), txt(74, 122, t('ashi'), 's'),
         box(300, 96, 120, 44, 'bxs', 5), txt(360, 122, t('nakami'), 'm s'),
-        line(202, 118, 298, 118, 'arr'));
+        arrow(202, 118, 298, 118, 'arr'));
       g.append(box(186, 66, 28, 46, ue ? 'bxr' : 'bxs', 3), txt(200, 94, ue ? '▲' : '△', 'm s' + (ue ? ' r' : ' g')),
         box(186, 124, 28, 46, shita ? 'bxr' : 'bxs', 3), txt(200, 152, shita ? '▼' : '▽', 'm s' + (shita ? ' r' : ' g')));
       g.append(txt(230, 60, t('ue') + ' ' + (VDD + .6).toFixed(1) + ' V', 's g'), txt(230, 172, t('shita') + ' −0.6 V', 's g'),

@@ -1,6 +1,6 @@
 /* 技術紹介「落ちたときの、手がかりを残す」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, slider, pick, btn, rng } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick, btn, rng, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('nokosu', (el, t, api) => {
@@ -38,7 +38,7 @@
       const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 26, t('jiku2'), 's'));
       ADDR.forEach((a, i) => { const y = 42 + i * 36;
-        g.append(txt(24, y + 17, a, 's g'), line(150, y + 12, 176, y + 12, 'arr'),
+        g.append(txt(24, y + 17, a, 's g'), arrow(150, y + 12, 176, y + 12, 'arr'),
           box(190, y, 150, 26, na ? 'bxs' : zu ? 'bxr' : 'bxg', 4),
           txt(265, y + 17, na ? t('fumei') : (zu ? ZURE : TADASHI)[i] + '()', 'm s' + (zu ? ' r' : '')),
           txt(352, y + 17, t(na ? 'yomenai' : zu ? 'ayashii' : 'yomeru'), 's' + (na || zu ? ' r' : ' g'))); });

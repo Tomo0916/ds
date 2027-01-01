@@ -1,6 +1,6 @@
 /* 技術紹介「耳をふさがずに、音を届ける」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, path, slider, pick } = window.CS;
+  const { add, h, s, svg, txt, box, line, path, slider, pick, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('futamichi', (el, t, api) => {
@@ -14,11 +14,11 @@
       g.append(txt(20, 26, t('kuukinomichi'), 's'));
       PART.forEach(([k, x]) => { const warui = basho === k;
         g.append(box(x, 40, 110, 32, warui ? 'bxr' : 'bxb', 4), txt(x + 55, 61, t(k), 'm s'));
-        if (x < 300) g.append(line(x + 112, 56, x + 126, 56, 'arr')); });
+        if (x < 300) g.append(arrow(x + 112, 56, x + 126, 56, 'arr')); });
       g.append(line(40, 92, 300, 92, kuukiOK ? 'lna' : 'lnr'), txt(310, 96, t(kuukiOK ? 'todoku' : 'todokanai'), 's' + (kuukiOK ? ' ac' : ' r')),
         txt(20, 126, t('honenomichi'), 's'),
         box(40, 138, 240, 32, 'bxs', 4), txt(160, 159, t('zugaikotsu'), 'm s'),
-        line(282, 154, 300, 154, 'arr'),
+        arrow(282, 154, 300, 154, 'arr'),
         box(300, 138, 110, 32, basho === 'naiji' ? 'bxr' : 'bxb', 4), txt(355, 159, t('naiji'), 'm s'),
         txt(20, 192, t(honeOK ? 'z_kiku' : 'z_kikanai'), 's' + (honeOK ? ' ac' : ' r')),
         txt(20, 208, t('setsumei'), 's'));
