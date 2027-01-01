@@ -221,6 +221,7 @@ DTMF | Dual-Tone Multi-Frequency | dual は「2つの」、tone は「音」。2
 :::
 
 :::more
+- [[anpi]]：災害のときの、つながらなさ
 - [[fax]]：電話の線で、紙を送る
 - [[homenc]]：だれから来た電話かを、教えずに調べます
 - [[queue]]：待つ人の列を、計算する
