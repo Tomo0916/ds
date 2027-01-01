@@ -23,6 +23,7 @@ nin: 人
 r_sa: 差
 r_d: 効果量
 r_p: p値
+kawaranai: ずっと同じ
 miman: 未満
 d_yuui: 5%より小さいので、有意と言える
 d_nashi: 5%より大きいので、有意とは言えない
