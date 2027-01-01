@@ -183,6 +183,7 @@ CISC | Complex Instruction Set Computer | 「複雑な命令の、コンピュ�
 :::
 
 :::more
+- [[hazard]]：流れ作業が、止まるとき
 - [[abi]]：呼ぶ側と、呼ばれる側の約束
 - [[wasm]]：仮想の命令の集まり
 - [[wasm]]：仮想の命令の集まり
