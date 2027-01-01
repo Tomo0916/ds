@@ -33,7 +33,7 @@
       const K = [], S = []; let ketsu = 180, sen = 180;
       for (let f = 0; f <= 30; f++) { if (f > 0) { ketsu = Math.max(70, ketsu - 6); sen = okure === 0 ? ketsu : sen + (ketsu - sen) * (1 - Math.exp(-1 / okure)); } K.push(ketsu); S.push(sen); }
       const sa = Math.round(S[15] - K[15]);
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 208, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = i => 40 + i * 13.5, Y = v => 150 - (v - 60) / 140 * 110;
       let d1 = '', d2 = '';
       K.forEach((v, i) => { d1 += (d1 ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); });
@@ -41,8 +41,8 @@
       g.append(line(40, Y(70), 450, Y(70), 'lng', { style: 'stroke-dasharray:4 3' }), txt(36, Y(70) + 4, '70', 'e s g'),
         path(d1, 'lnb', { style: 'fill:none;stroke-width:2' }), path(d2, 'lna', { style: 'fill:none;stroke-width:2' }),
         txt(40, 26, t('ao'), 's bl'), txt(200, 26, t('daidai'), 's ac'),
-        txt(20, 172, t('sa15') + '：' + (sa >= 0 ? '+' : '') + sa, 's' + (Math.abs(sa) > 15 ? ' r' : '')),
-        txt(20, 192, t('setsumei'), 's'));
+        txt(20, 178, t('sa15') + '：' + (sa >= 0 ? '+' : '') + sa, 's' + (Math.abs(sa) > 15 ? ' r' : '')),
+        txt(20, 202, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('okure'), okure + t('fun')), rd(t('sa15'), (sa >= 0 ? '+' : '') + sa, Math.abs(sa) > 15 ? 'bad' : 'ok'), rd(t('itsu'), t(okure === 0 ? 'doji' : 'okureru'))),
         msg(t(okure === 0 ? 's_nashi' : okure >= 10 ? 's_ooi' : 's_futsuu')));
       view.dataset.v = [okure, sa].join(); if (!u) return;
@@ -57,7 +57,7 @@
     el.append(h('div', { class: 'row' }, pick(C.map((x, j) => [String(j), t(x[0])]), '0', v => { i = +v; u = 1; mita.add(i); draw(); }).el), view);
     function draw() {
       const [na, keikou] = C[i], ima = 110, gofun = ima + keikou * 30;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 194, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = k => 60 + k * 70, Y = v => 130 - (v - 40) / 120 * 90;
       let d = '';
       for (let k = 0; k <= 5; k++) { const v = ima - keikou * (5 - k) * 6; d += (d ? 'L' : 'M') + X(k) + ' ' + Y(v).toFixed(1); }
@@ -66,7 +66,7 @@
         line(40, Y(70), 450, Y(70), 'lng', { style: 'stroke-dasharray:4 3' }), txt(36, Y(70) + 4, '70', 'e s g'),
         txt(20, 26, t('ima') + '：' + ima + '　' + t('keikou') + '：' + t(na), 's ac'),
         txt(20, 156, t('gofun') + '：' + t(keikou === 0 ? 'kawaranai' : keikou < 0 ? 'sagaru' : 'agaru'), 's'),
-        txt(20, 178, t('setsumei'), 's'));
+        txt(20, 188, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('ima'), String(ima)), rd(t('keikou'), t(na)), rd(t('handan'), t(keikou < 0 ? 'chuui' : 'futsuu'), keikou < 0 ? 'bad' : 'ok')),
         msg(t('s_' + na)));
       view.dataset.v = [na, ima].join(); if (!u) return;
