@@ -18,18 +18,18 @@
       const { oya, find } = build(k);
       const gr = new Set([...Array(N).keys()].map(find)).size;
       const same = find(0) === find(5);
-      const g = svg(480, 192, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 20, t('jiku'), 's'));
-      const X = 50, D = 76, Y = 100;
+      const X = 50, D = 76, Y = 84;
       for (let i = 0; i < N; i++) {
         const r = find(i), root = oya[i] === i;
         g.append(box(X + i * D - 20, Y, 40, 28, root ? 'bxk' : 'bxa', 5), txt(X + i * D, Y + 19, String(i), 'm s'));
         if (!root) { const j = oya[i];
           g.append(path(`M ${X + i * D} ${Y} C ${X + i * D} ${Y - 40} ${X + j * D} ${Y - 40} ${X + j * D} ${Y}`, 'lna arr')); }
       }
-      g.append(txt(20, 150, t('kumi') + '：' + gr + '　' + t('daihyou') + '：' + [...Array(N).keys()].map(find).join(' '), 's g'));
-      g.append(txt(20, 172, t('toi') + '：' + t(same ? 'hai' : 'iie'), 's' + (same ? ' ac' : '')));
-      g.append(txt(20, 190, t(same ? 'h_tsunagatta' : 'h_mada'), 's g'));
+      g.append(txt(20, 136, t('kumi') + '：' + gr + '　' + t('daihyou') + '：' + [...Array(N).keys()].map(find).join(' '), 's g'));
+      g.append(txt(20, 158, t('toi') + '：' + t(same ? 'hai' : 'iie'), 's' + (same ? ' ac' : '')));
+      g.append(txt(20, 176, t(same ? 'h_tsunagatta' : 'h_mada'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kumi'), String(gr)), rd(t('toi'), t(same ? 'hai' : 'iie'), same ? 'ok' : '')),
         msg(t(same ? 's_zenbu' : k === 0 ? 's_hajime' : 's_tochuu')));
       view.dataset.v = [k, gr, same].join(); if (!u) return;
