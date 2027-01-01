@@ -10,10 +10,10 @@
       const hz = 1000 / ms, seki = ms * hz / 1000;
       const g = svg(480, 192, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 18, t('jiku'), 's'));
-      const X = 180, W = 260;
-      g.append(txt(20, 52, t('r_toki'), 's g'), box(X, 38, Math.max(3, W * ms / 200), 20, 'bxa', 3), txt(470, 52, ms + 'ms', 's e ac'));
-      g.append(txt(20, 92, t('r_hz'), 's g'), box(X, 78, Math.max(3, W * Math.min(1, hz / 200)), 20, 'bxb', 3), txt(470, 92, hz.toFixed(0) + 'Hz', 's e ac'));
-      g.append(txt(20, 124, t('r_seki') + ' ' + seki.toFixed(0), 's'));
+      const X = 180, W = 260, L = v => Math.log(v / 5) / Math.log(40);
+      g.append(txt(20, 52, t('r_toki'), 's g'), box(X, 38, Math.max(3, W * L(ms)), 20, 'bxa', 3), txt(470, 52, ms + 'ms', 's e ac'));
+      g.append(txt(20, 92, t('r_hz'), 's g'), box(X, 78, Math.max(3, W * L(hz)), 20, 'bxb', 3), txt(470, 92, hz.toFixed(0) + 'Hz', 's e ac'));
+      g.append(txt(20, 124, t('r_seki'), 's'));
       g.append(txt(20, 152, t('d_katahou'), 's g'), txt(20, 174, t('memo'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_toki'), ms + 'ms'), rd(t('r_hz'), hz.toFixed(0) + 'Hz')),
         msg(t(ms <= 15 ? 's_mijikai' : ms >= 120 ? 's_nagai' : 's_chuukan')));
@@ -60,7 +60,7 @@
       const X = 40, W = 400, SC = W / 1000;
       g.append(line(X, 80, X + W, 80, 'lns'));
       for (let i = 0; i <= 1000; i += 200) g.append(line(X + i * SC, 80, X + i * SC, 86, 'lns'), txt(X + i * SC, 102, i + 'ms', 'm s g'));
-      g.append(box(X, 52, Math.max(3, Math.min(W, ms * SC)), 24, 'bxa', 3), txt(X + 6, 68, t('mado2'), 's'));
+      g.append(txt(X, 42, t('mado2'), 's g'), box(X, 52, Math.max(3, Math.min(W, ms * SC)), 20, 'bxa', 3));
       g.append(txt(20, 132, t('r_ms') + ' ' + ms.toFixed(0) + 'ms', 's ac'), txt(250, 132, t('r_uchi'), 's g'));
       g.append(txt(20, 160, t('memo3'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hoshii'), hz + 'Hz'), rd(t('r_ms'), ms.toFixed(0) + 'ms')),
