@@ -45,17 +45,17 @@
     function draw() {
       let kizuku = DAYS + 1;
       for (let d = 0; d <= DAYS; d++) if (d - lag >= 0 && real(d - lag) < HI - 0.05) { kizuku = d; break; }
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria2') });
+      const g = svg(480, 216, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 20, t('jiku2'), 's'));
-      const X = 40, W = 400, Y = 34, H = 80, px = d => X + W * d / DAYS, py = a => Y + H - H * (a - 0.6) / 0.4;
+      const X = 40, W = 400, Y = 48, H = 80, px = d => X + W * d / DAYS, py = a => Y + H - H * (a - 0.6) / 0.4;
       let d1 = '', d2 = '';
       for (let d = 0; d <= DAYS; d++) { d1 += (d ? ' L ' : 'M ') + px(d).toFixed(1) + ' ' + py(real(d)).toFixed(1);
         d2 += (d ? ' L ' : 'M ') + px(d).toFixed(1) + ' ' + py(d - lag >= 0 ? real(d - lag) : HI).toFixed(1); }
       g.append(path(d1, 'lnr dash'), path(d2, 'lna'), line(X, Y + H, X + W, Y + H, 'ln'));
-      g.append(line(px(START), Y, px(START), Y + H, 'lns dash'), txt(px(START), Y - 4, t('hassei'), 'm s g'));
+      g.append(line(px(START), Y, px(START), Y + H, 'lns dash'), txt(px(START), Y - 8, t('hassei'), 'm s g'));
       if (kizuku <= DAYS) g.append(line(px(kizuku), Y, px(kizuku), Y + H, 'lnb'), txt(px(kizuku), Y + H + 16, t('kizuku2'), 'm s'));
-      g.append(txt(20, 146, t('jissai'), 's r'), txt(20, 166, t('wakaru'), 's ac'));
-      g.append(txt(20, 190, kizuku <= DAYS ? t('h_kizuku').replace('N', kizuku - START) : t('h_mada2'), 's' + (kizuku - START > 20 ? ' r' : ' g')));
+      g.append(txt(20, 168, t('jissai'), 's r'), txt(20, 188, t('wakaru'), 's ac'));
+      g.append(txt(20, 212, kizuku <= DAYS ? t('h_kizuku').replace('N', kizuku - START) : t('h_mada2'), 's' + (kizuku - START > 20 ? ' r' : ' g')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('okure'), lag + ' ' + t('nichi')), rd(t('kizuku3'), kizuku <= DAYS ? (kizuku - START) + ' ' + t('nichi') : t('mada3'), kizuku - START > 20 ? 'bad' : 'ok')),
         msg(t(lag === 0 ? 's2_sugu' : kizuku - START > 20 ? 's2_osoi' : 's2_futsuu')));
       view.dataset.v = [lag, kizuku].join(); if (!u) return;
@@ -71,15 +71,15 @@
     el.append(h('div', { class: 'row' }, pick(K.map(x => [x, t('k_' + x)]), 'toori', v => { k = v; u = 1; draw(); }).el), view);
     function draw() {
       const [mie, nogasu, cost] = D[k];
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria3') });
+      const g = svg(480, 252, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 20, t('jiku3'), 's'));
       const rows = [[t('mieru'), mie, 100, mie ? 'bxg' : 'bxr'], [t('torikoboshi'), nogasu, 20, nogasu > 10 ? 'bxr' : nogasu ? 'bxa' : 'bxg'], [t('cost'), cost, 20, cost > 10 ? 'bxr' : cost ? 'bxa' : 'bxg']];
       rows.forEach((r, i) => {
-        const y = 40 + i * 40;
-        g.append(txt(20, y + 14, r[0], 's g'), box(180, y, Math.max(3, 240 * r[1] / r[2]), 20, r[3], 3),
-          txt(470, y + 14, r[1] + ' %', 's e'));
+        const y = 36 + i * 56;
+        g.append(txt(20, y + 12, r[0], 's g'), box(20, y + 20, Math.max(3, 380 * r[1] / r[2]), 18, r[3], 3),
+          txt(470, y + 34, r[1] + ' %', 's e'));
       });
-      g.append(txt(20, 172, t('h_' + k), 's' + (k === 'toori' ? ' r' : ' ac')), txt(20, 192, t('memo3'), 's g'));
+      g.append(txt(20, 226, t('h_' + k), 's' + (k === 'toori' ? ' r' : ' ac')), txt(20, 248, t('memo3'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('torikoboshi'), nogasu + ' %', nogasu > 10 ? 'bad' : 'ok'), rd(t('cost'), cost + ' %', cost > 10 ? 'bad' : 'ok')),
         msg(t('s3_' + k)));
       view.dataset.v = [k, nogasu, cost].join(); if (!u) return;

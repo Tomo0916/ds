@@ -66,7 +66,7 @@
       g.append(txt(20, 20, t('jiku3'), 's'));
       K.forEach((x, i) => {
         const y = 36 + i * 30, on = x === k;
-        g.append(box(20, y, 292, 24, on ? 'bxa' : 'bx', 4), txt(28, y + 17, t('n_' + x), 's' + (on ? '' : ' g')),
+        g.append(box(20, y, 300, 24, on ? 'bxa' : 'bx', 4), txt(30, y + 17, t('n_' + x), 's' + (on ? '' : ' g')),
           txt(470, y + 17, t(D[x][1] === 'kadai' ? 'm_kadai' : 'm_kashou'), 's e' + (on ? ' r' : ' g')));
       });
       g.append(txt(20, 172, t(muki === 'kadai' ? 'h_kadai' : 'h_kashou'), 's r'),
