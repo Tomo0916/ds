@@ -205,6 +205,7 @@ SSTable | Sorted String Table | 並べた（sorted）まま書き出し、二度
 :::
 
 :::more
+- [[extsort]]：並べ終えた固まりを、合流させる
 - [[columnar]]：列ごとに並べて置く
 - [[editbuf]]：追記だけで、書き込む
 - [[index]]：読むのが速い、並べ方
