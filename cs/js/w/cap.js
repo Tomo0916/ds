@@ -65,10 +65,10 @@
     function draw() {
       const kaki = hou === 'soroeru' ? rt + 2 : 2, mado = hou === 'soroeru' ? 0 : rt;
       const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
-      const w = x => Math.max(3, Math.min(330, x / 320 * 330));
+      const w = x => Math.max(3, Math.min(300, x / 320 * 300));
       g.append(txt(20, 20, t('jiku3'), 's'),
-        txt(24, 52, t('kakikomi'), 's'), box(110, 38, w(kaki), 20, hou === 'soroeru' ? 'bxr' : 'bxg', 3), txt(116 + w(kaki), 52, kaki + t('ms'), 's'),
-        txt(24, 96, t('mado'), 's'), box(110, 82, w(mado), 20, mado ? 'bxa' : 'bxg', 3), txt(116 + w(mado), 96, mado + t('ms'), 's' + (mado ? ' ac' : '')),
+        txt(24, 52, t('kakikomi'), 's'), box(140, 38, w(kaki), 20, hou === 'soroeru' ? 'bxr' : 'bxg', 3), txt(146 + w(kaki), 52, kaki + t('ms'), 's'),
+        txt(24, 96, t('mado'), 's'), box(140, 82, w(mado), 20, mado ? 'bxa' : 'bxg', 3), txt(146 + w(mado), 96, mado + t('ms'), 's' + (mado ? ' ac' : '')),
         txt(24, 134, t(hou === 'soroeru' ? 'h2_soroeru' : 'h2_kotaeru'), 's g'),
         txt(24, 162, t('chu'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kakikomi'), kaki + t('ms'), kaki > 100 ? 'bad' : 'ok'), rd(t('mado'), mado + t('ms'), mado ? 'bad' : 'ok')),
