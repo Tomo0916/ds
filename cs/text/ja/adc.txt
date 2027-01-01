@@ -203,6 +203,7 @@ AD変換 | analog-to-digital conversion | なめらかに変わる量を、数�
 :::
 
 :::more
+- [[massspec]]：速い信号を、数に変える部分
 - [[dac]]：逆向きに、電圧を数にする
 - [[chusha]]：小さな磁気の変化を、数にする
 - [[zatsuon]]：数にする前に、どう大きくするか
