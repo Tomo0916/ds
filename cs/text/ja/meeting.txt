@@ -186,6 +186,7 @@ SFU | selective forwarding unit | selective は「選んで」、forwarding は�
 :::
 
 :::more
+- [[wsock]]：同じく、つなぎっぱなしで送り合う
 - [[port]]：外から入れない家どうしを、直接つなぐノック
 - [[audio]]：声を、数の並びに
 - [[netgame]]：おくれを、かくす工夫
