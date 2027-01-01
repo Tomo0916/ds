@@ -37,7 +37,7 @@
       const [a, b, c] = P[k], lg = v => Math.log10(Math.max(1, v)) / 4;
       const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 18, t('jiku2'), 's'));
-      const X = 150, W = 280;
+      const X = 150, W = 240;
       [[t('z_zenbu'), a, 'bx'], [t('z_kouho'), b, 'bxa'], [t('z_atari'), c, 'bxg']].forEach((r, i) => { const y = 48 + i * 34;
         g.append(txt(20, y, r[0], 's g'), box(X, y - 14, Math.max(3, W * lg(r[1])), 20, r[2], 3), txt(470, y, r[1].toLocaleString('en-US'), 's e')); });
       g.append(txt(20, 160, t('d_' + k), 's g'), txt(20, 182, t('memo2'), 's g'));
