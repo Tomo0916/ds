@@ -10,12 +10,12 @@
       btn(t('modosu'), () => { kai = 0; u = 1; draw(); }, 'sm')), view);
     function draw() {
       const gyou = kai === 0 ? 0 : uwa ? 3 : 3 * kai, goukei = gyou / 3 * 245;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
+      const RW = Math.ceil(Math.min(gyou, 9) / 3), BASE = 40 + RW * 34, g = svg(480, BASE + 62, { 'data-fit': 1, 'aria-label': t('aria') });
       for (let i = 0; i < Math.min(gyou, 9); i++) { const x = 20 + (i % 3) * 150, y = 40 + Math.floor(i / 3) * 34;
         g.append(box(x, y, 140, 28, i < 3 ? 'bxa' : 'bxr', 3), txt(x + 70, y + 19, t('gyou') + (i % 3 + 1), 'm s')); }
       g.append(txt(20, 32, t('hyou'), 's'),
-        txt(20, 150, t('kaisuu') + '：' + kai + t('kai') + '　' + t('gyousuu') + '：' + gyou + '　' + t('goukei') + '：' + goukei, 's' + (kai >= 2 && !uwa ? ' r' : '')),
-        txt(20, 176, t(uwa ? 'z_uwa' : 'z_tasu'), 's' + (uwa ? ' ac' : ' r')));
+        txt(20, BASE + 28, t('kaisuu') + '：' + kai + t('kai') + '　' + t('gyousuu') + '：' + gyou + '　' + t('goukei') + '：' + goukei, 's' + (kai >= 2 && !uwa ? ' r' : '')),
+        txt(20, BASE + 54, t(uwa ? 'z_uwa' : 'z_tasu'), 's' + (uwa ? ' ac' : ' r')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('yarikata'), t(uwa ? 'uwagaki' : 'tasu')), rd(t('kaisuu'), kai + t('kai')), rd(t('goukei'), String(goukei), kai >= 2 && !uwa ? 'bad' : 'ok')),
         msg(t(kai === 0 ? 's_mae' : kai === 1 ? 's_ichi' : uwa ? 's_uwa' : 's_tasu')));
       view.dataset.v = [uwa, kai, goukei].join();
