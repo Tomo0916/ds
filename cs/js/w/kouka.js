@@ -15,8 +15,8 @@
       const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 18, t('jiku'), 's'));
       const X = 180, W = 250;
-      g.append(txt(20, 52, t('r_sa'), 's g'), box(X, 38, 25, 20, 'bxa', 3), txt(470, 52, '0.5', 's e'));
-      g.append(txt(20, 92, t('r_d'), 's g'), box(X, 78, 5, 20, 'bxa', 3), txt(470, 92, '0.05', 's e'));
+      g.append(txt(20, 52, t('r_sa'), 's g'), txt(X, 52, '0.5', 's'), txt(470, 52, t('kawaranai'), 's e g'));
+      g.append(txt(20, 92, t('r_d'), 's g'), txt(X, 92, '0.05', 's'), txt(470, 92, t('kawaranai'), 's e g'));
       g.append(txt(20, 132, t('r_p'), 's g'), box(X, 118, Math.max(3, W * Math.min(1, p)), 20, yuui ? 'bxr' : 'bxb', 3), txt(470, 132, p < 0.0001 ? '0.0001' + t('miman') : p.toFixed(4), 's e ' + (yuui ? 'r' : '')));
       g.append(line(X + W * 0.05, 126, X + W * 0.05, 144, 'lnr'), txt(X + W * 0.05, 158, '5%', 'm s g'));
       g.append(txt(20, 178, t(yuui ? 'd_yuui' : 'd_nashi'), 's ' + (yuui ? 'r' : 'g')));
