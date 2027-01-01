@@ -10,6 +10,7 @@
     s = esc(s)
       .replace(/\{([^{}|]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>')
       .replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<a href="#/$1">$2</a>')
+      .replace(/\[\[([\w-]+)\]\]/g, (m, i) => `<a href="#/${i}">${esc((root.CS && root.CS.title) ? root.CS.title(i) : i)}</a>`)
       .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\.\.\/[^\s)]*)\)/g, (m, t, u) => u.startsWith('..') ? `<a href="${u}">${t}</a>` : `<a href="${u}" target="_blank" rel="noopener">${t}</a>`)
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
       .replace(/\*([A-Za-z]\w{0,2})\*/g, '<i>$1</i>')

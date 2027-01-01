@@ -207,7 +207,7 @@ SQL | Structured Query Language | 表への質問を書く言葉。はじめの�
 :::
 
 :::more
-- [[config]]：同じプログラムを、ちがう設定で動かす
+- [[config]]
 - [[ctetree]]：「何段でも」を、SQLで書く方法です
 - [[index]]：さくいんは、なぜ速いのか
 - [[higher]]：手順を、部品に分けて渡す

@@ -229,9 +229,9 @@ task: 連続して弱くする
 :::
 
 :::more
-- [[bodyfat]]：測っているのは、脂肪ではない
-- [[wcharge]]：線をつながずに、電気を送る
+- [[bodyfat]]
+- [[wcharge]]
 - [[mwoven]]：食べ物の中から、温める
 - [[evmotor]]：電気を、回る力に変える
-- [[heatpump]]：熱は、作るより運ぶほうが安い
+- [[heatpump]]
 :::

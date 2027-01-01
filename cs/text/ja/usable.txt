@@ -202,12 +202,12 @@ task: 「黄の字」が読める背景を見つける
 :::
 
 :::more
-- [[pir]]：動いたときだけ、分かる
-- [[haptic]]：押した感じを、作る
-- [[escalator]]：段になったり、平らになったり
-- [[infusion]]：決めた速さで、少しずつ送る
-- [[selfreg]]：置いた重さで、確かめる
-- [[standard]]：別々に作ったのに、つながる理由
+- [[pir]]
+- [[haptic]]
+- [[escalator]]
+- [[infusion]]
+- [[selfreg]]
+- [[standard]]
 - [[myohand]]：正解率が高いのに、使われない道具の話です
 - [[abtest]]：どちらが、使いやすいか
 - [[errors]]：まちがえても、直せる
