@@ -15,7 +15,7 @@
       slider(t('kyoyou'), 5, 80, 5, 30, v => '±' + v + ' g', v => { kyo = +v; u = 1; draw(); }).el, view);
     function draw() {
       const [na, omosa, bara] = S[i], jissai = omosa + zure, ok = Math.abs(zure) <= kyo;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 194, { 'data-fit': 1, 'aria-label': t('aria') });
       const CX = 240, X = v => CX + Math.max(-150, Math.min(150, v * 1.6));
       g.append(line(X(-kyo), 44, X(kyo), 44, 'lna', { style: 'stroke-width:10;opacity:.3' }),
         line(CX, 30, CX, 58, 'lng'), txt(CX, 24, t('touroku'), 'm s g'),
@@ -24,7 +24,7 @@
         txt(20, 110, t('tourokuomo') + '：' + omosa + ' g　' + t('hakatta') + '：' + jissai + ' g', 's'),
         txt(20, 134, t('han') + '：' + t(ok ? 'tsugi' : 'tomeru'), 's' + (ok ? ' ac' : ' r')),
         txt(20, 160, t('barabara') + '：±' + bara + ' g ' + t('hodo'), 's g'),
-        txt(20, 182, t('setsumei'), 's'));
+        txt(20, 188, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('shouhin'), t(na)), rd(t('sa'), (zure >= 0 ? '+' : '') + zure + ' g'), rd(t('han'), t(ok ? 'tsugi' : 'tomeru'), ok ? 'ok' : 'bad')),
         msg(t(ok ? (bara > 20 ? 's_okbara' : 's_ok') : 's_tomeru')));
       view.dataset.v = [na, zure, ok ? 1 : 0].join(); if (!u) return;
