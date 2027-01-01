@@ -10,14 +10,30 @@
     function draw() {
       let f = 0; for (let i = 0; i < n; i++) f += 0.01;
       const seikai = n / 100, atai = mode === 'shousuu' ? f : n / 100;
-      const zure = Math.abs(atai - seikai), ok = zure === 0;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
-      g.append(txt(20, 20, t('jiku'), 's'),
-        txt(28, 54, t('tadashii') + '：' + seikai.toFixed(2) + t('en'), 's g'),
-        txt(28, 84, t('keisan') + '：' + (mode === 'shousuu' ? atai.toPrecision(17) : atai.toFixed(2)) + t('en'), 's' + (ok ? '' : ' r')),
-        txt(28, 116, t('hitoshii') + '：' + t(ok ? 'hai' : 'iie'), 's' + (ok ? ' ac' : ' r')),
-        box(28, 126, 400, 18, ok ? 'bxg' : 'bxr', 3),
-        txt(28, 166, t(ok ? 'h_seisuu' : 'h_shousuu'), 's' + (ok ? ' g' : ' r')));
+      const ok = atai === seikai;
+      const sp = x => { const [a, b] = x.toFixed(16).split('.'); return [a, b]; };
+      const [ia, da] = sp(seikai), [ib, db] = sp(atai);
+      const w = Math.max(ia.length, ib.length);
+      const A = ia.padStart(w) + '.' + da, B = ib.padStart(w) + '.' + db;
+      let diff = -1; for (let i = 0; i < A.length; i++) if (A[i] !== B[i]) { diff = i; break; }
+      const X0 = 150, CW = 9;
+      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
+      g.append(txt(20, 20, t('jiku'), 's'));
+      const row = (y, lab, str, markFrom) => {
+        g.append(txt(20, y, lab, 's g'));
+        for (let i = 0; i < str.length; i++) {
+          if (str[i] === ' ') continue;
+          g.append(txt(X0 + i * CW, y, str[i], 's' + (markFrom >= 0 && i >= markFrom ? ' r' : '')));
+        }
+      };
+      row(54, t('tadashii'), A, -1);
+      row(80, t('keisan'), B, diff);
+      if (diff >= 0) {
+        g.append(txt(X0 + diff * CW, 100, '▲', 's r'), txt(X0 + diff * CW + 12, 102, t('koko'), 's r'));
+      }
+      g.append(txt(20, 136, t('hitoshii') + '：' + t(ok ? 'hai' : 'iie'), 's' + (ok ? ' ac' : ' r')),
+        txt(20, 162, t('tani') + '：' + (ok ? '0' : Math.abs(atai - seikai).toExponential(1)) + t('en'), 's g'),
+        txt(20, 188, t(ok ? 'h_seisuu' : 'h_shousuu'), 's' + (ok ? ' g' : ' r')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('motikata'), t('m_' + mode)), rd(t('hitoshii'), t(ok ? 'hai' : 'iie'), ok ? 'ok' : 'bad')),
         msg(t(ok ? 's_seisuu' : 's_shousuu')));
       view.dataset.v = [n, mode, ok].join(); if (!u) return;
@@ -32,14 +48,20 @@
     el.append(h('div', { class: 'row' }, pick(M.map(x => [x, t('r_' + x)]), 'shisha', v => { k = v; u = 1; draw(); }).el),
       slider(t('kensuu'), 100, 2000, 100, 1000, v => v + t('ken'), v => { n = +v; u = 1; draw(); }).el, view);
     function draw() {
-      const per = k === 'sute' ? -0.5 : k === 'age' ? 0.5 : k === 'shisha' ? 0.5 : 0;
-      const zure = per * n, katayoru = Math.abs(zure) > 0;
-      const g = svg(480, 188, { 'data-fit': 1, 'aria-label': t('aria') });
-      const W = 200, X = 240;
-      g.append(txt(20, 20, t('jiku2'), 's'), line(X, 40, X, 110, 'ln'), txt(X, 128, '0', 'm s g'),
-        box(zure >= 0 ? X : X + Math.max(-W, zure / 1000 * W), 52, Math.min(W, Math.abs(zure) / 1000 * W) || 2, 26, katayoru ? 'bxr' : 'bxg', 3),
-        txt(28, 150, t('zure') + '：' + (zure >= 0 ? '+' : '') + zure.toFixed(0) + t('en'), 's' + (katayoru ? ' r' : ' ac')),
-        txt(28, 174, t('h_' + k), 's g'));
+      const per = x => x === 'sute' ? -0.5 : x === 'age' ? 0.5 : x === 'shisha' ? 0.5 : 0;
+      const zure = per(k) * n, katayoru = Math.abs(zure) > 0;
+      const g = svg(480, 206, { 'data-fit': 1, 'aria-label': t('aria') });
+      const W = 140, X = 280;
+      g.append(txt(20, 20, t('jiku2'), 's'), line(X, 30, X, 126, 'lns'), txt(X, 140, '0', 'm s g'));
+      M.forEach((x, i) => {
+        const y = 34 + i * 23, z = per(x) * n, px = Math.min(W, Math.abs(z) / 1000 * W);
+        g.append(txt(20, y + 13, t('r_' + x), 's' + (x === k ? ' ac' : ' g')));
+        if (px > 0) g.append(box(z >= 0 ? X : X - px, y, px, 17, x === k ? 'bxa' : 'bxs', 3));
+        else g.append(box(X - 2, y, 4, 17, x === k ? 'bxg' : 'bxs', 2));
+        g.append(txt(470, y + 13, (z > 0 ? '+' : '') + z.toFixed(0), 's e' + (x === k ? '' : ' g')));
+      });
+      g.append(txt(20, 164, t('zure') + '：' + (zure >= 0 ? '+' : '') + zure.toFixed(0) + t('en'), 's' + (katayoru ? ' r' : ' ac')),
+        txt(20, 186, t('h_' + k), 's g'), txt(20, 202, t('onaji'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('marumekata'), t('r_' + k)), rd(t('zure'), (zure >= 0 ? '+' : '') + zure.toFixed(0) + t('en'), katayoru ? 'bad' : 'ok')),
         msg(t('s_' + k)));
       view.dataset.v = [k, n, zure].join(); if (!u) return;
