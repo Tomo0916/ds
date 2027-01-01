@@ -202,6 +202,7 @@ task: 「黄の字」が読める背景を見つける
 :::
 
 :::more
+- [[homedoor]]：開かないときに、どうするか
 - [[pir]]
 - [[haptic]]
 - [[escalator]]
