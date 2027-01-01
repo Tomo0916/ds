@@ -165,6 +165,7 @@ DRAM | Dynamic Random Access Memory | dynamic は「動いている」。いつ�
 :::
 
 :::more
+- [[cdc]]：合図の前後に、変わってはいけない窓がある
 - [[debounce]]：機械のスイッチを、信号にする
 - [[timing]]
 - [[dcdc]]：切り替えを、時計で合わせる
