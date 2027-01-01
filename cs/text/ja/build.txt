@@ -211,6 +211,7 @@ task: 1本に戻す
 :::
 
 :::more
+- [[rbuild]]：同じ入力から、同じ出力を
 - [[supply]]
 - [[pipeline]]
 - [[compile]]：翻訳してから、動かす
