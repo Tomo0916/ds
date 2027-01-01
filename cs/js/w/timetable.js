@@ -50,6 +50,7 @@
     const fact = n => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
     function draw() {
       const per = fact(s), log = c * Math.log10(per), byou = log - 8;
+      const kumi = log < 4 ? Math.round(Math.pow(10, log)).toLocaleString() : log < 8 ? (Math.pow(10, log) / 1e4).toFixed(1) + ' 万' : log < 12 ? (Math.pow(10, log) / 1e8).toFixed(1) + ' 億' : log < 16 ? (Math.pow(10, log) / 1e12).toFixed(1) + ' 兆' : '10 の ' + log.toFixed(1) + ' 乗';
       const nen = byou - Math.log10(3.15e7);
       const muri = byou > Math.log10(86400);
       const jikan = byou < 0 ? t('isshun') : byou < Math.log10(60) ? Math.pow(10, byou).toFixed(1) + ' 秒'
@@ -60,12 +61,12 @@
       const g = svg(480, 192, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 20, t('jiku2'), 's'));
       g.append(txt(20, 52, t('hitotsu') + '：' + per.toLocaleString() + ' ' + t('toori'), 's g'),
-        txt(20, 80, t('zentai') + '：10 の ' + log.toFixed(1) + ' 乗 ' + t('toori'), 's'),
+        txt(20, 80, t('zentai') + '：' + kumi + ' ' + t('toori'), 's'),
         txt(20, 112, t('jikan') + '：' + jikan, 's' + (muri ? ' r' : ' ac')));
       const w = Math.max(3, Math.min(400, 400 * log / 40));
       g.append(box(20, 126, w, 16, muri ? 'bxr' : 'bxa', 3), txt(20, 160, t('memo'), 's g'),
         txt(20, 184, t(muri ? 'h_muri' : 'h_ikeru'), 's' + (muri ? ' r' : ' g')));
-      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('zentai'), '10^' + log.toFixed(1)), rd(t('jikan'), jikan, muri ? 'bad' : 'ok')),
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('zentai'), kumi + ' ' + t('toori')), rd(t('jikan'), jikan, muri ? 'bad' : 'ok')),
         msg(t(muri ? 's2_muri' : 's2_ikeru')));
       view.dataset.v = [c, s, muri].join(); if (!u) return;
       if (muri) api.done(0); else api.done(1);
