@@ -190,6 +190,7 @@ HNSW | hierarchical navigable small world | 「階層のある、たどって行
 :::
 
 :::more
+- [[vector]]：内積と、向きの近さ
 - [[attn]]：その数の並びを、どう使うか
 - [[gnn]]：つながりを、そのまま学ぶ
 - [[contrast]]：絵と言葉を、同じ空間に置く

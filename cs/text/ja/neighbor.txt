@@ -178,6 +178,7 @@ k近傍法 | k-nearest neighbors, k-NN | 近い（near）となりの人（neigh
 :::
 
 :::more
+- [[vector]]：長さは、次元の平方根で伸びる
 - [[nofree]]：近いものは、似ている
 - [[nose]]：いちばん近いものを答える
 - [[myohand]]：近い見本をまねる方法が、手の動きを聞き分けます
