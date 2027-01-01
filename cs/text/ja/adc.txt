@@ -203,6 +203,7 @@ AD変換 | analog-to-digital conversion | なめらかに変わる量を、数�
 :::
 
 :::more
+- [[debounce]]：しきい値を2つ持つ
 - [[cgm]]
 - [[selfreg]]
 - [[mosfet]]：急に変わる性質を、使う
