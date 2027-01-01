@@ -22,7 +22,7 @@
       g.append(txt(20, 24, t('jiku'), 's'),
         txt(20, 52, t('sen1'), 's'), path(mk(a, 58, 16), 'lnb', { style: 'fill:none;stroke-width:1.4' }),
         txt(20, 100, t('sen2'), 's'), path(mk(b, 106, 16), 'lnb', { style: 'fill:none;stroke-width:1.4' }),
-        txt(20, 150, t('sa'), 's'), path(mk(d, 160, 16), 'lna', { style: 'fill:none;stroke-width:2' }),
+        txt(20, 142, t('sa'), 's'), path(mk(d, 168, 16), 'lna', { style: 'fill:none;stroke-width:2' }),
         txt(20, 200, t('hure') + '：' + Math.round(hure * 100) + ' %', 's' + (hure > .2 ? ' r' : ' ac')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('yori'), t(yotta ? 'ari' : 'nashi')), rd(t('hure'), Math.round(hure * 100) + ' %', hure > .2 ? 'bad' : 'ok')),
         msg(t(yotta ? (noise === 0 ? 's_nonoise' : 's_yotta') : 's_nashi')));
