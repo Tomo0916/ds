@@ -215,6 +215,7 @@ OPC | Optical Proximity Correction | 光が近くの形にひびく分を、前�
 :::
 
 :::more
+- [[mazemono]]：どこに混ぜるかを、光で決める
 - [[hikarichip]]：光の部品も、同じ工程で作れるかどうか
 - [[package]]：焼いたあと、切って固める
 - [[synth]]：設計から、製造へ
