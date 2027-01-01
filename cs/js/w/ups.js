@@ -9,7 +9,7 @@
       slider(t('tameru'), 5, 25, 1, 17, v => v + ' ms', v => { tameru = +v; u = 1; draw(); }).el, view);
     function draw() {
       const ochiru = kirikae > tameru;
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = ms => 40 + ms * 17;
       g.append(txt(20, 26, t('jiku'), 's'),
         box(40, 40, Math.max(2, X(kirikae) - 40), 26, 'bxr', 3), txt(20, 86, t('teiden') + '：' + kirikae + ' ms', 's r'),
