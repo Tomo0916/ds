@@ -64,7 +64,10 @@
       let best = 2, bv = 0;
       for (let d = 2; d <= 80; d += 1) { const v = f(d); if (v > bv) { bv = v; best = d; } }
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
-      const X = d => 30 + (d - 2) * 5.5, Y = v => 150 - v / 32 * 110;
+      const X = d => 30 + (d - 2) * 5.5;
+      const VS = []; for (let d = 2; d <= 80; d += 1) VS.push(f(d));
+      const lo = Math.min(...VS), hi = Math.max(...VS);
+      const Y = v => 150 - (v - lo) / (hi - lo + 1e-9) * 108;
       let p = '';
       for (let d = 2; d <= 80; d += 1) p += (d === 2 ? 'M' : 'L') + X(d).toFixed(1) + ' ' + Y(f(d)).toFixed(1);
       g.append(line(30, 150, 460, 150, 'ln'), path(p, 'lna', { style: 'fill:none;stroke-width:2.6' }),
