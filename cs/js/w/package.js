@@ -41,7 +41,7 @@
       const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 18, t('jiku2'), 's'));
       const X = 40, W = 400, Y = 32, H = 86, lg = v => Math.log10(v);
-      const py = v => Y + H - H * Math.min(lg(Math.max(v, 1)), 6) / 6;
+      const py = v => Y + H - H * Math.min(lg(Math.max(v, 1)), 8) / 8;
       let d = '';
       for (let x = 3; x <= 8; x += 0.1) { const gg = Math.pow(10, x), tt = K * Math.pow(gg, pp);
         d += (x === 3 ? 'M ' : ' L ') + (X + W * (x - 3) / 5).toFixed(1) + ' ' + py(tt).toFixed(1); }
@@ -66,7 +66,7 @@
 
   add('tsumaru', (el, t, api) => {
     const K = ['fuyasu', 'hayaku', 'wakeru'];
-    const D = { fuyasu: [2, 1, 1], hayaku: [1, 3, 2], wakeru: [1, 1, 3] };
+    const D = { fuyasu: [2, 3, 2], hayaku: [2, 1, 3], wakeru: [3, 2, 3] };
     let k = 'fuyasu', u = 0; const view = h('div');
     el.append(h('div', { class: 'row' }, pick(K.map(x => [x, t('t_' + x)]), 'fuyasu', v => { k = v; u = 1; draw(); }).el), view);
     function draw() {
