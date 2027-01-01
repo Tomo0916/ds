@@ -10,7 +10,7 @@
       slider(t('okure'), 0, 150, 5, 20, v => v + t('byou'), v => { okure = +v; u = 1; draw(); }).el, view);
     function draw() {
       const naru = mae > 0 && okure >= kigen - mae, reset = okure >= kigen;
-      const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 182, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = v => 30 + Math.min(1, v / 150) * 400;
       g.append(txt(20, 20, t('jiku'), 's'), line(30, 60, 430, 60, 'ln'),
         box(30, 50, Math.max(2, X(okure) - 30), 20, reset ? 'bxr' : naru ? 'bxa' : 'bxg', 3),

@@ -248,6 +248,7 @@ GNSS | Global Navigation Satellite System | 衛星で場所を決めるしくみ
 :::
 
 :::more
+- [[atclock]]：時計の正確さが、場所の正確さになる
 - [[lostag]]：知らない人たちが、見つけてくれる
 - [[mems]]：電波で、位置を知る
 - [[pillcam]]：GPSの届かない、おなかの中の場所当て
