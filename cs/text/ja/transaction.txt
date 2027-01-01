@@ -251,6 +251,7 @@ MVCC | MultiVersion Concurrency Control | multi（多くの）version（版）�
 :::
 
 :::more
+- [[isolation]]：どこまで見えてしまうか
 - [[flp]]：確定するか、取り消すか
 - [[ooo]]：外からは、順番どおりに見える
 - [[rwlock]]：読む人は何人でも、書く人は1人
