@@ -211,6 +211,7 @@ UEFI | Unified Extensible Firmware Interface | unified は「統一された」�
 :::
 
 :::more
+- [[wdog]]：リセットのあとの、立ち上がり方
 - [[otaup]]：どちらの面から起動するか
 - [[mmap]]：プログラムは、どう読みこまれるか
 - [[mmio]]：どこから、立ち上がるか

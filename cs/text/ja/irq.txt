@@ -213,6 +213,7 @@ Linuxではこれを top half / bottom half（softirq、tasklet、workqueue）�
 :::
 
 :::more
+- [[wdog]]：合図を、どこで出すか
 - [[dma]]：運び終わったことを、知らせる
 - [[sleep]]：割りこみで、知らせる
 - [[prio]]：もっと急な、外からの割りこみ
