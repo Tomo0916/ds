@@ -61,17 +61,18 @@
     let k = 'kesu', u = 0; const view = h('div');
     el.append(h('div', { class: 'row' }, pick([['kesu', t('y_kesu')], ['uwagaki', t('y_uwagaki')], ['akaden', t('y_akaden')]], 'kesu', v => { k = v; u = 1; draw(); }).el), view);
     function draw() {
-      const rows = k === 'kesu' ? [['r2', 1]] : k === 'uwagaki' ? [['r1b', 1], ['r2', 1]] : [['r1', 0], ['rrev', 2], ['r1b', 1], ['r2', 1]];
+      const rows = k === 'akaden' ? [['r1', 0], ['rrev', 2], ['r1b', 1], ['r2', 1]]
+        : [[k === 'kesu' ? 'g_kesu' : 'g_uwa', 3], ['g_nai', 3], ['r1b', 1], ['r2', 1]];
       const nokoru = k === 'akaden';
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria3') });
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 20, t('jiku3'), 's'));
       rows.forEach((r, i) => {
         const y = 36 + i * 32;
-        g.append(box(20, y, 440, 26, r[1] === 0 ? 'bxs' : r[1] === 2 ? 'bxr' : 'bxa', 4),
-          txt(30, y + 18, t(r[0]), 's'));
+        g.append(box(20, y, 440, 26, r[1] === 0 ? 'bxs' : r[1] === 2 ? 'bxr' : r[1] === 3 ? 'bx' : 'bxa', 4),
+          txt(30, y + 18, t(r[0]), 's' + (r[1] === 3 ? ' g' : '')));
       });
-      g.append(txt(20, 166, t('ato') + '：' + t(nokoru ? 'a_wakaru' : 'a_wakaranai'), 's' + (nokoru ? ' ac' : ' r')),
-        txt(20, 190, t(nokoru ? 'h_nokoru' : 'h_kieru'), 's' + (nokoru ? ' g' : ' r')));
+      g.append(txt(20, 184, t('ato') + '：' + t(nokoru ? 'a_wakaru' : 'a_wakaranai'), 's' + (nokoru ? ' ac' : ' r')),
+        txt(20, 208, t(nokoru ? 'h_nokoru' : 'h_kieru'), 's' + (nokoru ? ' g' : ' r')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('yarikata'), t('y_' + k)), rd(t('ato'), t(nokoru ? 'a_wakaru' : 'a_wakaranai'), nokoru ? 'ok' : 'bad')),
         msg(t('s3_' + k)));
       view.dataset.v = [k, nokoru].join(); if (!u) return;
