@@ -18,10 +18,10 @@
       for (let i = 0; i < 4; i++) {
         const y = 34 + i * 30;
         g.append(txt(20, y + 14, t('w' + i), 's' + (i === top ? ' ac' : ' g')),
-          txt(110, y + 14, sc[i].toFixed(1), 's e g'),
-          box(130, y, Math.max(3, 250 * p[i]), 18, i === top ? 'bxa' : 'bxs', 3),
-          txt(470, y + 14, Math.round(p[i] * 100) + '%', 's e'),
-          txt(125, y + 14, t('v') + V[i], 's e g'));
+          txt(112, y + 14, sc[i].toFixed(1), 's e g'),
+          box(122, y, Math.max(3, 230 * p[i]), 18, i === top ? 'bxa' : 'bxs', 3),
+          txt(404, y + 14, Math.round(p[i] * 100) + '%', 's e'),
+          txt(470, y + 14, t('v') + V[i], 's e g'));
       }
       g.append(txt(20, 172, t('mazeta') + '：' + out.toFixed(1), 's ac'),
         txt(20, 194, t('h_' + mk), 's g'));
@@ -45,8 +45,8 @@
       g.append(txt(20, 20, t('jiku2'), 's'));
       for (let i = 0; i < 4; i++) {
         const y = 34 + i * 28;
-        g.append(txt(20, y + 13, t('k' + i), 's g'), txt(120, y + 13, used[i].toFixed(1), 's e g'),
-          box(134, y, Math.max(3, 250 * p[i]), 17, i === 0 ? (togaru ? 'bxr' : 'bxa') : 'bxs', 3),
+        g.append(txt(20, y + 13, t('k' + i), 's g'), txt(152, y + 13, used[i].toFixed(1), 's e g'),
+          box(162, y, Math.max(3, 228 * p[i]), 17, i === 0 ? (togaru ? 'bxr' : 'bxa') : 'bxs', 3),
           txt(470, y + 13, (p[i] * 100).toFixed(1) + '%', 's e'));
       }
       g.append(txt(20, 166, t('saisho') + '：' + (mn * 100).toFixed(2) + '%', 's' + (togaru ? ' r' : ' ac')),
@@ -66,18 +66,19 @@
     function draw() {
       const n = 1 << k, kumi = n * n, att = n * n * DM, rec = n * DM * DM, hi = att / rec;
       const takai = att > rec;
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria3') });
+      const fm = v => v < 1e4 ? v.toLocaleString() : v < 1e8 ? (v / 1e4).toFixed(1) + ' 万' : v < 1e12 ? (v / 1e8).toFixed(1) + ' 億' : (v / 1e12).toFixed(1) + ' 兆';
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 20, t('jiku3'), 's'));
       const mx = Math.max(att, rec);
       [[t('jiko'), att, takai ? 'bxr' : 'bxa'], [t('kurikaeshi'), rec, 'bxb']].forEach((r, i) => {
         const y = 38 + i * 34;
-        g.append(txt(20, y + 14, r[0], 's g'), box(150, y, Math.max(3, 260 * r[1] / mx), 20, r[2], 3),
-          txt(470, y + 14, (r[1] / 1e6).toFixed(1) + ' ' + t('oku'), 's e'));
+        g.append(txt(20, y + 14, r[0], 's g'), box(160, y, Math.max(3, 240 * r[1] / mx), 20, r[2], 3),
+          txt(470, y + 14, fm(r[1]), 's e'));
       });
-      g.append(txt(20, 124, t('kumiawase') + '：' + kumi.toLocaleString(), 's g'),
-        txt(20, 148, t('hiritsu') + '：' + (hi >= 1 ? hi.toFixed(1) + ' 倍' : '1/' + (1 / hi).toFixed(1)), 's' + (takai ? ' r' : ' ac')),
-        txt(20, 172, t('keiro') + '：' + t('keiro2'), 's g'),
-        txt(20, 192, t(takai ? 'h_takai' : 'h_yasui'), 's' + (takai ? ' r' : ' g')));
+      g.append(txt(20, 126, t('kumiawase') + '：' + kumi.toLocaleString(), 's g'),
+        txt(20, 150, t('hiritsu') + '：' + (hi >= 1 ? hi.toFixed(1) + ' 倍' : '1/' + (1 / hi).toFixed(1)), 's' + (takai ? ' r' : ' ac')),
+        txt(20, 174, t('keiro'), 's g'), txt(20, 192, t('keiro2'), 's g'),
+        txt(20, 210, t(takai ? 'h_takai' : 'h_yasui'), 's' + (takai ? ' r' : ' g')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('nagasa'), n + ' ' + t('go')), rd(t('hiritsu'), hi >= 1 ? hi.toFixed(1) + ' 倍' : '1/' + (1 / hi).toFixed(1), takai ? 'bad' : 'ok')),
         msg(t(takai ? 's3_takai' : 's3_yasui')));
       view.dataset.v = [n, takai].join(); if (!u) return;
