@@ -9,7 +9,7 @@
     function draw() {
       const hitooshi = 0.5, mlh = Math.round(kaiten * hitooshi * 60 * 60 / 1000);
       const g = svg(480, 198, { 'data-fit': 1, 'aria-label': t('aria') });
-      g.append(box(40, 60, 400, 26, 'bxb', 4), txt(240, 42, t('kan'), 'm s g'));
+      g.append(box(40, 60, 400, 26, 'bxb', 4), txt(240, 78, t('kan'), 'm s'));
       for (let i = 0; i < 6; i++) { const x = 80 + i * 62, osu = i < 3;
         g.append(box(x - 16, osu ? 44 : 30, 32, 14, osu ? 'bxr' : 'bx', 3),
           osu ? line(x, 58, x, 66, 'lnr') : line(x, 44, x, 58, 'lng')); }
@@ -37,7 +37,7 @@
       for (let k = 0; k <= 100; k++) { const tt = k / 100 * byou, atsu = Math.min(shikii, tt / byou * shikii);
         d += (d ? 'L' : 'M') + (40 + k * 3.9).toFixed(1) + ' ' + (110 - atsu / 800 * 76).toFixed(1); }
       g.append(line(40, 110 - shikii / 800 * 76, 450, 110 - shikii / 800 * 76, 'lnr', { style: 'stroke-dasharray:4 3' }),
-        txt(450, 104 - shikii / 800 * 76, t('shikii'), 'e s r'),
+        txt(44, 104 - shikii / 800 * 76, t('shikii'), 's r'),
         path(d, 'lna', { style: 'fill:none;stroke-width:2.4' }),
         txt(40, 28, t('atsuryoku'), 's'),
         txt(20, 134, t('naru') + '：' + (byou >= 120 ? (byou / 60).toFixed(1) + t('fun') : byou + t('byou')), 's' + (byou > 300 ? ' r' : ' ac')),
@@ -58,13 +58,13 @@
       pick([['1', t('ari')], ['0', t('nashi')]], '1', v => { seigen = +v; u = 1; draw(); }).el), view);
     function draw() {
       const [na, ryuu] = N[i], jougen = 60, koeru = ryuu > jougen, tomaru = seigen && koeru;
-      const g = svg(480, 170, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 192, { 'data-fit': 1, 'aria-label': t('aria') });
       const W = v => Math.max(4, Math.min(360, Math.log10(v + 1) * 130));
       g.append(txt(20, 42, t('nyuuryoku'), 's'), box(150, 28, W(ryuu), 22, koeru ? 'bxr' : 'bxa', 3), txt(156 + W(ryuu), 42, ryuu + ' mL/h', 's'),
         txt(20, 82, t('jougen'), 's'), box(150, 68, W(jougen), 22, 'bxb', 3), txt(156 + W(jougen), 82, jougen + ' mL/h', 's'),
         txt(20, 118, t('kekka') + '：' + t(tomaru ? 'tomeru' : koeru ? 'sonomama' : 'futsuu'), 's' + (tomaru ? ' ac' : koeru ? ' r' : '')),
-        txt(20, 146, t(tomaru ? 'z_tomeru' : koeru ? 'z_sonomama' : 'z_futsuu'), 's' + (koeru && !tomaru ? ' r' : '')),
-        txt(20, 172, t('setsumei'), 's'));
+        txt(20, 148, t(tomaru ? 'z_tomeru' : koeru ? 'z_sonomama' : 'z_futsuu'), 's' + (koeru && !tomaru ? ' r' : '')),
+        txt(20, 182, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('nyuuryoku'), ryuu + ' mL/h'), rd(t('seigen'), t(seigen ? 'ari' : 'nashi')), rd(t('kekka'), t(tomaru ? 'tomeru' : koeru ? 'sonomama' : 'futsuu'), tomaru ? 'ok' : koeru ? 'bad' : 'ok')),
         msg(t(tomaru ? 's_tomeru' : koeru ? 's_sonomama' : 's_futsuu')));
       view.dataset.v = [ryuu, seigen, tomaru ? 1 : 0].join(); if (!u) return;
