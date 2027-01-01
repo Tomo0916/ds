@@ -4,7 +4,7 @@
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   const HA = (len, kai) => { // 跳ねの波形：0.1ms きざみで 0/1 の列
-    const r = rng(11), N = 400, a = new Array(N).fill(0);
+    const r = rng(11), N = 200, a = new Array(N).fill(0);
     const edges = [];
     for (let i = 0; i < kai * 2; i++) edges.push(2 + r() * len * 10);
     edges.sort((x, y) => x - y);
@@ -27,7 +27,7 @@
       for (let i = 1; i < a.length; i++) { if (a[i] !== a[i - 1]) d += 'L' + X(i).toFixed(1) + ' ' + Y(a[i - 1]); d += 'L' + X(i).toFixed(1) + ' ' + Y(a[i]); }
       g.append(txt(20, 26, t('jiku'), 's'), txt(14, 64, '1', 's g'), txt(14, 114, '0', 's g'),
         path(d, 'lna', { style: 'fill:none;stroke-width:2.2' }),
-        line(30, 134, 450, 134, 'ln'), txt(30, 150, '0 ms', 's g'), txt(450, 150, '40 ms', 'e s g'),
+        line(30, 134, 450, 134, 'ln'), txt(30, 150, '0 ms', 's g'), txt(450, 150, '20 ms', 'e s g'),
         txt(20, 172, t('kazoeta') + '：' + cnt + t('kaime') + '（' + t('oshita') + '）', 's' + (cnt > 1 ? ' r' : ' ac')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('len'), len + ' ms'), rd(t('kazoeta'), cnt + t('kaime'), cnt > 1 ? 'bad' : 'ok')),
         msg(t(cnt > 1 ? 's_ooi' : len === 0 || kai === 0 ? 's_nashi' : 's_ichi')));
@@ -53,16 +53,16 @@
       }
       let han = 0;
       for (let i = 1; i < N; i++) if (out[i] !== out[i - 1]) han++;
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
-      const X = i => 30 + i / N * 420, Y = v => 110 - v * 70;
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria') });
+      const X = i => 30 + i / N * 370, Y = v => 108 - v * 68;
       let d = '', e = '';
       sig.forEach((v, i) => { d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); });
-      out.forEach((v, i) => { e += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + (v ? 150 : 180); });
+      out.forEach((v, i) => { e += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + (v ? 158 : 182); });
       g.append(txt(20, 24, t('jiku2'), 's'), path(d, 'lnb', { style: 'fill:none;stroke-width:1.4' }));
-      if (hb) g.append(line(30, Y(.65), 450, Y(.65), 'dash'), line(30, Y(.35), 450, Y(.35), 'dash'), txt(454, Y(.65) + 4, t('ue'), 'e s g'), txt(454, Y(.35) + 4, t('shita'), 'e s g'));
-      else g.append(line(30, Y(.5), 450, Y(.5), 'dash'), txt(454, Y(.5) + 4, t('shikii'), 'e s g'));
-      g.append(path(e, 'lna', { style: 'fill:none;stroke-width:2.4' }), txt(20, 168, t('deru'), 's'),
-        txt(20, 198, t('hanten') + '：' + han + t('kaime') + (han > 1 ? '　' + t('chatter') : ''), 's' + (han > 1 ? ' r' : ' ac')));
+      if (hb) g.append(line(30, Y(.65), 400, Y(.65), 'dash'), line(30, Y(.35), 400, Y(.35), 'dash'), txt(406, Y(.65) + 4, t('ue'), 's g'), txt(406, Y(.35) + 4, t('shita'), 's g'));
+      else g.append(line(30, Y(.5), 400, Y(.5), 'dash'), txt(406, Y(.5) + 4, t('shikii'), 's g'));
+      g.append(path(e, 'lna', { style: 'fill:none;stroke-width:2.4' }), txt(20, 146, t('deru'), 's'),
+        txt(20, 206, t('hanten') + '：' + han + t('kaime') + (han > 1 ? '　' + t('chatter') : ''), 's' + (han > 1 ? ' r' : ' ac')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hanten'), han + t('kaime'), han > 1 ? 'bad' : 'ok'), rd(t('shikiikazu'), hb ? '2' : '1')),
         msg(t(hb ? (han > 1 ? 's_h_ooi' : 's_h_yoi') : han > 1 ? 's_i_ooi' : 's_i_yoi')));
       view.dataset.v = [hb, noise, han].join(); if (!u) return;
