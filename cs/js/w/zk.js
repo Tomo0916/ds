@@ -9,15 +9,15 @@
       slider(t('kurikaeshi'), 1, 40, 1, 1, v => v + t('kai'), v => { n = +v; u = 1; draw(); }).el, view);
     function draw() {
       const p = Math.pow(0.5, n), tooru = shitteru ? 1 : p;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 192, { 'data-fit': 1, 'aria-label': t('aria') });
       const W = 420, H = 26;
       g.append(txt(20, 26, t('bar'), 's'), box(20, 40, W, H, 'bxs', 3));
       const w = Math.max(1.5, W * tooru);
       g.append(box(20, 40, w, H, shitteru ? 'bxg' : 'bxr', 3),
-        txt(20, 88, t('tooru') + '：' + (tooru >= 0.01 ? (tooru * 100).toFixed(1) + '%' : '1/' + Math.pow(2, n).toLocaleString('ja-JP')), 's' + (shitteru ? ' ac' : ' r')),
-        txt(20, 116, t(shitteru ? 'z_shiru' : 'z_shiranai'), 's'),
-        txt(20, 150, t('wakaranai'), 's'),
-        txt(20, 174, t('setsumei'), 's'));
+        txt(20, 92, t('tooru') + '：' + (tooru >= 0.01 ? (tooru * 100).toFixed(1) + '%' : '1/' + Math.pow(2, n).toLocaleString('ja-JP')), 's' + (shitteru ? ' ac' : ' r')),
+        txt(20, 122, t(shitteru ? 'z_shiru' : 'z_shiranai'), 's'),
+        txt(20, 154, t('wakaranai'), 's'),
+        txt(20, 186, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kurikaeshi'), n + t('kai')), rd(t('tooru'), tooru >= 0.01 ? (tooru * 100).toFixed(1) + '%' : '1/' + Math.pow(2, n).toLocaleString('ja-JP'), shitteru ? 'ok' : 'bad')),
         msg(t(shitteru ? 's_shiru' : n >= 20 ? 's_ooi' : n <= 2 ? 's_sukunai' : 's_chuu')));
       view.dataset.v = [shitteru, n].join(); if (!u) return;
@@ -54,13 +54,13 @@
     el.append(h('div', { class: 'row' }, pick([['menkyo', t('menkyo')], ['app', t('app')], ['zk', t('zk')]], 'menkyo', v => { how = v; u = 1; draw(); }).el), view);
     function draw() {
       const w = KOU[how], ALL = ['namae', 'umare', 'juusho', 'bangou', 'kao'];
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 206, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 26, t('aiteni'), 's'));
       ALL.forEach((k, j) => { const x = 20 + (j % 3) * 150, y = 40 + Math.floor(j / 3) * 40, watasu = w.includes(k);
         g.append(box(x, y, 136, 28, watasu ? 'bxr' : 'bxk', 4), txt(x + 68, y + 19, t(k), 'm s' + (watasu ? '' : ' g'))); });
       g.append(box(20, 122, 286, 28, 'bxg', 4), txt(34, 141, t('kekka'), 's'),
-        txt(20, 172, t('kosuu') + '：' + w.length + t('ko') + ' / 5' + t('ko'), 's' + (w.length ? ' r' : ' ac')),
-        txt(20, 188, t('setsumei'), 's'));
+        txt(20, 176, t('kosuu') + '：' + w.length + t('ko') + ' / 5' + t('ko'), 's' + (w.length ? ' r' : ' ac')),
+        txt(20, 200, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('houhou'), t(how)), rd(t('kosuu'), w.length + t('ko'), w.length ? 'bad' : 'ok'), rd(t('wakaru'), t('ijou'))),
         msg(t('s_' + how)));
       view.dataset.v = [how, w.length].join(); if (!u) return;
