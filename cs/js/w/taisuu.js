@@ -41,7 +41,7 @@
         g.append(txt(20, y + 12, KETA(v), 's g'), box(X, y, Math.max(2, sc(v)), 14, lg ? 'bxg' : 'bxb', 3));
       });
       if (lg) [1, 10, 100, 1000, 10000, 100000].forEach(v => g.append(line(X + sc(v), 28, X + sc(v), 190, 'lns dash'), txt(X + sc(v), 204, KETA(v), 'm s g')));
-      else [0, 250000, 500000].forEach(v => g.append(txt(X + sc(Math.max(v, 1)), 204, KETA(v), 'm s g')));
+      else [0, 250000, 500000].forEach(v => g.append(txt(X + W * v / mx, 204, v ? KETA(v) : '0', 'm s g')));
       g.append(txt(20, 200, t(lg ? 'h_log' : 'h_futsuu'), 's' + (lg ? ' ac' : ' r')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('mieru'), t(lg ? 'zenbu' : 'ue3'), lg ? 'ok' : 'bad')),
         msg(t(lg ? 's2_log' : 's2_futsuu')));
@@ -67,7 +67,7 @@
         let d = '';
         for (let x = 0; x <= 6; x += 0.1) d += (x ? ' L ' : 'M ') + (X0 + W * x / 6).toFixed(1) + ' ' + py(f(x)).toFixed(1);
         g.append(line(X0, Y + H, X0 + W, Y + H, 'ln'), line(X0, Y, X0, Y + H, 'ln'),
-          path(d, lg && massugu ? 'lna' : lg ? 'lnr' : 'lns'),
+          path(d, lg ? (massugu ? 'lna' : 'lnr') : 'lnb'),
           txt(X0 + W / 2, Y + H + 20, t(lg ? 'g_log' : 'g_futsuu'), 'm s' + (lg && massugu ? ' ac' : ' g')));
       });
       g.append(txt(20, 190, t('h_' + k), 's' + (massugu ? ' ac' : '')), txt(20, 208, t('memo3'), 's g'));
