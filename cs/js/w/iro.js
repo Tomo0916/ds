@@ -1,8 +1,8 @@
 /* 技術紹介「同じ色に、ならない」 */
 (() => {
-  const { add, h, svg, txt, box, line, slider, pick } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
-  const sw = (x, y, w, hh, col) => h('rect', { x, y, width: w, height: hh, rx: 4, style: `fill:${col};stroke:#8886;stroke-width:1` });
+  const sw = (x, y, w, hh, col) => s('rect', { x, y, width: w, height: hh, rx: 4, style: `fill:${col};stroke:#8886;stroke-width:1` });
   const hsv = (hh, s, v) => {
     const c = v * s, x = c * (1 - Math.abs((hh / 60) % 2 - 1)), m = v - c;
     const t = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(hh / 60) % 6];
