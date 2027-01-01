@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 596,
+  V: 597,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -371,6 +371,7 @@ window.CS_TOC = {
     { id: 'remocon', g: 'use', w: ['remocon'], uses: ['bits', 'wave', 'errors'] },
     { id: 'radioclock', g: 'use', w: ['radioclock'], uses: ['bits', 'errors', 'clocks', 'estimate'] },
     { id: 'quartz', g: 'use', w: ['quartz'], uses: ['bits', 'latch'] },
+    { id: 'atclock', g: 'num', w: ['atclock'], uses: ['elapsed', 'errors', 'wave'] },
     { id: 'sheet', g: 'use', w: ['sheet'], uses: ['graph', 'types', 'compile'] },
     { id: 'pdf', g: 'use', w: ['pdf'], uses: ['index', 'files', 'format'] },
     { id: 'ime', g: 'use', w: ['ime', 'ime-lab'], uses: ['dp', 'automata', 'tree'] },

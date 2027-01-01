@@ -195,6 +195,7 @@ print(f"{HYOJUN} は、{dan}回半分にすると 1（2進数で {HYOJUN:b}）")
 :::
 
 :::more
+- [[atclock]]：1秒を、どう決めるか
 - [[elapsed]]
 - [[radioclock]]：空からとどく時刻で、毎日合わせる
 - [[clocks]]：コンピュータどうしの時計の、ずれの話

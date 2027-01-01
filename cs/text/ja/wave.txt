@@ -190,6 +190,7 @@ for hz, v in enumerate(fft(wave)[:n // 2]):
 :::
 
 :::more
+- [[atclock]]：原子の振動を、数える
 - [[pir]]
 - [[wcharge]]
 - [[hall]]：波を、周波数で見る
