@@ -251,6 +251,7 @@ MVCC | MultiVersion Concurrency Control | multi（多くの）version（版）�
 :::
 
 :::more
+- [[ledger]]：途中で止まらせない、もう一つの守り
 - [[money]]：端数と、合計の一致
 - [[commit2]]：分かれた先で、そろえて書く
 - [[isolation]]：どこまで見えてしまうか
