@@ -9,7 +9,7 @@
     function draw() {
       // 0-20% 乗り口（平ら） 20-80% 斜面（段） 80-100% 降り口（平ら）
       const naka = pos > 22 && pos < 78, sa = naka ? 26 : 0;
-      const g = svg(480, 210, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 232, { 'data-fit': 1, 'aria-label': t('aria') });
       const X = p => 40 + p * 3.9, Yb = p => 160 - Math.min(Math.max(p - 20, 0), 60) * 1.6;
       // レール2本
       let r1 = '', r2 = '';
@@ -23,8 +23,8 @@
       });
       g.append(s('circle', { cx: X(pos) - 16, cy: Yb(pos) + 22, r: 5, class: 'fa' }),
         s('circle', { cx: X(pos) + 16, cy: Yb(pos) + 22 + sa, r: 5, class: 'fb' }),
-        txt(20, 186, t(naka ? 'z_dan' : 'z_taira') , 's' + (naka ? '' : ' ac')),
-        txt(20, 206, t('setsumei'), 's'));
+        txt(20, 198, t(naka ? 'z_dan' : 'z_taira') , 's' + (naka ? '' : ' ac')),
+        txt(20, 222, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('ichi'), pos + '%'), rd(t('katachi'), t(naka ? 'dan' : 'taira'))),
         msg(t(pos <= 22 ? 's_noriguchi' : pos >= 78 ? 's_origuchi' : 's_shamen')));
       view.dataset.v = [pos, naka ? 1 : 0].join(); if (!u) return;
@@ -64,16 +64,15 @@
     function draw() {
       const rad = kaku * Math.PI / 180, suihei = taka / Math.tan(rad) + 4.8, naname = taka / Math.sin(rad);
       const dame = kaku === 35 && taka > 6;
-      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
-      const S = 17, x0 = 40, y0 = 160;
+      const g = svg(480, 214, { 'data-fit': 1, 'aria-label': t('aria') });
+      const S = 17, x0 = 40, y0 = 158;
       const x1 = x0 + suihei * S, y1 = y0 - taka * S;
       g.append(line(x0, y0, x1, y0, 'ln'), line(x0, y0, x1, y1, dame ? 'lnr' : 'lna'),
         line(x1, y0, x1, y1, 'dash'),
-        txt(x0 + 10, y0 + 20, t('nagasa') + ' ' + suihei.toFixed(1) + ' m', 's'),
         txt(x1 + 6, (y0 + y1) / 2, t('takasa') + ' ' + taka + ' m', 's'),
         txt(20, 26, t('jiku2'), 's'),
-        txt(20, 180, t('naname') + '：' + naname.toFixed(1) + ' m', 's'),
-        txt(20, 198, t(dame ? 'z_dame' : 'z_ok'), 's' + (dame ? ' r' : ' ac')));
+        txt(20, 182, t('nagasa') + '：' + suihei.toFixed(1) + ' m　' + t('naname') + '：' + naname.toFixed(1) + ' m', 's'),
+        txt(20, 204, t(dame ? 'z_dame' : 'z_ok'), 's' + (dame ? ' r' : ' ac')));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kakudo'), kaku + '°'), rd(t('nagasa'), suihei.toFixed(1) + ' m', kaku === 35 ? 'ok' : ''), rd(t('kijun'), t(dame ? 'dame' : 'ok'), dame ? 'bad' : 'ok')),
         msg(t(dame ? 's_dame' : kaku === 35 ? 's_35' : 's_30')));
       view.dataset.v = [kaku, taka, suihei.toFixed(1)].join(); if (!u) return;
