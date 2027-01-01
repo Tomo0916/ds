@@ -190,6 +190,7 @@ TCAS | Traffic alert and Collision Avoidance System | まわりの飛行機（tr
 :::
 
 :::more
+- [[fdr]]：事故のあとに、何が読み取れるか
 - [[chaku]]：空の上で、ぶつからないようにする
 - [[flybywire]]：同じ飛行機の、別のコンピュータ
 - [[debris]]：衛星が、宇宙ごみをよける話です
