@@ -11,7 +11,7 @@
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 18, t('jiku'), 's'));
       const Y0 = 110, SC = 1.4;
-      g.append(line(20, Y0, 460, Y0, 'dash'), txt(470, Y0 + 4, t('kijun'), 'e s g'));
+      g.append(line(20, Y0, 460, Y0, 'dash'), txt(460, 34, t('kijun'), 'e s g'));
       g.append(box(60, Y0 - 16, 90, 32, 'bxb', 3), txt(105, Y0 + 4, t('honmono'), 'm s'));
       g.append(box(300, Y0 - 16 - sa * SC, 90, 32, 'bxa', 3), txt(345, Y0 + 4 - sa * SC, t('utsushi'), 'm s'));
       g.append(line(345, Y0, 345, Y0 - sa * SC, 'lna'));
@@ -37,7 +37,7 @@
       R.forEach((r, i) => { const y = 104 + i * 26;
         g.append(txt(20, y, r[0], 's g'), txt(160, y, r[1], 's ' + (i === 2 && aw ? 'ac' : ''))); });
       g.append(txt(20, 194, t('memo2'), 's g'));
-      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('l_nokoru'), t('no_' + k), aw ? 'ac' : '')),
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('l_nokoru'), t('rs_' + k), aw ? 'ac' : '')),
         msg(t('s2_' + k)));
       view.dataset.v = [k].join(); if (!u) return;
       if (aw) api.done(0); if (k === 'ugokasu') api.done(1);
@@ -59,7 +59,7 @@
         g.append(line(140, y + 15, 170, y + 15, 'lns'));
         if (j > 0) g.append(line(80, y - 10, 80, y, 'lna')); });
       g.append(txt(20, 180, t('d_' + k), 's g'), txt(20, 194, t('memo3'), 's g'));
-      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('u_' + k), t('c_' + k))),
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('u_' + k), t('cs_' + k))),
         msg(t('s3_' + k)));
       view.dataset.v = [k].join(); if (!u) return;
       if (k === 'kiro') api.done(0); if (k === 'metre') api.done(1);
