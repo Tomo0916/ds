@@ -193,6 +193,7 @@ MNAR | missing not at random | 書かれなかった値そのもので、欠け�
 :::
 
 :::more
+- [[nulls]]：欠けている値の、もう一つの顔
 - [[scale]]：数字の種類によって、扱い方が変わる
 - [[bodyfat]]
 - [[pipeline]]
