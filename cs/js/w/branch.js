@@ -76,11 +76,11 @@
       const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 26, t('jiku') + '（' + n + t('ko') + '）', 's'));
       CUT.forEach((k, i) => { const y = 44 + i * 40, w = Math.max(3, 300 * num[i] / mx);
-        g.append(txt(20, y + 20, t(k), 's' + (k === cur ? ' ac' : ' g')),
+        g.append(txt(20, y + 20, t('z_' + k), 's' + (k === cur ? ' ac' : ' g')),
           box(116, y + 4, w, 24, k === cur ? 'bxa' : 'bxs', 3),
           txt(122 + w, y + 20, num[i].toLocaleString() + t('kai'), 's')); });
       g.append(txt(20, 178, t('setsumei'), 's'));
-      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kosuu'), n + t('ko')), rd(t('ima'), t(cur)), rd(t('shirabeta'), ima.toLocaleString() + t('kai'), ima > 100 ? 'bad' : 'ok')),
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kosuu'), n + t('ko')), rd(t('ima'), t('z_' + cur)), rd(t('shirabeta'), ima.toLocaleString() + t('kai'), ima > 100 ? 'bad' : 'ok')),
         msg(t(cur === 'nashi' ? 's_nashi' : cur === 'yurui' ? 's_yurui' : 's_kitsui')));
       view.dataset.v = [n, cur, num.join('-')].join(); if (!u) return;
       if (cur === 'nashi' && n === 10) api.done(0);

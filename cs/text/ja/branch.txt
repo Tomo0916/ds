@@ -110,6 +110,9 @@ kai: 回
 nashi: 上界なし（全部調べる）
 yurui: ゆるい上界（残り全部入る）
 kitsui: きつい上界（半分に切って入れる）
+z_nashi: 上界なし
+z_yurui: ゆるい上界
+z_kitsui: きつい上界
 ima: いま選んでいる上界
 shirabeta: 調べた回数
 jiku: 上界の作り方ごとの、調べた回数

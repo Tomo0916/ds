@@ -70,10 +70,10 @@
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 26, t('jiku3'), 's'));
       const L = Math.max(4, 360 / Math.sqrt(hon));
-      const n = Math.min(hon, 6);
+      const n = Math.min(hon, 5);
       for (let i = 0; i < n; i++) { const y = 46 + i * 20;
         g.append(box(40, y, L, 12, 'bxb', 2)); }
-      if (hon > 6) g.append(txt(40, 46 + 6 * 20 + 12, '…（' + hon + t('ponn') + '）', 's g'));
+      if (hon > 5) g.append(txt(40, 152, '…（' + t('zenbu') + hon + t('ponn') + '）', 's g'));
       g.append(txt(20, 178, t('ippon') + '：' + Math.round(nagasa).toLocaleString() + t('ko') + '　' + t('jikan') + '：' + hyou, 's' + (byou > 1 ? ' r' : ' ac')),
         txt(20, 196, t('ichinichi') + '：' + hi.toLocaleString() + t('kosuu'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('ippon'), Math.round(nagasa).toLocaleString() + t('ko')), rd(t('jikan'), hyou, byou > 1 ? 'bad' : 'ok'), rd(t('ichinichi'), hi.toLocaleString() + t('kosuu'))),
