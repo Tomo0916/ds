@@ -19,8 +19,8 @@
       rows.forEach((r, i) => {
         const y = 36 + i * 42;
         g.append(txt(20, y + 14, r[0], 's'));
-        g.append(box(140, y, Math.max(3, 300 * r[1] / r[2]), 20, r[3], 3));
-        g.append(txt(452, y + 14, i === 2 ? r[1] + ' ns' : String(r[1]), 's e'));
+        g.append(box(150, y, Math.max(3, 250 * r[1] / r[2]), 20, r[3], 3));
+        g.append(txt(470, y + 14, i === 2 ? r[1] + ' ns' : String(r[1]), 's e'));
       });
       const key = use === 1 ? 'h1' : use >= job ? 'hzen' : 'hchu';
       g.append(txt(20, 180, t(key), 's ac'));
@@ -43,22 +43,22 @@
     function draw() {
       const a = own(d), b = prev(d), s = a + b;
       const lo = own(best) + prev(best), ok = s <= lo + 5;
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 20, t('jiku2'), 's'));
       const rows = [[t('jibun'), a, 'bxa'], [t('maedan'), b, 'bxb'], [t('goukei'), s, 'bxk']];
       rows.forEach((r, i) => {
         const y = 36 + i * 40;
         g.append(txt(20, y + 14, r[0], 's'));
-        g.append(box(150, y, Math.max(3, 260 * r[1] / 360), 20, r[2], 3));
-        g.append(txt(452, y + 14, Math.round(r[1]) + ' ps', 's e'));
+        g.append(box(150, y, Math.max(3, 240 * r[1] / 360), 20, r[2], 3));
+        g.append(txt(470, y + 14, Math.round(r[1]) + ' ps', 's e'));
       });
-      g.append(line(150, 166, 410, 166, 'ln'));
+      g.append(txt(20, 162, t('curve'), 's g'));
+      g.append(line(150, 184, 410, 184, 'lns'));
       for (let x = 1; x <= 16; x++) {
         const px = 150 + 260 * (x - 1) / 15, v = own(x) + prev(x);
-        g.append(box(px - 2, 166 - 1 - Math.round(22 * (360 - v) / 200), 4, 4, x === d ? 'bxa' : own(x) + prev(x) <= lo + 5 ? 'bxg' : 'bxs', 2));
+        g.append(box(px - 2, 184 - 2 - Math.round(22 * (360 - v) / 200), 4, 4, x === d ? 'bxa' : own(x) + prev(x) <= lo + 5 ? 'bxg' : 'bxs', 2));
       }
-      g.append(txt(20, 170, t('curve'), 's g'));
-      g.append(txt(20, 190, ok ? t('hbest') : d < best ? t('hsmall') : t('hbig'), 's ac'));
+      g.append(txt(20, 204, ok ? t('hbest') : d < best ? t('hsmall') : t('hbig'), 's ac'));
       out.replaceChildren(g, h('p', { class: 'note' }, t('s_' + (ok ? 'best' : d < best ? 'small' : 'big'))));
       if (!u) return;
       if (d >= best + 4) api.done(0);
@@ -85,18 +85,13 @@
       for (let i = 0; i < 7; i++) {
         const y = 30 + i * 22;
         const on = i <= st;
-        g.append(box(20, y, 300, 18, on ? (i === st ? 'bxa' : 'bxs') : 'bx', 3));
+        g.append(box(20, y, 250, 18, on ? (i === st ? 'bxa' : 'bxs') : 'bx', 3));
         g.append(txt(28, y + 13, t(names[i]), 's'));
       }
       const mitsu = 14, jissoku = 14 + 6;
-      g.append(txt(340, 48, t('mitsumori'), 's'));
-      g.append(txt(452, 48, (mitsu / 10).toFixed(1) + ' ns', 's e ac'));
-      if (st >= 2) {
-        g.append(txt(340, 70, t('jissoku'), 's'));
-        g.append(txt(452, 70, (jissoku / 10).toFixed(1) + ' ns', 's e r'));
-      }
-      g.append(txt(340, 100, t('kaisuu'), 's'));
-      g.append(txt(452, 100, nd === 99 ? t('mugen') : nd + ' 回', 's e'));
+      g.append(txt(286, 46, t('mitsumori'), 's g'), txt(286, 64, (mitsu / 10).toFixed(1) + ' ns', 's ac'));
+      if (st >= 2) g.append(txt(286, 94, t('jissoku'), 's g'), txt(286, 112, (jissoku / 10).toFixed(1) + ' ns', 's r'));
+      g.append(txt(286, 142, t('kaisuu'), 's g'), txt(286, 160, nd === 99 ? t('mugen') : nd + ' 回', 's'));
       const key = nd === 99 ? 'hmugen' : nd === 0 ? 'hraku' : 'hkibishii';
       g.append(txt(20, 194, t(key), 's ac'));
       out.replaceChildren(g, h('p', { class: 'note' }, t('s_' + (nd === 99 ? 'mugen' : nd === 0 ? 'raku' : 'kibishii'))));
