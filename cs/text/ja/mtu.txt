@@ -20,7 +20,7 @@ ookisa: 送りたいデータの大きさ
 k_futsuu: ふつうの経路
 k_tunnel: トンネルを通る
 k_chiisai: 小さい経路
-atama: 見出し
+atama: 青が見出し（40バイト）
 nakami: 中身
 r_mtu: 1回の上限
 r_naka: 中身に使える
