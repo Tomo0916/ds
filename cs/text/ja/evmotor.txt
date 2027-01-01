@@ -180,6 +180,7 @@ PWM | Pulse-Width Modulation | pulse（パルス）の width（幅）を modulat
 :::
 
 :::more
+- [[wbg]]：車を動かすスイッチの、材料
 - [[escalator]]
 - [[ih]]
 - [[dcdc]]：電気で、力を出す
