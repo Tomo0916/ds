@@ -216,6 +216,7 @@ UUID | Universally Unique Identifier | 「どこでも、ただ1つの番号」�
 :::
 
 :::more
+- [[pwstore]]：総当たりに、どれくらいかかるか
 - [[modulo]]：余りで、ぐるりと回る数
 - [[random]]：当たりやすさを、数える
 - [[shortest]]：全部の数を数えると見えること
