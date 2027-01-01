@@ -66,7 +66,7 @@
       g.append(txt(20, 24, t('jiku3'), 's'));
       g.append(box(24, 44, 150, 34, 'bxs', 5), txt(99, 66, t('pc'), 'm s'),
         line(176, 61, 214, 61, 'arr'), box(216, 40, 110, 42, tr ? 'bxa' : 'bxb', 5),
-        txt(271, 58, t('kuchi2'), 'm s'), txt(271, 76, t(tr ? 'trunk' : 'access'), 'm s g'),
+        txt(271, 58, t('kuchi2'), 'm s'), txt(271, 76, t(tr ? 'z_trunk' : 'z_access'), 'm s g'),
         line(328, 61, 366, 61, 'arr'), box(368, 44, 90, 34, 'bxk', 5), txt(413, 66, t('saki'), 'm s'));
       const frame = tr ? [t('ate'), t('moto'), 'VLAN ' + vid, t('chuumi')] : [t('ate'), t('moto'), t('chuumi')];
       let x = 30;
