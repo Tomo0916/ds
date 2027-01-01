@@ -45,7 +45,7 @@
         txt(24, 84, t('shikou') + '：' + H[hi][1].toLocaleString() + t('kaibyou'), 's'),
         box(24, 104, L, 26, anzen ? 'bxg' : 'bxr', 3), txt(30 + L, 122, yomi, 's' + (anzen ? ' ac' : ' r')),
         line(24, 144, 444, 144, 'ln'));
-      ['ichibyou', 'juufun', 'juunen', 'oku'].forEach((k, i) => g.append(txt(24 + i * 112, 162, t(k), 's g')));
+      [0, 3, 6, 9, 12].forEach((e, i) => { const x = 24 + e / 18 * 420; g.append(line(x, 140, x, 148, 'ln'), txt(x, 162, t(['ichibyou', 'juufun', 'juuni', 'juunen', 'oku'][i]), 'm s g')); });
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('hou'), t(H[hi][0])), rd(t('jikan2'), yomi, anzen ? 'ok' : 'bad')),
         msg(t(byou < 3600 ? 's_hayai' : anzen ? 's_anzen' : 's_chuukan')));
       view.dataset.v = [H[hi][0], SH[si][0], len, yomi].join(); if (!u) return;

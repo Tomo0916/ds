@@ -75,8 +75,9 @@ jikan: 時間
 nichi: 日
 nen: 年
 ichibyou: 1秒
-juufun: 約17分
-juunen: 約32年
+juufun: 17分
+juuni: 12日
+juunen: 32年
 oku: 3万年
 jiku2: 組み合わせの数と、かかる時間
 aria: 保存の方法と、総当たりにかかる時間
