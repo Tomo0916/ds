@@ -168,6 +168,7 @@ print("直した ", code, " 番号のXOR =", ones(code))
 :::
 
 :::more
+- [[config]]：同じプログラムを、ちがう設定で動かす
 - [[infusion]]：決めた速さで、少しずつ送る
 - [[serial]]：まちがいに、気づく
 - [[serial]]：まちがいに、気づく
