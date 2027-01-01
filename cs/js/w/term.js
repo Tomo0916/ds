@@ -50,17 +50,17 @@
       else if (saigo === 'J') imi = p1 === 2 ? t('i_zenbu') : t('i_ichibu');
       else if (saigo === 'K') imi = p1 === 2 ? t('i_gyou') : t('i_gyouichibu');
       else imi = t('i_ue').replace('N', String(Math.max(p1, 1)));
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria2') });
+      const g = svg(480, 240, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 18, t('jiku2'), 's'));
       const lab = ['l_esc', 'l_kakko', 'l_suuji', 'l_saigo'];
       let x = 20;
       retsu.forEach((b, i) => { const w = b.length > 2 ? 48 : Math.max(26, 14 * b.length + 14);
-        g.append(box(x, 40, w - 4, 28, i === 3 ? 'bxa' : 'bxb', 3), txt(x + (w - 4) / 2, 59, b, 'm'),
-          txt(x + (w - 4) / 2, 88, t(lab[i]), 'm s g')); x += w; });
-      g.append(txt(20, 124, t('imi'), 's g'));
-      g.append(s('rect', { x: 20, y: 132, width: 260, height: 30, rx: 4, style: 'fill:#151515;stroke:#8886' }));
-      g.append(s('text', { x: 30, y: 152, style: `fill:${IRO[col]};font-size:14px` }, imi));
-      g.append(txt(20, 190, t('memo2'), 's g'));
+        g.append(box(x, 40, w - 4, 28, i === 3 ? 'bxa' : 'bxb', 3), txt(x + (w - 4) / 2, 59, b, 'm'));
+        g.append(txt(20, 90 + 17 * i, b + '：' + t(lab[i]), 's g')); x += w; });
+      g.append(txt(20, 170, t('imi'), 's g'));
+      g.append(s('rect', { x: 20, y: 178, width: 260, height: 30, rx: 4, style: 'fill:#151515;stroke:#8886' }));
+      g.append(s('text', { x: 30, y: 198, style: `fill:${IRO[col]};font-size:14px` }, imi));
+      g.append(txt(20, 232, t('memo2'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('retsu'), 'ESC[' + p1 + saigo), rd(t('imi'), imi)),
         msg(t(saigo === 'm' && p1 >= 30 && p1 <= 37 ? 's2_iro' : saigo === 'J' ? 's2_J' : saigo === 'K' ? 's2_K' : saigo === 'A' ? 's2_A' : 's2_sonota')));
       view.dataset.v = [p1, saigo].join(); if (!u) return;
