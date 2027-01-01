@@ -246,6 +246,7 @@ malloc | memory allocation | メモリ（memory）の割り当て（allocation�
 :::
 
 :::more
+- [[mojiretsu]]：新しい場所を用意する側の仕組み
 - [[oom]]：確保と解放の、やりくり
 - [[memory]]：借りる側から見た、メモリ
 - [[gc]]：返すことも、機械にまかせる
