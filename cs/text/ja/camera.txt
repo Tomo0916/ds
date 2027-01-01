@@ -177,6 +177,7 @@ print("1枚: %.1f%%  8枚を足す: %.1f%%" % (spread(one), spread(eight)))
 :::
 
 :::more
+- [[nyquist]]：写真にも、同じことが起きる
 - [[inmem]]：変化だけを、送る
 - [[finish]]：1000分の5秒を、見分ける
 - [[panorama]]：何枚もの写真を、つなぐ
