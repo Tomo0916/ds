@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 561,
+  V: 562,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -465,6 +465,7 @@ window.CS_TOC = {
     { id: 'hearaid', g: 'media', w: ['hearaid'], uses: ['wave', 'io', 'parallel'] },
     { id: 'bone', g: 'media', w: ['bone'], uses: ['wave', 'io', 'float'] },
     { id: 'haptic', g: 'move', w: ['haptic'], uses: ['usable', 'io', 'deadline'] },
+    { id: 'pir', g: 'use', w: ['pir'], uses: ['cond', 'usable', 'wave'] },
     { id: 'cochlear', g: 'media', w: ['cochlear'], uses: ['wave', 'capacity', 'io'] },
     { id: 'control', g: 'move', w: ['control'], uses: ['io', 'process', 'float'] },
     { id: 'ricecook', g: 'move', w: ['ricecook'], uses: ['state', 'estimate'] },
