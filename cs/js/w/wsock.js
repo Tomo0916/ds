@@ -1,6 +1,6 @@
 /* 技術紹介「聞きに行かずに、届くのを待つ」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, slider, pick } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('kikini', (el, t, api) => {
@@ -14,7 +14,7 @@
       g.append(txt(X, Y, t('h_kiku'), 's g'));
       for (let i = 0; i < Math.min(kaisuu, 30); i++) g.append(box(X + i * 13, Y + 8, 9, 18, 'bxr', 2));
       g.append(txt(X, Y + 54, t('h_matsu'), 's g'), box(X, Y + 62, 9, 18, 'bxg', 2), txt(X + 20, Y + 76, t('ikkai'), 's g'));
-      const BX = 160, BW = 280, mx = Math.max(hed, ws);
+      const BX = 150, BW = 240, mx = Math.max(hed, ws);
       g.append(txt(20, 146, t('r_hed'), 's g'), box(BX, 132, BW * hed / mx, 16, 'bxr', 3), txt(470, 146, (hed / 1000).toFixed(1) + 'KB', 's e r'));
       g.append(txt(20, 176, t('r_ws'), 's g'), box(BX, 162, BW * ws / mx, 16, 'bxg', 3), txt(470, 176, (ws / 1000).toFixed(1) + 'KB', 's e ac'));
       g.append(txt(20, 194, t('memo'), 's g'));
@@ -37,9 +37,9 @@
       g.append(box(LX, 34, BW, 26, 'bxb', 3), txt(LX + BW / 2, 52, t('kyaku'), 'm s'));
       g.append(box(RX, 34, BW, 26, 'bxb', 3), txt(RX + BW / 2, 52, t('mise'), 'm s'));
       const AY = 86;
-      if (i === 0) { g.append(line(LX + BW, AY, RX, AY, 'arr'), txt(240, AY - 10, t('a_tanomu'), 'm s ac'), txt(240, AY + 20, t('a_kagi'), 'm s g')); }
-      if (i === 1) { g.append(line(RX, AY, LX + BW, AY, 'arr'), txt(240, AY - 10, t('a_101'), 'm s ac'), txt(240, AY + 20, t('a_accept'), 'm s g')); }
-      if (i === 2) { g.append(line(LX + BW, AY - 10, RX, AY - 10, 'arr'), line(RX, AY + 16, LX + BW, AY + 16, 'arr'), txt(240, AY + 42, t('a_ryouhou'), 'm s ac')); }
+      if (i === 0) { g.append(arrow(LX + BW, AY, RX, AY, 'arr'), txt(240, AY - 10, t('a_tanomu'), 'm s ac'), txt(240, AY + 20, t('a_kagi'), 'm s g')); }
+      if (i === 1) { g.append(arrow(RX, AY, LX + BW, AY, 'arr'), txt(240, AY - 10, t('a_101'), 'm s ac'), txt(240, AY + 20, t('a_accept'), 'm s g')); }
+      if (i === 2) { g.append(arrow(LX + BW, AY - 10, RX, AY - 10, 'arr'), arrow(RX, AY + 16, LX + BW, AY + 16, 'arr'), txt(240, AY + 42, t('a_ryouhou'), 'm s ac')); }
       g.append(txt(20, 150, t('d_' + S[i]), 's g'), txt(20, 172, t('d2_' + S[i]), 's g'));
       g.append(txt(20, 192, t('memo2'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_dankai'), t('p_' + S[i]), 'ac')),

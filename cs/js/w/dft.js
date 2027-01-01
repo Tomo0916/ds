@@ -1,6 +1,6 @@
 /* 技術紹介「できたチップの、中を調べる」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, slider, pick, btn } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick, btn, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('kusari', (el, t, api) => {
@@ -18,8 +18,8 @@
       bits.forEach((b, i) => { const x = 64 + i * 88;
         g.append(box(x, 52, 64, 40, phase === 2 ? 'bxg' : phase ? 'bxa' : 'bxb', 5),
           txt(x + 32, 70, 'F' + (i + 1), 'm s'), txt(x + 32, 86, b + '', 'm s'));
-        g.append(line(x + 66, 72, x + 84, 72, 'arr')); });
-      g.append(line(40, 72, 60, 72, 'arr'),
+        g.append(arrow(x + 66, 72, x + 84, 72, 'arr')); });
+      g.append(arrow(40, 72, 60, 72, 'arr'),
         txt(20, 124, t('kai') + '：' + (phase === 0 ? t('okurikomi') : phase === 1 ? t('ichido') : t('yomidashi')), 's ac'),
         txt(20, 150, t('naiyou') + '：' + bits.join(' ') + '　（' + (bits[0]*8+bits[1]*4+bits[2]*2+bits[3]) + '）', 's'),
         txt(20, 176, t('setsumei'), 's'), txt(20, 196, t('setsumei2'), 's'));
@@ -46,7 +46,7 @@
       g.append(txt(28, 62, 'A = ' + a + (ko === 'a1' ? ' → 1' : ''), 's' + (ko === 'a1' ? ' r' : '')), txt(28, 92, 'B = ' + b, 's'),
         line(104, 58, 150, 58, 'ln'), line(104, 88, 150, 88, 'ln'),
         box(150, 46, 96, 56, 'bxs', 6), txt(198, 80, 'AND', 'm s'),
-        line(248, 74, 292, 74, 'arr'),
+        arrow(248, 74, 292, 74, 'arr'),
         box(292, 56, 120, 36, chigau ? 'bxr' : 'bxb', 5), txt(352, 79, t('deru') + ' = ' + kekka, 'm s'));
       g.append(txt(20, 130, t('seijou') + ' = ' + seijou + '　' + t('koshouji') + ' = ' + kekka, 's'),
         txt(20, 152, t(chigau ? 'kenshutsu' : ko === 'nashi' ? 'nashi2' : 'minogashi'), 's' + (chigau ? ' ac' : ' r')),

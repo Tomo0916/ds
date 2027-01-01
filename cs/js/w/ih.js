@@ -1,6 +1,6 @@
 /* 技術紹介「鍋そのものを、発熱させる」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, path, slider, pick } = window.CS;
+  const { add, h, s, svg, txt, box, line, path, slider, pick, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('eddyheat', (el, t, api) => {
@@ -39,7 +39,7 @@
       g.append(txt(20, 26, t('ue'), 's'), box(120, 74, 240, 14, 'bxs', 3), txt(370, 86, t('tenban'), 's'),
         txt(240, 66, '', 's'));
       if (n !== 'kara') g.append(box(cx - w / 2, 42, w, 28, ugoku ? 'bxa' : 'bxk', 4), txt(cx, 62, t(n === 'spoon' ? 'spoon' : 'nabe'), 'm s' + (ugoku ? '' : ' g')));
-      for (let i = 0; i < 5; i++) g.append(line(160 + i * 40, 92, 160 + i * 40, 104, 'arr'));
+      for (let i = 0; i < 5; i++) g.append(arrow(160 + i * 40, 92, 160 + i * 40, 104, 'arr'));
       g.append(box(140, 106, 200, 16, 'bxb', 3), txt(240, 118, t('coil'), 'm s'),
         txt(20, 146, t('fukaritsu') + '：' + Math.round(fuka * 100) + '%', 's' + (ugoku ? ' ac' : ' r')),
         txt(20, 170, t(ugoku ? (more ? 'z_zure' : 'z_ugoku') : 'z_tomaru'), 's' + (ugoku ? '' : ' r')),

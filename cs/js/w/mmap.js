@@ -1,6 +1,6 @@
 /* 講座「ファイルを、メモリのように読む」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, slider, pick, btn, rng } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick, btn, rng, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('utsusu', (el, t, api) => {
@@ -12,9 +12,9 @@
       g.append(txt(20, 24, t('jiku'), 's'));
       const B = [[24, 'disk'], [180, 'kernel'], [336, 'apl']];
       B.forEach(([x, k], i) => g.append(box(x, 56, 120, 48, k === 'kernel' ? 'bxb' : 'bxs', 6), txt(x + 60, 84, t(k), 'm s')));
-      g.append(line(146, 80, 176, 80, 'arr'), txt(161, 70, '1', 'm s g'));
-      if (r) g.append(line(302, 80, 332, 80, 'arr'), txt(317, 70, '2', 'm s g'));
-      else g.append(line(332, 124, 240, 124, 'arr'), txt(290, 144, t('miru'), 'm s ac'));
+      g.append(arrow(146, 80, 176, 80, 'arr'), txt(161, 70, '1', 'm s g'));
+      if (r) g.append(arrow(302, 80, 332, 80, 'arr'), txt(317, 70, '2', 'm s g'));
+      else g.append(arrow(332, 124, 240, 124, 'arr'), txt(290, 144, t('miru'), 'm s ac'));
       g.append(txt(20, 172, t('utsushi') + '：' + (r ? 2 : 1) + t('kai'), 's' + (r ? '' : ' ac')),
         txt(20, 194, t(r ? 'h_read' : 'h_map'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('houshiki'), t(r ? 'read' : 'map')), rd(t('utsushi'), (r ? 2 : 1) + t('kai'), r ? 'bad' : 'ok'), rd(t('baffa'), t(r ? 'iru' : 'iranai'), r ? 'bad' : 'ok')),

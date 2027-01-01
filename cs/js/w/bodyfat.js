@@ -1,6 +1,6 @@
 /* 技術紹介「測っているのは、脂肪ではない」 */
 (() => {
-  const { add, h, s, svg, txt, box, line, slider, pick } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick, arrow} = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('tooshi', (el, t, api) => {
@@ -61,8 +61,8 @@
       const B = [['joushi', 200, 40, 80, 34], ['taikan', 200, 80, 80, 48], ['kashi', 200, 132, 80, 44]];
       B.forEach(([name, x, y, w, hh]) => { const hakaru = toru.includes(name);
         g.append(box(x, y, w, hh, hakaru ? 'bxa' : 'bxk', 4), txt(x + w / 2, y + hh / 2 + 5, t(name), 'm s' + (hakaru ? '' : ' g'))); });
-      if (k !== 'te') g.append(line(160, 154, 200, 154, 'arr'), line(280, 154, 320, 154, 'arr'));
-      if (k !== 'ashi') g.append(line(160, 58, 200, 58, 'arr'), line(280, 58, 320, 58, 'arr'));
+      if (k !== 'te') g.append(arrow(160, 154, 200, 154, 'arr'), arrow(280, 154, 320, 154, 'arr'));
+      if (k !== 'ashi') g.append(arrow(160, 58, 200, 58, 'arr'), arrow(280, 58, 320, 58, 'arr'));
       g.append(txt(20, 26, t('denryuu'), 's'),
         txt(20, 192, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('houhou'), t(k)), rd(t('hakaru'), toru.length + t('ko') + ' / 3' + t('ko'), toru.length === 3 ? 'ok' : 'bad')),
