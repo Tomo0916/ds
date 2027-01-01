@@ -9,13 +9,15 @@
     el.append(h('div', { class: 'row' }, pick(Object.keys(D).map(x => [x, t('k_' + x)]), 'hitotsu', v => { k = v; u = 1; draw(); }).el), view);
     function draw() {
       const [pc, la] = D[k];
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 208, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 18, t('jiku'), 's'));
       const X = 150, W = 280;
       g.append(txt(20, 52, t('r_shiyou'), 's g'), box(X, 38, W * pc / 100, 20, 'bxb', 3), txt(470, 52, pc + '%', 's e'));
       g.append(txt(20, 92, t('r_load'), 's g'), box(X, 78, Math.min(W, W * la / 10), 20, 'bxa', 3), txt(470, 92, la.toFixed(1), 's e ac'));
-      g.append(txt(20, 118, t('jougen'), 's g'));
-      g.append(txt(20, 150, t('d_' + k), 's g'), txt(20, 172, t('d2_' + k), 's g'));
+      for (let i = 0; i <= 10; i += 5) { const x = X + W * i / 10;
+        g.append(line(x, 100, x, 105, 'lns'), txt(x, 118, String(i), 'm s g')); }
+      g.append(txt(20, 140, t('jougen'), 's g'));
+      g.append(txt(20, 166, t('d_' + k), 's g'), txt(20, 188, t('d2_' + k), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_shiyou'), pc + '%'), rd(t('r_load'), la.toFixed(1))),
         msg(t('s_' + k)));
       view.dataset.v = [k, pc, la].join(); if (!u) return;
