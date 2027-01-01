@@ -1,6 +1,6 @@
 /* 技術紹介「文字の流れに、合図を混ぜる」 */
 (() => {
-  const { add, h, svg, txt, box, line, slider, pick } = window.CS;
+  const { add, h, s, svg, txt, box, line, slider, pick } = window.CS;
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
   const IRO = ['#3b3b3b', '#d15b5b', '#5ba85b', '#a08a3a', '#5b7fd1', '#b05bb0', '#4fa0a0', '#d0d0d0'];
 
@@ -23,8 +23,8 @@
       D.byte.forEach(b => { const w = b.length > 2 ? 40 : 22, shiji = b === 'ESC' || b.startsWith('<') || (D.byte[0] === 'ESC' && b !== 'N' && b !== 'G');
         g.append(box(x, 50, w - 3, 24, shiji ? 'bxr' : 'bxb', 3), txt(x + (w - 3) / 2, 67, b, 'm s')); x += w; });
       g.append(txt(20, 98, t('gamen'), 's g'));
-      g.append(h('rect', { x: 20, y: 106, width: 200, height: 52, rx: 4, style: 'fill:#151515;stroke:#8886' }));
-      D.gamen.forEach((r, i) => g.append(h('text', { x: 30, y: 126 + i * 20, style: `fill:${IRO[r[1]]};font-size:15px;font-family:monospace` }, r[0])));
+      g.append(s('rect', { x: 20, y: 106, width: 200, height: 52, rx: 4, style: 'fill:#151515;stroke:#8886' }));
+      D.gamen.forEach((r, i) => g.append(s('text', { x: 30, y: 126 + i * 20, style: `fill:${IRO[r[1]]};font-size:15px;font-family:monospace` }, r[0])));
       if (!D.gamen.length) g.append(txt(120, 136, t('kara'), 'm s g'));
       g.append(txt(250, 124, t('baito') + '　' + D.len, 's g'), txt(250, 146, t('mieru2') + '　' + D.mie, 's ac'));
       g.append(txt(20, 178, t(k === 'futsuu' ? 'h_futsuu' : k === 'kaigyou' || k === 'kouta' ? 'h_seigyo' : 'h_esc'), 's' + (k === 'futsuu' ? ' g' : ' r')),
@@ -58,8 +58,8 @@
         g.append(box(x, 40, w - 4, 28, i === 3 ? 'bxa' : 'bxb', 3), txt(x + (w - 4) / 2, 59, b, 'm'),
           txt(x + (w - 4) / 2, 88, t(lab[i]), 'm s g')); x += w; });
       g.append(txt(20, 124, t('imi'), 's g'));
-      g.append(h('rect', { x: 20, y: 132, width: 260, height: 30, rx: 4, style: 'fill:#151515;stroke:#8886' }));
-      g.append(h('text', { x: 30, y: 152, style: `fill:${IRO[col]};font-size:14px` }, imi));
+      g.append(s('rect', { x: 20, y: 132, width: 260, height: 30, rx: 4, style: 'fill:#151515;stroke:#8886' }));
+      g.append(s('text', { x: 30, y: 152, style: `fill:${IRO[col]};font-size:14px` }, imi));
       g.append(txt(20, 190, t('memo2'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('retsu'), 'ESC[' + p1 + saigo), rd(t('imi'), imi)),
         msg(t(saigo === 'm' && p1 >= 30 && p1 <= 37 ? 's2_iro' : saigo === 'J' ? 's2_J' : saigo === 'K' ? 's2_K' : saigo === 'A' ? 's2_A' : 's2_sonota')));
@@ -77,15 +77,15 @@
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 18, t('jiku3'), 's'));
       g.append(txt(20, 42, t('onaji'), 's g'));
-      g.append(h('rect', { x: 20, y: 50, width: 440, height: 26, rx: 4, style: 'fill:#151515;stroke:#8886' }));
-      g.append(h('text', { x: 30, y: 68, style: 'fill:#d15b5b;font-size:13px;font-family:monospace' }, 'ESC [ 3 1 m'),
-        h('text', { x: 140, y: 68, style: 'fill:#9cc4ff;font-size:13px;font-family:monospace' }, 'エラー 3 件'),
-        h('text', { x: 240, y: 68, style: 'fill:#d15b5b;font-size:13px;font-family:monospace' }, 'ESC [ 0 m'));
+      g.append(s('rect', { x: 20, y: 50, width: 440, height: 26, rx: 4, style: 'fill:#151515;stroke:#8886' }));
+      g.append(s('text', { x: 30, y: 68, style: 'fill:#d15b5b;font-size:13px;font-family:monospace' }, 'ESC [ 3 1 m'),
+        s('text', { x: 140, y: 68, style: 'fill:#9cc4ff;font-size:13px;font-family:monospace' }, 'エラー 3 件'),
+        s('text', { x: 240, y: 68, style: 'fill:#d15b5b;font-size:13px;font-family:monospace' }, 'ESC [ 0 m'));
       g.append(txt(20, 104, t('kekka'), 's g'));
-      g.append(h('rect', { x: 20, y: 112, width: 440, height: 34, rx: 4, style: 'fill:#151515;stroke:#8886' }));
-      if (k === 'gamen2') g.append(h('text', { x: 30, y: 134, style: 'fill:#d15b5b;font-size:14px;font-family:monospace' }, 'エラー 3 件'));
-      else if (k === 'file') g.append(h('text', { x: 30, y: 134, style: 'fill:#d0d0d0;font-size:13px;font-family:monospace' }, '<1b>[31mエラー 3 件<1b>[0m'));
-      else g.append(h('text', { x: 30, y: 134, style: 'fill:#d15b5b;font-size:14px;font-family:monospace' }, '（画面が消され、別の文字が出る）'));
+      g.append(s('rect', { x: 20, y: 112, width: 440, height: 34, rx: 4, style: 'fill:#151515;stroke:#8886' }));
+      if (k === 'gamen2') g.append(s('text', { x: 30, y: 134, style: 'fill:#d15b5b;font-size:14px;font-family:monospace' }, 'エラー 3 件'));
+      else if (k === 'file') g.append(s('text', { x: 30, y: 134, style: 'fill:#d0d0d0;font-size:13px;font-family:monospace' }, '<1b>[31mエラー 3 件<1b>[0m'));
+      else g.append(s('text', { x: 30, y: 134, style: 'fill:#d15b5b;font-size:14px;font-family:monospace' }, '（画面が消され、別の文字が出る）'));
       g.append(txt(20, 174, t('h_' + k), 's' + (k === 'gamen2' ? ' g' : ' r')), txt(20, 194, t('memo3'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kekka'), t('r_' + k), k === 'gamen2' ? 'ok' : 'bad')),
         msg(t('s3_' + k)));
