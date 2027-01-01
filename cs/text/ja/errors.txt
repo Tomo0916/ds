@@ -168,6 +168,7 @@ print("直した ", code, " 番号のXOR =", ones(code))
 :::
 
 :::more
+- [[infusion]]：決めた速さで、少しずつ送る
 - [[serial]]：まちがいに、気づく
 - [[serial]]：まちがいに、気づく
 - [[softerr]]：勝手に化けたビットを、直す

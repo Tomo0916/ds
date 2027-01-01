@@ -55,17 +55,17 @@
     el.append(h('div', { class: 'row' }, pick(C.map((x, j) => [String(j), t(x[0])]), '0', v => { i = +v; u = 1; mita.add(i); draw(); }).el), view);
     function draw() {
       const [na, bunkai, katayori] = C[i], shin = 40;
-      const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
-      const X = v => 60 + v * 4.4;
-      g.append(line(X(shin), 30, X(shin), 110, 'lng'), txt(X(shin), 24, t('shin'), 'm s g'));
+      const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria') });
+      const X = v => 60 + (v - 34) * 14;
+      g.append(line(X(shin), 30, X(shin), 126, 'lng'), txt(X(shin), 24, t('shin'), 'm s g'));
       const SE = 5381; let sd = SE;
       const rnd = () => { sd = (sd * 1103515245 + 12345) & 0x7fffffff; return sd / 0x7fffffff; };
       for (let k = 0; k < 12; k++) { const nama = shin + katayori + (rnd() - 0.5) * 2;
         const yomi = Math.round(nama / bunkai) * bunkai;
-        g.append(s('circle', { cx: X(yomi), cy: 44 + k * 5.5, r: 3.5, class: katayori ? 'fr' : 'fa' })); }
-      g.append(txt(20, 130, t('bunkai') + '：' + bunkai + ' ms　' + t('katayori') + '：' + (katayori ? '+' + katayori + ' ms' : t('nashi')), 's'),
-        txt(20, 154, t(na === 'c0' ? 'z_c0' : na === 'c1' ? 'z_c1' : 'z_c2'), 's' + (katayori ? ' r' : '')),
-        txt(20, 178, t('setsumei'), 's'));
+        g.append(s('circle', { cx: X(yomi), cy: 40 + k * 7, r: 3.5, class: katayori ? 'fr' : 'fa' })); }
+      g.append(txt(20, 144, t('bunkai') + '：' + bunkai + ' ms　' + t('katayori') + '：' + (katayori ? '+' + katayori + ' ms' : t('nashi')), 's'),
+        txt(20, 168, t(na === 'c0' ? 'z_c0' : na === 'c1' ? 'z_c1' : 'z_c2'), 's' + (katayori ? ' r' : '')),
+        txt(20, 192, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('bunkai'), bunkai + ' ms'), rd(t('katayori'), katayori ? '+' + katayori + ' ms' : t('nashi'), katayori ? 'bad' : 'ok'), rd(t('tsukaeru'), t(katayori ? 'iie' : 'hai'), katayori ? 'bad' : 'ok')),
         msg(t('s_' + na)));
       view.dataset.v = [na, bunkai, katayori].join(); if (!u) return;
