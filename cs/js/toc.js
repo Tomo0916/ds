@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 609,
+  V: 610,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -347,6 +347,7 @@ window.CS_TOC = {
     { id: 'bluetooth', g: 'web', w: ['bluetooth'], uses: ['hash', 'clocks', 'queue'] },
     { id: 'lostag', g: 'web', w: ['lostag'], uses: ['oneway', 'hash', 'privacy'] },
     { id: 'cdn', g: 'web', w: ['cdn', 'cdn-lab'], uses: ['cache', 'hash', 'replication'] },
+    { id: 'timetable', g: 'use', w: ['timetable'], uses: ['sat', 'backtrack', 'climb'] },
     { id: 'ddos', g: 'web', w: ['ddos'], uses: ['ratelimit', 'reliable', 'uptime'] },
     { id: 'netgame', g: 'web', w: ['netgame'], uses: ['clocks', 'replication', 'automata'] },
     { id: 'stream', g: 'web', w: ['stream'], uses: ['cache', 'queue', 'compress'] },
