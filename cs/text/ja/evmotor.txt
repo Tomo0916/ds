@@ -180,6 +180,7 @@ PWM | Pulse-Width Modulation | pulse（パルス）の width（幅）を modulat
 :::
 
 :::more
+- [[ih]]：鍋そのものを、発熱させる
 - [[dcdc]]：電気で、力を出す
 - [[charge]]：残り1％は、どうやって測るのか
 - [[control]]：ずれを見て、直しつづける

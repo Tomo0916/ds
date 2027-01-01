@@ -54,7 +54,7 @@
       const N = 100, hajime = Math.max(1, Math.round(N / Math.pow(3.2, dan - 1))), jikan = (dan - 1) * 10;
       const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
       for (let i = 0; i < N; i++) { const x = 20 + (i % 25) * 17, y = 40 + Math.floor(i / 25) * 20;
-        g.append(box(x, y, 14, 16, i < hajime ? 'bxr' : 'bxa', 2)); }
+        g.append(box(x, y, 14, 16, i < hajime ? 'bxa' : 'bxb', 2)); }
       g.append(txt(20, 32, t('daisuu'), 's'),
         txt(20, 134, t('saisho') + '：' + hajime + t('dai') + ' / 100' + t('dai'), 's' + (hajime > 50 ? ' r' : ' ac')),
         txt(20, 158, t('zenbu') + '：' + (jikan ? jikan + t('fun') : t('sokuji')), 's'),
