@@ -39,7 +39,7 @@
       N.forEach((n, i) => { const y = 40 + i * 28, w = Math.max(2, n * 5.6);
         g.append(txt(20, y + 16, t(RAB[i]), 's' + (i === chuuou ? ' ac' : '')),
           box(120, y, w, 20, i === chuuou ? 'bxa' : 'bxb', 3), txt(126 + w, y + 16, n + t('nin'), 's'),
-          txt(380, y + 16, ten[i] + t('ten'), 's g')); });
+          txt(462, y + 16, ten[i] + t('ten'), 'e s g')); });
       g.append(txt(20, 196, t('heikin') + '：' + heikin.toFixed(1) + t('ten') + '　' + t('chuuou') + '：' + t(RAB[chuuou]), 's ac'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('heikin'), heikin.toFixed(1) + t('ten')), rd(t('chuuou'), t(RAB[chuuou]))), msg(t('s_' + oki)));
       view.dataset.v = [oki, totemo, heikin.toFixed(1), chuuou].join(); if (!u) return;
