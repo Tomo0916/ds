@@ -203,6 +203,7 @@ AD変換 | analog-to-digital conversion | なめらかに変わる量を、数�
 :::
 
 :::more
+- [[dac]]：逆向きに、電圧を数にする
 - [[chusha]]：小さな磁気の変化を、数にする
 - [[zatsuon]]：数にする前に、どう大きくするか
 - [[nyquist]]：測る回数が足りないと、どうなるか
