@@ -229,6 +229,7 @@ BLEU | Bilingual Evaluation Understudy | understudy は「代役」。人の採�
 :::
 
 :::more
+- [[attn]]：注意は、翻訳から生まれた
 - [[token]]：文を、部品に切る
 - [[markov]]：言葉の、つながりやすさ
 - [[embed]]：意味を、数の並びに
