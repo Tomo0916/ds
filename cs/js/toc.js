@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 544,
+  V: 545,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -440,6 +440,7 @@ window.CS_TOC = {
     { id: 'airbag', g: 'move', w: ['airbag'], uses: ['deadline', 'modeltest', 'cond'] },
     { id: 'wearable', g: 'move', w: ['wearable'], uses: ['wave', 'io', 'automata'] },
     { id: 'oximeter', g: 'move', w: ['oximeter'], uses: ['fitline', 'fair', 'errors'] },
+    { id: 'cgm', g: 'move', w: ['cgm'], uses: ['adc', 'odestep', 'errors'] },
     { id: 'bpmeter', g: 'move', w: ['bpmeter'], uses: ['wave', 'outlier', 'spread'] },
     { id: 'bodytemp', g: 'use', w: ['bodytemp'], uses: ['fitline', 'learn', 'kalman'] },
     { id: 'cold', g: 'num', w: ['cold'], uses: ['expect', 'observe', 'poisson'] },

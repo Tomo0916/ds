@@ -203,6 +203,7 @@ AD変換 | analog-to-digital conversion | なめらかに変わる量を、数�
 :::
 
 :::more
+- [[cgm]]：刺したままで、ずっと測る
 - [[selfreg]]：置いた重さで、確かめる
 - [[mosfet]]：急に変わる性質を、使う
 - [[inmem]]：アナログを、数に直す
