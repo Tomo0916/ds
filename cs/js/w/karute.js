@@ -41,7 +41,7 @@
       g.append(txt(20, 150, t('kansa'), 's g'));
       g.append(txt(20, 174, t(tsui ? 'q_ok' : 'q_ng'), 's ' + (tsui ? 'ac' : 'r')));
       g.append(txt(20, 204, t('memo2'), 's g'));
-      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('nokotta'), String(rows.length)), rd(t('kansa'), t(tsui ? 'q_ok' : 'q_ng'))),
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('nokotta'), String(rows.length)), rd(t('moto'), t(tsui ? 'r_aru' : 'r_nai'), tsui ? 'ac' : 'r')),
         msg(t(tsui ? 's2_tsuiki' : 's2_uwagaki')));
       view.dataset.v = [k, rows.length].join(); if (!u) return;
       if (tsui) api.done(0); else api.done(1);
@@ -65,7 +65,7 @@
       g.append(txt(20, 116, t(ochiru ? 'l_ochiru' : 'l_onaji'), 's ' + (ochiru ? 'r' : 'ac')));
       g.append(txt(20, 146, t('d_' + k), 's g'), txt(20, 168, t('d2_' + k), 's g'));
       g.append(txt(20, 196, t('memo3'), 's g'));
-      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('n_' + k), t(ochiru ? 'l_ochiru' : 'l_onaji'))),
+      view.replaceChildren(g, h('div', { class: 'read' }, rd(t('n_' + k), t(ochiru ? 'r_ochiru' : 'r_onaji'), ochiru ? 'r' : 'ac')),
         msg(t('s3_' + k)));
       view.dataset.v = [k, ochiru ? 1 : 0].join(); if (!u) return;
       if (k === 'tabako') api.done(0); if (k === 'kusuri') api.done(1);
