@@ -184,6 +184,7 @@ tz database | tz database, IANA time zone database | 世界中のきまりを集
 :::
 
 :::more
+- [[elapsed]]：時計は、2つ持つ
 - [[clocks]]：時刻がずれても、順番を決める方法
 - [[y2038]]：秒数で持つことの、別の落とし穴
 - [[format]]：日付の書き方を、どう決めるか
