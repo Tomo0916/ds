@@ -55,10 +55,11 @@
       const son = 4.34 * Math.pow(d / 1.875, 2);
       const g = svg(480, 200, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 18, t('jiku3'), 's'));
-      const XM = 240, Y = 64, R = 22, SC = 16;
-      g.append(s('circle', { cx: XM - 40, cy: Y, r: R, class: 'bxb', style: 'fill:none' }), txt(XM - 40, Y + 44, t('hikari'), 'm s g'));
-      g.append(s('circle', { cx: XM + 40 + d * SC, cy: Y, r: R, class: 'bxa', style: 'fill:none' }), txt(XM + 40, Y + 44, t('michi2'), 'm s g'));
-      g.append(line(XM + 40, Y - 40, XM + 40, Y - 26, 'lns'), line(XM + 40 + d * SC, Y - 40, XM + 40 + d * SC, Y - 26, 'lnr'));
+      const XM = 200, Y = 70, R = 26, SC = 22, X2 = XM + d * SC;
+      g.append(s('circle', { cx: XM, cy: Y, r: R, class: 'bxb', style: 'fill:none' }));
+      g.append(s('circle', { cx: X2, cy: Y, r: R, class: 'bxa', style: 'fill:none' }));
+      g.append(line(XM, Y - R - 4, XM, Y - R - 18, 'lns'), txt(XM, Y - R - 24, t('hikari'), 'm s g'));
+      g.append(line(X2, Y + R + 4, X2, Y + R + 18, 'lnr'), txt(X2, Y + R + 32, t('michi2'), 'm s g'));
       g.append(txt(20, 130, t('r_son') + ' ' + son.toFixed(2) + 'dB', 's ' + (son > 1 ? 'r' : 'ac')));
       g.append(txt(250, 130, t('r_zure') + ' ' + d.toFixed(1) + t('mu'), 's'));
       g.append(txt(20, 158, t('d_kijun'), 's g'), txt(20, 180, t('memo3'), 's g'));
