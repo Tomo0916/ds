@@ -14,7 +14,8 @@
       g.append(txt(20, 18, t('jiku'), 's'));
       const X = 20, W = 440;
       g.append(box(X, 36, W, 26, 'bxs', 3), box(X, 36, W * 40 / mtu, 26, 'bxb', 3));
-      g.append(txt(X + W * 40 / mtu / 2, 54, t('atama'), 'm s'), txt(X + W * 40 / mtu + (W - W * 40 / mtu) / 2, 54, t('nakami'), 'm s'));
+      g.append(txt(X + W * 40 / mtu + (W - W * 40 / mtu) / 2, 54, t('nakami'), 'm s'));
+      g.append(txt(X, 30, t('atama'), 's ac'));
       g.append(txt(20, 80, t('r_mtu') + ' ' + mtu, 's g'), txt(200, 80, t('r_naka') + ' ' + naka, 's ac'), txt(470, 80, t('r_muda') + ' ' + muda.toFixed(1) + '%', 'e s g'));
       g.append(line(20, 96, 460, 96, 'lns'));
       g.append(txt(20, 124, t('r_ko') + ' ' + ko.toLocaleString('en-US') + t('ko'), 's ac'));
