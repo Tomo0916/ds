@@ -221,7 +221,7 @@ for want in [0.2, 0.5, 1.0]:
 :::
 
 :::more
-- [[haptic]]：押した感じを、作る
+- [[haptic]]
 - [[mocap]]：体の動きを、取り出す
 - [[depthmap]]：部屋の奥行きを、知る
 - [[raytrace]]：本物らしい、光

@@ -225,10 +225,10 @@ BGP | Border Gateway Protocol | 会社どうしが、道を教え合う方法。
 :::
 
 :::more
-- [[multicast]]：1回送って、たくさんに届ける
-- [[tunnel]]：通信を、別の通信で包む
-- [[arp]]：名前は知っているが、どこにいるか知らない
-- [[subnet]]：住所の、どこまでが町名か
+- [[multicast]]
+- [[tunnel]]
+- [[arp]]
+- [[subnet]]
 - [[http3]]：途中の機器を、通る
 - [[flp]]：届くまでの、時間
 - [[congest]]：道をたどって、届ける
