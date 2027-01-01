@@ -186,6 +186,13 @@ for kaki in [50, 400, 1200]:
 ! OSの中心部を共有しないので、1か所の弱点から、となりへ広がりにくくなります。
 :::
 
+:::term
+- 仮想マシン ｜ VM（Virtual Machine） ｜ virtual は「見かけ上の」。機械のふりをする入れもの
+- 見張り役 ｜ hypervisor ｜ OSの上に立つという意味で、super の上に hyper を置いた造語
+- 特別な命令 ｜ privileged instruction ｜ privileged は「特権のある」。機械全体に関わる命令
+- 動いたままの引っこし ｜ live migration ｜ migration は「移住」。止めずに別の機械へ移すこと
+:::
+
 :::sum
 - 仮想マシンは、OSに「機械を独り占めしている」と思わせるしくみ
 - ふつうの命令は、本物のCPUがじかに実行。機械全体に関わる命令だけ、見張り役が代わりにまねる
