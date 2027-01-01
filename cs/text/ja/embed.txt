@@ -190,6 +190,7 @@ HNSW | hierarchical navigable small world | 「階層のある、たどって行
 :::
 
 :::more
+- [[gnn]]：つながりを、そのまま学ぶ
 - [[contrast]]：絵と言葉を、同じ空間に置く
 - [[cluster]]：近いものを集める
 - [[pca]]：たくさんの数を、地図にする
