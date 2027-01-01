@@ -39,7 +39,7 @@
       const fun = okuru / 60, zenfun = zen / 60;
       const g = svg(480, 186, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 20, t('jiku2'), 's'));
-      const w = x => Math.max(3, x / zen * 380);
+      const w = x => Math.max(3, x / zen * 324);
       g.append(txt(24, 48, t('marugoto'), 's'), box(120, 34, w(zen), 20, 'bx', 3), txt(24, 68, zen + ' MiB / ' + zenfun.toFixed(0) + t('fun'), 's g'),
         txt(24, 104, t('sabun2'), 's'), box(120, 90, w(sab), 20, 'bxb', 3), txt(24, 124, sab + ' MiB / ' + (sab / 60).toFixed(1) + t('fun'), 's g'),
         txt(24, 156, t('jissai') + '：' + okuru + ' MiB（' + fun.toFixed(1) + t('fun') + '）', 's' + (awanai ? ' r' : ' ac')),
