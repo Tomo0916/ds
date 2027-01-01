@@ -230,6 +230,7 @@ except TypeError as e:
 :::
 
 :::more
+- [[money]]：通貨ごとに、桁数がちがう
 - [[float]]：数は、どこまで正確か
 - [[types]]：型が、まちがいを止める
 - [[postmortem]]：見えていたのに、伝わらなかった
