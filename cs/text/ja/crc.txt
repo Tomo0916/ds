@@ -110,7 +110,7 @@ lead: かたまって化けた長さと、あまりの長さを選んでくだ�
 nagasa: 化けた長さ
 bit: ビット
 kensa: 検査
-frame: 送るもの
+baketa: 化けた長さ
 kekka: 結果
 k_kanarazu: かならず見つかる
 k_kakuritsu: 確率でしか言えない

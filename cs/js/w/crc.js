@@ -57,10 +57,11 @@
       const r = RB[ri], kakujitsu = len <= r, miss = Math.pow(2, -r);
       const g = svg(480, 192, { 'data-fit': 1, 'aria-label': t('aria2') });
       g.append(txt(20, 20, t('jiku2'), 's'));
-      const X = 20, W = 440, mx = 40;
-      g.append(box(X, 40, W, 22, 'bx', 3), txt(X + 8, 56, t('frame'), 's g'));
-      g.append(box(X + 40, 40, Math.max(4, W * 0.7 * len / mx), 22, 'bxr', 3));
-      g.append(box(X, 76, Math.max(4, W * r / 40), 22, 'bxb', 3), txt(X + 8, 92, t('kensa') + ' ' + r, 's'));
+      const X = 150, U = 320 / 48;
+      g.append(txt(20, 56, t('kensa'), 's g'), box(X, 42, Math.max(4, U * r), 22, 'bxb', 3),
+        txt(X + U * r + 10, 58, r + ' ' + t('bit'), 's'));
+      g.append(txt(20, 96, t('baketa'), 's g'), box(X, 82, Math.max(4, U * len), 22, 'bxr', 3),
+        txt(X + U * len + 10, 98, len + ' ' + t('bit'), 's'));
       g.append(txt(20, 130, t('kekka') + '：' + t(kakujitsu ? 'k_kanarazu' : 'k_kakuritsu'), 's' + (kakujitsu ? ' ac' : ' r')));
       if (!kakujitsu) g.append(txt(20, 152, t('minogasu') + '：' + miss.toExponential(1) + '（' + t('yaku') + ' 1/' + Math.pow(2, r).toLocaleString() + '）', 's g'));
       else g.append(txt(20, 152, t('riyuu'), 's g'));
