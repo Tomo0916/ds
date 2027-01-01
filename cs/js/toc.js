@@ -1,7 +1,7 @@
 /* toc.js — 講座の並びと技術紹介の一覧。
  * w: 読みこむ js/w/<名前>.js。uses: その記事で使っている基礎の単元。ext: 既存教材へのリンク（文言は ui.json の ext） */
 window.CS_TOC = {
-  V: 670,
+  V: 671,
   LANGS: ['ja'],
   PARTS: [
     { id: 'data', ext: ['ai06'] },
@@ -367,6 +367,7 @@ window.CS_TOC = {
     { id: 'fiber', g: 'web', w: ['fiber'], uses: ['errors', 'wave', 'graph'] },
     { id: 'lancable', g: 'web', w: ['lancable'], uses: ['wires', 'si', 'errors'] },
     { id: 'browser', g: 'web', w: ['browser'], uses: ['tree', 'list', 'process', 'access'] },
+    { id: 'origin', g: 'web', w: ['origin'], uses: ['session', 'tls', 'http'] },
     { id: 'wsock', g: 'web', w: ['wsock'], uses: ['http', 'hash', 'base64'] },
     { id: 'shorturl', g: 'web', w: ['shorturl'], uses: ['hash', 'modulo', 'pigeon'] },
     { id: 'screenreader', g: 'web', w: ['screenreader'], uses: ['usable', 'tree', 'bits'] },
