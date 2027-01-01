@@ -27,14 +27,16 @@
             box(150, y, 120, 32, on ? 'bxa' : 'bxs', 4), txt(210, y + 21, t('v_' + key(res)), 'm s'));
         });
       } else {
-        V.forEach((x, i) => g.append(txt(120 + i * 110, 42, 'B = ' + t('v_' + x), 'm s g')));
+        g.append(txt(20, 42, 'A ↓', 's g'));
+        V.forEach((x, i) => g.append(txt(163 + i * 110, 42, t('v_' + x), 'm s g')));
+        g.append(txt(273, 26, 'B →', 'm s g'));
         V.forEach((y0, j) => {
           const y = 52 + j * 42;
-          g.append(txt(30, y + 22, 'A = ' + t('v_' + y0), 's g'));
+          g.append(txt(20, y + 22, t('v_' + y0), 's g'));
           V.forEach((x, i) => {
             const res = calc(A[y0], A[x]), on = y0 === a && x === b;
-            g.append(box(70 + i * 110, y, 100, 32, on ? 'bxa' : 'bxs', 4),
-              txt(120 + i * 110, y + 21, t('v_' + key(res)), 'm s'));
+            g.append(box(110 + i * 110, y, 106, 32, on ? 'bxa' : 'bxs', 4),
+              txt(163 + i * 110, y + 21, t('v_' + key(res)), 'm s'));
           });
         });
       }
