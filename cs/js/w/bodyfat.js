@@ -4,13 +4,13 @@
   const rd = (k, v, c) => h('div', {}, h('span', {}, k), h('b', { class: c || '' }, v)), msg = m => h('p', { class: 'msg', 'aria-live': 'polite', style: 'min-height:4.6em' }, m);
 
   add('tooshi', (el, t, api) => {
-    const SO = { kinniku: [0.75, 1], mizu: [0.95, 2], shibou: [0.15, 3], hone: [0.05, 4] };
+    const SO = { kinniku: [0.85, 1], mizu: [0.95, 2], shibou: [0.15, 3], hone: [0.05, 4] };
     let so = 'kinniku', khz = 50, u = 0; const view = h('div');
     el.append(h('div', { class: 'row' }, pick([['kinniku', t('kinniku')], ['mizu', t('mizu')], ['shibou', t('shibou')], ['hone', t('hone')]], 'kinniku', v => { so = v; u = 1; draw(); }).el),
       slider(t('shuuha'), 5, 200, 5, 50, v => v + ' kHz', v => { khz = +v; u = 1; draw(); }).el, view);
     function draw() {
       const [base] = SO[so];
-      const maku = so === 'kinniku' || so === 'shibou' ? Math.min(1, 0.45 + khz / 200 * 0.55) : 1;
+      const maku = so === 'kinniku' || so === 'shibou' ? Math.min(1, 0.65 + khz / 200 * 0.35) : 1;
       const tooru = Math.min(0.99, base * (so === 'kinniku' || so === 'shibou' ? maku : 1));
       const g = svg(480, 180, { 'data-fit': 1, 'aria-label': t('aria') });
       const W = 400;
@@ -40,8 +40,8 @@
       const X = v => 40 + (v - 14) * 36;
       g.append(line(40, 96, 440, 96, 'ln'), txt(20, 26, t('jiku'), 's'));
       [16, 18, 20, 22, 24].forEach(v => g.append(line(X(v), 92, X(v), 100, 'ln'), txt(X(v), 116, v + '%', 'm s')));
-      g.append(s('circle', { cx: X(kritsu), cy: 96, r: 6, class: 'fs' }), txt(X(kritsu), 80, t('kijun'), 'm s g'),
-        s('circle', { cx: X(ritsu), cy: 96, r: 8, class: Math.abs(sa) > 1.5 ? 'fr' : 'fa' }), txt(X(ritsu), 62, t(j), 'm s' + (Math.abs(sa) > 1.5 ? ' r' : ' ac')),
+      if (j !== 'hiru') g.append(s('circle', { cx: X(kritsu), cy: 96, r: 6, class: 'fs' }), txt(X(kritsu), 80, t('kijun'), 'm s g'));
+      g.append(s('circle', { cx: X(ritsu), cy: 96, r: 8, class: Math.abs(sa) > 1.5 ? 'fr' : 'fa' }), txt(X(ritsu), 62, t(j), 'm s' + (Math.abs(sa) > 1.5 ? ' r' : ' ac')),
         txt(20, 146, t('kekka') + '：' + ritsu.toFixed(1) + '%（' + (sa >= 0 ? '+' : '') + sa.toFixed(1) + t('pt') + '）', 's' + (Math.abs(sa) > 1.5 ? ' r' : '')),
         txt(20, 174, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('taijuu'), W + ' kg'), rd(t('tooranikusa'), Z + ' Ω'), rd(t('shibouritsu'), ritsu.toFixed(1) + '%', Math.abs(sa) > 1.5 ? 'bad' : 'ok')),
