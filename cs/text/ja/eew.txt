@@ -223,6 +223,7 @@ PLUM法 | Propagation of Local Undamped Motion | 「近くのゆれが、弱ま�
 :::
 
 :::more
+- [[anpi]]：知らせを、どう届けるか
 - [[radmeter]]：ゆれを、先に知らせる
 - [[insar]]：ゆれたあと、大地がどれだけ動いたかを測ります
 - [[reliable]]：届かないかもしれない道で、伝える
