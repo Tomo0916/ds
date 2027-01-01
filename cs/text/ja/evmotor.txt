@@ -180,6 +180,7 @@ PWM | Pulse-Width Modulation | pulse（パルス）の width（幅）を modulat
 :::
 
 :::more
+- [[dac]]：同じ方式で、電力を加減する
 - [[wbg]]：車を動かすスイッチの、材料
 - [[escalator]]
 - [[ih]]

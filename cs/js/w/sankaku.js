@@ -9,18 +9,18 @@
     el.append(slider(t('kaku'), 0, 360, 15, 30, v => v + t('do'), v => { a = +v; u = 1; draw(); }).el, view);
     function draw() {
       const co = Math.cos(a * R2), si = Math.sin(a * R2);
-      const g = svg(480, 212, { 'data-fit': 1, 'aria-label': t('aria') });
+      const g = svg(480, 232, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 18, t('jiku'), 's'));
-      const CX = 240, CY = 116, R = 76, PX = CX + R * co, PY = CY - R * si;
+      const CX = 240, CY = 104, R = 64, PX = CX + R * co, PY = CY - R * si;
       g.append(s('circle', { cx: CX, cy: CY, r: R, class: 'bx' }));
       g.append(line(CX - R - 14, CY, CX + R + 14, CY, 'lns'), line(CX, CY - R - 14, CX, CY + R + 14, 'lns'));
       g.append(line(CX, CY, PX, PY, 'lna'));
       g.append(line(PX, PY, PX, CY, 'lnb'), line(CX, CY, PX, CY, 'lnb'));
       g.append(s('circle', { cx: PX, cy: PY, r: 5, class: 'bxa' }));
       g.append(txt(CX + R + 26, CY + 4, t('yoko'), 's g'), txt(CX, CY - R - 22, t('tate'), 'm s g'));
-      g.append(txt(20, 168, t('r_yoko') + ' ' + co.toFixed(3) + '   ' + t('r_tate') + ' ' + si.toFixed(3), 's ac'));
-      g.append(txt(20, 192, t('shiki') + ' ' + (co * co + si * si).toFixed(3), 's'));
-      g.append(txt(20, 210, t('memo'), 's g'));
+      g.append(txt(20, 190, t('r_yoko') + ' ' + co.toFixed(3) + '   ' + t('r_tate') + ' ' + si.toFixed(3), 's ac'));
+      g.append(txt(20, 212, t('shiki') + ' ' + (co * co + si * si).toFixed(3), 's'));
+      g.append(txt(20, 230, t('memo'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_yoko'), co.toFixed(3)), rd(t('r_tate'), si.toFixed(3))),
         msg(t(a === 0 || a === 360 ? 's_zero' : a === 90 ? 's_ku' : a > 90 && a < 270 ? 's_hidari' : 's_futsuu')));
       view.dataset.v = [a, co.toFixed(3), si.toFixed(3)].join(); if (!u) return;
@@ -65,7 +65,6 @@
       g.append(s('circle', { cx: CX, cy: CY, r: r, class: 'bx' }));
       g.append(line(CX, CY, CX + r, CY, 'lnb'), line(CX, CY, CX + r * Math.cos(1), CY - r * Math.sin(1), 'lnb'));
       g.append(s('path', { d: 'M' + (CX + r) + ' ' + CY + ' A' + r + ' ' + r + ' 0 0 0 ' + (CX + r * Math.cos(1)).toFixed(1) + ' ' + (CY - r * Math.sin(1)).toFixed(1), class: 'lna', fill: 'none' }));
-      g.append(txt(CX, CY + r + 22, t('hankei') + ' ' + r, 'm s g'));
       const BX = 260, BW = 190;
       g.append(txt(BX, 52, t('r_hankei') + ' ' + r, 's g'), box(BX, 60, BW * r / 70, 16, 'bxb', 3));
       g.append(txt(BX, 104, t('r_ko') + ' ' + ko, 's ac'), box(BX, 112, BW * ko / 70, 16, 'bxa', 3));
