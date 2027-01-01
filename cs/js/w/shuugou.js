@@ -14,10 +14,10 @@
       const kas = Math.min(c, a, b), wa = a + b - kas;
       const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria') });
       g.append(txt(20, 18, t('jiku'), 's'));
-      const CY = 86, R = 52, d = 104 - kas * 14;
-      g.append(s('circle', { cx: 190, cy: CY, r: R, class: 'bxb' }), s('circle', { cx: 190 + Math.max(36, d), cy: CY, r: R, class: 'bxa' }));
-      g.append(txt(190 - 26, CY + 4, 'A', 'm s'), txt(190 + Math.max(36, d) + 26, CY + 4, 'B', 'm s'));
-      g.append(txt(190 + Math.max(36, d) / 2, CY + 4, kas + '', 'm s ac'));
+      const CY = 86, R = 52, d = Math.max(36, 104 - kas * 14), C1 = 240 - d / 2, C2 = 240 + d / 2;
+      g.append(s('circle', { cx: C1, cy: CY, r: R, class: 'bxb' }), s('circle', { cx: C2, cy: CY, r: R, class: 'bxa' }));
+      g.append(txt(C1 - R + 18, CY + 4, 'A', 'm s'), txt(C2 + R - 18, CY + 4, 'B', 'm s'));
+      g.append(txt(240, CY + 4, kas + '', 'm s ac'));
       g.append(txt(20, 160, t('shiki') + ' ' + a + ' + ' + b + ' - ' + kas + ' = ' + wa, 's ac'));
       g.append(txt(20, 184, t('memo'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('r_kasanari'), kas + t('ko')), rd(t('r_wa'), wa + t('ko'), 'ac')),
