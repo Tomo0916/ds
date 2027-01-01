@@ -35,7 +35,7 @@
       g.append(txt(20, 18, t('jiku2'), 's'));
       g.append(box(40, 40, 140, 26, 'bxb', 3), txt(110, 58, t('kuchi1'), 'm s'));
       g.append(box(290, 40, 140, 26, same ? 'bxb' : 'bxa', 3), txt(360, 58, t(same ? 'kuchi1' : 'kuchi2'), 'm s'));
-      g.append(txt(110, 86, t('a_gawa'), 'm s g'), txt(360, 86, t('b_gawa'), 'm s g'));
+      g.append(txt(110, 88, t('a_gawa'), 'm s g'), txt(360, 88, t('b_gawa'), 'm s g'));
       g.append(box(170, 110, 140, 28, 'bxg', 3), txt(240, 128, t('kagi2'), 'm s'));
       g.append(line(110, 70, 200, 110, 'lnb'));
       g.append(line(360, 70, 280, 110, same ? 'lnb' : 'lnr'));
@@ -55,15 +55,15 @@
     el.append(h('div', { class: 'row' }, pick(Object.keys(E).map(x => [x, t('e_' + x)]), 'furui', v => { k = v; u = 1; draw(); }).el), view);
     function draw() {
       const todoku = E[k] === 1;
-      const g = svg(480, 196, { 'data-fit': 1, 'aria-label': t('aria3') });
+      const g = svg(480, 208, { 'data-fit': 1, 'aria-label': t('aria3') });
       g.append(txt(20, 18, t('jiku3'), 's'));
       g.append(box(30, 44, 130, 30, 'bxb', 3), txt(95, 64, t('m_a'), 'm s'));
       g.append(box(320, 44, 130, 30, 'bxb', 3), txt(385, 64, t('m_b'), 'm s'));
-      g.append(box(170, 110, 140, 30, 'bxg', 3), txt(240, 130, t('server'), 'm s'));
-      g.append(line(95, 78, 190, 110, 'lna'), line(385, 78, 290, 110, todoku ? 'lna' : 'lnr'));
-      g.append(txt(95, 98, t('kagi3'), 'm s ac'), txt(385, 98, t(todoku ? 'kizuku' : 'kizukanai'), 'm s ' + (todoku ? 'ac' : 'r')));
-      g.append(txt(20, 168, t('d_' + k), 's ' + (todoku ? 'ac' : 'r')));
-      g.append(txt(20, 192, t('memo3'), 's g'));
+      g.append(box(150, 118, 180, 30, 'bxg', 3), txt(240, 138, t('server'), 'm s'));
+      g.append(line(95, 78, 180, 118, 'lna'), line(385, 78, 300, 118, todoku ? 'lna' : 'lnr'));
+      g.append(txt(20, 102, t('kagi3'), 's ac'), txt(460, 102, t(todoku ? 'kizuku' : 'kizukanai'), 'e s ' + (todoku ? 'ac' : 'r')));
+      g.append(txt(20, 176, t('d_' + k), 's ' + (todoku ? 'ac' : 'r')));
+      g.append(txt(20, 200, t('memo3'), 's g'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('m_b'), t(todoku ? 'kizuku' : 'kizukanai'), todoku ? 'ac' : 'r')),
         msg(t('s3_' + k)));
       view.dataset.v = [k, todoku ? 1 : 0].join(); if (!u) return;

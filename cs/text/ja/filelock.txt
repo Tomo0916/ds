@@ -152,7 +152,7 @@ e_ima: いまのしくみ
 e_local: 手元だけに効かせる設定
 m_a: 機械Aが鍵をかけた
 m_b: 機械Bが書こうとする
-server: ネットワーク越しのファイル
+server: 共有されたファイル
 kagi3: 鍵
 kizuku: 鍵に気づく
 kizukanai: 鍵に気づかない
