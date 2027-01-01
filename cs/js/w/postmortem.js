@@ -9,16 +9,16 @@
       slider(t('fukkyuu'), 5, 60, 5, 20, v => v + t('fun'), v => { fukkyuu = +v; u = 1; draw(); }).el, view);
     function draw() {
       const zen = kenchi + fukkyuu;
-      const g = svg(480, 190, { 'data-fit': 1, 'aria-label': t('aria') });
-      const X = m => 30 + m * 3.6, Y = 70, H = 30;
+      const g = svg(480, 226, { 'data-fit': 1, 'aria-label': t('aria') });
+      const X = m => 30 + m / zen * 420, Y = 60, H = 30;
       g.append(txt(20, 26, t('jiku'), 's'),
-        box(X(0), Y, Math.max(2, X(kenchi) - X(0)), H, 'bxr', 3), txt(X(0) + 6, Y + 20, t('kizukanai'), 's'),
+        box(X(0), Y, Math.max(2, X(kenchi) - X(0)), H, 'bxr', 3),
         box(X(kenchi), Y, Math.max(2, X(zen) - X(kenchi)), H, 'bxa', 3),
-        txt(X(kenchi) + 6, Y + 20, t('taiou'), 's'),
-        line(X(0), Y + 42, X(zen), Y + 42, 'arr'),
-        txt(X(0), Y + 62, t('zentai') + '：' + zen + t('fun'), 's' + (zen > 60 ? ' r' : ' ac')),
-        txt(20, 166, t('wariai') + '：' + Math.round(kenchi / zen * 100) + '%', 's' + (kenchi / zen > 0.5 ? ' r' : '')),
-        txt(20, 186, t('setsumei'), 's'));
+        txt(30, Y + 56, t('kizukanai') + '：' + kenchi + t('fun'), 's r'),
+        txt(30, Y + 80, t('taiou') + '：' + fukkyuu + t('fun'), 's ac'),
+        txt(30, Y + 104, t('zentai') + '：' + zen + t('fun'), 's' + (zen > 60 ? ' r' : '')),
+        txt(30, Y + 126, t('wariai') + '：' + Math.round(kenchi / zen * 100) + '%', 's' + (kenchi / zen > 0.5 ? ' r' : '')),
+        txt(30, Y + 148, t('setsumei'), 's'));
       view.replaceChildren(g, h('div', { class: 'read' }, rd(t('kenchi'), kenchi + t('fun'), kenchi > 30 ? 'bad' : 'ok'), rd(t('fukkyuu'), fukkyuu + t('fun')), rd(t('zentai'), zen + t('fun'), zen > 60 ? 'bad' : 'ok')),
         msg(t(kenchi >= 45 ? 's_osoi' : kenchi <= 5 ? 's_hayai' : 's_chuu')));
       view.dataset.v = [kenchi, fukkyuu, zen].join(); if (!u) return;
